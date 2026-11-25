@@ -2099,10 +2099,10 @@ await (async () => {
 
 // ═══ 源件 9：action-row-wrap-guard.test.mjs ═══
 await (async () => {
-  // server/test/action-row-wrap-guard.test.mjs — 行动行排布守卫（2026-11-07 批次 535 · SD-60）
+  // server/test/action-row-wrap-guard.test.mjs — 行动行排布守卫（2026-11-07 批次 535 · SD-512）
   // 病灶：卡头标题不收缩 + aside 整组 margin-left:auto + 三处 flex-wrap:wrap
   //   ⇒ 宽度足够时按钮组仍被机械挤到第二行。
-  // 判据（只守 `.card-head` 家族，不扫全站；`.lf-bar` 仍守 SD-58 的「两行上限」）：
+  // 判据（只守 `.card-head` 家族，不扫全站；`.lf-bar` 仍守 SD-510 的「两行上限」）：
   //   W1 `.card-head` 基准 flex-wrap:nowrap，且 ≤640 断点有 wrap 覆盖
   //   W2 `.card-head__title` 承担伸缩（flex:1 1 auto + min-width:0）
   //   W3 `.card-head__aside` 不拆组（flex:0 0 auto + flex-wrap:nowrap）
@@ -2148,7 +2148,7 @@ await (async () => {
       '按钮族缺 white-space:nowrap（按钮文字会内部断行）');
   });
   
-  test('W5 `.lf-bar` 仍可折行（SD-58 不被本守卫改坏）', () => {
+  test('W5 `.lf-bar` 仍可折行（SD-510 不被本守卫改坏）', () => {
     const body = ruleBody('.lf-bar');
     assert.match(body, /flex-wrap:\s*wrap/, '.lf-bar 须保持 flex-wrap:wrap（筛选条两行上限）');
   });
@@ -2166,7 +2166,7 @@ await (async () => {
     assert.match(value, /line-height:\s*1\.25/, '.stat-card__value 行高应为 1.25');
   });
 
-  test('W7 按钮组三层：卡头动作组 ≥641 nowrap、表单按钮组恒同组（SD-60 · D-927）', () => {
+  test('W7 按钮组三层：卡头动作组 ≥641 nowrap、表单按钮组恒同组（SD-512 · D-927）', () => {
     const actions = ruleBody('.card-head__actions');
     assert.match(actions, /flex-wrap:\s*nowrap/, '.card-head__actions 应 nowrap（≥641 组内不换行）');
     const formActions = ruleBody('.form-actions');
@@ -2666,7 +2666,7 @@ await (async () => {
   //   状态 / 选中 / 当前 / 身份共用同一条 3px 左侧色条，焦点环压在左条上又叠一圈。
   // 裁定：行 8px 圆角；hover 只用主题 10% 淡底；选中用 soft 底 ＋ soft 字 ＋ 字重；
   //   **状态左条计数为 0**（border-left / inset 3px / ::before 色条）；
-  //   焦点环 `outline-offset: -2px` 压进行内，环仍只有全站唯一那一条（SD-27，不重开）。
+  //   焦点环 `outline-offset: -2px` 压进行内，环仍只有全站唯一那一条（SD-305，不重开）。
   /** 纯判据：返回可点行状态口径的违规项（正反例复用同一口径，避免「反例另写一套」） */
   function listRowStateProblems(css) {
     const rules = parseRules(css);

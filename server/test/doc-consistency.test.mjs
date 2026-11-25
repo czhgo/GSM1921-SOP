@@ -26,8 +26,10 @@
 //   S18 help.html §2.x 表行**序**必须等于台注册**序**（`S1`/`S2` 只核名齐备与计数、**不核序**）——2026-10-04 批次 375
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { readFileSync, readdirSync, statSync, existsSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { join, relative, dirname } from 'node:path';
+import { tmpdir } from 'node:os';
+import { spawnSync } from 'node:child_process';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const SRC = join(ROOT, 'docs', 'src');
@@ -1140,3 +1142,84 @@ test('S21 考察依托工作组：制度 / 数据模型 / 信息计算三处口�
   assert.ok(sec.includes('工作组'), 'INFORMATION_COMPUTATION.md 的考察章节必须出现「工作组」');
 });
 
+
+// ═════════════════════════════════════════════════════════════════════════════
+// S22 编号唯一性（批次 639 · D-938）：SD / CASE / H / D 的定义点、引用、范围、下一号
+//   判据与边界：content/03_doc_system/NUMBERING_REGISTRY.md §四 / §六
+//   实现：server/scripts/numbering-audit.mjs；反例在临时目录合成，不碰真实文档。
+// ═════════════════════════════════════════════════════════════════════════════
+const AUDIT = join(ROOT, 'server', 'scripts', 'numbering-audit.mjs');
+
+function runAudit(root) {
+  const r = spawnSync(process.execPath, [AUDIT, '--check', ...(root ? ['--root', root] : [])], { encoding: 'utf8' });
+  return { code: r.status, out: `${r.stdout || ''}${r.stderr || ''}` };
+}
+
+/** 合成最小仓库：一条号 SD-101…102、一个 CASE 域、H、D 与注册表 */
+function makeNumberingFixture() {
+  const dir = mkdtempSync(join(tmpdir(), 'num-audit-'));
+  const w = (p, s) => {
+    const abs = join(dir, p);
+    mkdirSync(dirname(abs), { recursive: true });
+    writeFileSync(abs, s, 'utf8');
+  };
+  w('content/03_doc_system/NUMBERING_REGISTRY.md', [
+    '# 注册表',
+    '',
+    '| 命名空间 | 形态 | 定义源 | 分配者 | 状态 | 下一号 |',
+    '|---|---|---|---|---|---|',
+    '| `SD-nnn` | 三位 | 本表 | 本表 | 活动；现行区间 `SD-101…SD-102` | `SD-103` |',
+    '',
+    '| 新号 | 旧号 | 一句话 | 双登记 |',
+    '|---|---|---|---|',
+    '| SD-101 | 1 | 样例一 | — |',
+    '| SD-102 | 2 | 样例二 | — |',
+    '',
+    '<!-- retired-ids: 无 -->',
+    '',
+    '| 家族 | 现行最大 | 下一号 | 说明 |',
+    '|---|---|---|---|',
+    '| `CASE-DESIGN` | 001 | 002 | 样例 |',
+    '| `H` | 010 | 020 | 样例 |',
+    '| `D` | 001 | 002 | 样例 |',
+  ].join('\n'));
+  w('content/04_web_design/ds.md', '## SD-101 样例一\n\n## SD-102 样例二\n');
+  w('content/05_ai_coding/CASES.md', '## CASE-DESIGN-001 样例\n');
+  w('CLAUDE.md', '## H10. 总纲\n');
+  w('.ctx/logs/2026-11-DECISION_LOG.md', '## D-001 样例\n');
+  return { dir, w, registry: 'content/03_doc_system/NUMBERING_REGISTRY.md' };
+}
+
+test('S22 编号唯一性：真实仓库六类判据全绿 ＋ 五类反例逐条必红', () => {
+  const real = runAudit(null);
+  assert.equal(real.code, 0, `numbering-audit --check 在真实仓库判红：\n${real.out}`);
+
+  const cases = [
+    ['duplicate', (f) => f.w('content/04_web_design/ds2.md', '### 另一节\n\n| SD-101 | 重复定义 |\n')],
+    ['undefined', (f) => f.w('content/04_web_design/ref.md', `见 SD-${999}（无定义点）\n`)],
+    ['zeroPad', (f) => f.w('docs/app.js', `// 旧写法 SD-${42}\n`)],
+    ['rangeMismatch', (f) => f.w('content/04_web_design/ds.md', '## SD-101 样例一\n\n## SD-102 样例二\n\n## SD-103 越界\n')],
+    ['nextFreeStale', (f) => f.w('content/03_doc_system/NUMBERING_REGISTRY.md',
+      readFileSync(join(f.dir, 'content/03_doc_system/NUMBERING_REGISTRY.md'), 'utf8').replace('`SD-103`', '`SD-102`'))],
+    ['retiredReuse', (f) => f.w('content/03_doc_system/NUMBERING_REGISTRY.md',
+      readFileSync(join(f.dir, 'content/03_doc_system/NUMBERING_REGISTRY.md'), 'utf8').replace('retired-ids: 无', 'retired-ids: SD-102'))],
+  ];
+
+  try {
+    for (const [cls, mutate] of cases) {
+      const f = makeNumberingFixture();
+      try {
+        const clean = runAudit(f.dir);
+        assert.equal(clean.code, 0, `反例基线（未注入）应全绿，实际判红：\n${clean.out}`);
+        mutate(f);
+        const bad = runAudit(f.dir);
+        assert.equal(bad.code, 1, `注入「${cls}」后应判红，实际仍绿：\n${bad.out}`);
+        assert.ok(bad.out.includes(cls), `判红信息里应出现 ${cls}，实际：\n${bad.out}`);
+      } finally {
+        rmSync(f.dir, { recursive: true, force: true });
+      }
+    }
+  } catch (e) {
+    throw e;
+  }
+});

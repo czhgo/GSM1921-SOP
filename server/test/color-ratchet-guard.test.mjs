@@ -1594,7 +1594,7 @@ await (async () => {
   // role: [工程师]+[AI]
   // server/test/status-palette-text-guard.test.mjs — 状态文字禁用 Tailwind 调色板（2026-11-21 批次 587）
   //
-  // 判据（`H40.3-2`、`DS_03` SD-46 / §4.21.2）：
+  // 判据（`H40.3-2`、`DS_03` SD-112 / §4.21.2）：
   //   ① 状态 / 提示文字只走 `--status-*-text` 或 `--neutral-*`；`docs/src` 的 `text-(amber|green|red|blue|emerald|rose|orange)-<n>`
   //      按文件计数只减不增（存量基线 286 处；新文件出现即红）。
   //   ② 卡片容器不得同时挂 `card` 与调色板底色（`bg-(gray|green|amber|red|blue)-(50|100)`）——卡片一律白底 ＋ hairline。
@@ -2319,7 +2319,7 @@ await (async () => {
 // ═══ 源件 8：icon-color-guard.test.mjs ═══
 await (async () => {
   // role: [工程师]+[AI]
-  // icon-color-guard.test.mjs — SVG 色彩契约守卫（2026-11-10 批次 540 波次 6 · SD-61）
+  // icon-color-guard.test.mjs — SVG 色彩契约守卫（2026-11-10 批次 540 波次 6 · SD-115）
   //
   // 病灶（本守卫立项时的实测）：
   //   · `icons.js` 的单行示例写着 `stroke: '#FFF'`——硬编码色值从「唯一图标源」向调用点传播，

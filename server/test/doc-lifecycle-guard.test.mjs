@@ -1160,7 +1160,7 @@ await (async () => {
     // ② 一级分段：同层 + 合法并列集
     const segLabels = SEGMENTS.types.map((t) => SEGMENTS.labels[t]);
     assert.deepEqual(peerGroupProblems(segLabels, LABEL_INDEX), [],
-      `一级分段组「${segLabels.join(' + ')}」层级 / 并列集不合法（SD-37：只放同层对象）`);
+      `一级分段组「${segLabels.join(' + ')}」层级 / 并列集不合法（SD-504：只放同层对象）`);
   
     // ③ 纯判据正负例：防「判据写反 ⇒ 恒真」
     assert.deepEqual(peerGroupProblems(['活动工作组', '专班工作组'], LABEL_INDEX), [],

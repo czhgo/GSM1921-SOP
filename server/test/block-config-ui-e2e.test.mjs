@@ -130,7 +130,7 @@ test('S3 工作流块配置区：manifest 目录呈现 → 停用保存 → 重�
     assert.equal(chips.find(c => c.id === 'taskforce')?.enabled, true, '专班块保持启用');
 
     // ④ 恢复默认（全开）→ reload 重进回归
-    // 2026-11-04 批次 533：恢复默认已从原生 confirm 改为 `confirmDanger` 确认面（SD-53），
+    // 2026-11-04 批次 533：恢复默认已从原生 confirm 改为 `confirmDanger` 确认面（SD-311），
     //   不再触发浏览器 dialog 事件；改为点确认面主按钮。
     const resetResp = configPatchPromise(party);
     await party.click('[data-wz-act="reset-modules"]');

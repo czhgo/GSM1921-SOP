@@ -1,7 +1,7 @@
 // role: [工程师]+[AI]
 // copy-guard.test.mjs — 守卫归并件（2026-10-27 批次 516 · B-515-2）
 // 归并来源：copy-fold-guard.test.mjs · copy-length-guard.test.mjs · copy-master-guard.test.mjs · self-evident-copy-guard.test.mjs
-// 2026-10-28 美学专项 Task 7：新增源件 5「卡头副题不承载操作指令」（SD-54 · S1/S2）。
+// 2026-10-28 美学专项 Task 7：新增源件 5「卡头副题不承载操作指令」（SD-312 · S1/S2）。
 // 纪律：只减文件数、不减断言数。每个源件包在独立 async 块作用域里（imports 转动态导入），
 //   同名 helper / 常量互不冲突；失败信息仍保留各源件的横幅与断言名，便于定位。
 // 运行：node --test server/test/copy-guard.test.mjs
@@ -1244,7 +1244,7 @@ await (async () => {
 
 })();
 
-// ═══ 源件 5：卡头副题不承载操作指令（SD-54 · 2026-10-28 美学专项 Task 7）═══
+// ═══ 源件 5：卡头副题不承载操作指令（SD-312 · 2026-10-28 美学专项 Task 7）═══
 await (async () => {
   const { test } = await import('node:test');
   const assert = (await import('node:assert/strict')).default;
@@ -1253,12 +1253,12 @@ await (async () => {
   const { fileURLToPath } = await import('node:url');
 
   // role: [工程师]+[AI]
-  // 卡头副题守卫（2026-10-28 美学专项 Task 7 · SD-54；并入 copy-guard）
+  // 卡头副题守卫（2026-10-28 美学专项 Task 7 · SD-312；并入 copy-guard）
   //
-  // 判据原文（DESIGN_SYSTEM §12.15 SD-54）：
+  // 判据原文（DESIGN_SYSTEM §12.15 SD-312）：
   //   「卡头副题只写『范围 + 约束』；不得出现操作指令（点击…查看 / 点上方 / 点右上角 / 下一步：）」
   //
-  // 判红面为什么收成「副题本体」而不是「整份文件」：SD-54 管的是**第二行的承载分工**——
+  // 判红面为什么收成「副题本体」而不是「整份文件」：SD-312 管的是**第二行的承载分工**——
   //   卡头第二行是信息位，不得改成「怎么点」的说明。空态 / 错误态文案（`下一步：…`）属 §4.18 C6，
   //   不在本条；故口径取两类**副题声明**：
   //     ① `renderCardHeader({ … meta: … })` 的 `meta`（卡头副题单一源，`components/shell/page-frame.js`）；
@@ -1275,11 +1275,11 @@ await (async () => {
   const ROOT = join(HERE, '..', '..');
   const SRC = join(ROOT, 'docs', 'src');
 
-  /** 本轮判红面（DESIGN_SYSTEM §12.15 SD-54）：四份 record 组件 ＋ entries/tabs/** */
+  /** 本轮判红面（DESIGN_SYSTEM §12.15 SD-312）：四份 record 组件 ＋ entries/tabs/** */
   const RECORD_FILES = ['activity-view', 'workgroup-view', 'taskforce-view', 'inspector']
     .map((n) => join(SRC, 'components', 'record', `${n}.js`));
 
-  /** 副题里不得出现的操作指令（SD-54 原文四式） */
+  /** 副题里不得出现的操作指令（SD-312 原文四式） */
   const BANNED_RE = /点击[^，。]{0,8}查看|点上方|点右上角|下一步：/;
 
   /** 副题数下限（实测 25 条；低于此值说明抽取口径失效 ⇒ S1 会恒真） */
@@ -1354,7 +1354,7 @@ await (async () => {
     const offenders = SUBS.filter((s) => BANNED_RE.test(s.text))
       .map((s) => `${s.file} → 「${s.text}」（${s.kind === 'meta' ? 'renderCardHeader meta' : '手写卡头 span'}）`);
     assert.deepEqual(offenders, [],
-      `卡头副题出现操作指令（DESIGN_SYSTEM §12.15 SD-54）——第二行只写范围 + 约束，`
+      `卡头副题出现操作指令（DESIGN_SYSTEM §12.15 SD-312）——第二行只写范围 + 约束，`
       + `「怎么点」交给行载体自身（hover / 焦点 / 箭头）：\n  ${offenders.join('\n  ')}`);
   });
 

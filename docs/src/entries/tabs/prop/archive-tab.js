@@ -540,7 +540,7 @@ function _renderTodoCard({ endedUnarchived, publicityDrafts, pendingArchives, ac
 /** 归档待办分段内容（2026-10-24 批次 508 的全局空态并入本卡）：
  *  某段为 0 时仍给该段空态说明；三段全空给全局空态（去向＝已归档记录在下方折叠区）。
  *  2026-11-15 T8（`close-six-dim-gaps`）：全局空态改为「一句现状 ＋ 唯一动作」——动作复用卡头既有的
- *    「上传材料」（同一 `_showArchiveUploadModal`，不新开写口）；**不新增块**（本页首屏已到 SD-57 上限 4 块）。 */
+ *    「上传材料」（同一 `_showArchiveUploadModal`，不新开写口）；**不新增块**（本页首屏已到 SD-509 上限 4 块）。 */
 function _renderTodoPanel({ endedUnarchived, publicityDrafts, pendingArchives, actionFacesEmpty }) {
   if (actionFacesEmpty) {
     // 2026-11-21 批次 588 · B-522-1：空态补「最近归档 3 条 ＋ 下一步动作」，避免整卡大块空白；

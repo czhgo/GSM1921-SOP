@@ -448,7 +448,7 @@ test('C3 比较器自检：多字段 / 缺字段 / 类型不符 / 增删行都�
   assert.ok(pick(base.slice(1)).problems.some((p) => p.field === '(row)'), '未判出缺行');
 });
 
-// ── S3 反向断言：mock 种子不得含派生结果字段（批次 510 · SD-34 / DATA_MODEL §2.30）──
+// ── S3 反向断言：mock 种子不得含派生结果字段（批次 510 · SD-602 / DATA_MODEL §2.30）──
 // 口径：`docs/src/data/mock/**` 只写**事实**（日期 / 取消 / 确认动作 / 归档指向…）；
 //   status / archived / progress / overdue 一律由 `data/mock/derive.js::applyDerivedFacts` 现算。
 //   种子若把派生结果写死，改一条事实不会让状态跟随（§2.30「改一条事实，全站跟随」失效）。
@@ -459,7 +459,7 @@ const readMock = (name) => readFileSync(new URL(name, MOCK_DIR), 'utf8');
 const mockIdCount = (src) => (src.match(/\bid\s*:\s*'/g) || []).length;
 const lineOf = (src, index) => src.slice(0, index).split(/\r?\n/).length;
 
-test('S3 mock 不得含派生结果字段：activities / review / inspection / taskforces（批次 510 · SD-34 / DATA_MODEL §2.30）', () => {
+test('S3 mock 不得含派生结果字段：activities / review / inspection / taskforces（批次 510 · SD-602 / DATA_MODEL §2.30）', () => {
   const sources = {
     'activities.js': readMock('activities.js'),
     'review.js': readMock('review.js'),

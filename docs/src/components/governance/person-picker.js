@@ -208,7 +208,7 @@ export class PersonPicker {
     btn.type = 'button';
     btn.className = 'person-picker-trigger ';
     btn.setAttribute('aria-expanded', 'false');
-    // SD-66 同族：aria-expanded 必须与 aria-controls 成对（面板 id 每实例唯一，同页可挂多个选人器）。
+    // SD-316 同族：aria-expanded 必须与 aria-controls 成对（面板 id 每实例唯一，同页可挂多个选人器）。
     if (!this._panelId) this._panelId = `pp-panel-${Math.random().toString(36).slice(2, 8)}`;
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.setAttribute('aria-controls', this._panelId);

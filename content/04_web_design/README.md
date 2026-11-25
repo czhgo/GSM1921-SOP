@@ -2,7 +2,7 @@
 title: "网站设计层索引——网站系统的设计想法"
 type: index
 role: "[工程师]+[AI]"
-last_updated: "2026-11-08"
+last_updated: "2026-11-26"
 status: active
 ---
 
@@ -88,10 +88,10 @@ status: active
 | [DESIGN_SYSTEM.md](design-system/DESIGN_SYSTEM.md) | 设计系统父索引（§零 阅读指南 / §一 设计哲学 / 编目索引：我要找什么 → 去哪一编） | **入口**——先在此定位编目，条文在六编 |
 | [DS_01_COLOR_AND_THEME.md](design-system/DS_01_COLOR_AND_THEME.md) | 第一编 色彩与主题（§二 色彩系统 / §七 深色模式） | **唯一权威**——颜色怎么选、主题与暗色怎么定 |
 | [DS_02_TYPE_AND_SIZE.md](design-system/DS_02_TYPE_AND_SIZE.md) | 第二编 排版与尺寸（§三 排版系统 / §3.4 栅格与容器档） | **唯一权威**——字号、行高、页面多宽、列数多少 |
-| [DS_03_COMPONENTS.md](design-system/DS_03_COMPONENTS.md) | 第三编 组件（§四 组件规范 / §4.29–§4.30 / §十二 组件层执行口径 SD-1…SD-59，SD-57…59 见 DS_06） | **唯一权威**——组件结构与强制形态（守卫指针：`field-shell-guard` / `motion-guard` / `activity-tone-guard` / `lf-bar-structure-guard`） |
+| [DS_03_COMPONENTS.md](design-system/DS_03_COMPONENTS.md) | 第三编 组件（§四 组件规范 / §4.29–§4.30 / §十二 组件层执行口径 SD-101…SD-605（六段），SD-509…SD-511 见 DS_06） | **唯一权威**——组件结构与强制形态（守卫指针：`field-shell-guard` / `motion-guard` / `activity-tone-guard` / `lf-bar-structure-guard`） |
 | [DS_04_INTERACTION_AND_RESPONSIVE.md](design-system/DS_04_INTERACTION_AND_RESPONSIVE.md) | 第四编 交互与响应式（§五 交互反馈 / §5.8 焦点总则 / §六 响应式） | **唯一权威**——悬停、按下、聚焦怎么表现；窄屏怎么变（守卫指针：`ui-focus-ring` / `ui-control-system-guard`） |
 | [DS_05_MAP_AND_REFERENCE.md](design-system/DS_05_MAP_AND_REFERENCE.md) | 第五编 地图与速查（§八 资产 / §九 速查 / §十 点击落点 / §十一 边界） | **唯一权威**——点哪里去哪、速查、边界（守卫指针：`theme-palette-guard`） |
-| [DS_06_LAYOUT_AND_DENSITY.md](design-system/DS_06_LAYOUT_AND_DENSITY.md) | 第六编 布局与密度（§一 设计原则 / §二 SD-57 页签密度 · SD-58 筛选条两行 · SD-59 建议输入无系统图标 / §三 判定流程 / §四 边界） | **唯一权威**——页签块数、筛选条行数、建议输入承载（守卫指针：`ui-first-screen-order::F6–F9` / `filter-row::S14–S15` / `field-shell-guard::R4–R5`） |
+| [DS_06_LAYOUT_AND_DENSITY.md](design-system/DS_06_LAYOUT_AND_DENSITY.md) | 第六编 布局与密度（§一 设计原则 / §二 SD-509 页签密度 · SD-510 筛选条两行 · SD-511 建议输入无系统图标 / §三 判定流程 / §四 边界） | **唯一权威**——页签块数、筛选条行数、建议输入承载（守卫指针：`ui-first-screen-order::F6–F9` / `filter-row::S14–S15` / `field-shell-guard::R4–R5`） |
 
 ### 部署与集成（deploy/）
 

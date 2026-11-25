@@ -2,7 +2,7 @@
 title: "设计系统 · 第六编 布局与密度"
 type: design
 role: "[工程师]+[AI]"
-last_updated: "2026-11-25"
+last_updated: "2026-11-26"
 status: active
 related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONENTS.md, DS_04_INTERACTION_AND_RESPONSIVE.md, DS_05_MAP_AND_REFERENCE.md, DESIGN_SYSTEM.md, ../PRODUCT_IA.md, ../../../docs/src/styles.css, ../../05_ai_coding/TAB_AUDIT_PLAYBOOK.md]
 ---
@@ -30,7 +30,7 @@ related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONEN
 
 ## 二、规范
 
-### SD-57 页签密度
+### SD-509 页签密度
 
 | 项 | 内容 |
 |---|---|
@@ -45,7 +45,7 @@ related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONEN
 >
 > **低密度卡与空态（2026-11-21 批次 588 · B-522-1，仅保留空态部分）**：日历 31 格按行等宽属网格语义特例，不计入低密度卡；空态页必须给「最近 3 条动态 ＋ 1 条下一步动作」，且并入既有块（不新增顶层块）。
 
-### SD-58 筛选条两行
+### SD-510 筛选条两行
 
 | 项 | 内容 |
 |---|---|
@@ -57,7 +57,7 @@ related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONEN
 
 > **按钮组三层算法（2026-11-25 批次 629 · `D-927`）**：① **页头**（`.page-frame__actions`）：组与组之间允许换行，组内不换行；② **卡头**（`.card-head__actions`）：≥641 组内不换行（`nowrap`），≤640 跟随 `.card-head__aside` 整组掉行后才允许组内折行；③ **表单底部**（`.form-actions`）：按钮恒同组（`nowrap` ＋ 子项 `flex:0 0 auto`），宽度不足由外层字段行换行，按钮组自身不拆。判例：`CASE-DESIGN-046`。
 
-### SD-59 建议输入无系统图标
+### SD-511 建议输入无系统图标
 
 | 项 | 内容 |
 |---|---|
@@ -67,11 +67,11 @@ related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONEN
 
 > **口径**：原生 `<datalist>` 与 `list` 属性会引入浏览器自己的建议箭头，且样式不可控；改用 `components/ui/form-field.js::suggestInput`。自建下拉只承载建议，不改变输入框的焦点、边框与字号口径（见 DS_03 §12.1 / DS_04 §5.8）。
 
-### SD-60 行动行排布
+### SD-512 行动行排布
 
 | 项 | 内容 |
 |---|---|
-| 对象 | `.card-head` 家族（标题 ＋ meta ＋ actions）与 P1 页面内的表单 / 工具行；不覆盖 `.lf-bar`（SD-58） |
+| 对象 | `.card-head` 家族（标题 ＋ meta ＋ actions）与 P1 页面内的表单 / 工具行；不覆盖 `.lf-bar`（SD-510） |
 | 判据 | ≥641px：`.card-head` 不得换行；标题 `flex:1 1 auto; min-width:0`，承担伸缩并允许自身换行；aside `flex:0 0 auto`，meta 与 actions 不拆组；单枚低价值按钮并入右对齐，不单独占行。≤640px：允许 aside 掉到标题下方并右对齐，组内仍不拆行 |
 | 守卫 | `action-row-wrap-guard`（CSS 单一源断言 ＋ 反向断言）；真机复核 1440 / 390 两档截图 |
 
@@ -82,11 +82,11 @@ related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONEN
 | A 长组件 + 短按钮 | 表单行 / 工具行（非 `.lf-bar`） | 长组件 `flex:1 1 260px; min-width:0`，按钮 `flex:0 0 auto`，同行 | 长组件 `flex:1 1 200px`，按钮同行 | 长组件独占一行，按钮组下一行右对齐 |
 | B 多短按钮 | 卡头 aside 2–4 枚 | 标题让位、aside 同行右对齐 | 同 ≥1024；标题最多两行 | aside 可掉行并右对齐，组内仍 nowrap |
 | C 单枚低价值按钮 | 导出 / 「全部 ›」/ 单按钮卡头 | 并入 meta 或标题同行居右 | 同 ≥1024 | 可居右单独一行，压缩上间距 |
-| D 筛选条 / chips | `.lf-bar`、状态 chips | 沿用 SD-58「两行上限」 | 同 ≥1024 | 同 ≥1024；折行后右对齐，不逐枚占行 |
+| D 筛选条 / chips | `.lf-bar`、状态 chips | 沿用 SD-510「两行上限」 | 同 ≥1024 | 同 ≥1024；折行后右对齐，不逐枚占行 |
 
-> **口径**：换行发生在「组」一级是问题，发生在「组内元素」一级不是问题。标题必须让位，aside 不得整组被机械挤到下一行。筛选条仍守 SD-58，不得以「防换行」为名改成横向滚动。
+> **口径**：换行发生在「组」一级是问题，发生在「组内元素」一级不是问题。标题必须让位，aside 不得整组被机械挤到下一行。筛选条仍守 SD-510，不得以「防换行」为名改成横向滚动。
 
-### SD-69 详情页「下一步优先」（2026-11-25 · `D-935`）
+### SD-514 详情页「下一步优先」（2026-11-25 · `D-935`）
 
 > **适用**：活动详情（`docs/activity.html`）与专班详情（`taskforce.html`）；`section` 仍守 H40.3（同页不嵌套）。
 
@@ -95,11 +95,11 @@ related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONEN
 | ① 对象头 | 状态 / 类型 / 院级徽章 ＋ 标题 ＋ 一条 meta 行（日期·时间·地点·组织者·主持人）＋ **下一步行** | 同屏只出现一次日期；「下一步」只给一枚主 CTA（＋至多一枚次动作），文案写「动作 ＋ 一句后果」 |
 | ② 主体（≥1024 双列） | 左＝人员区（**只显示该场真实名单**：正式会议＝应到名单；可报名活动＝报名名单；报名动作内联在顶部）；右＝议程 / 表决（会议类）或说明与材料（活动类） | 同一批人不得出现两套以上列表；**不得并列该场不存在的名单视图**（如正式会议不出现「报名名单」） |
 | ③ 收口 | stepper（材料 · 考勤 · 复盘 · 归档）＋ 汇报汇总 | stepper 状态与数据同源；不以「已完成」色块替代读数 |
-| ④ 页尾 | 管理动作折叠（成员与分工 / 品牌认定 / 追加复盘 / 转交组织者 / 强调通知 / 关闭报名） | 管理动作不占正文行（SD-60）；折叠标题写数量 |
+| ④ 页尾 | 管理动作折叠（成员与分工 / 品牌认定 / 追加复盘 / 转交组织者 / 强调通知 / 关闭报名） | 管理动作不占正文行（SD-512）；折叠标题写数量 |
 
 **报名动作（2026-11-25 支书裁定）**：报名＝「下一步行 ＋ 跟随滚动按钮」两个呈现、同一落点；跟随按钮仅在**可报名且本人未报名**时出现，点击滚到报名区并聚焦首个控件（不直接提交）；已报名后按钮消失，取消报名仍留在报名区内。
 
-### SD-70 会议详情「议程主列」（2026-11-25 · `D-935`）
+### SD-515 会议详情「议程主列」（2026-11-25 · `D-935`）
 
 > **适用**：支委会线上会议页（`party-committee-meeting.html`）。
 
@@ -110,7 +110,7 @@ related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONEN
 | ③ 右栏 | 参会范围 ＋ 表决汇总（复用 `vote-summary-panel`） | ≤1023 右栏并入主列下方；≤640 单列 |
 | ④ 纪要落库 | 结果仍写 `activity.agenda[].result`（`recordAgendaResult` 单一源） | 不新增表 / 字段 / 第二套纪要 |
 
-> **实施批次**：SD-69 / SD-70 由批次 637 立、批次 638 按实况改准（报名跟随按钮 / 四块布局 / 纪要入议程项）。
+> **实施批次**：SD-514 / SD-515 由批次 637 立、批次 638 按实况改准（报名跟随按钮 / 四块布局 / 纪要入议程项）。
 
 ## 三、判定流程（怎么审）
 
@@ -118,7 +118,7 @@ related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONEN
 2. **逐块问三句。** ① 能否并入现有块（同一对象 / 同一批数据 / 同一动作）？② 别处是否已有单一入口（合并后会不会出现第二个入口）？③ 删掉会丢哪个动作（写口 / 深链 / 只读查看）？
 3. **做 ≤4 判定。** 三问后仍有 >4 块，先合并同类同源，再登记例外理由；不得为了「更清楚」再加一块。空态与列表同时常驻的，按「二选一」处理。
 4. **例外登记。** 确实不能合并的（共享骨架、跨角色同构区、条件块），必须在 `TAB_BLOCK_BASELINE` 的 `reason` 写明结构与不可合并原因；理由为空即视为未登记。
-5. **顺带核筛选条与建议输入。** 筛选条数段数与行数（>2 行判为问题）；输入框是否引入系统装饰（`list` / `<datalist>` / 原生 picker）。这两项按 SD-58 / SD-59 的守卫读数为准。
+5. **顺带核筛选条与建议输入。** 筛选条数段数与行数（>2 行判为问题）；输入框是否引入系统装饰（`list` / `<datalist>` / 原生 picker）。这两项按 SD-510 / SD-511 的守卫读数为准。
 
 ## 四、边界
 
@@ -133,11 +133,11 @@ related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONEN
 
 | 检查项 | 判据要点 | SD 编号 | 守卫 / 脚本 |
 |---|---|---|---|
-| F1 顶层块数 | >4 必须登记理由；理由为空即红 | SD-57 | `ui-first-screen-order::F6–F9`、`TAB_BLOCK_BASELINE`、`audit-tabs::F1` |
-| F2 筛选条 | 控件行数 ≤2；非 `column`；`reset` 不占整行 | SD-58 | `filter-row::S14–S15`、`audit-tabs::F2` |
-| F3 输入装饰 | `list` / `<datalist>` 为 0；建议输入有 combobox ARIA | SD-59 | `field-shell-guard::R4–R5`、`audit-tabs::F3` |
+| F1 顶层块数 | >4 必须登记理由；理由为空即红 | SD-509 | `ui-first-screen-order::F6–F9`、`TAB_BLOCK_BASELINE`、`audit-tabs::F1` |
+| F2 筛选条 | 控件行数 ≤2；非 `column`；`reset` 不占整行 | SD-510 | `filter-row::S14–S15`、`audit-tabs::F2` |
+| F3 输入装饰 | `list` / `<datalist>` 为 0；建议输入有 combobox ARIA | SD-511 | `field-shell-guard::R4–R5`、`audit-tabs::F3` |
 | F4 标题层级 | 唯一 H2；H3 / H4 不跳级 | 非 SD：标题层级（`page-title-guard`） | `page-title-guard::P4–P6`、`a11y-tree`、`audit-tabs::F4` |
-| F5 `section` 语义 | 有可访问名称；同页不嵌套 | SD-55 / SD-41 | `a11y-tree::A10`、`audit-tabs::F5` |
+| F5 `section` 语义 | 有可访问名称；同页不嵌套 | SD-313 / SD-310 | `a11y-tree::A10`、`audit-tabs::F5` |
 | F6 空态 | 空态文本应来自 `.empty-state` | 非 SD：空态（Q-12） | `copy-guard::E1–E2`、`audit-tabs::F6` |
 | F7 窄屏与分页 | 390 无横向溢出；长列表有分页 | 非 SD：响应式（DS_04 / `page-sweep`） | `page-sweep`、`audit-tabs::F7` |
 | F8 稳定性 | pageerror / 4xx 为 P0；仅 console.error 为 P1 | 非 SD：稳定性 | `module-load::E4`、`page-sweep`、`audit-tabs::F8` |
@@ -150,9 +150,9 @@ related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONEN
 | C3 死入口 | 页面写动作能映射到目录写口 | 非 SD：CRUD | `dead-selector-guard`、`audit-tabs::C3` |
 | C4 写门 | 每个写口有 gate 且可静态定位 | 非 SD：CRUD / 权限 | `permission-gate`、`audit-tabs::C4` |
 | E1 性能预算 | p95 / bytes 超预算比例记 P2 | 非 SD：性能 | `perf-guard`、`audit/perf-baseline.mjs`、`audit-tabs::E1` |
-| M1 超限理由 | >4 块登记理由是否仍成立 | SD-57 | `TAB_BLOCK_BASELINE`、`audit-tabs::M1` |
-| M2 重复卡头 | 同页相同 H3 ≥2 即红 | SD-57 | `page-title-guard`、`audit-tabs::M2` |
-| M3 多条筛选条 | 同页 `.lf-bar` >1 即红 | SD-58 | `filter-row`、`audit-tabs::M3` |
+| M1 超限理由 | >4 块登记理由是否仍成立 | SD-509 | `TAB_BLOCK_BASELINE`、`audit-tabs::M1` |
+| M2 重复卡头 | 同页相同 H3 ≥2 即红 | SD-509 | `page-title-guard`、`audit-tabs::M2` |
+| M3 多条筛选条 | 同页 `.lf-bar` >1 即红 | SD-510 | `filter-row`、`audit-tabs::M3` |
 
 > **口径**：F1 以 `TAB_BLOCK_BASELINE` 登记为准；DOM measured 仅复核，不因 measured ≠ baseline 判红（同构列表卡会因条件块显隐而变数）。审计目录自身的完整性（45 键 ≡ capabilities ≡ baseline）由 `workbench-audit-coverage::W1–W5` 守。
 >

@@ -2,7 +2,7 @@
 title: "支书评议队列"
 type: audit_report
 role: "[工程师]+[AI]"
-last_updated: 2026-11-23
+last_updated: "2026-11-26"
 status: active
 layer: reference
 related_files: [CLAUDE.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/logs/]
@@ -113,3 +113,5 @@ related_files: [CLAUDE.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/logs/]
 > ② **仍在办（B 类）**：`H-5` / `H-16` / `H-20` / `H-24` 已并入 §未闭环（`B-541-8` 等），触发条件见该表；`H-12` / `H-18` 观察项已按批次 580 删除（无触发判据、3 批未复现）；`H-7` 保持观察（`form-loop-registry` 只防缩水与漏覆盖，加「漏登记」臂只报不判）。
 | B-632-1 | 判例守卫覆盖：63 条判例中 27 条「仅人工核」（无守卫 id），机检面覆盖 36 条（637 修订解析后） | 逐条补守卫或在判例「守卫」行降级登记「人工核 ＋ 复评触发」；**638 已把 `CASE-DESIGN-006/007/008`（输入焦点 / 禁用只读 / select 外观）登记为「人工核 · 复评触发＝下次改输入控件时补机检」**；余项随后续改动 | `.ctx/evidence/2026-11-25/case-guard-coverage.md`；`D-930` / `D-935` |
 | B-637-1 | 批次粒度：批次号增长应与「支书指令数」同阶；一次指令内的收口／补记不得另开批次 | 复核触发＝**连续两批为同域收口**（此时按 `H20.6` 合并／amend，不开新号） | `CLAUDE.md H20.6`；`D-935` |
+| B-639-1 | 编号分配纪律：新号必须先改注册表「下一号」再写条文，不得「看哪个号空着就拿来用」 | 复核触发＝**下次新增 SD / CASE / H / D 编号**（此时核对注册表 §一 下一号是否被跳过）；机检 `doc-consistency::S22` 只保证「不重、不缺、不越界」，号是否该用这一层靠本行人工核 | `content/03_doc_system/NUMBERING_REGISTRY.md §四 R7`；`D-938` |
+| B-639-2 | **批次 639 前即存在的守卫红（非本批引入）**：① `table-contract-guard` S12/S13/T4/T5——`docs/src/components/governance/org-setup-wizard.js` 手写 `<table>` 3 处 / `td` 小字类 9 处（源头批次 628），基线仍记 0；② `date-canon-guard` D1c——`activity-entry.js` 两处 `String(...).slice(0, 10)`（源头批次 132，批次 638 改结构后行号漂移仍命中） | ① 转 `components/ui/data-table.js` 或逐条登记例外（**属 UI 结构变更，须支书授权**，`H40.4`）；② 改走本地日期口径 `todayLocal()` 或按实况更新只减不增基线 | 复评触发＝**下一批动前端表格结构 / 活动详情页时**；读数见批次 639 执行日志 |

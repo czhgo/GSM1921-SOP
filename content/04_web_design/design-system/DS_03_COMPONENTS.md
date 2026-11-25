@@ -2,14 +2,14 @@
 title: "设计系统 · 第三编 组件"
 type: design
 role: "[工程师]+[AI]"
-last_updated: "2026-11-25"
+last_updated: "2026-11-26"
 status: active
 related_files: [DESIGN_SYSTEM.md, DS_02_TYPE_AND_SIZE.md, DS_04_INTERACTION_AND_RESPONSIVE.md, DS_06_LAYOUT_AND_DENSITY.md, ../../../docs/src/styles.css, CASES.md]
 ---
 
 # 第三编 组件
 
-> **回答什么问题**：某类组件长什么样、有哪些强制结构；组件层执行口径（SD-1…SD-67，SD-57…59 见 [DS_06](DS_06_LAYOUT_AND_DENSITY.md)）落到哪一条；筛选条、数字组这类「同类只有一个语法」的结构长什么样。
+> **回答什么问题**：某类组件长什么样、有哪些强制结构；组件层执行口径（SD-101…SD-605 六段，编号总表见 §12.9；SD-509…511 见 [DS_06](DS_06_LAYOUT_AND_DENSITY.md)）落到哪一条；筛选条、数字组这类「同类只有一个语法」的结构长什么样。
 > **不回答什么**：颜色怎么选 → [DS_01_COLOR_AND_THEME.md](DS_01_COLOR_AND_THEME.md)；字号与页面宽度 → [DS_02_TYPE_AND_SIZE.md](DS_02_TYPE_AND_SIZE.md)；悬停 / 按下 / 聚焦与窄屏 → [DS_04_INTERACTION_AND_RESPONSIVE.md](DS_04_INTERACTION_AND_RESPONSIVE.md)；判例 → [CASES.md](CASES.md)。
 > **谁什么时候读**：[工程师]+[AI]；写组件、改组件交互态、加筛选条或数字卡、核对 SD 编号与守卫映射之前读本篇。
 
@@ -158,7 +158,7 @@ related_files: [DESIGN_SYSTEM.md, DS_02_TYPE_AND_SIZE.md, DS_04_INTERACTION_AND_
 
 > CSS 实现见 `docs/src/styles.css`（`.card` 的圆角为 `var(--radius-md)` = 12px）。禁止：`backdrop-filter`、`box-shadow`、`transform`。
 > **交互声明（2026-10-19）**：卡片默认是**展示卡**，`.card:hover` 不变色；确需整卡点击的卡显式加 `.card--interactive`（`cursor:pointer` + hover `border-color` 加深）。`.card--static` 保留为兼容标记，不改变展示卡外观。
-> **卡头排布（2026-11-07 · SD-60）**：① 标题让位——`.card-head__title` 取 `flex:1 1 auto; min-width:0`，允许自身换行；② aside 不拆组——`.card-head__aside` 取 `flex:0 0 auto`，meta 与 actions 不得被拆到两行；③ 单枚低价值按钮并入右对齐，不单独占一行；≥641px 卡头不换行，≤640px 才允许 aside 掉行。判例：CASE-DESIGN-034。
+> **卡头排布（2026-11-07 · SD-512）**：① 标题让位——`.card-head__title` 取 `flex:1 1 auto; min-width:0`，允许自身换行；② aside 不拆组——`.card-head__aside` 取 `flex:0 0 auto`，meta 与 actions 不得被拆到两行；③ 单枚低价值按钮并入右对齐，不单独占一行；≥641px 卡头不换行，≤640px 才允许 aside 掉行。判例：CASE-DESIGN-034。
 > **内边距两档适用（2026-11-20 批次 581 改准）**：**标准档 16px**（`.card-standard`）用于页面级主卡片；**紧凑档 12px**（`.card-compact`）用于页内从属容器。`p-5`（20px）不再作为卡内边距；局部例外见 §4.3「工作台内嵌面板」与 §4.9「日历图例容器」。
 > **结构性例外（不加卡片内边距；2026-09-24 按实现口径登记，三类之外不得再出现第四种取值）**：① **卡内自带分区**（看板列卡 / 折叠卡：卡内区头 `px-4 py-3` + 内容块各管内边距）用 `p-0` + `overflow-hidden`；② **纯容器卡**（弹窗卡 / 折叠容器：子块各管内边距）不挂内边距类；③ **单行条卡**（骨架条 / 待办折叠条 / 交接条）用 `px-4 py-2.5`，使条高与同行 38px 控件档对齐。
 > **越档值收敛方向（2026-11-20 批次 581 改准）**：卡内边距只允许 `.card-standard`（16px）与 `.card-compact`（12px）两个出口；`p-5`(20) / `p-6`(24) / `p-8`(32) → `.card-standard`，`p-3`(12) 属紧凑档可直接用 `.card-compact`；禁止把 `p-5` 直接挂在 `.card` 上。
@@ -190,7 +190,7 @@ related_files: [DESIGN_SYSTEM.md, DS_02_TYPE_AND_SIZE.md, DS_04_INTERACTION_AND_
 | 可交互高亮主卡 | `border-left: 4px` 品牌金 | 卡片 hover 描边变主题色 ＋ 品牌徽章 |
 | 角色职责核心卡 | `border-left: 4px` 角色色 | 身份圆点 / 角色徽章（`--color-identity-*`） |
 | 引述 / 要点块 | `border-left: 3px` 主题色 | 全框（1px 描边）或浅底色 |
-| 状态 / 提示条 | `border-left: 2–3px` 状态色 | 状态圆点 ＋ 文字（SD-46） |
+| 状态 / 提示条 | `border-left: 2–3px` 状态色 | 状态圆点 ＋ 文字（SD-112） |
 
 - **判据（Boolean）**：`border-left` 宽度 >1px 的规则计数为 0；用左条表达 selected / hover / 当前 / 身份 / 品牌的规则计数为 0。守卫：`hover-state-guard::H11` / `ui-control-system-guard::V7` / `ui-contrast-guard::K6`。判例：CASE-DESIGN-033。
 
@@ -254,7 +254,7 @@ related_files: [DESIGN_SYSTEM.md, DS_02_TYPE_AND_SIZE.md, DS_04_INTERACTION_AND_
 
 #### 输入组件统一原则
 
-所有 `<input>`/`<select>`/`<textarea>` 使用 `input-flat` 体系，禁用内联 Tailwind input 样式（如 `border border-gray-200 rounded-lg px-3 py-2 focus:border-red-300` 等）。紧凑场景使用 `input-flat-sm`，多行文本使用 `textarea.input-flat`。**唯一出口自 2026-11-01 起＝`components/ui/forms.js`**（布局中立 `textInput` / `selectInput` ＋ 带 label 的 `textField` / `selectField` / `dateField`），新代码不得直接手写裸 `input-flat`；细则见 §12.15 SD-56。
+所有 `<input>`/`<select>`/`<textarea>` 使用 `input-flat` 体系，禁用内联 Tailwind input 样式（如 `border border-gray-200 rounded-lg px-3 py-2 focus:border-red-300` 等）。紧凑场景使用 `input-flat-sm`，多行文本使用 `textarea.input-flat`。**唯一出口自 2026-11-01 起＝`components/ui/forms.js`**（布局中立 `textInput` / `selectInput` ＋ 带 label 的 `textField` / `selectField` / `dateField`），新代码不得直接手写裸 `input-flat`；细则见 §12.15 SD-314。
 
 > **口径变更（2026-09-14 支书裁定「折中」值）——全站并为一档：正文 13px、控件 38px。**
 > 支书原话：「考勤、考察的人作为第一列的表格字体都很小，搜索框和筛选器的组件都很小。而同一页的表单字体却又很大……**全部统一，但是目前表格与筛选器太小；表单太大。可以折中一下！**」
@@ -269,11 +269,11 @@ related_files: [DESIGN_SYSTEM.md, DS_02_TYPE_AND_SIZE.md, DS_04_INTERACTION_AND_
 > ⑥ **高度算式显式**：控件高 = 上下内边距 + **显式行高** + 边框，五处载体（输入框 / 原生下拉 / 增强下拉触发器 × 带不带 `.text-xs` 类名）同一算式——`10+10+16+2 = 38px`。**行高必须由 `docs/src/styles.css` 声明，不得靠 UA 默认或 Tailwind CDN 的 `text-*` 工具类提供**。守卫 `server/test/filter-row.test.mjs::D1 / D2`。
 > ⑦ **表格正文与筛选器/表单同档**：`.data-table` 字号 13px、行高 1.25rem（行高 20px + 上下内边距 8px = 36px 行高）；Caption/徽标（`text-xs` 12px）不在本口径内，仍可用于状态徽标等附注文字。
 
-#### 必填语义与字段级可访问名（2026-11-21 批次 591 立 · SD-66 / SD-67）
+#### 必填语义与字段级可访问名（2026-11-21 批次 591 立 · SD-316 / SD-317）
 
-**SD-66 必填语义（字段级）**：`required: true` 的字段必须同时满足四条——① 控件出 `required` 与 `aria-required="true"`；② 标签星号标 `aria-hidden="true"`（视觉冗余不进朗读）；③ 报错行 `role="alert"` 且 id 为 `{控件 id}-err`，控件以 `aria-describedby` 指向它并置 `aria-invalid="true"`；④ 错误边取 `--status-error`，不得用调色板类。唯一出口＝`components/ui/forms.js`（`textField` / `textareaField` / `selectField` 共用 `_a11yAttrs`）。判例：`CASE-DESIGN-042`。守卫：`form-field-guard::T1 / T2 / T4`。
+**SD-316 必填语义（字段级）**：`required: true` 的字段必须同时满足四条——① 控件出 `required` 与 `aria-required="true"`；② 标签星号标 `aria-hidden="true"`（视觉冗余不进朗读）；③ 报错行 `role="alert"` 且 id 为 `{控件 id}-err`，控件以 `aria-describedby` 指向它并置 `aria-invalid="true"`；④ 错误边取 `--status-error`，不得用调色板类。唯一出口＝`components/ui/forms.js`（`textField` / `textareaField` / `selectField` 共用 `_a11yAttrs`）。判例：`CASE-DESIGN-042`。守卫：`form-field-guard::T1 / T2 / T4`。
 
-**SD-67 筛选行字段级可访问名**：筛选行每个控件必须有字段级可访问名——`<label for>` 或 `aria-label`；首项文本（「活动：全部」）与当前值都不承担名字。原生下拉一律经 `forms.js::selectInput({ ariaLabel })` 产出，不得手写裸 `<select>`。多选 chip 组用 `role="group"` ＋ `aria-label` 命名整组。判例：`CASE-DESIGN-043`。守卫：`form-field-guard::T3`。
+**SD-317 筛选行字段级可访问名**：筛选行每个控件必须有字段级可访问名——`<label for>` 或 `aria-label`；首项文本（「活动：全部」）与当前值都不承担名字。原生下拉一律经 `forms.js::selectInput({ ariaLabel })` 产出，不得手写裸 `<select>`。多选 chip 组用 `role="group"` ＋ `aria-label` 命名整组。判例：`CASE-DESIGN-043`。守卫：`form-field-guard::T3`。
 
 #### 筛选行规范（2026-09-14 支书裁定）
 
@@ -411,7 +411,7 @@ related_files: [DESIGN_SYSTEM.md, DS_02_TYPE_AND_SIZE.md, DS_04_INTERACTION_AND_
 
 ### 4.7 角色按钮/卡片（Role Button / Card）
 
-角色识别用身份圆点或角色徽章（`--color-identity-*`）；不得用左侧色条（SD-25 / CASE-DESIGN-033）。
+角色识别用身份圆点或角色徽章（`--color-identity-*`）；不得用左侧色条（SD-109 / CASE-DESIGN-033）。
 
 > CSS 实现见 `docs/src/styles.css` 的 `.role-card` 和 `.role-card::before` 选择器——**已废止（2026-09-28 死码清理批）**：该族（`.role-card` / `.role-card-left` / `.role-card-content` / `.role-card-title` / `.role-card-desc` / `.role-cards-container` / `.role-icon` / `.participant-card` / `.leader-card` / `.commissioner-card` / `.organizer-card` / `.deep-card` / `.archived-card`）为**零引用死码**，已全部删除，**无现役落点**；身份标记按 §4.2「边线语义」只保留 1px 结构边，身份色走圆点 / 徽章。
 
@@ -1065,7 +1065,7 @@ icon('bell', { className: 'w-4 h-4' })
 | 项 | 规定 |
 |---|---|
 | 正文 | **≤ 1 句**；12px 中性灰（`--neutral-500`）；`display:block` |
-| 链接 | **恰好 1 个**；全站单一链接色 `--color-link`（＝主题 soft-text）；**600 字重 ＋ 尾随箭头 ＋ 10% 主题淡底 hover** 作非颜色线索（SD-49：无文本下划线）；文案统一「见帮助 · <主题>」 |
+| 链接 | **恰好 1 个**；全站单一链接色 `--color-link`（＝主题 soft-text）；**600 字重 ＋ 尾随箭头 ＋ 10% 主题淡底 hover** 作非颜色线索（SD-411：无文本下划线）；文案统一「见帮助 · <主题>」 |
 | 位置 | 主对象**之后**或折叠内（§10.5「说明后置」） |
 | 统一类 | `.help-note`（容器）＋ `.help-note__link`（链接） |
 
@@ -1138,7 +1138,7 @@ icon('bell', { className: 'w-4 h-4' })
 
 #### 4.27.1 危险动作盘点（2026-10-28 立 · 美学专项 Task 6）
 
-> **一句话**：**危险动作必须离开正文流、进入确认面；确认面须含「做什么 / 影响范围 / 可否恢复」三段**（规范编号 **SD-53**）。
+> **一句话**：**危险动作必须离开正文流、进入确认面；确认面须含「做什么 / 影响范围 / 可否恢复」三段**（规范编号 **SD-311**）。
 > **适用**：归档、删除、作废、解散、移除成员、撤销、驳回、清空、覆盖、恢复默认等**破坏性或不可逆**动作；「保存 / 提交」一类非危险动作不在其列。
 
 **三段判据**（三条全为真才算合格）
@@ -1192,7 +1192,7 @@ icon('bell', { className: 'w-4 h-4' })
 |---|---|---|
 | `components/shell/sidebar.js`（退出登录） | 无确认面 | 非破坏性动作：只结束本机会话，不改任何业务数据，重新登录即回 |
 | 打回 / 退回原因的原生 `prompt`（`entries/tabs/disc/inspection-tab.js`、`entries/tabs/org/taskforce-tab.js`、`entries/tabs/prop/archive-tab.js` 等） | 原生 prompt | 属**录入面**（必填原因），不在确认面判据内，且文案已说明后续走向；本轮范围只收 `confirm(`，`prompt` 收口另批 |
-| `data/api-adapter.js`、`data/mock-adapter.js` 的 `.confirm(id)` | 非对话框 | 业务方法名（交接 / 变更确认），与浏览器原生对话框无关，不适用 SD-53 |
+| `data/api-adapter.js`、`data/mock-adapter.js` 的 `.confirm(id)` | 非对话框 | 业务方法名（交接 / 变更确认），与浏览器原生对话框无关，不适用 SD-311 |
 
 
 ### 4.28 筛选形态选择（2026-10-20 立 · 阈值来自名册判例）
@@ -1305,10 +1305,10 @@ icon('bell', { className: 'w-4 h-4' })
 ### 12.3 页签分组
 
 - 每个分组（**含首组**）渲染可见组名：12px / 主题 soft-text / 3px 直角 / 600 字重 / 0.5px 字距，主题色 **10% 淡底**（`--app-accent-tint`，由 `--app-accent` 按 `rgb(from … / 10%)` 派生）、**无边框**，`min-height:24px`；组间 `.tab-group-sep` 为 1px × 14px 竖线。
-- 选中页签与组名必须**一眼可分**：选中页签＝solid soft 底（`--app-accent-soft-bg`）＋ 主题色 `--app-accent` 1px 描边 ＋ 700 字重；组名＝10% 淡底 ＋ 无边框 ＋ 600 字重（细则与对比证据见 SD-50）。
+- 选中页签与组名必须**一眼可分**：选中页签＝solid soft 底（`--app-accent-soft-bg`）＋ 主题色 `--app-accent` 1px 描边 ＋ 700 字重；组名＝10% 淡底 ＋ 无边框 ＋ 600 字重（细则与对比证据见 SD-113）。
 - ≤1280px 只缩小内边距、不隐藏组名、不把字号下探到 11px；任何断点都不得让页签换行或遮挡末页签。
 - 尺寸（2026-11-16 批次 557）：页签文字 **13px**（`.text-body-sm`），视觉高 **44px**（`min-h-11` ＋ `.tab-btn` 行内居中），命中区由 `.tab-btn::after` 提供 44×44；两档一致，不做「只改移动端」分叉。
-- 规范编号：**SD-50**（现行视觉构成）/ SD-47（3px / 600 / 0.5px / 12px / ≥24px 仍有效，底色与描边两条已由 SD-50 取代）/ SD-36（非按钮语义）/ SD-42（全宽可见）；`.tab-group-label` 同时是 SD-3「胶囊 999px」的**唯一登记例外**。判例：CASE-DESIGN-020 / 025 / 026。
+- 规范编号：**SD-113**（现行视觉构成）/ SD-508（3px / 600 / 0.5px / 12px / ≥24px 仍有效，底色与描边两条已由 SD-113 取代）/ SD-503（非按钮语义）/ SD-506（全宽可见）；`.tab-group-label` 同时是 SD-201「胶囊 999px」的**唯一登记例外**。判例：CASE-DESIGN-020 / 025 / 026。
 
 ### 12.4 今天页 / 待办
 
@@ -1323,8 +1323,8 @@ icon('bell', { className: 'w-4 h-4' })
 
 ### 12.6 本轮设计学习（已迁出）
 
-> 本节原文（SD-1…SD-11 布尔判据表）已迁至 [CASES.md](CASES.md)「迁移登记 C」，作为该批的学习记录存档。
-> SD-1…SD-11 的规范内容分别由 §12.1（控件）、§12.2（按钮）、§12.3（页签分组）、§12.5（披露控件）、§4.19（圆角档位）、§4.27（浮窗体例）、§4.18（界面文案）、§3.2（字号档）承担；编号在判例与守卫注释中仍可引用。
+> 本节原文（旧号 1…11 布尔判据表）已迁至 [CASES.md](CASES.md)「迁移登记 C」，作为该批的学习记录存档。
+> 旧号 1…11 的规范内容分别由 §12.1（控件）、§12.2（按钮）、§12.3（页签分组）、§12.5（披露控件）、§4.19（圆角档位）、§4.27（浮窗体例）、§4.18（界面文案）、§3.2（字号档）承担；新号见 [NUMBERING_REGISTRY.md](../../03_doc_system/NUMBERING_REGISTRY.md) 映射表。
 
 ### 12.7 密度与间距（批次 506 现行）
 
@@ -1349,7 +1349,7 @@ icon('bell', { className: 'w-4 h-4' })
 - 间距只取 4/8/12/16/24；标题→次级→描述 8；页头说明→内容 8–12。
 - 按钮宽度由内容 + 水平 10/8/8；不得用 `min-height` 撑高脱离文字行高。
 
-**SD-68 壳层两档（2026-11-22 批次 603 · `D-913`）**：顶栏六个可交互控件（`.hamburger-btn`、`.header-action-btn` 家族、`.btn-icon.header-icon-btn`）共用一条梯——桌面 36（动作钮 8+8+18+2；图标与汉堡 36×36），移动档（≤640）全部 44；命中区一律 ≥44×44（汉堡与铃铛由 `::after`，动作钮移动档由上下内边距）。侧栏页脚 `.sidebar-footer-action` 桌面 22.4px（4+4+14.4，12px×1.2）、移动档 44px/13px。判据：桌面与移动档各自可复现上表高度；顶栏任一可点元素命中区 ≥44×44。判例：`CASE-DESIGN-044`。守卫：`component-ratchet-guard`（`COMPONENT_STATE_EXEMPT` 白名单 ＋ T3 命中区探测）＋ `scripts/touch-target-audit.mjs`。
+**SD-513 壳层两档（2026-11-22 批次 603 · `D-913`）**：顶栏六个可交互控件（`.hamburger-btn`、`.header-action-btn` 家族、`.btn-icon.header-icon-btn`）共用一条梯——桌面 36（动作钮 8+8+18+2；图标与汉堡 36×36），移动档（≤640）全部 44；命中区一律 ≥44×44（汉堡与铃铛由 `::after`，动作钮移动档由上下内边距）。侧栏页脚 `.sidebar-footer-action` 桌面 22.4px（4+4+14.4，12px×1.2）、移动档 44px/13px。判据：桌面与移动档各自可复现上表高度；顶栏任一可点元素命中区 ≥44×44。判例：`CASE-DESIGN-044`。守卫：`component-ratchet-guard`（`COMPONENT_STATE_EXEMPT` 白名单 ＋ T3 命中区探测）＋ `scripts/touch-target-audit.mjs`。
 
 ### 12.8 交互三态（批次 506 立 · 507 补按压三源）
 
@@ -1365,7 +1365,7 @@ icon('bell', { className: 'w-4 h-4' })
 - 触屏用 `:active`；键盘用 `focus-visible`。
 - **按压三源（507）**：中性控件＝中性灰；主题色控件（选中页签 / 主题 chip）＝该主题 `activeBg`；
   党建红实底＝`--party-red-active`。**不得**让中性控件按出红色。
-- 守卫：`hover-state-guard` · 判例：CASE-DESIGN-002（SD-23）
+- 守卫：`hover-state-guard` · 判例：CASE-DESIGN-002（SD-108）
 
 ### 12.9 主题与语义色（批次 506）
 
@@ -1374,37 +1374,39 @@ icon('bell', { className: 'w-4 h-4' })
 - 党徽金 `#FFD700`、三会一课 `#CE1126`、主题党日亮金是固定语义色，不随主题变化；只用于小面积标记。
 - 「沉稳但是鲜活」：大面积中性、强调克制、每屏最多一个高强调；`softText vs softBg` 4.5–12:1，`softBg` 与白 1.08–1.35，`strongBg` 饱和度 ≤85%（固定语义色除外）。
 
+> **本表是组件层编号的摘要**：全仓 70 条 SD 清单与「下一号」见 [NUMBERING_REGISTRY.md](../../03_doc_system/NUMBERING_REGISTRY.md) §二；同一号既在本表又在 §12.15 出现时，**以 §12.15 的正文判据为准**，本表只留一句话。
+
 | ID | 规则（Boolean） |
 |---|---|
-| SD-12 | IF 主题色 token THEN 来自主题表显式 hex，`color-mix/rgba(主题色)/brightness` 计数为 0 |
-| SD-13 | IF softText THEN 与 strongBg 可不同，且 softText vs softBg ≥4.5 |
-| SD-14 | IF 行内按钮 THEN 28；卡片 32；页面/弹窗 36；高度不得由 min-height 脱离文字行高 |
-| SD-15 | IF 列表单行 THEN 48；双行 56；紧凑 44；文本上下留白 ≥8 |
-| SD-16 | IF hover THEN 用 hoverBg 且在 `@media (hover:hover)` 内；filter/opacity/translate/shadow 计数为 0 |
-| SD-17 | IF 元素无 `data-interactive`/原生可点 THEN 无 hover 背景与 pointer |
-| SD-18 | IF 标题→次级→描述 THEN 8px；IF 组件内边距 THEN ∈{4,8,12,16,24} |
-| SD-19 | IF 党徽/活动类别 THEN 固定语义色，切换主题前后 computed 值不变 |
-| SD-20 | IF 正文/浅底 THEN 对比度 4.5–9:1（≤12）；softBg 1.08–1.35；强色仅小面积且饱和度 ≤85% |
-| SD-21 | IF 主题选择器 THEN 恰 7 项；无两个紫或两个蓝；删除项有回落映射 |
-| SD-22 | IF 页面内跳转链接 THEN 类为 `.link` / `.text-accent`（色 `--app-accent-soft-text`）；`<a>` 上 `text-blue/sky/indigo` 计数为 0（带 `bg-*` 的信息态按钮型链接除外） |
-| SD-23 | IF 中性控件 `:active` THEN 背景 `--surface-active` = `var(--neutral-200)`（不得出现红色）；主题色控件用 `--app-accent-active-bg` |
-| SD-24 | IF 按压反馈 THEN 唯一源 `--press-shadow`（1px 内阴影）＋ `--transition-press` 180ms；`transform/scale/translate` 计数为 0 |
-| SD-25 | IF 选中态 THEN 主题 soft 底 ＋ soft 字 ＋ 字重（圆点按组件）；状态 / 装饰左条计数为 0；侧边栏是唯一浅灰豁免；`--surface-hover/active` 不得表达 selected |
-| SD-26 | IF 实底按钮 hover THEN `--app-accent-strong-hover`（同色相加深）；底色落中性灰计数为 0 |
-| SD-27 | IF 输入类控件 THEN 走字段外壳：静态 1px 中性边；`:focus` 只把边框切主题色，`outline` 与 `box-shadow` 均为 none（鼠标点击与键盘聚焦表现一致）；按钮 / 链接族另按 §5.7 与 DS_04 §5.8，只在 `:focus-visible` 出唯一一条 2px 环 |
-| SD-28 | IF 控件禁用/只读 THEN 两态可辨（禁用灰底灰字、只读透明边浅底）；`opacity` 混作两态计数为 0 |
-| SD-29 | IF 原生 `<select>` THEN 必须经 `enhanceSelects`（值载体仍是原生）；大选项集提供搜索 / 近期优先 / 分批渲染 |
-| SD-30 | IF 过渡 THEN 时长 ∈{120,180,200,240}ms 且属性 ∈{opacity,transform,color,background-color,border-color,box-shadow}；布局属性与 `all` 计数为 0 |
-| SD-31 | IF 活动类别 THEN 由 `activityTypeTone` 唯一产出（party-red/gold/neutral）；类别与状态路径 `info` 计数为 0（白名单除外） |
-| SD-32 | IF 深链落点 THEN 目标页必须消费其参数；定位失败必须有可见提示；无承载面的入口不得渲染 |
-| SD-33 | IF 消息入口或消息列表 THEN 落点仅为 `messages.html`（唯一列表）或 `notice.html?id=`（唯一全貌）；非公告消息必须带 `targetType+targetId`；页面级兜底（`targetModule`→工作台、`direct` 直跳、`resolveNoticeUrl`）计数为 0 |
-| SD-34 | IF 消息状态 THEN 已读=`reads[]`、用户归档=`archivedBy[]`（可恢复）、系统归档=`archived`（不可恢复），回执独立落库；IF 活动/会议状态或种子字段 THEN 只由唯一派生函数现算，页面第二套状态机与种子派生字段计数为 0 |
-| SD-35 | IF tab 内卡片 THEN 恰 1 个 H2；卡头 H3 带范围且不复述页签名；说明在主体之后；同口径指标一屏 1 次；标题左、计数/动作右 |
-| SD-36 | IF 页签分组 THEN 组名以非按钮胶囊渲染（可见、主题 10% 淡底 `--app-accent-tint` ＋ `--app-accent-soft-text`、无边框（SD-50）、禁止 strong 实底、无 hover、`role="presentation"`）；≤1280px 只缩内边距、保留文字与分隔 |
+| SD-103 | IF 主题色 token THEN 来自主题表显式 hex，`color-mix/rgba(主题色)/brightness` 计数为 0 |
+| SD-104 | IF softText THEN 与 strongBg 可不同，且 softText vs softBg ≥4.5 |
+| SD-203 | IF 行内按钮 THEN 28；卡片 32；页面/弹窗 36；高度不得由 min-height 脱离文字行高 |
+| SD-204 | IF 列表单行 THEN 48；双行 56；紧凑 44；文本上下留白 ≥8 |
+| SD-402 | IF hover THEN 用 hoverBg 且在 `@media (hover:hover)` 内；filter/opacity/translate/shadow 计数为 0 |
+| SD-403 | IF 元素无 `data-interactive`/原生可点 THEN 无 hover 背景与 pointer |
+| SD-205 | IF 标题→次级→描述 THEN 8px；IF 组件内边距 THEN ∈{4,8,12,16,24} |
+| SD-105 | IF 党徽/活动类别 THEN 固定语义色，切换主题前后 computed 值不变 |
+| SD-106 | IF 正文/浅底 THEN 对比度 4.5–9:1（≤12）；softBg 1.08–1.35；强色仅小面积且饱和度 ≤85% |
+| SD-107 | IF 主题选择器 THEN 恰 7 项；无两个紫或两个蓝；删除项有回落映射 |
+| SD-404 | IF 页面内跳转链接 THEN 类为 `.link` / `.text-accent`（色 `--app-accent-soft-text`）；`<a>` 上 `text-blue/sky/indigo` 计数为 0（带 `bg-*` 的信息态按钮型链接除外） |
+| SD-108 | IF 中性控件 `:active` THEN 背景 `--surface-active` = `var(--neutral-200)`（不得出现红色）；主题色控件用 `--app-accent-active-bg` |
+| SD-405 | IF 按压反馈 THEN 唯一源 `--press-shadow`（1px 内阴影）＋ `--transition-press` 180ms；`transform/scale/translate` 计数为 0 |
+| SD-109 | IF 选中态 THEN 主题 soft 底 ＋ soft 字 ＋ 字重（圆点按组件）；状态 / 装饰左条计数为 0；侧边栏是唯一浅灰豁免；`--surface-hover/active` 不得表达 selected |
+| SD-110 | IF 实底按钮 hover THEN `--app-accent-strong-hover`（同色相加深）；底色落中性灰计数为 0 |
+| SD-305 | IF 输入类控件 THEN 走字段外壳：静态 1px 中性边；`:focus` 只把边框切主题色，`outline` 与 `box-shadow` 均为 none（鼠标点击与键盘聚焦表现一致）；按钮 / 链接族另按 §5.7 与 DS_04 §5.8，只在 `:focus-visible` 出唯一一条 2px 环 |
+| SD-306 | IF 控件禁用/只读 THEN 两态可辨（禁用灰底灰字、只读透明边浅底）；`opacity` 混作两态计数为 0 |
+| SD-307 | IF 原生 `<select>` THEN 必须经 `enhanceSelects`（值载体仍是原生）；大选项集提供搜索 / 近期优先 / 分批渲染 |
+| SD-406 | IF 过渡 THEN 时长 ∈{120,180,200,240}ms 且属性 ∈{opacity,transform,color,background-color,border-color,box-shadow}；布局属性与 `all` 计数为 0 |
+| SD-111 | IF 活动类别 THEN 由 `activityTypeTone` 唯一产出（party-red/gold/neutral）；类别与状态路径 `info` 计数为 0（白名单除外） |
+| SD-407 | IF 深链落点 THEN 目标页必须消费其参数；定位失败必须有可见提示；无承载面的入口不得渲染 |
+| SD-408 | IF 消息入口或消息列表 THEN 落点仅为 `messages.html`（唯一列表）或 `notice.html?id=`（唯一全貌）；非公告消息必须带 `targetType+targetId`；页面级兜底（`targetModule`→工作台、`direct` 直跳、`resolveNoticeUrl`）计数为 0 |
+| SD-602 | IF 消息状态 THEN 已读=`reads[]`、用户归档=`archivedBy[]`（可恢复）、系统归档=`archived`（不可恢复），回执独立落库；IF 活动/会议状态或种子字段 THEN 只由唯一派生函数现算，页面第二套状态机与种子派生字段计数为 0 |
+| SD-502 | IF tab 内卡片 THEN 恰 1 个 H2；卡头 H3 带范围且不复述页签名；说明在主体之后；同口径指标一屏 1 次；标题左、计数/动作右 |
+| SD-503 | IF 页签分组 THEN 组名以非按钮胶囊渲染（可见、主题 10% 淡底 `--app-accent-tint` ＋ `--app-accent-soft-text`、无边框（SD-113）、禁止 strong 实底、无 hover、`role="presentation"`）；≤1280px 只缩内边距、保留文字与分隔 |
 
-> **SD-22…SD-36 判例指针**（2026-10-24 抽取 · 2026-10-25 批次 510 补 SD-33…36 · 批次 511 补 SD-37…40 · 批次 512 补 SD-41…46 · 批次 513 补 SD-47…48 · 批次 514 补 SD-49…52）：判例正文在 [CASES.md](CASES.md)（`CASE-DESIGN-001…027` ＋ `CASE-DATA-001`），总目录见 [CASES_INDEX.md](../../03_doc_system/CASES_INDEX.md)；本表只留编号与布尔判据。
-> SD-32 深链落点 · 守卫：`archive-deeplink-guard` / `link-target-guard` · 判例：CASE-DESIGN-011
-> SD-33…SD-52 的适用范围与守卫指针见 §12.15。
+> **判例指针（旧号 22…36；新号见 §12.9 总表与 [NUMBERING_REGISTRY.md](../../03_doc_system/NUMBERING_REGISTRY.md)）**（2026-10-24 抽取 · 批次 510–514 累补至旧号 52）：判例正文在 [CASES.md](CASES.md)（`CASE-DESIGN-001…027` ＋ `CASE-DATA-001`），总目录见 [CASES_INDEX.md](../../03_doc_system/CASES_INDEX.md)；本表只留编号与布尔判据。
+> SD-407 深链落点 · 守卫：`archive-deeplink-guard` / `link-target-guard` · 判例：CASE-DESIGN-011
+> 旧号 33…52 的适用范围与守卫指针见 §12.15（新号见 §12.9）。
 
 ### 12.10 链接与按压（批次 507）
 
@@ -1412,7 +1414,7 @@ icon('bell', { className: 'w-4 h-4' })
 
 | 场景 | 类 | 颜色 | 非颜色线索 |
 |---|---|---|---|
-| 页面内跳转 / 行尾「查看全部 →」/ 返回链接 | `.link`（或等价别名 `a.text-accent`） | `--color-link`（＝`--app-accent-soft-text`） | 600 字重 ＋ 尾随箭头，hover 加 10% 主题淡底（SD-49；**无文本下划线**） |
+| 页面内跳转 / 行尾「查看全部 →」/ 返回链接 | `.link`（或等价别名 `a.text-accent`） | `--color-link`（＝`--app-accent-soft-text`） | 600 字重 ＋ 尾随箭头，hover 加 10% 主题淡底（SD-411；**无文本下划线**） |
 | 帮助注释链接 | `.help-note__link` | `--color-link` | 600 字重 ＋ 尾随箭头 ＋ 淡底 hover（**无下划线**） |
 | 速查链接（help 角色 × 功能域矩阵） | `a.qn-fn` / `a.qn-fn-*` | `--color-link` | 尾随 `›` ＋ 淡底 hover；角色色只保留在边框（**无下划线**） |
 | 信息态（徽章 / 状态字 / 带 `bg-*` 的按钮型链接） | 既有 `.badge--info` / `tint-*` | 固定 info 蓝或语义色 | 按各自组件规则 |
@@ -1422,7 +1424,7 @@ icon('bell', { className: 'w-4 h-4' })
 - 蓝色**不再承担链接**；`text-blue-*` 只允许出现在信息态徽章、状态色 map、表单控件修饰上。
 - 禁止在 `<a>` 上写 `text-blue-600 hover:text-blue-800` 这类 Tailwind 组合。
 - 链接必须有**箭头 / 图标 / 底色 hover** 等非颜色线索；可点箭头不得用 `neutral-400`（≥`neutral-600` 或 `--color-link`）。
-- **文本下划线全站清零（2026-10-27 批次 514 · SD-49）**：上面的「静态下划线」写法自本批起全部撤销；
+- **文本下划线全站清零（2026-10-27 批次 514 · SD-411）**：上面的「静态下划线」写法自本批起全部撤销；
   `text-decoration: underline` / `text-underline-offset` / `underline` / `hover:underline` / `underline-offset-*` 计数为 0（含 help / login）。
 
 **按压（`:active`）**
@@ -1437,7 +1439,7 @@ icon('bell', { className: 'w-4 h-4' })
 
 - 内阴影**只写一次**（`:is(.btn-…, .btn-tab, .cs-option, summary, …):active`），新增按钮族并入该行，不得逐点再写。
 - 按下不得推挤相邻内容：不写 `transform: scale()` / `translateY()`。
-- 守卫：`link-color-guard`（SD-22）/ `hover-state-guard`（SD-23、SD-24）/ `gold-accent-guard`（SD-26） · 判例：CASE-DESIGN-001 / 002 / 003 / 005
+- 守卫：`link-color-guard`（SD-404）/ `hover-state-guard`（SD-108、SD-405）/ `gold-accent-guard`（SD-110） · 判例：CASE-DESIGN-001 / 002 / 003 / 005
 
 ### 12.11 状态语言（批次 508）
 
@@ -1454,7 +1456,7 @@ icon('bell', { className: 'w-4 h-4' })
 - **侧边栏是唯一豁免**：`.module-tab.active` 保留浅灰；其余选中一律主题 soft。
 - 实例：`.list-row[data-selected]`、`.cal-cell-large.selected`（桌面/移动同源）、`.subtab[aria-selected]`、`.cs-option:focus-visible`、`.status-badge-option.is-active`、支委会步骤条当前步。
 - 实底按钮 hover＝第 9 个主题 token `--app-accent-strong-hover`（同色相加深），**不得落灰**。
-- 守卫：`hover-state-guard::H11` / `ui-control-system-guard::V7` / `theme-palette-guard` · 判例：CASE-DESIGN-004（SD-25 初版，左条部分已被 CASE-DESIGN-033 取代）/ CASE-DESIGN-005（SD-26）/ CASE-DESIGN-033（左条退出，现行口径）
+- 守卫：`hover-state-guard::H11` / `ui-control-system-guard::V7` / `theme-palette-guard` · 判例：CASE-DESIGN-004（SD-109 初版，左条部分已被 CASE-DESIGN-033 取代）/ CASE-DESIGN-005（SD-110）/ CASE-DESIGN-033（左条退出，现行口径）
 
 ### 12.12 字段外壳（批次 508）
 
@@ -1472,7 +1474,7 @@ icon('bell', { className: 'w-4 h-4' })
 - 禁止「金边 + 黑环」双答；**禁止同一控件同时出 `:focus` 的 `box-shadow` 环与 `:focus-visible` 的 `outline` 环**——键盘聚焦时两者同时命中，会画成两个环（2026-10-28 实测：outline 2px 主题色 ＋ box-shadow 3px soft-bg）。
 - **选择器统一**：原生 `<select>` 一律经 `enhanceSelects` 增强，面板与页面同一套 token；原生控件只作值载体。
 - **大选项集一般化框架**：搜索（`data-cs-search`）、近期优先（`data-cs-priority="recent"`）、分批渲染（`data-cs-limit`）、空态「没有匹配项」；选人继续走 `person-picker`。
-- 守卫：`field-shell-guard` / `ui-focus-ring` / `ui-control-system-guard`（FOCUS-1…3：双环检测 + 搜索框同环 + 环对比度）· 判例：CASE-DESIGN-006（SD-27）/ CASE-DESIGN-007（SD-28）/ CASE-DESIGN-008（SD-29）
+- 守卫：`field-shell-guard` / `ui-focus-ring` / `ui-control-system-guard`（FOCUS-1…3：双环检测 + 搜索框同环 + 环对比度）· 判例：CASE-DESIGN-006（SD-305）/ CASE-DESIGN-007（SD-306）/ CASE-DESIGN-008（SD-307）
 
 ### 12.13 动效令（批次 508，2026-10-31 P10 三档化）
 
@@ -1492,7 +1494,7 @@ icon('bell', { className: 'w-4 h-4' })
 - 不写裸毫秒（`0s` 除外）；循环动画用 `calc(var(--motion-emphasis) * N)` 表达周期。
 - `prefers-reduced-motion` 下 `transition-delay / animation-delay` 归零。
 - 关于页 `about.css` 的 0.9–1s 叙事长时长与 `rotateX` / `clip-path` / `scale()` **只登记不改**，不得扩散到产品页。
-- 守卫：`motion-guard` M1–M10（全 CSS + JS 内联 + 滚动出口）· 判例：CASE-DESIGN-009（SD-30）
+- 守卫：`motion-guard` M1–M10（全 CSS + JS 内联 + 滚动出口）· 判例：CASE-DESIGN-009（SD-406）
 
 ### 12.14 活动类别与信息态色（批次 508）
 
@@ -1509,67 +1511,69 @@ icon('bell', { className: 'w-4 h-4' })
 - **暗色类别不借状态色**：`[data-tone="party-red"]` 暗色文字 `#FCA5A5` ≠ danger `#F87171`；
   主题党日暗色 `#FCD34D` ≠ warning `#FBBF24`；`badge--brand` 暗色文字不读 `--functional-error`。
 - 允许 info 蓝的白名单：通知「重要」、活动「已发布」、汇报路由态、建议 / 选修、配置项标注（守卫逐条登记，新增即红）。
-- 守卫：`activity-tone-guard` · 判例：CASE-DESIGN-010（SD-31）
+- 守卫：`activity-tone-guard` · 判例：CASE-DESIGN-010（SD-111）
 
-### 12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 510 · 2026-10-25 批次 511 补 SD-37…SD-40 · 2026-10-26 批次 512 补 SD-41…SD-46 · 2026-10-26 批次 513 补 SD-47…SD-48 · 2026-10-27 批次 514 补 SD-49…SD-52 · 2026-10-28 美学专项 Task 7 补 SD-54 · 2026-11-01 批次 524 补 SD-55…SD-56 · 2026-11-01 批次 525 补 SD-57…SD-59〔正文见 DS_06〕）
+### 12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 510 立；批次 511–525 与美学专项 Task 7 累补旧号 37…59；编号见 §12.9）
+
+> **本表是组件层执行口径的正文（判据以此为准）**：编号全量清单与「下一号」见 [NUMBERING_REGISTRY.md](../../03_doc_system/NUMBERING_REGISTRY.md) §二；SD-509…511 / SD-514…515 的正文在 [DS_06](DS_06_LAYOUT_AND_DENSITY.md) §二，本表只留登记行；重复登记以本表为准（ID 与一句话），细节以正文为准。
 
 | ID | 适用范围 | 判据（Boolean） | 守卫 / 检查点 | 判例 |
 |---|---|---|---|---|
-| SD-33 | 公告 / 系统通知 / 私信的列表、详情与所有入口 | 列表面唯一＝`messages.html`；全貌面唯一＝`notice.html?id=`；公告外的消息必带 `targetType+targetId`（公告可 `kind='announcement'`）；`targetModule` 页面级兜底、`direct` 直跳、`resolveNoticeUrl` 计数为 0 | `notice-deeplink-guard` / `notice-audience` / `notice-message` | CASE-DESIGN-012 |
-| SD-34 | 消息逐人状态；活动 / 会议状态；mock 种子字段 | 已读只写 `reads[]`；用户归档只写 `archivedBy[]`（可恢复）；系统归档写 `archived`（不可恢复）；回执独立；全局 `read` / `archived` 不得替代逐人状态；**进入详情即写入本人 `reads[]`（进入即已读）**；**回执区不因已读隐藏**；**导航前不预写已读**；活动 / 会议状态由唯一派生函数现算，第二套状态机与种子派生字段计数为 0 | `notice-audience`（N13–N16）/ `notice-message`（N5）/ `state-enum-guard` / `mock-api-parity-structure` | CASE-DESIGN-013 / 014 / 016 |
-| SD-35 | 工作台 tab 内卡片与卡头 | 一 tab 恰 1 个 H2；卡头 H3 带范围且不复述页签名；说明文字在主体之后；同口径指标一屏只出现 1 次；标题左、计数 / 动作右 | `workbench-audit-coverage` / `workbench-revision-contract` | CASE-DESIGN-015 |
-| SD-36 | 页签分组名（含首组） | 组名可见且为非按钮胶囊：主题 10% 淡底 ＋ soft-text（视觉构成见 SD-50）、禁止 strong 实底、无 hover、`role="presentation"`、不进 tab 序列；≤1280px 只缩小内边距（字号保持 12px），不得隐藏文字或分隔（可见性细则见 SD-42，视觉构成细则见 SD-50） | `doc-consistency::S3`（分组名）＋ `ui-contrast-guard::K3` ＋ `ui-control-system-guard::V2` ＋人工检查点（键盘序列不含组名） | CASE-DESIGN-020 / 025 / 026 |
-| SD-37 | 「协作与知情 · 知情查看」及各台 `views` | 一级分段只放「活动工作组 / 专班工作组」两枚同级按钮；「其他党小组」独立成区（二级入口，不与工作组同排）；各台 `views` 必含 `workgroup`，组长台另含 `group`；`{workgroup,taskforce,group}` 同排判红 | `docs-governance-guard`（H-T1 / H-T2）＋ `workbench-audit-coverage` | CASE-DESIGN-017 |
-| SD-38 | 折叠、菜单、浮窗三类交互 | 阅读型折叠＝原生 `details/summary`；菜单＝`MenuButton`（`button` + `aria-expanded` + `aria-controls`）；浮窗＝`Modal`；折叠状态可由 `open` 属性静态回读、菜单状态可由 `aria-expanded` 静态回读；同一文件同类折叠只用一种原语 | `ui-control-system-guard`（交互元素 / 状态回读 / 单一原语）＋人工检查点（键盘可达） | CASE-DESIGN-018 |
-| SD-39 | 全部交互元素 | `button` / `summary` / `role="button"` 的直接内容内 `h1..h6` 与 `role="heading"` 计数为 0；标题为兄弟节点，交互元素用 `aria-labelledby` 关联标题 | `ui-control-system-guard`（T3-1：交互元素内无标题）＋人工检查点（键盘可达） | CASE-DESIGN-018 |
-| SD-40 | 页签注册表与页内落点 | 一个功能恰 **1 个页签位**：同一台内不得重复注册同一页签；跨台同一功能要么同名同组件（通用面），要么只留一个本位页签、其余降级为页内区 / 折叠卡并配深链重定向与 help 新落点；已降级页签名不得以独立页签回潮 | `catalog-sync::T6`（IA 地图 ≡ 注册表 · 45 条 · 旧名不得重注册）＋ `doc-consistency::S1/S2` | CASE-DESIGN-019 |
-| SD-41 | `.card` / `.metric-band` / `.list-row` 等容器与行载体 | 同一视觉类只承担一种语义：可交互摘要＝`button`/`a` ＋ `--interactive` 档，只读摘要＝`span`/`div` ＋ `--static` 档；`section` 必带 `aria-label` 或 `aria-labelledby`（无名的 `section.card` 计数为 0）；`metric-band` 只有 `--static` / `--interactive` 两档（未分档计数为 0）；`.list-row` 四种载体由 `data-row-type="display\|nav\|action\|master"` 区分且不混用 | `ui-control-system-guard::V1` ＋ `frontend-foundations-guard::F8` ＋人工检查点（读屏 `group` / `region` 与视觉一致） | —（本批无独立判例；交互语义边界见 CASE-DESIGN-018） |
-| SD-42 | 页签分组胶囊（含首组） | 所有受支持宽度（390 / 768 / 1024 / 1280 / 1440）组名胶囊均可见：`display:none` / `visibility:hidden` 计数为 0；高度 ≥24px；`flex-shrink:0`；≤1280px 只缩内边距（1px 6px），字号保持 12px，页签条横向滚动。**形状对比判据自批次 514 起改由 SD-50 承担**（10% 淡底 ＋ 3px 直角、无边框），不再要求描边 ≥1.5:1 | `ui-control-system-guard::V2` ＋ `ui-contrast-guard::K3` ＋ `page-sweep`（390px `groupLabelsVisible` > 0） | CASE-DESIGN-020 / 026 |
-| SD-43 | 全部可点元素（动作按钮 / 纯文字动作 / 图标按钮 / 行载体） | 动作按钮必有 1px 描边或底色；`btn-ghost` 只允许非动作行载体（白名单 6 处、逐条写明可见线索）；纯文字动作挂 `.btn-text`（600 字重 ＋ 尾随箭头 ＋ 10% 主题淡底 hover；文本下划线已由 SD-49 清零）或 `.link`；图标按钮视觉 32×32、命中区 ≥44×44、必有 `aria-label`；行载体有可见 hover（底 / 边，色差 ≥1.2:1；**2026-11-01 起灰底不作 hover**：可点行 hover 底取 `--app-accent-tint`（主题 10% 淡底），灰底只承担静态分隔；**2026-11-04 起左条退出**：选中用 soft 底 ＋ soft 字 ＋ 字重，左条计数为 0）；`cursor:pointer` 不算线索 | `ui-control-system-guard::V4–V7` ＋ `frontend-foundations-guard::F8` ＋人工检查点（键盘序列） | CASE-DESIGN-021 |
-| SD-44 | 工作概况等工作表（`.wo-lines-table` / `.data-table--fixed`） | 关键宽表 `table-layout: fixed` ＋ 显式列宽模板：工作分工 5 列为 18% / 16% / 9% / 9% / 48%（`colgroup` 列类齐备）；末列 `text-align:end` ＋ 16px 尾部内边距；首列 `nowrap` 同时给 `max-width`；≤640 卡片化时动作列 `justify-content:flex-start` | `ui-control-system-guard::V3` ＋人工检查点（1440 / 1280 末列贴列尾） | CASE-DESIGN-022 |
-| SD-45 | 活动 / 专班的全部详情入口 | 每个入口在 `OBJECT_ROUTE_ENTRIES` 只声明一种 mode（`direct` / `locate`）并写理由，未知入口 → `none`；缺 id / 跨支部普通角色 → `none`（不渲染可点入口），党委 / 组织员放行；已归档活动与专班终态可点但 `readOnly`，详情页写口全关并显示「已归档，只读保留」；`locate` 入口同页预览 ＋「打开完整页」，同一页只有一个完整详情落点；详情 href 只经 `objectDetailHref` / `resolveObjectRoute`（裸 `activity.html?id=` / `taskforce.html?id=` 生成点计数为 0）；可点卡片 / 行具备 `role` ＋ `tabindex="0"` ＋ Enter/Space 或原生 `a`/`button` | `object-route-guard::R1–R8` ＋ `frontend-foundations-guard::F8` ＋人工检查点（深链失败提示） | CASE-DESIGN-023 |
-| SD-46 | 主题色层与功能色层的全部消费者 | 主题色层沿用 7 主题 × 亮/暗 × 9 token，色盘值不改，只承担主行动 / 选中 / 链接 / 身份标签四类；功能色层 `--status-*` / `--color-category-*` / `--color-identity-*` 各有亮暗值；**填充档只进徽章 / 圆点 / 图例，文字一律走 `-text` 档**（`--status-*-text`，填充色出现在 `color:` 即红，守卫 `status-color-guard`）；两层不互借：状态 / 类别 / 身份不写主题 token，主题色不进大面积背景与正文；`--functional-*` 只作别名；暗色类别红 / 金 ≠ danger / warning；12 个零消费者 token 计数为 0；CSS 身份色与 `ROLE_COLORS` 逐值相等（功能红 / 金细则见 SD-52） | `theme-palette-guard::T1/T2/T5/T8/T9` ＋ `link-color-guard::L3/L6–L8` ＋ `ui-contrast-guard` ＋人工检查点（关键配对对比度实测） | CASE-DESIGN-024 |
-| SD-47 | `.tab-group-label`（分组胶囊，含首组） | 视觉构成＝`border-radius:3px` ＋ `font-weight:600` ＋ `letter-spacing:0.5px` ＋ `font-size:12px` ＋ `min-height:24px` ＋ `flex-shrink:0`（**底色与描边两条自批次 514 起由 SD-50 取代**：主题 10% 淡底、无边框）；亮 / 暗 softText vs tint 底 ≥4.5:1（实测 6.88 / 9.18 对 soft-bg，tint 底更高）；`.tab-group-label` 是 SD-3「胶囊 999px」的**唯一登记例外**，且不改变 SD-36 的非按钮语义与 SD-42 的全宽可见判据 | `ui-contrast-guard::K3` ＋ `ui-control-system-guard::V2` ＋人工检查点（390 / 768 / 1024 / 1280 / 1440 五档） | CASE-DESIGN-025 / 026 |
-| SD-48 | 浏览器缓存 / 业务写入 / 演示数据窗口 / 测试残留 | ① 长期存储只允纯展示偏好（`cache-registry` 的 visual 类）；业务读缓存必带 `_versions` ＋ `savedAt`，缺版本 / 过期 / 版本不一致不得当权威；② 业务写成功必须可证：服务端行存在 / 快照请求被观察到 / 语义端点 2xx 三选一；`api` 形态禁止 mock 回退，禁止本地 `persist()` 即成功，失败进 outbox 并显示「未同步」；③ 演示业务日期只在 `DEMO_WINDOW`（2026-08-01–2026-11-30）内，白名单例外逐条写理由；④ 测试数据面分 `memory / tmp / external-read / external-write` 四类，外部写必用临时库或 `finally` 清理；运行库残留由 `test:clean --test-residue` 清，**不删测试套件** | `localstorage-key-guard::L4–L10` ＋ `write-truth-guard::A1–A4/B1–B5` ＋ `seed-contract-guard::C1–C10` ＋ `demo-window-guard::W1–W5` ＋ `test-isolation-guard::I1–I4` | CASE-DATA-001 |
-| SD-49 | `docs/**` 全部文本装饰（链接 / 纯文字动作 / help / login / about 存量） | `text-decoration: underline`、`text-underline-offset`、Tailwind `underline` / `hover:underline` / `underline-offset-*` 计数为 0；链接与非颜色线索改用「`--color-link` ＋ 600 字重 ＋ 箭头 / 图标 / 10% 主题淡底 hover」；`border-*`（表格分隔线 / 卡边 / 选中态边线）不属文本装饰，不判。**取代** SD-22 / SD-43 与 §12.10 中「静态下划线」写法，不改变链接单色与角色色边界 | `no-underline-guard::N1–N4` ＋ `link-color-guard::L3/L6` ＋人工检查点（1440 / 390 链接可辨） | CASE-DESIGN-026 |
-| SD-50 | `.tab-group-label` 与选中页签 `.tab-btn-active` | 组名＝`--app-accent-tint`（主题色 10% 淡底，`rgb(from var(--app-accent) r g b / 10%)` 派生）＋ 无边框 ＋ 3px ＋ 12px/600/0.5px ＋ ≥24px；选中页签＝`--app-accent-soft-bg` solid ＋ `--app-accent` 1px 描边 ＋ 700；两者同屏一眼可分（淡底 vs solid、无边框 vs 主题描边）；`color-mix()` / `rgba(主题色)` / 硬编码 hex 派生计数为 0。**取代** SD-47 的底色 / 描边两条与 SD-42 的描边对比判据；SD-3 的 3px 例外、SD-36 的非按钮语义、SD-42 的全宽可见仍有效 | `ui-contrast-guard::K3` ＋ `ui-control-system-guard::V2/V5` ＋ `link-color-guard::L3` ＋人工检查点（五档宽度 + 暗色） | CASE-DESIGN-026（源起 020 / 025） |
-| SD-51 | 页签切换 / 页面跳转的加载态 | 已有内容切页签：>120ms 才铺 skeleton（「正在加载…」＋ 3 条卡形行 ＋ spinner ＋ `role=status` / `aria-live=polite`）；旧内容淡出 `var(--motion-exit)`、新内容淡入 `var(--motion-enter)`（160–240 区间，8px 位移）；淡出 / 入场期不得「不透明度 <1 且可点」；动效编排预算 ≤1000ms；**禁止**整块 `opacity` 压暗、插入加载文本行、同步硬替换；页面跳转＝顶部 2px 主题色进度条 ＋ 120ms 离开淡出 ＋ 落地复用同一骨架；`prefers-reduced-motion` 只淡入反馈档、无位移，骨架 / 文案保留；骨架期内容容器不得整块 `pointer-events:none`（局部禁用 + 明确加载指示） | `loading-experience-guard::L1–L7`（含故障注入） | CASE-DESIGN-027 |
-| SD-52 | 功能红 / 金与主题 / 状态色的消费者 | `--color-functional-red` / `--color-functional-gold`（亮 / 暗各一）与 `--status-error` / `--status-warning` / 主题 accent **逐值不同**；三会一课＝功能红、主题党日＝功能金（经 `--color-category-*` 引用）；只用于徽章 / 圆点 / 图例 / 提示条等小面积，不作大面积背景或正文；文字对底 ≥4.5:1；功能色不承担状态（进行中 / 完成 / 打回仍走 `--status-*`）。**只细化** SD-46 的功能色层与 SD-31 的类别 tone，不改主题色盘 | `theme-palette-guard::T10` ＋ `activity-tone-guard` ＋ `ui-contrast-guard::K6` | CASE-DESIGN-024（类别层） |
-| SD-54 | 卡头副题（`renderCardHeader` 的 `meta` 与手写卡头副题 span） | 副题只写「范围 + 约束」（如「本支部 · 只读」「在册 N · 待办 N」）；操作指令计数为 0——`点击…查看` / `点上方` / `点右上角` / `下一步：` 不得出现在副题；第二行是信息位，不承担「怎么点」的说明 | `copy-guard::S1/S2`（本轮范围：`docs/src/components/record/{activity-view,workgroup-view,taskforce-view,inspector}.js` ＋ `docs/src/entries/tabs/**`；实测 25 条副题）＋人工检查点（1440 / 390 副题可读） | CASE-DESIGN-029 |
-| SD-55 | `section` / `div` / `article` / `aside` 语义标签 | `section`＝页面级独立区块：开标签必须带可访问名称（`aria-label`，或 `aria-labelledby` 指向**存在**的 id）；同页 `section` 内不得再出现 `section`；不得作纯样式容器（仅为了内边距 / 背景而写 `<section>` 判红）。`div`＝布局 / 分组的默认载体，不承载地标语义。`article`＝可独立成篇的记录（活动 / 人物 / 通知，现有 7 处）。`aside`＝次要信息（帮助、说明）。**现状说明**：全站 `<section>` 59 处 / 23 文件、`<article>` 7 处（2026-11-01 实测）；本轮只收「无名 / 嵌套」两条硬判据，不改既有分区切分 | `a11y-tree.test.mjs`（A10：现有页面清单真机遍历 ＋ 合成 DOM 反例）＋人工检查点（读屏 `region` 与视觉分区一致） | —（本批无独立判例） |
-| SD-56 | 输入控件（`input-flat` / 搜索框 / 关键词自动补全） | 唯一出口＝`components/ui/forms.js`（其下 `form-field.js` 提供布局中立 `textInput` / `selectInput`）：新代码**不得**直接写裸 `<input class="input-flat">` / `<select class="input-flat">` / `<textarea class="input-flat">`；行内筛选等无 label 场景用 `textInput` / `selectInput`（不带外壳、布局类由调用方追加），表单场景用 `textField` / `selectField` / `dateField`；存量裸输入按 `server/test/style-baseline.mjs::RAW_INPUT_BASELINE` **逐文件只减不增**（现行全站 192 处 / 57 文件；未登记文件出现即红）；搜索框 `.lf-kw` 独占一行时 **≤320px**（`--lf-kw-max` 可逐处覆盖），≤640px 满宽；关键词自动补全只用原生 `<datalist>`（`list-filter.js` 的 `keyword.suggestions`，数组或 `(rows) => string[]`，去重截断 50 条），**不引第三方库**（补全承载方式由 SD-59 取代） | `field-shell-guard::R1–R3` ＋人工检查点（390 / 1440 搜索框宽度、`datalist` 键盘可选用） | —（本批无独立判例） |
-| SD-57 | 全部注册页签（7 台 × 45 页签） | 单页顶层区块 ≤4（页头不计）；同类同源必须合并进同一块；空态与列表二选一；块数 >4 必须在 `TAB_BLOCK_BASELINE` 写非空 `reason` | `ui-first-screen-order::F6–F9`（`style-baseline.mjs::TAB_BLOCK_BASELINE`，上限 `TAB_BLOCK_LIMIT = 4`） | 正文见 [DS_06 §二](DS_06_LAYOUT_AND_DENSITY.md) |
-| SD-58 | `.lf-bar` 及全部筛选条 | `.lf-bar` 不得 `flex-direction: column`；第 1 行「范围 / 时间 ＋ 搜索」，第 2 行「分面 ＋ 清除」；清除不得 `flex-basis: 100%` 独占一行；视图切换归页头 | `filter-row::S14`（结构，含反例）＋ `filter-row::S15`（四页真机 ≤2 行 / ≤96px） | 正文见 [DS_06 §二](DS_06_LAYOUT_AND_DENSITY.md) |
-| SD-59 | 搜索框与关键词自动补全（`suggestInput`） | 建议由自建下拉承载，输入框内无原生三角 / picker；`docs/src/**` 的 `list="` 与 `<datalist` 计数为 0；建议输入带 `role="combobox"` ＋ `aria-expanded` / `aria-controls` / `aria-activedescendant`，候选为 `listbox` | `field-shell-guard::R4`（原生 `list` / `<datalist>` 清零，含反例）＋ `field-shell-guard::R5`（ARIA 齐备、无 `list` 属性，含反例） | 正文见 [DS_06 §二](DS_06_LAYOUT_AND_DENSITY.md) |
-| SD-61 | 全部图标（`icons.js` 及其调用点） | 出口：`<svg` / `data:image/svg` / `createElementNS(…svg…)` 在 `icons.js` 之外计数为 0（白名单 2 处、逐条理由且须真实命中；白名单只免生成点，不免色值）；颜色：`icon()` 的 `stroke` / `fill` 只许 `currentColor` / `none` / `var(--token)`；状态色只经 `--tint` 且只取 `--status-*-text` 文字档，填充档作笔触或数值计数为 0；`--tint` 只收 `var(--token)`；SVG 片段色值禁 hex（含 data-URI 的 `%23`，白名单文件同样判）；尺寸由 CSS 类驱动，数字 `size` / `width` / `height` 只在白名单内 | `icon-color-guard::G1–G5` ＋ `status-color-guard::S1` ＋ `theme-palette-guard` ＋ `hex-hardcode-guard` | CASE-DESIGN-030（边界句） |
-| SD-62 | 未登录公共门厅（`docs/index.html` 与匿名接口） | 公开面只出党委公开通知全文 / 活动摘要 / 公开资料列表与详情 / 登录入口；支部名、成员姓名与学号、统计卡、工作组、活动风采、通知角标在未登录面计数为 0；匿名接口不返回支部名与成员字段；公开内容过期后匿名接口 404（呈现「不存在」，不留空列表形状的空态） | `public-brand-guard` ＋ `public-portal-leak-guard` ＋ `public-portal` ＋ `public-write-closure` | CASE-DESIGN-035（正文见 [PUBLIC_ENTRANCE.md](../module/PUBLIC_ENTRANCE.md) §二–§六） |
-| SD-63 | 待办 / 今天跳转（`workspace-nav.js` 与六台待办页） | 动作只有 inline / switch / direct 三模式；`switch` 目标页签必须在本台注册表内，未命中在内容区渲染「本台无该模块」＋同义落点按钮（toast-only / 静默留页 / 整页 `?tab=` 跳转计数为 0）；缺 id 一律「未定位到具体条目」；`PendingTarget` 消费后清空 | `todo-jump-contract`（30 类动作 × 6 台、无 toast-only、缺 id 显式提示、`PendingTarget` 一次性、fail-closed 提示真渲一次）＋ `todo-cross-role-safety` | CASE-DESIGN-036（正文见 [INTERACTION_AND_NAVIGATION_CONTRACT.md](../contracts/INTERACTION_AND_NAVIGATION_CONTRACT.md) §二） |
-| SD-64 | 支委会议程来源与类型（`agenda-classify.js` 及其消费面） | 来源 → 类型（决策 / 讨论 / 同步）→ 待议池由一份纯函数算，客户端与服务端同源 import；「六类 ＋ 另纳入两类」增删须同批改契约；客户端页面不得本地自判分类，只经 `adapter.agendaCandidates` 取数 | `agenda-classify`（来源表 / 四反例 / 两端逐字段一致 / 双支部过滤） | CASE-DESIGN-037（正文见 [AGENDA_DERIVATION_CONTRACT.md](../contracts/AGENDA_DERIVATION_CONTRACT.md) §一–§三） |
-| SD-65 | 表格载体（`data-table.js` 及其调用点） | 同列同语义 ≥3 行一律走 `renderDataTable`；列宽只三档（内容 auto / 固定 `colgroup` / 最小 `min-width`），全表只允许一列截断且该列是 `1fr` 余量列；数据行高 40px，展开详情用 `colspan` 插行；手写 `<table>` 存量按棘轮只减不增 | `table-contract-guard::T1–T7` | CASE-DESIGN-038（正文见 [TABLE_COMPONENT_CONTRACT.md](../contracts/TABLE_COMPONENT_CONTRACT.md) §一–§四） |
+| SD-408 | 公告 / 系统通知 / 私信的列表、详情与所有入口 | 列表面唯一＝`messages.html`；全貌面唯一＝`notice.html?id=`；公告外的消息必带 `targetType+targetId`（公告可 `kind='announcement'`）；`targetModule` 页面级兜底、`direct` 直跳、`resolveNoticeUrl` 计数为 0 | `notice-deeplink-guard` / `notice-audience` / `notice-message` | CASE-DESIGN-012 |
+| SD-602 | 消息逐人状态；活动 / 会议状态；mock 种子字段 | 已读只写 `reads[]`；用户归档只写 `archivedBy[]`（可恢复）；系统归档写 `archived`（不可恢复）；回执独立；全局 `read` / `archived` 不得替代逐人状态；**进入详情即写入本人 `reads[]`（进入即已读）**；**回执区不因已读隐藏**；**导航前不预写已读**；活动 / 会议状态由唯一派生函数现算，第二套状态机与种子派生字段计数为 0 | `notice-audience`（N13–N16）/ `notice-message`（N5）/ `state-enum-guard` / `mock-api-parity-structure` | CASE-DESIGN-013 / 014 / 016 |
+| SD-502 | 工作台 tab 内卡片与卡头 | 一 tab 恰 1 个 H2；卡头 H3 带范围且不复述页签名；说明文字在主体之后；同口径指标一屏只出现 1 次；标题左、计数 / 动作右 | `workbench-audit-coverage` / `workbench-revision-contract` | CASE-DESIGN-015 |
+| SD-503 | 页签分组名（含首组） | 组名可见且为非按钮胶囊：主题 10% 淡底 ＋ soft-text（视觉构成见 SD-113）、禁止 strong 实底、无 hover、`role="presentation"`、不进 tab 序列；≤1280px 只缩小内边距（字号保持 12px），不得隐藏文字或分隔（可见性细则见 SD-506，视觉构成细则见 SD-113） | `doc-consistency::S3`（分组名）＋ `ui-contrast-guard::K3` ＋ `ui-control-system-guard::V2` ＋人工检查点（键盘序列不含组名） | CASE-DESIGN-020 / 025 / 026 |
+| SD-504 | 「协作与知情 · 知情查看」及各台 `views` | 一级分段只放「活动工作组 / 专班工作组」两枚同级按钮；「其他党小组」独立成区（二级入口，不与工作组同排）；各台 `views` 必含 `workgroup`，组长台另含 `group`；`{workgroup,taskforce,group}` 同排判红 | `docs-governance-guard`（H-T1 / H-T2）＋ `workbench-audit-coverage` | CASE-DESIGN-017 |
+| SD-308 | 折叠、菜单、浮窗三类交互 | 阅读型折叠＝原生 `details/summary`；菜单＝`MenuButton`（`button` + `aria-expanded` + `aria-controls`）；浮窗＝`Modal`；折叠状态可由 `open` 属性静态回读、菜单状态可由 `aria-expanded` 静态回读；同一文件同类折叠只用一种原语 | `ui-control-system-guard`（交互元素 / 状态回读 / 单一原语）＋人工检查点（键盘可达） | CASE-DESIGN-018 |
+| SD-309 | 全部交互元素 | `button` / `summary` / `role="button"` 的直接内容内 `h1..h6` 与 `role="heading"` 计数为 0；标题为兄弟节点，交互元素用 `aria-labelledby` 关联标题 | `ui-control-system-guard`（T3-1：交互元素内无标题）＋人工检查点（键盘可达） | CASE-DESIGN-018 |
+| SD-505 | 页签注册表与页内落点 | 一个功能恰 **1 个页签位**：同一台内不得重复注册同一页签；跨台同一功能要么同名同组件（通用面），要么只留一个本位页签、其余降级为页内区 / 折叠卡并配深链重定向与 help 新落点；已降级页签名不得以独立页签回潮 | `catalog-sync::T6`（IA 地图 ≡ 注册表 · 45 条 · 旧名不得重注册）＋ `doc-consistency::S1/S2` | CASE-DESIGN-019 |
+| SD-310 | `.card` / `.metric-band` / `.list-row` 等容器与行载体 | 同一视觉类只承担一种语义：可交互摘要＝`button`/`a` ＋ `--interactive` 档，只读摘要＝`span`/`div` ＋ `--static` 档；`section` 必带 `aria-label` 或 `aria-labelledby`（无名的 `section.card` 计数为 0）；`metric-band` 只有 `--static` / `--interactive` 两档（未分档计数为 0）；`.list-row` 四种载体由 `data-row-type="display\|nav\|action\|master"` 区分且不混用 | `ui-control-system-guard::V1` ＋ `frontend-foundations-guard::F8` ＋人工检查点（读屏 `group` / `region` 与视觉一致） | —（本批无独立判例；交互语义边界见 CASE-DESIGN-018） |
+| SD-506 | 页签分组胶囊（含首组） | 所有受支持宽度（390 / 768 / 1024 / 1280 / 1440）组名胶囊均可见：`display:none` / `visibility:hidden` 计数为 0；高度 ≥24px；`flex-shrink:0`；≤1280px 只缩内边距（1px 6px），字号保持 12px，页签条横向滚动。**形状对比判据自批次 514 起改由 SD-113 承担**（10% 淡底 ＋ 3px 直角、无边框），不再要求描边 ≥1.5:1 | `ui-control-system-guard::V2` ＋ `ui-contrast-guard::K3` ＋ `page-sweep`（390px `groupLabelsVisible` > 0） | CASE-DESIGN-020 / 026 |
+| SD-409 | 全部可点元素（动作按钮 / 纯文字动作 / 图标按钮 / 行载体） | 动作按钮必有 1px 描边或底色；`btn-ghost` 只允许非动作行载体（白名单 6 处、逐条写明可见线索）；纯文字动作挂 `.btn-text`（600 字重 ＋ 尾随箭头 ＋ 10% 主题淡底 hover；文本下划线已由 SD-411 清零）或 `.link`；图标按钮视觉 32×32、命中区 ≥44×44、必有 `aria-label`；行载体有可见 hover（底 / 边，色差 ≥1.2:1；**2026-11-01 起灰底不作 hover**：可点行 hover 底取 `--app-accent-tint`（主题 10% 淡底），灰底只承担静态分隔；**2026-11-04 起左条退出**：选中用 soft 底 ＋ soft 字 ＋ 字重，左条计数为 0）；`cursor:pointer` 不算线索 | `ui-control-system-guard::V4–V7` ＋ `frontend-foundations-guard::F8` ＋人工检查点（键盘序列） | CASE-DESIGN-021 |
+| SD-507 | 工作概况等工作表（`.wo-lines-table` / `.data-table--fixed`） | 关键宽表 `table-layout: fixed` ＋ 显式列宽模板：工作分工 5 列为 18% / 16% / 9% / 9% / 48%（`colgroup` 列类齐备）；末列 `text-align:end` ＋ 16px 尾部内边距；首列 `nowrap` 同时给 `max-width`；≤640 卡片化时动作列 `justify-content:flex-start` | `ui-control-system-guard::V3` ＋人工检查点（1440 / 1280 末列贴列尾） | CASE-DESIGN-022 |
+| SD-410 | 活动 / 专班的全部详情入口 | 每个入口在 `OBJECT_ROUTE_ENTRIES` 只声明一种 mode（`direct` / `locate`）并写理由，未知入口 → `none`；缺 id / 跨支部普通角色 → `none`（不渲染可点入口），党委 / 组织员放行；已归档活动与专班终态可点但 `readOnly`，详情页写口全关并显示「已归档，只读保留」；`locate` 入口同页预览 ＋「打开完整页」，同一页只有一个完整详情落点；详情 href 只经 `objectDetailHref` / `resolveObjectRoute`（裸 `activity.html?id=` / `taskforce.html?id=` 生成点计数为 0）；可点卡片 / 行具备 `role` ＋ `tabindex="0"` ＋ Enter/Space 或原生 `a`/`button` | `object-route-guard::R1–R8` ＋ `frontend-foundations-guard::F8` ＋人工检查点（深链失败提示） | CASE-DESIGN-023 |
+| SD-112 | 主题色层与功能色层的全部消费者 | 主题色层沿用 7 主题 × 亮/暗 × 9 token，色盘值不改，只承担主行动 / 选中 / 链接 / 身份标签四类；功能色层 `--status-*` / `--color-category-*` / `--color-identity-*` 各有亮暗值；**填充档只进徽章 / 圆点 / 图例，文字一律走 `-text` 档**（`--status-*-text`，填充色出现在 `color:` 即红，守卫 `status-color-guard`）；两层不互借：状态 / 类别 / 身份不写主题 token，主题色不进大面积背景与正文；`--functional-*` 只作别名；暗色类别红 / 金 ≠ danger / warning；12 个零消费者 token 计数为 0；CSS 身份色与 `ROLE_COLORS` 逐值相等（功能红 / 金细则见 SD-114） | `theme-palette-guard::T1/T2/T5/T8/T9` ＋ `link-color-guard::L3/L6–L8` ＋ `ui-contrast-guard` ＋人工检查点（关键配对对比度实测） | CASE-DESIGN-024 |
+| SD-508 | `.tab-group-label`（分组胶囊，含首组） | 视觉构成＝`border-radius:3px` ＋ `font-weight:600` ＋ `letter-spacing:0.5px` ＋ `font-size:12px` ＋ `min-height:24px` ＋ `flex-shrink:0`（**底色与描边两条自批次 514 起由 SD-113 取代**：主题 10% 淡底、无边框）；亮 / 暗 softText vs tint 底 ≥4.5:1（实测 6.88 / 9.18 对 soft-bg，tint 底更高）；`.tab-group-label` 是 SD-201「胶囊 999px」的**唯一登记例外**，且不改变 SD-503 的非按钮语义与 SD-506 的全宽可见判据 | `ui-contrast-guard::K3` ＋ `ui-control-system-guard::V2` ＋人工检查点（390 / 768 / 1024 / 1280 / 1440 五档） | CASE-DESIGN-025 / 026 |
+| SD-603 | 浏览器缓存 / 业务写入 / 演示数据窗口 / 测试残留 | ① 长期存储只允纯展示偏好（`cache-registry` 的 visual 类）；业务读缓存必带 `_versions` ＋ `savedAt`，缺版本 / 过期 / 版本不一致不得当权威；② 业务写成功必须可证：服务端行存在 / 快照请求被观察到 / 语义端点 2xx 三选一；`api` 形态禁止 mock 回退，禁止本地 `persist()` 即成功，失败进 outbox 并显示「未同步」；③ 演示业务日期只在 `DEMO_WINDOW`（2026-08-01–2026-11-30）内，白名单例外逐条写理由；④ 测试数据面分 `memory / tmp / external-read / external-write` 四类，外部写必用临时库或 `finally` 清理；运行库残留由 `test:clean --test-residue` 清，**不删测试套件** | `localstorage-key-guard::L4–L10` ＋ `write-truth-guard::A1–A4/B1–B5` ＋ `seed-contract-guard::C1–C10` ＋ `demo-window-guard::W1–W5` ＋ `test-isolation-guard::I1–I4` | CASE-DATA-001 |
+| SD-411 | `docs/**` 全部文本装饰（链接 / 纯文字动作 / help / login / about 存量） | `text-decoration: underline`、`text-underline-offset`、Tailwind `underline` / `hover:underline` / `underline-offset-*` 计数为 0；链接与非颜色线索改用「`--color-link` ＋ 600 字重 ＋ 箭头 / 图标 / 10% 主题淡底 hover」；`border-*`（表格分隔线 / 卡边 / 选中态边线）不属文本装饰，不判。**取代** SD-404 / SD-409 与 §12.10 中「静态下划线」写法，不改变链接单色与角色色边界 | `no-underline-guard::N1–N4` ＋ `link-color-guard::L3/L6` ＋人工检查点（1440 / 390 链接可辨） | CASE-DESIGN-026 |
+| SD-113 | `.tab-group-label` 与选中页签 `.tab-btn-active` | 组名＝`--app-accent-tint`（主题色 10% 淡底，`rgb(from var(--app-accent) r g b / 10%)` 派生）＋ 无边框 ＋ 3px ＋ 12px/600/0.5px ＋ ≥24px；选中页签＝`--app-accent-soft-bg` solid ＋ `--app-accent` 1px 描边 ＋ 700；两者同屏一眼可分（淡底 vs solid、无边框 vs 主题描边）；`color-mix()` / `rgba(主题色)` / 硬编码 hex 派生计数为 0。**取代** SD-508 的底色 / 描边两条与 SD-506 的描边对比判据；SD-201 的 3px 例外、SD-503 的非按钮语义、SD-506 的全宽可见仍有效 | `ui-contrast-guard::K3` ＋ `ui-control-system-guard::V2/V5` ＋ `link-color-guard::L3` ＋人工检查点（五档宽度 + 暗色） | CASE-DESIGN-026（源起 020 / 025） |
+| SD-412 | 页签切换 / 页面跳转的加载态 | 已有内容切页签：>120ms 才铺 skeleton（「正在加载…」＋ 3 条卡形行 ＋ spinner ＋ `role=status` / `aria-live=polite`）；旧内容淡出 `var(--motion-exit)`、新内容淡入 `var(--motion-enter)`（160–240 区间，8px 位移）；淡出 / 入场期不得「不透明度 <1 且可点」；动效编排预算 ≤1000ms；**禁止**整块 `opacity` 压暗、插入加载文本行、同步硬替换；页面跳转＝顶部 2px 主题色进度条 ＋ 120ms 离开淡出 ＋ 落地复用同一骨架；`prefers-reduced-motion` 只淡入反馈档、无位移，骨架 / 文案保留；骨架期内容容器不得整块 `pointer-events:none`（局部禁用 + 明确加载指示） | `loading-experience-guard::L1–L7`（含故障注入） | CASE-DESIGN-027 |
+| SD-114 | 功能红 / 金与主题 / 状态色的消费者 | `--color-functional-red` / `--color-functional-gold`（亮 / 暗各一）与 `--status-error` / `--status-warning` / 主题 accent **逐值不同**；三会一课＝功能红、主题党日＝功能金（经 `--color-category-*` 引用）；只用于徽章 / 圆点 / 图例 / 提示条等小面积，不作大面积背景或正文；文字对底 ≥4.5:1；功能色不承担状态（进行中 / 完成 / 打回仍走 `--status-*`）。**只细化** SD-112 的功能色层与 SD-111 的类别 tone，不改主题色盘 | `theme-palette-guard::T10` ＋ `activity-tone-guard` ＋ `ui-contrast-guard::K6` | CASE-DESIGN-024（类别层） |
+| SD-312 | 卡头副题（`renderCardHeader` 的 `meta` 与手写卡头副题 span） | 副题只写「范围 + 约束」（如「本支部 · 只读」「在册 N · 待办 N」）；操作指令计数为 0——`点击…查看` / `点上方` / `点右上角` / `下一步：` 不得出现在副题；第二行是信息位，不承担「怎么点」的说明 | `copy-guard::S1/S2`（本轮范围：`docs/src/components/record/{activity-view,workgroup-view,taskforce-view,inspector}.js` ＋ `docs/src/entries/tabs/**`；实测 25 条副题）＋人工检查点（1440 / 390 副题可读） | CASE-DESIGN-029 |
+| SD-313 | `section` / `div` / `article` / `aside` 语义标签 | `section`＝页面级独立区块：开标签必须带可访问名称（`aria-label`，或 `aria-labelledby` 指向**存在**的 id）；同页 `section` 内不得再出现 `section`；不得作纯样式容器（仅为了内边距 / 背景而写 `<section>` 判红）。`div`＝布局 / 分组的默认载体，不承载地标语义。`article`＝可独立成篇的记录（活动 / 人物 / 通知，现有 7 处）。`aside`＝次要信息（帮助、说明）。**现状说明**：全站 `<section>` 59 处 / 23 文件、`<article>` 7 处（2026-11-01 实测）；本轮只收「无名 / 嵌套」两条硬判据，不改既有分区切分 | `a11y-tree.test.mjs`（A10：现有页面清单真机遍历 ＋ 合成 DOM 反例）＋人工检查点（读屏 `region` 与视觉分区一致） | —（本批无独立判例） |
+| SD-314 | 输入控件（`input-flat` / 搜索框 / 关键词自动补全） | 唯一出口＝`components/ui/forms.js`（其下 `form-field.js` 提供布局中立 `textInput` / `selectInput`）：新代码**不得**直接写裸 `<input class="input-flat">` / `<select class="input-flat">` / `<textarea class="input-flat">`；行内筛选等无 label 场景用 `textInput` / `selectInput`（不带外壳、布局类由调用方追加），表单场景用 `textField` / `selectField` / `dateField`；存量裸输入按 `server/test/style-baseline.mjs::RAW_INPUT_BASELINE` **逐文件只减不增**（现行全站 192 处 / 57 文件；未登记文件出现即红）；搜索框 `.lf-kw` 独占一行时 **≤320px**（`--lf-kw-max` 可逐处覆盖），≤640px 满宽；关键词自动补全只用原生 `<datalist>`（`list-filter.js` 的 `keyword.suggestions`，数组或 `(rows) => string[]`，去重截断 50 条），**不引第三方库**（补全承载方式由 SD-511 取代） | `field-shell-guard::R1–R3` ＋人工检查点（390 / 1440 搜索框宽度、`datalist` 键盘可选用） | —（本批无独立判例） |
+| SD-509 | 全部注册页签（7 台 × 45 页签） | 单页顶层区块 ≤4（页头不计）；同类同源必须合并进同一块；空态与列表二选一；块数 >4 必须在 `TAB_BLOCK_BASELINE` 写非空 `reason` | `ui-first-screen-order::F6–F9`（`style-baseline.mjs::TAB_BLOCK_BASELINE`，上限 `TAB_BLOCK_LIMIT = 4`） | 正文见 [DS_06 §二](DS_06_LAYOUT_AND_DENSITY.md) |
+| SD-510 | `.lf-bar` 及全部筛选条 | `.lf-bar` 不得 `flex-direction: column`；第 1 行「范围 / 时间 ＋ 搜索」，第 2 行「分面 ＋ 清除」；清除不得 `flex-basis: 100%` 独占一行；视图切换归页头 | `filter-row::S14`（结构，含反例）＋ `filter-row::S15`（四页真机 ≤2 行 / ≤96px） | 正文见 [DS_06 §二](DS_06_LAYOUT_AND_DENSITY.md) |
+| SD-511 | 搜索框与关键词自动补全（`suggestInput`） | 建议由自建下拉承载，输入框内无原生三角 / picker；`docs/src/**` 的 `list="` 与 `<datalist` 计数为 0；建议输入带 `role="combobox"` ＋ `aria-expanded` / `aria-controls` / `aria-activedescendant`，候选为 `listbox` | `field-shell-guard::R4`（原生 `list` / `<datalist>` 清零，含反例）＋ `field-shell-guard::R5`（ARIA 齐备、无 `list` 属性，含反例） | 正文见 [DS_06 §二](DS_06_LAYOUT_AND_DENSITY.md) |
+| SD-115 | 全部图标（`icons.js` 及其调用点） | 出口：`<svg` / `data:image/svg` / `createElementNS(…svg…)` 在 `icons.js` 之外计数为 0（白名单 2 处、逐条理由且须真实命中；白名单只免生成点，不免色值）；颜色：`icon()` 的 `stroke` / `fill` 只许 `currentColor` / `none` / `var(--token)`；状态色只经 `--tint` 且只取 `--status-*-text` 文字档，填充档作笔触或数值计数为 0；`--tint` 只收 `var(--token)`；SVG 片段色值禁 hex（含 data-URI 的 `%23`，白名单文件同样判）；尺寸由 CSS 类驱动，数字 `size` / `width` / `height` 只在白名单内 | `icon-color-guard::G1–G5` ＋ `status-color-guard::S1` ＋ `theme-palette-guard` ＋ `hex-hardcode-guard` | CASE-DESIGN-030（边界句） |
+| SD-604 | 未登录公共门厅（`docs/index.html` 与匿名接口） | 公开面只出党委公开通知全文 / 活动摘要 / 公开资料列表与详情 / 登录入口；支部名、成员姓名与学号、统计卡、工作组、活动风采、通知角标在未登录面计数为 0；匿名接口不返回支部名与成员字段；公开内容过期后匿名接口 404（呈现「不存在」，不留空列表形状的空态） | `public-brand-guard` ＋ `public-portal-leak-guard` ＋ `public-portal` ＋ `public-write-closure` | CASE-DESIGN-035（正文见 [PUBLIC_ENTRANCE.md](../module/PUBLIC_ENTRANCE.md) §二–§六） |
+| SD-413 | 待办 / 今天跳转（`workspace-nav.js` 与六台待办页） | 动作只有 inline / switch / direct 三模式；`switch` 目标页签必须在本台注册表内，未命中在内容区渲染「本台无该模块」＋同义落点按钮（toast-only / 静默留页 / 整页 `?tab=` 跳转计数为 0）；缺 id 一律「未定位到具体条目」；`PendingTarget` 消费后清空 | `todo-jump-contract`（30 类动作 × 6 台、无 toast-only、缺 id 显式提示、`PendingTarget` 一次性、fail-closed 提示真渲一次）＋ `todo-cross-role-safety` | CASE-DESIGN-036（正文见 [INTERACTION_AND_NAVIGATION_CONTRACT.md](../contracts/INTERACTION_AND_NAVIGATION_CONTRACT.md) §二） |
+| SD-605 | 支委会议程来源与类型（`agenda-classify.js` 及其消费面） | 来源 → 类型（决策 / 讨论 / 同步）→ 待议池由一份纯函数算，客户端与服务端同源 import；「六类 ＋ 另纳入两类」增删须同批改契约；客户端页面不得本地自判分类，只经 `adapter.agendaCandidates` 取数 | `agenda-classify`（来源表 / 四反例 / 两端逐字段一致 / 双支部过滤） | CASE-DESIGN-037（正文见 [AGENDA_DERIVATION_CONTRACT.md](../contracts/AGENDA_DERIVATION_CONTRACT.md) §一–§三） |
+| SD-315 | 表格载体（`data-table.js` 及其调用点） | 同列同语义 ≥3 行一律走 `renderDataTable`；列宽只三档（内容 auto / 固定 `colgroup` / 最小 `min-width`），全表只允许一列截断且该列是 `1fr` 余量列；数据行高 40px，展开详情用 `colspan` 插行；手写 `<table>` 存量按棘轮只减不增 | `table-contract-guard::T1–T7` | CASE-DESIGN-038（正文见 [TABLE_COMPONENT_CONTRACT.md](../contracts/TABLE_COMPONENT_CONTRACT.md) §一–§四） |
 
-> **批次 513 口径（SD-48）**：本条只判四层边界，不重复各权威源——缓存键四类清单＝`docs/src/data/cache-registry.js`；种子逐表口径＝[DATA_SEED_CONTRACT.md](../data/DATA_SEED_CONTRACT.md)；演示窗口单一源＝`docs/src/data/mock/demo-window.js::DEMO_WINDOW`；测试分层＝`server/test-tier-registry.mjs` ＋ `server/scripts/cleanup.mjs --test-residue`；部署四开关（`APP_ENV` / `DISABLE_SEED` / `SEED_FALLBACK` / `ALLOW_DEMO_DATA`）与只读演练见 [DEPLOYMENT_GUIDE.md](../deploy/DEPLOYMENT_GUIDE.md)。
+> **批次 513 口径（SD-603）**：本条只判四层边界，不重复各权威源——缓存键四类清单＝`docs/src/data/cache-registry.js`；种子逐表口径＝[DATA_SEED_CONTRACT.md](../data/DATA_SEED_CONTRACT.md)；演示窗口单一源＝`docs/src/data/mock/demo-window.js::DEMO_WINDOW`；测试分层＝`server/test-tier-registry.mjs` ＋ `server/scripts/cleanup.mjs --test-residue`；部署四开关（`APP_ENV` / `DISABLE_SEED` / `SEED_FALLBACK` / `ALLOW_DEMO_DATA`）与只读演练见 [DEPLOYMENT_GUIDE.md](../deploy/DEPLOYMENT_GUIDE.md)。
 
-> **批次 514 口径（SD-49…SD-52）**：四条只补「改到存在 ≠ 可感知」这一层，不重写既有条文。
-> ① **SD-49** 取代 SD-22 / SD-43 / §12.10 的「静态下划线」，链接识别改为颜色 ＋ 箭头/图标/底色 hover；表格分隔线、卡边、选中态边线属 `border-*`，不判。
-> ② **SD-50** 只改 `.tab-group-label` 的**底色与描边**（10% 淡底 / 无边框）与选中页签的层级（solid soft ＋ accent 描边 ＋ 700）；SD-47 的 3px / 600 / 0.5px / 12px / ≥24px、SD-36 的非按钮语义、SD-42 的全宽可见继续有效，`.tab-group-label` 仍是 SD-3「999px」的唯一登记例外。
-> ③ **SD-51** 与 §12.13 动效令同源（反馈 120 / 进入 200 / 退出 180ms 均在允许档内），只管加载态的**编排与禁令**；不改变 8s 数据超时错误卡。
-> ④ **SD-52** 只细化 SD-46 的功能色层与 SD-31 的类别 tone：功能红 `#CE1126` / 暗 `#FCA5A5`、功能金 `#A16207` / 暗 `#FCD34D`，与 danger `#EF4444` / `#F87171`、warning `#F59E0B` / `#FBBF24` 及主题 accent 逐值不同（`#B91C1C` 是身份色党支书，不是 danger）。
+> **批次 514 口径（旧号 49…52；新号见 §12.9）**：四条只补「改到存在 ≠ 可感知」这一层，不重写既有条文。
+> ① **SD-411** 取代 SD-404 / SD-409 / §12.10 的「静态下划线」，链接识别改为颜色 ＋ 箭头/图标/底色 hover；表格分隔线、卡边、选中态边线属 `border-*`，不判。
+> ② **SD-113** 只改 `.tab-group-label` 的**底色与描边**（10% 淡底 / 无边框）与选中页签的层级（solid soft ＋ accent 描边 ＋ 700）；SD-508 的 3px / 600 / 0.5px / 12px / ≥24px、SD-503 的非按钮语义、SD-506 的全宽可见继续有效，`.tab-group-label` 仍是 SD-201「999px」的唯一登记例外。
+> ③ **SD-412** 与 §12.13 动效令同源（反馈 120 / 进入 200 / 退出 180ms 均在允许档内），只管加载态的**编排与禁令**；不改变 8s 数据超时错误卡。
+> ④ **SD-114** 只细化 SD-112 的功能色层与 SD-111 的类别 tone：功能红 `#CE1126` / 暗 `#FCA5A5`、功能金 `#A16207` / 暗 `#FCD34D`，与 danger `#EF4444` / `#F87171`、warning `#F59E0B` / `#FBBF24` 及主题 accent 逐值不同（`#B91C1C` 是身份色党支书，不是 danger）。
 > 读数（2026-10-27 实测）：逾期文字 `--status-warning-text` 亮 **7.09:1** / 暗 **11.68:1**；暗色侧栏选中 **6.44:1**；help 目录激活 **4.61:1**；登录暗色 placeholder **6.57:1**；加载实测 **825–900ms**（预算 1000ms）。
 
-> **美学专项 Task 7 口径（SD-54）**：只判卡头副题的**承载分工**，不改副题的措辞风格；判红面本轮收到四份 record 组件 ＋ `entries/tabs/**`，实测 25 条副题，操作指令 0 处。空态 / 错误态文案不在本条（见 §4.18 C6）。
+> **美学专项 Task 7 口径（SD-312）**：只判卡头副题的**承载分工**，不改副题的措辞风格；判红面本轮收到四份 record 组件 ＋ `entries/tabs/**`，实测 25 条副题，操作指令 0 处。空态 / 错误态文案不在本条（见 §4.18 C6）。
 
-> **批次 524 口径（SD-55）**：编号说明——计划原写「SD-47」，但 SD-47 已属 `.tab-group-label`（批次 513），故顺延为 **SD-55**；本条只判语义标签的**两条硬判据**（`section` 有无可访问名称 / `section` 是否嵌套），`div` / `article` / `aside` 的分工作判据说明、不作新增机检；不重排既有 59 处分区。
+> **批次 524 口径（SD-313）**：编号说明——计划原写「SD-508」，但 SD-508 已属 `.tab-group-label`（批次 513），故顺延为 **SD-313**；本条只判语义标签的**两条硬判据**（`section` 有无可访问名称 / `section` 是否嵌套），`div` / `article` / `aside` 的分工作判据说明、不作新增机检；不重排既有 59 处分区。
 
-> **批次 524 口径（SD-56）**：本条只判「控件从哪出」「搜索框多宽」「补全用什么」，不重写 §4.3 的尺寸与外观；`RAW_INPUT_BASELINE` 是**存量棘轮**（只减不增，不得借新增文件扩面），首批迁移 5 文件（`org/taskforce-tab` 25→9、`secretary/calendar-tab` 25→2、`prop/archive-tab` 12→0、`disc/attendance-tab` 11→2、`person-edit-modal` 10→2）；未迁部分＝`textarea`（暂无布局中立 helper）与选项由变量拼好的 `select`。补全方式自批次 525 起由 SD-59 取代（原生 `<datalist>` 退场）。
+> **批次 524 口径（SD-314）**：本条只判「控件从哪出」「搜索框多宽」「补全用什么」，不重写 §4.3 的尺寸与外观；`RAW_INPUT_BASELINE` 是**存量棘轮**（只减不增，不得借新增文件扩面），首批迁移 5 文件（`org/taskforce-tab` 25→9、`secretary/calendar-tab` 25→2、`prop/archive-tab` 12→0、`disc/attendance-tab` 11→2、`person-edit-modal` 10→2）；未迁部分＝`textarea`（暂无布局中立 helper）与选项由变量拼好的 `select`。补全方式自批次 525 起由 SD-511 取代（原生 `<datalist>` 退场）。
 
-> **批次 525 口径（SD-57…SD-59）**：三条的**正文与判定流程在 [DS_06](DS_06_LAYOUT_AND_DENSITY.md)**，本表只登记编号、对象、一句话判据与守卫，不重复展开。
-> ① **SD-57** 管「一页几块」，基线 `TAB_BLOCK_BASELINE` 与 46 个注册页签双向相等；未登记页签即红，超限无 `reason` 即红。
-> ② **SD-58** 管「筛选条几行」，结构判据与真机读数分两条守卫（S14 / S15）；一页只有一个筛选条。
-> ③ **SD-59** 管「输入框有没有系统装饰」，`list="` 与 `<datalist` 全量清零；SD-56 中「补全只用原生 `<datalist>`」一句由本条取代，其余口径（控件出口、搜索框宽度、存量棘轮）继续有效。
+> **批次 525 口径（SD-509…SD-511）**：三条的**正文与判定流程在 [DS_06](DS_06_LAYOUT_AND_DENSITY.md)**，本表只登记编号、对象、一句话判据与守卫，不重复展开。
+> ① **SD-509** 管「一页几块」，基线 `TAB_BLOCK_BASELINE` 与 46 个注册页签双向相等；未登记页签即红，超限无 `reason` 即红。
+> ② **SD-510** 管「筛选条几行」，结构判据与真机读数分两条守卫（S14 / S15）；一页只有一个筛选条。
+> ③ **SD-511** 管「输入框有没有系统装饰」，`list="` 与 `<datalist` 全量清零；SD-314 中「补全只用原生 `<datalist>`」一句由本条取代，其余口径（控件出口、搜索框宽度、存量棘轮）继续有效。
 
-> **批次 540 口径（SD-61）**：本条把 §4.11 的**图标口径收成机器可判的五条**（出口 / 颜色 / 状态色档位 / hex 扫描 / 尺寸），正文仍以 §4.11.2 为准，本表只登记编号与守卫。三条边界须一并读：① **状态色档位**——填充档只进徽章 / 圆点 / 图例 / 左条，图标笔触与数值取 `-text` 档（`status-color-guard` 只认 `color:` 声明，`--tint` 这条链路由 G3 补判）；② **多色**——单色是默认形态，双色限「笔触 ＋ 填充」且两色取令牌，多色只留给党徽与插画并须登记；③ **不单独承担状态语义**——图标须同时有文字标签，状态条件不成立时回落中性档。存量迁移同批完成：`sidebar` / `header` / `person-picker` 的字面笔触改 `currentColor` 或令牌，`custom-select` / `archive-entry` 的内联 SVG 并回 `icons.js`，`person-picker.css` 的 data-URI 放大镜改为实体图标（`%239CA3AF` 退场）。
+> **批次 540 口径（SD-115）**：本条把 §4.11 的**图标口径收成机器可判的五条**（出口 / 颜色 / 状态色档位 / hex 扫描 / 尺寸），正文仍以 §4.11.2 为准，本表只登记编号与守卫。三条边界须一并读：① **状态色档位**——填充档只进徽章 / 圆点 / 图例 / 左条，图标笔触与数值取 `-text` 档（`status-color-guard` 只认 `color:` 声明，`--tint` 这条链路由 G3 补判）；② **多色**——单色是默认形态，双色限「笔触 ＋ 填充」且两色取令牌，多色只留给党徽与插画并须登记；③ **不单独承担状态语义**——图标须同时有文字标签，状态条件不成立时回落中性档。存量迁移同批完成：`sidebar` / `header` / `person-picker` 的字面笔触改 `currentColor` 或令牌，`custom-select` / `archive-entry` 的内联 SVG 并回 `icons.js`，`person-picker.css` 的 data-URI 放大镜改为实体图标（`%239CA3AF` 退场）。
 
-> **批次 541 口径（SD-62…SD-65）**：四条把**已有契约的正文**登记为规范编号，条文本身不重写——判例 035–038 的「SD 待登记」由此回填，`docs-governance-guard::G7` 同批改为拒绝「待登记」。三条边界：① **SD-62** 只管「未登录面出什么」，公开设置与审计的后台口径归 `SYSTEM_ROLE_PERMISSION.md §9a.1`；② **SD-63 / SD-64 / SD-65** 的正文在 `contracts/*`（契约是母本，本表只登记编号与守卫），改判据须同批改契约与守卫；③ **白名单纪律通用化**——守卫白名单只豁免「生成点 / 存量登记」，不豁免「色值 / 判据」（SD-61 的 `%239CA3AF` 是首例：白名单文件里的 hex 也要判）。
+> **批次 541 口径（SD-413 / SD-315 / SD-604…SD-605）**：四条把**已有契约的正文**登记为规范编号，条文本身不重写——判例 035–038 的「SD 待登记」由此回填，`docs-governance-guard::G7` 同批改为拒绝「待登记」。三条边界：① **SD-604** 只管「未登录面出什么」，公开设置与审计的后台口径归 `SYSTEM_ROLE_PERMISSION.md §9a.1`；② **SD-413 / SD-605 / SD-315** 的正文在 `contracts/*`（契约是母本，本表只登记编号与守卫），改判据须同批改契约与守卫；③ **白名单纪律通用化**——守卫白名单只豁免「生成点 / 存量登记」，不豁免「色值 / 判据」（SD-115 的 `%239CA3AF` 是首例：白名单文件里的 hex 也要判）。
 
 ### 12.16 词表（2026-10-27 · 意见反馈 / 归档 / 活动）
 
@@ -1581,7 +1585,7 @@ icon('bell', { className: 'w-4 h-4' })
 
 > 同义不换词；空态一句 ＋ 最多一个出口。**空态只从 `docs/src/components/ui/empty-state.js` 出，不再手写**（`panel` 居中块 / `inline` 行内一句 / `table` 表格空行）；未登录、无权限一律收敛为 `panel` ＋「请先登录后使用」＋ 一个「去登录」出口，「—」前缀只用于缺数据，不再用于空态。
 
-> 其余条目（SD-01…SD-21）的判例迁移登记为后续批次。
+> 其余条目（旧号 1…21；新号见 §12.9）的判例迁移登记为后续批次。
 
 ---
 

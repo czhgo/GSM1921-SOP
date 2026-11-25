@@ -53,7 +53,7 @@ export function bindStatusBadge(badgeEl, { statuses, onChange }) {
 
 // ── 悬浮选择器（clamp 边界定位；2026-11-21 批次 590：补齐 aria-expanded / 焦点进入菜单 / 方向键）
 //   注：未直接复用 `menu-button.js`——该组件自带触发器与视觉，套在此行内徽章上会改变卡内形态；
-//   这里按 SD-38 的判据（aria 可回读 ＋ 焦点进菜单 ＋ 方向键 ＋ Esc 归还焦点）逐条对齐。
+//   这里按 SD-308 的判据（aria 可回读 ＋ 焦点进菜单 ＋ 方向键 ＋ Esc 归还焦点）逐条对齐。
 function _openStatusPopover(anchor, statuses, onChange) {
   const rect = anchor.getBoundingClientRect();
   const current = anchor.dataset.status;

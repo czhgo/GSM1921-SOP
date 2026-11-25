@@ -2,7 +2,7 @@
 title: "CLAUDE — 项目宪法与路由"
 type: governance
 role: "[工程师]+[AI]"
-last_updated: "2026-11-25"
+last_updated: "2026-11-26"
 status: active
 ---
 
@@ -219,7 +219,7 @@ status: active
 3. 只读文案由 `view-capability.js::readonlyMeta` 派生，不写死「· 只读」。
 4. 输入 / 下拉只经 `forms.js`；裸输入存量只减不增。
 5. 待办跳转只经 `todo-actions.js` + `workspace-nav.js`。
-6. 页签密度 / 筛选条 / 建议输入见 `DS_06 §二`（SD-57/58/59）。
+6. 页签密度 / 筛选条 / 建议输入见 `DS_06 §二`（SD-509 / SD-510 / SD-511）。
 7. 发布前跑 `audit-tabs --all`，P0/P1=0。
 
 ### H40.4 UI 改动授权门（2026-11-24 `D-921` / `D-923`）

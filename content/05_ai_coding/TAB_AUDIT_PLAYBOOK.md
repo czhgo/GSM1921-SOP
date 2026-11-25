@@ -2,7 +2,7 @@
 title: "页签审计手册——46 页签五维检查怎么跑、怎么判、怎么加"
 type: guide
 role: "[工程师]+[AI]"
-last_updated: "2026-11-19"
+last_updated: "2026-11-26"
 status: active
 related_files: [../04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md, REVIEW_QUESTION_SET.md, ../../server/scripts/audit/catalog.mjs, ../../server/scripts/audit/endpoint-map.mjs, ../../.ctx/evidence/2026-11-02/tab-audit/summary-final.md]
 ---
@@ -47,11 +47,11 @@ related_files: [../04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md, REVI
 
 | 维度 | 检查项 | 判据（摘要） | 规范编号 | 守卫 / 脚本 | 级别 |
 |---|---|---|---|---|---|
-| F 前端 | F1 顶层块数 | 页头之外的直接可见内容块 ≤4；>4 且 `TAB_BLOCK_BASELINE` 有非空 `reason` ⇒ exception；`reason` 为空 ⇒ P1 | SD-57 | `ui-first-screen-order::F6–F10` ＋ `audit-tabs::F1` | P1 |
-| F 前端 | F2 筛选条 | `.lf-bar` 的控件行数 ≤2（按控件 top ±4px 聚簇，不按固定像素）；非 `column`；`reset` 不占整行 | SD-58 | `filter-row::S14–S15` ＋ `audit-tabs::F2` | P1 |
-| F 前端 | F3 输入装饰 | `input[list]` / `<datalist>` 计数为 0；建议输入带 `role="combobox"` 与配套 ARIA | SD-59 | `field-shell-guard::R4–R5` ＋ `audit-tabs::F3` | P1 |
+| F 前端 | F1 顶层块数 | 页头之外的直接可见内容块 ≤4；>4 且 `TAB_BLOCK_BASELINE` 有非空 `reason` ⇒ exception；`reason` 为空 ⇒ P1 | SD-509 | `ui-first-screen-order::F6–F10` ＋ `audit-tabs::F1` | P1 |
+| F 前端 | F2 筛选条 | `.lf-bar` 的控件行数 ≤2（按控件 top ±4px 聚簇，不按固定像素）；非 `column`；`reset` 不占整行 | SD-510 | `filter-row::S14–S15` ＋ `audit-tabs::F2` | P1 |
+| F 前端 | F3 输入装饰 | `input[list]` / `<datalist>` 计数为 0；建议输入带 `role="combobox"` 与配套 ARIA | SD-511 | `field-shell-guard::R4–R5` ＋ `audit-tabs::F3` | P1 |
 | F 前端 | F4 标题层级 | 可见 H1 = 0、H2 恰好 1；H3 前有 H2、H4 前有 H3，跳级即问题 | 非 SD：标题层级 | `page-title-guard::P4–P6` ＋ `audit-tabs::F4` | P1 |
-| F 前端 | F5 `section` 语义 | 每个 `section` 有可访问名称（`aria-label` 或指向存在 id 的 `aria-labelledby`）；同页不嵌套 | SD-55 / SD-41 | `a11y-tree::A10` ＋ `audit-tabs::F5` | P1 |
+| F 前端 | F5 `section` 语义 | 每个 `section` 有可访问名称（`aria-label` 或指向存在 id 的 `aria-labelledby`）；同页不嵌套 | SD-313 / SD-310 | `a11y-tree::A10` ＋ `audit-tabs::F5` | P1 |
 | F 前端 | F6 空态 | 可见「暂无 / 没有」文本不在 `.empty-state` 内 ⇒ P2，待人工确认 | 非 SD：空态 | `copy-guard::E1–E2` ＋ `audit-tabs::F6` | P2 |
 | F 前端 | F7 窄屏与分页 | 390 无横向溢出；长列表遵守分页门槛（行数 >10 有分页承载） | 非 SD：响应式 | `page-sweep` ＋ `audit-tabs::F7` | P1 |
 | F 前端 | F8 稳定性 | 打开页签期间 pageerror / `/api/v1/` 4xx ⇒ P0；仅 `console.error` ⇒ P1 | 非 SD：稳定性 | `module-load::E4` ＋ `audit-tabs::F8` | P0 / P1 |
@@ -65,9 +65,9 @@ related_files: [../04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md, REVI
 | C CRUD | C4 写门 | 每个写口有 `gate`，且能在 `gates.js` / `semantic-routes.js` / 路由源码中定位 | 非 SD：CRUD / 权限 | `permission-gate` ＋ `audit-tabs::C4` | P1 |
 | E 运算 | E1 性能预算 | 同一读口跑 5 次取 p95 / bytes；p95 > max(预算×1.2, 50ms) 或 bytes > max(预算×1.2, 500KB) ⇒ P2 | 非 SD：性能 | `audit/perf-baseline.mjs` ＋ `audit-tabs::E1` | P2 |
 | E 运算 | E2 摘要 | 报告附「最慢 5 个接口」与「最大 5 个响应体」 | 非 SD：性能 | `audit-tabs::E2` | P2 |
-| M 信息经济 | M1 超限理由 | >4 块页签：`TAB_BLOCK_BASELINE` 有非空 `reason` ⇒ exception；无理由 ⇒ P1（每页一条汇总） | SD-57 | `TAB_BLOCK_BASELINE` ＋ `audit-tabs::M1` | P1 |
-| M 信息经济 | M2 重复卡头 | 同页两个及以上相同 H3 ⇒ P1 | SD-57 | `page-title-guard` ＋ `audit-tabs::M2` | P1 |
-| M 信息经济 | M3 多条筛选条 | 同页 `.lf-bar` 数量 >1 ⇒ P1（先合并再谈行数） | SD-58 | `filter-row` ＋ `audit-tabs::M3` | P1 |
+| M 信息经济 | M1 超限理由 | >4 块页签：`TAB_BLOCK_BASELINE` 有非空 `reason` ⇒ exception；无理由 ⇒ P1（每页一条汇总） | SD-509 | `TAB_BLOCK_BASELINE` ＋ `audit-tabs::M1` | P1 |
+| M 信息经济 | M2 重复卡头 | 同页两个及以上相同 H3 ⇒ P1 | SD-509 | `page-title-guard` ＋ `audit-tabs::M2` | P1 |
+| M 信息经济 | M3 多条筛选条 | 同页 `.lf-bar` 数量 >1 ⇒ P1（先合并再谈行数） | SD-510 | `filter-row` ＋ `audit-tabs::M3` | P1 |
 
 ### 2.2 P0 / P1 / P2 的定义
 
@@ -159,7 +159,7 @@ node scripts/audit-tabs.mjs --base http://localhost:3000 --tab org.taskforce --o
 | `page-sweep` | 分页、控件档位 40/36px、数据格 13px、390 窄屏、深链与切换竞态 | 真机全站普查；审计复用其登录与遍历口径，只补「块数 / 筛选行 / 标题层级 / section / 空态」等页签级判据 |
 | `module-load` | 页签模块能否加载、首屏 `/api/v1/` 4xx 归零 | 审计的 F8 / D3 与其同口径，不重复导航 46 次 |
 | `a11y-tree` | `section` 可访问名称、标题层级、ARIA 语义 | 审计 F4 / F5 与其同向；合成 DOM 反例由 `a11y-tree` 自检 |
-| `ui-first-screen-order` / `filter-row` / `field-shell-guard` | SD-57 / SD-58 / SD-59 的静态与真机守卫 | 审计是「按页签跑一遍」的运行时复核，规范判据仍在 DS_06 |
+| `ui-first-screen-order` / `filter-row` / `field-shell-guard` | SD-509 / SD-510 / SD-511 的静态与真机守卫 | 审计是「按页签跑一遍」的运行时复核，规范判据仍在 DS_06 |
 | `REVIEW_QUESTION_SET.md` Q-22 | 页签密度与信息经济的五步审查法 | Q-22 管「人怎么审」，本手册管「工具怎么跑」 |
 | `workbench-audit-coverage` | catalog 完整性（W1–W5） | 审计资产自身的守卫，不进 `test:daily` 的审计脚本 |
 

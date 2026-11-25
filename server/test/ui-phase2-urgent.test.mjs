@@ -58,7 +58,7 @@ test('U3 个人考勤空态：数值为「—」，不得再加第三行「本�
 
 test('U4 卡片 hover：默认无 hover 规则，只有 card--interactive 才给主题色边框与淡底', () => {
   const css = read('docs/src/styles.css');
-  // 2026-10-23 批次 506（SD-17）：静态卡不得有 hover 背景/边框反馈 ⇒ `.card:hover` 整条退场。
+  // 2026-10-23 批次 506（SD-403）：静态卡不得有 hover 背景/边框反馈 ⇒ `.card:hover` 整条退场。
   const bare = css.replace(/\/\*[\s\S]*?\*\//g, ' ');
   assert.equal(bare.indexOf('.card:hover'), -1, '默认卡片不得再有 hover 规则（静态卡无反馈）');
   // 2026-10-28 Task 4：可点卡 hover 由「浅红描边」改为主题色描边 ＋ 10% 主题淡底（判据加强，

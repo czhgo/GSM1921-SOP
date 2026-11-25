@@ -149,7 +149,7 @@ test('党委「支部配置」向导：停用业务模块 → 支书台消失（
     assert.equal((await chipState(party, 'module', 'calendar'))?.dimmed, true, '重进配置页：活动管理仍停用（持久化）');
 
     // ⑤ 恢复默认（全开）→ 支书台刷新「活动管理」回归
-    // 2026-11-04 批次 533：恢复默认已从原生 confirm 改为 `confirmDanger` 确认面（SD-53），
+    // 2026-11-04 批次 533：恢复默认已从原生 confirm 改为 `confirmDanger` 确认面（SD-311），
     //   不再触发浏览器 dialog 事件；改为点确认面主按钮。
     const resetResp = configPatchPromise(party);
     await party.click('[data-wz-act="reset-modules"]');

@@ -469,7 +469,7 @@ test('A6 纪检台会议考勤：AX role=combobox、name 含「会议 / 活动�
 });
 
 // ════════════════════════════════════════════════════════════════
-//  A10 `section` 语义判据（批次 524 · D/#4 · SD-55）
+//  A10 `section` 语义判据（批次 524 · D/#4 · SD-313）
 //  规则：`section` 是页面级独立区块，开标签必须有可访问名称（`aria-label`，或
 //        `aria-labelledby` 指向**存在且有文本**的 id）；`section` 内不得再嵌套 `section`。
 //  判据：① 现有页面清单（首页 / 公共门厅 / 支书台·概况 / 组织台·专班 / 成员台·分工 / 纪检台·考勤）
@@ -578,8 +578,8 @@ test('A10 section 语义：现有页面全部有可访问名称且不嵌套（�
   assert.ok(total >= 3, `6 页合计只解析到 ${total} 个 section（下限 3）：扫描面被写坏`);
   const unnamed = readings.filter((r) => r.unnamed.length).map((r) => `${r.page}: ${r.unnamed.join(', ')}`);
   assert.deepEqual(unnamed, [],
-    `section 缺可访问名称（SD-55）：开标签必须带 aria-label 或指向存在 id 的 aria-labelledby\n  ${unnamed.join('\n  ')}`);
+    `section 缺可访问名称（SD-313）：开标签必须带 aria-label 或指向存在 id 的 aria-labelledby\n  ${unnamed.join('\n  ')}`);
   const nested = readings.filter((r) => r.nested.length).map((r) => `${r.page}: ${r.nested.join(', ')}`);
   assert.deepEqual(nested, [],
-    `section 不得嵌套 section（SD-55）：同页只保留页面级分区\n  ${nested.join('\n  ')}`);
+    `section 不得嵌套 section（SD-313）：同页只保留页面级分区\n  ${nested.join('\n  ')}`);
 });

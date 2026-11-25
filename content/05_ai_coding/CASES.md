@@ -2,7 +2,7 @@
 title: "AI 协作域判例库"
 type: governance
 role: "[工程师]+[AI]"
-last_updated: 2026-11-25
+last_updated: "2026-11-26"
 status: active
 related_files: [README.md, content/03_doc_system/CASES_INDEX.md, content/03_doc_system/OPERATIONS_GUIDE.md]
 ---
@@ -104,7 +104,7 @@ related_files: [README.md, content/03_doc_system/CASES_INDEX.md, content/03_doc_
 - **人类意图**：一条规范同时含「允许」与「约束」时，两句必须一起引；点缀色的前提是有文字标签，没有标签的颜色不享受这条豁免。
 - **泛化规则（结论）**：引用带例外的规范须同句引完「允许 ＋ 例外条件 ＋ 兜底」三段，只引前半句视为未读该条；判例只作边界，不得当条文用；改一条规范的边界句时，同批检查所有引用了旧边界的调用点。
 - **守卫**：`icon-color-guard::G3`（状态色只经 `--tint`，且只在计数 > 0 或状态成立时出现）＋ `status-color-guard::S1`（填充档不进图标笔触）。
-- **对应规范编号**：`DESIGN_SYSTEM.md §一 原则 4` ＋ SD-61（图标色彩契约，正文见 `DS_03_COMPONENTS.md §4.11.2`）
+- **对应规范编号**：`DESIGN_SYSTEM.md §一 原则 4` ＋ SD-115（图标色彩契约，正文见 `DS_03_COMPONENTS.md §4.11.2`）
 - **边界**：本条只判「引用完整性」，不重开「图标能不能用色」；党徽 / 插画的多色仍按 §4.11.2 登记。`--tint` 的取值面由 `icon-color-guard::G3` 判，本条不另立色值白名单。
 - **证据指针**：`content/04_web_design/design-system/DESIGN_SYSTEM.md:67` · `content/04_web_design/design-system/DS_03_COMPONENTS.md:544-556,1542` · `content/04_web_design/design-system/CASES.md`（CASE-DESIGN-030 / CASE-DESIGN-041）· `server/test/color-ratchet-guard.test.mjs`。
 

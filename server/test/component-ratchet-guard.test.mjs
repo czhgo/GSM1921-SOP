@@ -664,10 +664,10 @@ await (async () => {
 // ═══ 源件 5：form-field-guard.test.mjs ═══
 await (async () => {
   // role: [工程师]+[AI]
-  // form-field-guard.test.mjs — 表单字段「必填 / 报错 / 字段级可访问名」三件单一源（2026-11-21 批次 591 · SD-66 / SD-67）
+  // form-field-guard.test.mjs — 表单字段「必填 / 报错 / 字段级可访问名」三件单一源（2026-11-21 批次 591 · SD-316 / SD-317）
   //
   // 判据来源：
-  //   · DS_03 §4.3「必填语义与字段级可访问名」（SD-66 必填语义 / SD-67 筛选行控件必有字段级可访问名）
+  //   · DS_03 §4.3「必填语义与字段级可访问名」（SD-316 必填语义 / SD-317 筛选行控件必有字段级可访问名）
   //   · 判例 CASE-DESIGN-038 / 039（CASES.md）
   //
   // 检查面（4 条）：
@@ -758,19 +758,19 @@ await (async () => {
   //   为什么做一个而不是两个：两者检查的是**同一批 `<button>` 的类名与 `styles.css` 的控件规则**，
   //   失败根因都是「控件外观没有走单一源（族 / 尺寸 / 边框 / 颜色）」；拆开只会让同一次改动在两处各红一次。
   //
-  // 来源：`历史 spec（已删）` 的 SD-1/2/3/4/6/9/10
-  //   与 `.ctx/logs/archive/2026-10/2026-10-AUDIT_UI_R11.md` 第五节「SD-1…SD-11 可断言化」。
+  // 来源：`历史 spec（已删）` 的旧号 1/2/3/4/6/9/10
+  //   与 `.ctx/logs/archive/2026-10/2026-10-AUDIT_UI_R11.md` 第五节「旧号 1…11 可断言化」。
   // 判据（全部静态、纯 node，不起服务、不开浏览器）：
-  //   SD-1 文本 / 日期 / 下拉 / 多行控件必须挂 `.input-flat` / `.input-flat-sm`；
+  //   SD-301 文本 / 日期 / 下拉 / 多行控件必须挂 `.input-flat` / `.input-flat-sm`；
   //        同串不得再出现 `text-sm`、`rounded`/`rounded-lg`、独立 `border`（白名单逐条写理由）。
-  //   SD-2 边框必须有颜色：CSS 不得出现无颜色 `border: … solid;`；
+  //   SD-101 边框必须有颜色：CSS 不得出现无颜色 `border: … solid;`；
   //        JS/HTML 里 `<button class="… border …">` 的独立 `border` 必须同串有 `border-*` 色类或内联 `border-color`。
-  //   SD-3 控件圆角只能 8px（`--radius-sm`）；CSS 字面量不得出现 4px / 6px（允许 calc / 999px；
-  //        `.tab-group-label` 的 3px 直角是 SD-3 登记例外，见 DESIGN_SYSTEM §12.6 / §12.15）。
-  //   SD-4 `summary` 的 UA 三角由全局规则移除；`<summary>` 上 `list-none` 例外数必须为 0。
-  //   SD-6 `.btn-accent-soft` 不得用 `--neutral-0` 当底色；`--app-accent-deep` 必须存在且被用作文字色。
-  //   SD-9 页签组名必须是可见文本（不是空 span），组间存在 `.tab-group-sep`。
-  //   SD-10 今天页 / 待办页不得出现 `text-[10px]` / `text-[11px]`；`--text-xs` ≥ 0.75rem。
+  //   SD-201 控件圆角只能 8px（`--radius-sm`）；CSS 字面量不得出现 4px / 6px（允许 calc / 999px；
+  //        `.tab-group-label` 的 3px 直角是 SD-201 登记例外，见 DESIGN_SYSTEM §12.6 / §12.15）。
+  //   SD-302 `summary` 的 UA 三角由全局规则移除；`<summary>` 上 `list-none` 例外数必须为 0。
+  //   SD-102 `.btn-accent-soft` 不得用 `--neutral-0` 当底色；`--app-accent-deep` 必须存在且被用作文字色。
+  //   SD-501 页签组名必须是可见文本（不是空 span），组间存在 `.tab-group-sep`。
+  //   SD-202 今天页 / 待办页不得出现 `text-[10px]` / `text-[11px]`；`--text-xs` ≥ 0.75rem。
   //
   // 非空转：每类断言都有命中基线（控件 > 200、按钮 > 300、radius 声明 > 100、summary > 20、
   //   solid 边框 > 50），并校验白名单每条至少命中 1 次——正则写坏或面被截断都会变红，而不是恒真。
@@ -794,7 +794,7 @@ await (async () => {
   const STATS = readFileSync(join(SRC, 'components', 'dashboard', 'stats.js'), 'utf8');
   const LIST_ROW = readFileSync(join(SRC, 'components', 'ui', 'list-row.js'), 'utf8');
   
-  /** 递归收集 docs/src 的 .js ＋ docs/*.html（与 SD-1 的扫描面一致） */
+  /** 递归收集 docs/src 的 .js ＋ docs/*.html（与 SD-301 的扫描面一致） */
   function collectFiles() {
     const out = [];
     const walk = (dir) => {
@@ -837,7 +837,7 @@ await (async () => {
   const classOf = (tag) => (/class="([^"]*)"/.exec(tag) || [null, ''])[1];
   
   /**
-   * SD-1 白名单（逐条写理由；不按名字猜）：
+   * SD-301 白名单（逐条写理由；不按名字猜）：
    *   · person-picker-search —— 选人器搜索框，完整字段定义在 `components/person-picker.css:168`
    *     （描边 / 8px / 焦点环齐备）；它是「搜索」语义，不并入 `.input-flat`，避免覆盖选择器内部排版。
    *   · help-search-input —— 帮助页搜索，`docs/help.html:135` 内联完整定义（描边 / 8px / 焦点）。
@@ -857,7 +857,7 @@ await (async () => {
   const WHITELIST_RE = new RegExp(`(^|\\s)(${INPUT_WHITELIST.map((w) => w.token).join('|')})(\\s|$)`);
   
   /**
-   * SD-1 存量（只许降不许升）：R11 Task 2 未清完的 ad-hoc 覆盖。
+   * SD-301 存量（只许降不许升）：R11 Task 2 未清完的 ad-hoc 覆盖。
    * `docs/src` 下 JS 文件的所有权不在 Task 12.1（本任务只能改 `styles.css` 与测试），故按本仓
    * 「收基线纪律」登记为棘轮：清理一处即从表中删一条 / 减计数；新增同类立刻变红。
    */
@@ -878,7 +878,7 @@ await (async () => {
   
   const CONTROL_RE = /<(input|select|textarea)\b[^>]*>/g;
   
-  test('SD-1 控件类单一源：input/select/textarea 必须挂 .input-flat(.input-flat-sm)，且不得再写 ad-hoc 覆盖', () => {
+  test('SD-301 控件类单一源：input/select/textarea 必须挂 .input-flat(.input-flat-sm)，且不得再写 ad-hoc 覆盖', () => {
     let total = 0;
     const whitelistHits = new Map(INPUT_WHITELIST.map((w) => [w.token, 0]));
     const unclassified = [];
@@ -921,12 +921,12 @@ await (async () => {
     }
   
     // 非空转：控件面必须够大（口径写坏 / 面被截断 ⇒ 断言恒真）
-    // 2026-11-21 批次 591：考勤筛选行活动下拉由裸 `<select>` 改为 `selectInput(...)`（SD-67），
+    // 2026-11-21 批次 591：考勤筛选行活动下拉由裸 `<select>` 改为 `selectInput(...)`（SD-317），
     //   字面控件少 1 个 ⇒ 下限随实测下调 1（仍远高于「面被截断」的量级，非空转能力不变）。
-    assert.ok(total >= 190, `扫描到的控件只有 ${total} 个（下限 190）：SD-1 的扫描面被写坏`);
+    assert.ok(total >= 190, `扫描到的控件只有 ${total} 个（下限 190）：SD-301 的扫描面被写坏`);
     // 白名单本身就是口径的一部分：每条至少命中一次，否则是僵尸白名单
     for (const [token, n] of whitelistHits) {
-      assert.ok(n >= 1, `SD-1 白名单「${token}」一次都没命中（僵尸白名单，应删或改判据）`);
+      assert.ok(n >= 1, `SD-301 白名单「${token}」一次都没命中（僵尸白名单，应删或改判据）`);
     }
     assert.deepEqual(unclassified, [],
       `以下控件既未挂 .input-flat / .input-flat-sm，也不在逐条写明理由的白名单内：\n  ${unclassified.join('\n  ')}`);
@@ -941,12 +941,12 @@ await (async () => {
       const max = legacy ? legacy.max : 0;
       if (n > max) offenders.push(`${rel} 的 ${kind} 由 ${max} 升到 ${n}（${issues.filter((i) => i.rel === rel && i.kind === kind).map((i) => i.at).join(' / ')}）`);
     }
-    console.log(`[ui-control-system-guard] SD-1 控件 ${total} 个（白名单命中 ${[...whitelistHits.entries()].map(([k, v]) => `${k}:${v}`).join(' · ')}）`);
+    console.log(`[ui-control-system-guard] SD-301 控件 ${total} 个（白名单命中 ${[...whitelistHits.entries()].map(([k, v]) => `${k}:${v}`).join(' · ')}）`);
     assert.deepEqual(offenders, [],
       `控件同串出现 ad-hoc 覆盖（正确做法：删掉这些类，控件外观只由 .input-flat 定义）：\n  ${offenders.join('\n  ')}`);
   });
   
-  /** SD-2：CSS 里有颜色的 solid 边框（用于非空转）与无颜色边框 */
+  /** SD-101：CSS 里有颜色的 solid 边框（用于非空转）与无颜色边框 */
   function borderDecls(css) {
     const out = [];
     const re = /border(?:-(?:top|right|bottom|left))?\s*:\s*([^;{}]+);/g;
@@ -956,9 +956,9 @@ await (async () => {
   }
   const COLOR_IN_BORDER = /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|hwb\(|lab\(|lch\(|oklch\(|oklab\(|color-mix\(|var\(|currentColor|transparent|\b(?:white|black|gold)\b/i;
   
-  test('SD-2 边框必须有颜色：CSS 无「无颜色 solid」；按钮独立 border 必须同串带色类', () => {
+  test('SD-101 边框必须有颜色：CSS 无「无颜色 solid」；按钮独立 border 必须同串带色类', () => {
     const solids = borderDecls(CSS).filter((d) => /\bsolid\b/.test(d.value));
-    assert.ok(solids.length >= 50, `styles.css 只解析到 ${solids.length} 条 solid 边框（下限 50）：SD-2 口径失效`);
+    assert.ok(solids.length >= 50, `styles.css 只解析到 ${solids.length} 条 solid 边框（下限 50）：SD-101 口径失效`);
     const colorless = solids.filter((d) => !COLOR_IN_BORDER.test(d.value))
       .map((d) => `styles.css:${d.line} → border: ${d.value};`);
     assert.deepEqual(colorless, [],
@@ -993,25 +993,25 @@ await (async () => {
         const dyn = DYNAMIC_BORDER.find((d) => d.rel === f.rel && d.classMatch.test(cls));
         if (dyn) {
           assert.ok(dyn.mustContain.every((t) => f.src.includes(t)),
-            `${dyn.rel} 的 SD-2 白名单理由已不成立（缺少 ${dyn.mustContain.join(' / ')}）⇒ 删白名单或补色类`);
+            `${dyn.rel} 的 SD-101 白名单理由已不成立（缺少 ${dyn.mustContain.join(' / ')}）⇒ 删白名单或补色类`);
           continue;
         }
         unresolved.push(`${f.rel}:${lineOf(f.code, m.index)} class="${cls.trim()}"`);
       }
     }
-    assert.ok(borderButtons >= 10, `只有 ${borderButtons} 个按钮带独立 border（下限 10）：SD-2 的按钮扫描面被写坏`);
-    console.log(`[ui-control-system-guard] SD-2 solid 边框 ${solids.length} 条 · 带独立 border 的按钮 ${borderButtons} 个`);
+    assert.ok(borderButtons >= 10, `只有 ${borderButtons} 个按钮带独立 border（下限 10）：SD-101 的按钮扫描面被写坏`);
+    console.log(`[ui-control-system-guard] SD-101 solid 边框 ${solids.length} 条 · 带独立 border 的按钮 ${borderButtons} 个`);
     assert.deepEqual(unresolved, [],
       `以下按钮用了独立 border 却没有同串色类 / 内联 border-color（会落到 currentColor）：\n  ${unresolved.join('\n  ')}`);
   });
   
-  test('SD-3 控件圆角 8px：CSS 字面量不得出现 4px / 6px；.input-flat(-sm) 走 --radius-sm', () => {
+  test('SD-201 控件圆角 8px：CSS 字面量不得出现 4px / 6px；.input-flat(-sm) 走 --radius-sm', () => {
     const radius = [...CSS.matchAll(/border-radius\s*:\s*([^;{}]+);/g)]
       .map((m) => ({ value: m[1].trim(), line: lineOf(CSS, m.index) }));
-    assert.ok(radius.length >= 100, `styles.css 只解析到 ${radius.length} 条 border-radius（下限 100）：SD-3 口径失效`);
+    assert.ok(radius.length >= 100, `styles.css 只解析到 ${radius.length} 条 border-radius（下限 100）：SD-201 口径失效`);
     const bad = radius.filter((r) => /\b[46]px\b/.test(r.value))
       .map((r) => `styles.css:${r.line} → border-radius: ${r.value};`);
-    console.log(`[ui-control-system-guard] SD-3 border-radius 声明 ${radius.length} 条（4/6px 例外 ${bad.length} 条）`);
+    console.log(`[ui-control-system-guard] SD-201 border-radius 声明 ${radius.length} 条（4/6px 例外 ${bad.length} 条）`);
     assert.deepEqual(bad, [], `圆角不得出现 4px / 6px 例外（控件 8px、卡片 12px、胶囊 999px；`
       + `.tab-group-label 3px 为登记例外）：\n  ${bad.join('\n  ')}`);
   
@@ -1024,7 +1024,7 @@ await (async () => {
     assert.match(flatSm[2], /border-radius:\s*var\(--radius-sm\)/, '.input-flat-sm 的圆角必须取 --radius-sm');
   });
   
-  test('SD-4 披露控件统一：全局移除 summary 三角，且 <summary> 上无 list-none 例外', () => {
+  test('SD-302 披露控件统一：全局移除 summary 三角，且 <summary> 上无 list-none 例外', () => {
     const base = /(^|\n)\s*summary\s*\{([^}]*)\}/.exec(CSS_BARE);
     assert.ok(base, 'styles.css 缺少全局 `summary { list-style: none }`');
     assert.match(base[2], /list-style:\s*none/, 'summary 必须去掉 UA marker（list-style: none）');
@@ -1042,12 +1042,12 @@ await (async () => {
         if (/(^|\s)list-none(\s|$)/.test(classOf(m[0]))) listNone += 1;
       }
     }
-    assert.ok(summaryTags >= 20, `只扫描到 ${summaryTags} 个 <summary>（下限 20）：SD-4 口径失效`);
-    console.log(`[ui-control-system-guard] SD-4 <summary> ${summaryTags} 个 · list-none 例外 ${listNone} 个`);
+    assert.ok(summaryTags >= 20, `只扫描到 ${summaryTags} 个 <summary>（下限 20）：SD-302 口径失效`);
+    console.log(`[ui-control-system-guard] SD-302 <summary> ${summaryTags} 个 · list-none 例外 ${listNone} 个`);
     assert.equal(listNone, 0, `逐点 list-none 例外必须清零（全局规则已统一），实际 ${listNone} 个`);
   });
   
-  test('SD-6 浅主题底不显白：.btn-accent-soft 消费 soft 三件套（手选 hex，非 color-mix）', () => {
+  test('SD-102 浅主题底不显白：.btn-accent-soft 消费 soft 三件套（手选 hex，非 color-mix）', () => {
     // 2026-10-23 批次 506：浅底/深字不再由 color-mix 派生——每主题 softBg/softText 是手选 hex，
     //   非法 `--neutral-0` 近白仍禁止；`--app-accent-deep` 仅作兼容别名（= softText），不再是独立令牌。
     assert.match(CSS, /--app-accent-soft-bg:\s*var\(--app-accent-soft-bg-light\)/, '缺少 softBg 别名');
@@ -1064,7 +1064,7 @@ await (async () => {
     assert.match(soft[1], /color:\s*var\(--app-accent-soft-text\)/, '.btn-accent-soft 的文字必须用 softText token');
   });
   
-  test('SD-9 页签组名可见：groupLabel 渲染为非空文本，且存在 .tab-group-sep', () => {
+  test('SD-501 页签组名可见：groupLabel 渲染为非空文本，且存在 .tab-group-sep', () => {
     const labelLine = TAB_BAR.split('\n').find((l) => l.includes('class="tab-group-label"')) || '';
     assert.ok(labelLine, 'tab-bar.js 未渲染 .tab-group-label');
     assert.match(labelLine, /\$\{groupName\}/, '组名必须是可见文本（${groupName}），不能是空 span');
@@ -1076,7 +1076,7 @@ await (async () => {
     assert.ok((TAB_BAR.match(/groupLabel/g) || []).length >= 2, 'tab-bar.js 对 groupLabel 的引用少于 2 处：口径可能被写坏');
   });
   
-  test('SD-10 正文字号下限：今天页 / 待办无 10/11px；--text-xs ≥ 0.75rem', () => {
+  test('SD-202 正文字号下限：今天页 / 待办无 10/11px；--text-xs ≥ 0.75rem', () => {
     for (const [rel, src, floor] of [
       ['today-tab.js', TODAY, 10],
       ['todo-tab-shell.js', TODO_SHELL, 5],
@@ -1085,7 +1085,7 @@ await (async () => {
       const c11 = (src.match(/text-\[11px\]/g) || []).length;
       const candidates = (src.match(/text-xs|text-\[12px\]/g) || []).length;
       assert.ok(candidates >= floor,
-        `${rel} 只解析到 ${candidates} 处 12px 档（下限 ${floor}）：SD-10 的扫描面被写坏`);
+        `${rel} 只解析到 ${candidates} 处 12px 档（下限 ${floor}）：SD-202 的扫描面被写坏`);
       assert.equal(c10, 0, `${rel} 仍有 ${c10} 处 text-[10px]（正文不得小于 12px）`);
       assert.equal(c11, 0, `${rel} 仍有 ${c11} 处 text-[11px]（正文不得小于 12px）`);
     }
@@ -1788,7 +1788,7 @@ await (async () => {
   
   // ═════════════════════════════════════════════════════════════════════════════
   // V8 数字组全量语法（2026-10-29 P2「同类只有一个语法」）
-  //   扫描面：docs/src/**/*.js ＋ docs/*.html（与 SD-1 同一批 FILES）。
+  //   扫描面：docs/src/**/*.js ＋ docs/*.html（与 SD-301 同一批 FILES）。
   //   ① 竖排回潮：出现 `.stat-card` ＋ `.stat-card__value` 的模板必须有 `.stat-card__body`
   //      （图标在左、数值/标签在右两行）；缺 body（value/label 仍是卡片直系子元素）或
   //      卡片内联 `flex-direction: column` ⇒ 判红。
@@ -1857,9 +1857,9 @@ await (async () => {
     assert.doesNotMatch(CSS, /\.tab-group-label[^{}]*\{[^}]*visibility:\s*hidden/,
       '分组胶囊不得用 visibility:hidden 隐藏');
     assert.match(CSS, /\.tab-group-label\s*\{[^}]*min-height:\s*24px/, '分组胶囊高度须 ≥24px');
-    // 2026-10-26 Task 1：恢复 8–9 月的 3px 直角（SD-3 的 999px 胶囊例外，见 DESIGN_SYSTEM 登记）。
+    // 2026-10-26 Task 1：恢复 8–9 月的 3px 直角（SD-201 的 999px 胶囊例外，见 DESIGN_SYSTEM 登记）。
     assert.match(CSS, /\.tab-group-label\s*\{[^}]*border-radius:\s*3px/,
-      '分组胶囊应为 3px 直角（.tab-group-label 是 SD-3 胶囊 999px 的登记例外）');
+      '分组胶囊应为 3px 直角（.tab-group-label 是 SD-201 胶囊 999px 的登记例外）');
     assert.match(CSS, /\.tab-group-label\s*\{[^}]*flex-shrink:\s*0/, '组名不得被压缩（flex-shrink: 0）');
   
     // 2026-10-27 Task 9：用户裁定恢复 8–9 月原样——**无边框**；形状由 3px 直角与 10% 主题淡底承担。
@@ -3524,7 +3524,7 @@ await (async () => {
   
   })();
   
-  // ═══ 源件 4：危险动作确认面（SD-53 · 2026-10-28 美学专项 Task 7）═══
+  // ═══ 源件 4：危险动作确认面（SD-311 · 2026-10-28 美学专项 Task 7）═══
   await (async () => {
     const { test } = await import('node:test');
     const assert = (await import('node:assert/strict')).default;
@@ -3533,7 +3533,7 @@ await (async () => {
     const { fileURLToPath } = await import('node:url');
   
     // role: [工程师]+[AI]
-    // 危险动作确认面守卫（2026-10-28 美学专项 Task 7 · SD-53）
+    // 危险动作确认面守卫（2026-10-28 美学专项 Task 7 · SD-311）
     //
     // 判据原文（DESIGN_SYSTEM §4.27.1）：危险动作必须离开正文流、进入确认面；确认面须含
     //   「做什么 / 影响范围 / 可否恢复」三段；统一入口 `modal.js::confirmDanger`。
@@ -3626,7 +3626,7 @@ await (async () => {
       const offenders = files.flatMap((f) => nativeConfirms(readFileSync(f, 'utf8'))
         .map((line) => `${relative(ROOT, f).replace(/\\/g, '/')} → ${line}`));
       assert.deepEqual(offenders, [],
-        `docs/src 仍有原生 confirm（SD-53：危险动作必须进确认面，改走 modal.js::confirmDanger）：\n  ${offenders.join('\n  ')}`);
+        `docs/src 仍有原生 confirm（SD-311：危险动作必须进确认面，改走 modal.js::confirmDanger）：\n  ${offenders.join('\n  ')}`);
     });
   
     test('D2 三段式入口：modal.js 导出 confirmDanger，声明文本含「影响」「恢复」', () => {

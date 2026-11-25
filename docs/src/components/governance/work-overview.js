@@ -835,7 +835,7 @@ function _pendingCellHtml(row) {
 }
 
 /** 缺口文字的功能色（批次 540 波次 5）：逐段取色——超期 / 逾期 / 缺勤 / 滞留＝warning，
- *  其余缺口（待赋权 / 待归档 / 待补课 / 招募中…）＝info；只取 `-text` 档（SD-46：填充档不承担文字）。 */
+ *  其余缺口（待赋权 / 待归档 / 待补课 / 招募中…）＝info；只取 `-text` 档（SD-112：填充档不承担文字）。 */
 function _gapTextHtml(gap) {
   return String(gap).split(' · ').map((part) => {
     const tone = /超期|逾期|缺勤|滞留/.test(part) ? 'warning' : 'info';

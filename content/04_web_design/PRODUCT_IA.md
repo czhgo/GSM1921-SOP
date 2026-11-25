@@ -2,7 +2,7 @@
 title: "产品 IA 派生索引（页签功能地图）"
 type: index
 role: "[工程师]+[AI]"
-last_updated: 2026-11-22
+last_updated: "2026-11-26"
 version: "0.2"
 status: active
 related_files: [docs/src/core/domain/function-catalog.js, docs/src/capabilities/, content/03_doc_system/DOC_MAP.md]
@@ -17,7 +17,7 @@ related_files: [docs/src/core/domain/function-catalog.js, docs/src/capabilities/
 
 ## 页签表（46）
 
-> **块数口径**：每页签的顶层区块数基线＝`server/test/style-baseline.mjs::TAB_BLOCK_BASELINE`（46 条，与注册表双向相等）；上限、同类合并与超限例外登记判据见 [DS_06_LAYOUT_AND_DENSITY.md §二 SD-57](design-system/DS_06_LAYOUT_AND_DENSITY.md)。本表只列页签与主对象，不重复块数。
+> **块数口径**：每页签的顶层区块数基线＝`server/test/style-baseline.mjs::TAB_BLOCK_BASELINE`（46 条，与注册表双向相等）；上限、同类合并与超限例外登记判据见 [DS_06_LAYOUT_AND_DENSITY.md §二 SD-509](design-system/DS_06_LAYOUT_AND_DENSITY.md)。本表只列页签与主对象，不重复块数。
 
 | 台 | 组 | 页签 | 渲染入口 | 一句话职责 | 主对象 | 主操作 | 新落点 |
 |---|---|---|---|---|---|---|---|
@@ -83,7 +83,7 @@ related_files: [docs/src/core/domain/function-catalog.js, docs/src/capabilities/
 
 ## 页签构成清单（46）
 
-> 密度规则见 [DS_06_LAYOUT_AND_DENSITY.md](design-system/DS_06_LAYOUT_AND_DENSITY.md) §2（SD-57 页签密度，本批新增）：单页顶层区块 ≤4。本表按源码顺序列「用户可见的独立区块」，块数 >4 的页签标「待收敛」并写明原因。
+> 密度规则见 [DS_06_LAYOUT_AND_DENSITY.md](design-system/DS_06_LAYOUT_AND_DENSITY.md) §2（SD-509 页签密度，本批新增）：单页顶层区块 ≤4。本表按源码顺序列「用户可见的独立区块」，块数 >4 的页签标「待收敛」并写明原因。
 
 | 台 | 页签 | 顶层块 | 块数 | 筛选段数 | 备注（密度规则见 DS_06 §2，本批新增） |
 |---|---|---|---:|---:|---|
@@ -182,7 +182,7 @@ related_files: [docs/src/core/domain/function-catalog.js, docs/src/capabilities/
 
 ## 详情路由矩阵（派生附录，检查用 · 2026-10-26）
 
-> **单一源**：`docs/src/core/domain/object-route.js::OBJECT_ROUTE_ENTRIES`。本表由该枚举派生、与代码同批维护，**不是**规范条文；规范判据见 [DS_03_COMPONENTS.md §12.15](design-system/DS_03_COMPONENTS.md)（SD-45），判例见 [CASES.md](design-system/CASES.md) CASE-DESIGN-023。
+> **单一源**：`docs/src/core/domain/object-route.js::OBJECT_ROUTE_ENTRIES`。本表由该枚举派生、与代码同批维护，**不是**规范条文；规范判据见 [DS_03_COMPONENTS.md §12.15](design-system/DS_03_COMPONENTS.md)（SD-410），判例见 [CASES.md](design-system/CASES.md) CASE-DESIGN-023。
 > **读法**：`direct`＝直达完整详情页；`locate`＝先留在当前工作台 / 预览面，再给「打开完整页」；`none`＝不渲染可点入口。
 
 | 入口（`entry` 键） | 典型入口（页面 / 页签） | 对象 | mode | 落点 | 理由 |
@@ -268,7 +268,7 @@ related_files: [docs/src/core/domain/function-catalog.js, docs/src/capabilities/
 
 ## 数据形态与缓存边界（检查用，不是规范）
 
-> **定位**：人工维护的检查附录，回答「同一界面在不同数据形态下应看到什么、写到哪里」。规范判据见 [DS_03_COMPONENTS.md §12.15](design-system/DS_03_COMPONENTS.md)（SD-48），判例见 [CASES.md](design-system/CASES.md)（CASE-DATA-001）；逐表种子口径见 [DATA_SEED_CONTRACT.md](data/DATA_SEED_CONTRACT.md)。
+> **定位**：人工维护的检查附录，回答「同一界面在不同数据形态下应看到什么、写到哪里」。规范判据见 [DS_03_COMPONENTS.md §12.15](design-system/DS_03_COMPONENTS.md)（SD-603），判例见 [CASES.md](design-system/CASES.md)（CASE-DATA-001）；逐表种子口径见 [DATA_SEED_CONTRACT.md](data/DATA_SEED_CONTRACT.md)。
 > **单一源**：形态判定＝`docs/src/services/core/runtime.js::getDataSource`；缓存键四类＝`docs/src/data/cache-registry.js`；演示窗口＝`docs/src/data/mock/demo-window.js::DEMO_WINDOW`；部署开关＝`DEPLOYMENT_GUIDE.md`。
 
 ### 形态 × 界面 × 写入

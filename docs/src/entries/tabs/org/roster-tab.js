@@ -219,7 +219,7 @@ export function renderContent(ctx) {
       colSpan: 6,
       responsive: true,
       className: 'data-table--fixed',
-      // 2026-11-07 批次 535（SD-60 / 空间）：定宽列模板，避免「在册状态」被挤成竖排。
+      // 2026-11-07 批次 535（SD-512 / 空间）：定宽列模板，避免「在册状态」被挤成竖排。
       colgroupHtml: `<colgroup>
             <col style="width:20%">
             <col style="width:12%">

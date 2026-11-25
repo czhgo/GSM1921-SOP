@@ -879,7 +879,7 @@ body {
 }
 /* 卡头单一源（2026-10-24 Task 4.2 · components/shell/page-frame.js::renderCardHeader）
    —— 卡内标题左、计数与动作右；说明不得压在主体之前（§10.5）。
-   2026-11-07 批次 535（SD-60）：≥641 不换行，标题承担伸缩；≤640 才允许 aside 掉行。
+   2026-11-07 批次 535（SD-512）：≥641 不换行，标题承担伸缩；≤640 才允许 aside 掉行。
    病灶：标题不收缩 + aside 整组 margin-left:auto ⇒ 按钮组被机械挤到第二行。 */
 .card-head {
   display: flex;
@@ -923,7 +923,7 @@ body {
 }
 .card-head__actions {
   display: flex;
-  /* 2026-11-25 批次 629（D-927）：≥641 组内不换行（SD-60 三层算法第二层）；
+  /* 2026-11-25 批次 629（D-927）：≥641 组内不换行（SD-512 三层算法第二层）；
      ≤640 跟随 aside 一起掉行并允许组内折行，避免 390 溢出（见上 `max-width:100%` 注）。 */
   flex-wrap: nowrap;
   align-items: center;
@@ -932,7 +932,7 @@ body {
 @media (max-width: 640px) {
   .card-head__actions { flex-wrap: wrap; }
 }
-/* 表单底部按钮组（2026-11-25 批次 629 · D-927 · SD-60 第三层）：按钮恒同组，不拆到两行；
+/* 表单底部按钮组（2026-11-25 批次 629 · D-927 · SD-512 第三层）：按钮恒同组，不拆到两行；
    宽度不足时整组换行（由外层字段行承担）。 */
 .form-actions {
   display: flex;
@@ -1575,7 +1575,7 @@ button:disabled { cursor: not-allowed; }
   cursor: not-allowed;
 }
 
-/* 内围强调次操作（2026-10-23 R11 P1-04/SD-6 · 批次 506 改显式 token）：
+/* 内围强调次操作（2026-10-23 R11 P1-04/SD-102 · 批次 506 改显式 token）：
    底色 soft-bg / 描边 soft-border / 文字 soft-text，hover 用 hover-bg、按压用 active-bg，
    不再按主题色百分比混白（旧 36% / 60% / 24% 公式退场）。 */
 .btn-accent-soft {
@@ -7267,7 +7267,7 @@ textarea::placeholder {
 }
 
 /* 组件级例外（沿用组件**既有已裁定的尺寸口径**，字号仍随归一为 13px；颜色 / hover 不动）：
-   ① 顶栏控件梯（`D-913` · SD-68）：桌面 36 / 移动 44，一个族两档值。成员六个：
+   ① 顶栏控件梯（`D-913` · SD-513）：桌面 36 / 移动 44，一个族两档值。成员六个：
       `.hamburger-btn`（36 / 44）、`.header-action-btn`（登录 / 我的档案 / 台主 CTA / 一键汇报）、
       `.btn-icon.header-icon-btn`（通知铃铛，36 / 44）。
       命中区：汉堡与铃铛由 `::after` 提供 44；动作钮移动档由上下内边距提供 44。

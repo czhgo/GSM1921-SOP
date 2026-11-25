@@ -2,7 +2,7 @@
 title: "全局文档导航映射"
 type: governance
 role: "[工程师]+[AI]"
-last_updated: "2026-11-11"
+last_updated: "2026-11-26"
 version: "2.6"
 status: active
 related_files: [OPERATIONS_GUIDE.md, CLAUDE.md, ARCHITECTURE.md, .ctx/REVIEW_QUEUE.md, .ctx/ENGINEERING_ASSESSMENT.md, content/insights/README.md]
@@ -105,6 +105,7 @@ related_files: [OPERATIONS_GUIDE.md, CLAUDE.md, ARCHITECTURE.md, .ctx/REVIEW_QUE
 | `content/03_doc_system/OPERATIONS_GUIDE.md` | [工程师]+[AI] | **《运行与协作规范》**（§1–§14 文档规范类：权威层级 §1、术语 §2、文档关系 §3、文件角色 §4、YAML §5、编码 §6、排版 §7、有机性 §8、编号 §9、日志 §10、反论 §11、命名 §12、面向用户表述 §13、角色操作 §14 ＋ §15–§18 流程机制类 ＋ §19–§23 使用规范类〔术语使用规则/AI 展开/Emoji/决策记录/词典〕 ＋ §24–§31 文件角色分类体系；**2026-09-26 批次 202 四份合一并迁入 `02_institution/ROLE_CLASSIFICATION`**：原 `PROCESS_GUIDE` / `USAGE_POLICY` / `ROLE_CLASSIFICATION` 已并入并删除） | CLAUDE.md（H40/H60/H70/H90 指针）、全仓库 |
 | `content/03_doc_system/TERMINOLOGY.md` | [工程师]+[AI] | **术语表（全仓唯一术语定义源）**：首批 18 条的词条 / 定义 / 层级 / 上位下位 / 允许并列集 / 禁用写法 / 权威文档 / 代码键 / 合法别名；`OPERATIONS_GUIDE §19` 与 `sop/INDEX.md` 只留指针 | OPERATIONS_GUIDE.md §2/§19、ARCHITECTURE.md、DESIGN_SYSTEM.md |
 | `content/03_doc_system/DOC_MAP.md` | [工程师]+[AI] | 本文档：全局导航中心 | 所有文件 |
+| `content/03_doc_system/NUMBERING_REGISTRY.md` | [工程师]+[AI] | **编号注册表（全仓唯一分配器）**：SD / CASE / H / D / B / L 的命名空间、定义源、清单与「下一号」；SD 旧号→新号全量映射；机检 `server/scripts/numbering-audit.mjs`（并入 `doc-consistency::S17`）。新增任何编号前先读 §一 | 各部门编号使用方（`DS_0*`、`CASES.md`、`GUARD_INVENTORY.md`、`CLAUDE.md`） |
 | `content/03_doc_system/ARCHITECTURE.md` | [工程师]+[AI] | 架构与单一事实源（分层架构、仓库结构、数据模型、变更流水线 + 单一事实源注册表 + 统一服务目录） | README.md（架构图引用） |
 | `content/03_doc_system/工作模板/经验沉淀辅助提示词.md` | [用户]+[AI] | 经验沉淀辅助提示词模板 | content/04_web_design/module/SOP_WEBSITE_GUIDE.md |
 | `content/03_doc_system/README.md` | [工程师]+[AI] | 文档系统管理层目录索引 | — |
@@ -121,10 +122,10 @@ related_files: [OPERATIONS_GUIDE.md, CLAUDE.md, ARCHITECTURE.md, .ctx/REVIEW_QUE
 | `content/04_web_design/design-system/DESIGN_SYSTEM.md` | [工程师]+[AI] | 设计系统父索引（§零 阅读指南 / §一 设计哲学 / 编目索引：六编分工 ＋ 我要找什么 → 去哪一编） | 六编 `DS_01`…`DS_06`、`docs/src/styles.css`、`docs/src/components/*` |
 | `content/04_web_design/design-system/DS_01_COLOR_AND_THEME.md` | [工程师]+[AI] | 第一编 色彩与主题（§二 色彩系统：四层色板 / 色盘 / 主题色板 / 颜色四问；§七 深色模式） | `docs/src/styles.css`、`docs/src/core/domain/constants.js` |
 | `content/04_web_design/design-system/DS_02_TYPE_AND_SIZE.md` | [工程师]+[AI] | 第二编 排版与尺寸（§三 排版系统：字体 / 字号 / 字重 / 行高 / 文本档位；§3.4 栅格与容器档 P4） | `docs/src/styles.css` |
-| `content/04_web_design/design-system/DS_03_COMPONENTS.md` | [工程师]+[AI] | 第三编 组件（§四 组件规范：按钮 / 卡片 / 输入 / 导航 / 数据展示 / 间距 / 浮窗 / 筛选；§4.29–§4.30；§十二 组件层执行口径 SD-1…SD-59，SD-57…59 见 DS_06） | `docs/src/styles.css`、`docs/src/components/*` |
+| `content/04_web_design/design-system/DS_03_COMPONENTS.md` | [工程师]+[AI] | 第三编 组件（§四 组件规范：按钮 / 卡片 / 输入 / 导航 / 数据展示 / 间距 / 浮窗 / 筛选；§4.29–§4.30；§十二 组件层执行口径 SD-101…SD-605（六段），SD-509…SD-511 见 DS_06） | `docs/src/styles.css`、`docs/src/components/*` |
 | `content/04_web_design/design-system/DS_04_INTERACTION_AND_RESPONSIVE.md` | [工程师]+[AI] | 第四编 交互与响应式（§五 交互反馈：动效 / 反馈模式 / 焦点总则 §5.8；§六 响应式：断点 / 布局适配 / 窄屏） | `docs/src/styles.css`、`docs/src/components/*` |
 | `content/04_web_design/design-system/DS_05_MAP_AND_REFERENCE.md` | [工程师]+[AI] | 第五编 地图与速查（§八 设计资产 / §九 快速参考 / §十 点击落点映射含 §10.7 承载面唯一性 / §十一 边界与引用） | `docs/src/core/session/cross-page-state.js`（buildURL 统一出口） |
-| `content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md` | [工程师]+[AI] | 第六编 布局与密度（§一 设计原则 / §二 SD-57 页签密度 · SD-58 筛选条两行 · SD-59 建议输入无系统图标 / §三 判定流程 / §四 边界 / §五 审计映射） | `server/test/style-baseline.mjs::TAB_BLOCK_BASELINE`、`filter-row::S14–S15`、`field-shell-guard::R4–R5`、`server/scripts/audit-tabs.mjs` |
+| `content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md` | [工程师]+[AI] | 第六编 布局与密度（§一 设计原则 / §二 SD-509 页签密度 · SD-510 筛选条两行 · SD-511 建议输入无系统图标 / §三 判定流程 / §四 边界 / §五 审计映射） | `server/test/style-baseline.mjs::TAB_BLOCK_BASELINE`、`filter-row::S14–S15`、`field-shell-guard::R4–R5`、`server/scripts/audit-tabs.mjs` |
 | `content/04_web_design/module/ABOUT_PAGE_DESIGN.md` | [工程师]+[AI] | About 页面设计系统（超参数设定原则/防风格疲劳/无竖线红线） | docs/src/about.css、docs/src/entries/pages/about-entry.js |
 | `content/04_web_design/module/AGENDA_AND_REFERENCE_DESIGN.md` | [工程师]+[AI] | 会议议程与资料查询联动设计（会前草案关联/会后少重复录入/单一数据源） | —（草案·待实施 2026-08-31） |
 | `content/04_web_design/module/MODULE_UI_DESIGN.md`（已落地 2026-09-03） | [工程师]+[AI] | 模块界面设计（合并原 PAFFAIRS_UI/CALENDAR：「党建」Tab 分组+日历功能，已落地、设计论证档案） | docs/src/components/record/calendar.js |

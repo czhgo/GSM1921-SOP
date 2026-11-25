@@ -2,7 +2,7 @@
 title: "守卫清点与合并台账（72 → 77 → 68 件）"
 type: guide
 role: "[工程师]+[AI]"
-last_updated: 2026-11-22
+last_updated: "2026-11-26"
 status: active
 ---
 
@@ -41,7 +41,7 @@ status: active
 | `block-entry-guard-e2e.test.mjs` | 页面（真机） | 4 | 4 | — | `block-manifest`、`block-config-ui-e2e` |
 | `branch-id-literal-guard.test.mjs` | 代码 / 数据（支部字面量） | 2 | 2 | — | `db-integrity-guard`、`identity-student-id-guard` |
 | `copy-anchor-guard-e2e.test.mjs` | 页面文案（真机） | 3 | 2 | — | `copy-guard` |
-| `copy-guard.test.mjs` | 页面文案（折叠区 / 长度 / 制度母本 / 自明性 / 卡头副题 SD-54 / 空态单一源 / 日期硬编码 / docs 支部名与旧色名，2026-10-27 批次 516 四件合一 · 2026-10-28 增 S1/S2、E1/E2、D1/D2、B1/B2） | 22 | 37 | — | `copy-anchor-guard-e2e`、`copy-screen-guard` |
+| `copy-guard.test.mjs` | 页面文案（折叠区 / 长度 / 制度母本 / 自明性 / 卡头副题 SD-312 / 空态单一源 / 日期硬编码 / docs 支部名与旧色名，2026-10-27 批次 516 四件合一 · 2026-10-28 增 S1/S2、E1/E2、D1/D2、B1/B2） | 22 | 37 | — | `copy-anchor-guard-e2e`、`copy-screen-guard` |
 | `copy-screen-guard.test.mjs` | 页面文案（真机逐屏） | 5 | 3 | — | `copy-length-guard`、`copy-master-guard` |
 | `doc-lifecycle-guard.test.mjs` | 目录 / 文档（`.ctx` 准入、active 预算与索引、CLAUDE 宪法预算） | 9 | 31 | — | `docs-governance-guard`（README / AGENTS / 索引位） |
 | `data-lifecycle-guard.test.mjs` | 数据（生命周期 / 迁移 / 业务数据永不自动删） | 16 | 11 | — | `db-integrity-guard`、`db-migration`、`seed-baseline` |
@@ -50,7 +50,7 @@ status: active
 | `style-ratchet-guard.test.mjs` | 组件 / CSS（零引用类） | 4 | 7 | 是 | `hex-hardcode-guard`、`ui-redundancy-guard` |
 | `demo-window-guard.test.mjs` | 数据（演示窗口 / 月份与状态覆盖） | 5 | 17 | — | `seed-contract-guard`、`mock-api-parity-structure`、`date-canon-guard` |
 | `style-ratchet-guard.test.mjs` | 组件 / token（密度间距） | 7 | 1 | 是 | `spacing-scale-guard`、`ui-control-system-guard` |
-| `doc-consistency.test.mjs` | 文档（跨面口径 S1–S20） | 23 | 67 | 是 | `docs-governance-guard`、`ctx-hygiene-guard`、`test-tier-guard` |
+| `doc-consistency.test.mjs` | 文档（跨面口径 S1–S22；S22＝编号唯一性，含六类反例） | 22 | 72 | 是 | `docs-governance-guard`、`ctx-hygiene-guard`、`test-tier-guard`、`server/scripts/numbering-audit.mjs` |
 | `doc-lifecycle-guard.test.mjs` | 文档（frontmatter / 备注列 / 行号引用 / README / AGENTS / 批次索引 / 判例 / 术语 Harness / 指针回潮） | 26 | 38 | — | `doc-consistency`、`ctx-hygiene-guard`、`link-integrity` |
 | `feedback-integrity.test.mjs` | 页面 / 数据（写反馈可信） | 12 | 8 | — | `pending-writes`、`write-path-guard` |
 | `component-ratchet-guard.test.mjs` | 组件（字段外壳 ＋ 裸输入棘轮 R1–R3 ＋ 建议输入去原生 datalist R4–R5） | 11 | 5 | 是 | `ui-control-system-guard`、`hover-state-guard` |
@@ -70,7 +70,7 @@ status: active
 | `mock-api-parity-structure.test.mjs` | 数据（mock / API 结构 ＋ 适配器接口面） | 6 | 7 | — | `mock-api-parity`、`mock-integrity` |
 | `mock-api-parity.test.mjs` | 数据（mock / API 读数） | 5 | 4 | — | `mock-api-parity-structure`、`mock-integrity` |
 | `mock-integrity.test.mjs` | 数据（mock 完整性，真机） | 2 | 0 | — | `mock-api-parity`、`mock-api-parity-structure` |
-| `component-ratchet-guard.test.mjs` | 组件 / 交互（弹窗契约 ＋ ESC 关闭 ＋ 表单体例 ＋ 危险确认面 SD-53 ＋ 字段类型透传，2026-10-27 批次 516 三件合一 · 2026-10-28 增 D1/D2/T1） | 21 | 18 | — | `object-route-guard`、`ui-motion-guard` |
+| `component-ratchet-guard.test.mjs` | 组件 / 交互（弹窗契约 ＋ ESC 关闭 ＋ 表单体例 ＋ 危险确认面 SD-311 ＋ 字段类型透传，2026-10-27 批次 516 三件合一 · 2026-10-28 增 D1/D2/T1） | 21 | 18 | — | `object-route-guard`、`ui-motion-guard` |
 | `style-ratchet-guard.test.mjs` | 组件 / token（动效令） | 6 | 1 | — | `ui-motion-guard`、`frontend-foundations-guard` |
 | `navigation-guard.test.mjs` | 页面（About 撤路由：HTML / JS / MD 零入口 ＋ 文件保留） | 5 | 4 | 是 | `link-integrity`、`page-title-guard` |
 | `style-ratchet-guard.test.mjs` | 组件 / CSS（全站文本下划线清零 / PENDING 台账） | 4 | 1 | 是 | `link-color-guard`、`ui-control-system-guard::V5` |
@@ -129,7 +129,7 @@ status: active
 - 批次 514 新增：`no-underline-guard`（4）＋ `loading-experience-guard`（6）＋ `no-about-route-guard`（5）；同批扩展 `ui-contrast-guard`（5→6，K3 改判据 ＋ K6）· `theme-palette-guard`（14→15，T10）· `page-title-guard`（4→7，P4–P6）· `responsive-cards-guard`（7→8，C7）；并校准 3 件历史静态差（`doc-consistency` 21→23、`test-tier-guard` 6→8、`ui-control-system-guard` 25 不变）⇒ 批次 514 末 **77 件 / 527 条**。
 - 批次 515：`mock-api-parity-structure` 增 S4（5→6）⇒ 527 条。
 - 批次 516：**守卫归并 17 件 → 4 件**（`perf-guard` / `copy-guard` / `type-scale-guard` / `modal-guard`），断言数不变 ⇒ 现行 **64 件 / 527 条**。
-- 2026-10-28 美学专项 Task 7：`copy-guard` 增 S1/S2（卡头副题 SD-54，2 条）· `modal-guard` 增 D1/D2（原生 confirm 清零 / `confirmDanger` 三段式入口，2 条）；同批按实读校准两行（`copy-guard` 14→16、`modal-guard` 22→20——原登记多计 2 条）⇒ 64 件 / **527 条**（收支持平）。
+- 2026-10-28 美学专项 Task 7：`copy-guard` 增 S1/S2（卡头副题 SD-312，2 条）· `modal-guard` 增 D1/D2（原生 confirm 清零 / `confirmDanger` 三段式入口，2 条）；同批按实读校准两行（`copy-guard` 14→16、`modal-guard` 22→20——原登记多计 2 条）⇒ 64 件 / **527 条**（收支持平）。
 - 2026-10-28 B-500-4 结案（数据保留期）：`data-lifecycle-guard` 增 ⑯（cleanup 删除目标白名单不含任何业务表 · 含反例，1 条）⇒ 64 件 / **528 条**。
 - 2026-10-28 前端设计审查（浮窗字段类型）：`modal-guard` 增 T1（已知字段类型原样透传 / 未知类型生产期回退 text，含反例，1 条）⇒ 64 件 / **529 条**。
 - 2026-10-28 空态全站收口：`copy-guard` 增 E1/E2（空态只从 `empty-state.js` 出 · 白名单 3 条逐条写理由 / 反例命中 + 负例不误伤 + 白名单无僵尸，2 条）⇒ 64 件 / **531 条**。
@@ -207,11 +207,11 @@ status: active
 | `notice-deeplink-guard` | F06：非公告必须带 `targetType+targetId`（逐 kind 构建）；所有入口先落 `notice.html?id=`；`resolveNoticeUrl` 导出删除后改为断言「无导出」＋详情页消费坐标 | 7 | 7 | 0（既有 test 内加断言） |
 | `notice-audience` | 新增 N13 逐人归档 / 恢复 / 系统归档、N14 角标与列表同源、N15 筛选语义、N16 私信线程 | 12 | 16 | **+4** |
 | `notice-message` | 新增 N5 `kindOf` / `isArchivedFor` 纯函数（三种身份单一映射、逐人归档与系统归档分离） | 4 | 5 | **+1** |
-| `state-enum-guard` | G4 比较面由「种子手写 `status`」改为「`derive.js` 派生后的状态」，期望值改准（理由：种子只存事实，SD-34） | 6 | 6 | 0（期望值改准） |
+| `state-enum-guard` | G4 比较面由「种子手写 `status`」改为「`derive.js` 派生后的状态」，期望值改准（理由：种子只存事实，SD-602） | 6 | 6 | 0（期望值改准） |
 | `mock-api-parity-structure` | 比较面改用 `applyDerivedFacts` 后的派生形状（种子只存事实，派生字段不再与 API 静态比对） | 4 | 4 | 0（既有 test 内改比较面） |
 | `workbench-audit-coverage` | 新增 Task 5 知情查看：各台 `views` 含 `workgroup`、工作组段只读、深链参数被消费 | 8 | 9 | **+1** |
 | `docs-governance-guard` | 本批未改（仍在守 frontmatter / 备注列 / README / AGENTS / SNAPSHOT / 判例索引） | 18 | 18 | 0 |
-| `ui-control-system-guard` | 本批未改；SD-36 的胶囊语义当前由 `doc-consistency::S3`（分组名）＋键盘序列人工检查承担，未新增机检 | 14 | 14 | 0 |
+| `ui-control-system-guard` | 本批未改；SD-503 的胶囊语义当前由 `doc-consistency::S3`（分组名）＋键盘序列人工检查承担，未新增机检 | 14 | 14 | 0 |
 
 - **Q-14 死码清理**：`docs/src/services/governance/notice.js::resolveNoticeUrl` 全仓无消费者（各入口已改 `notice.html?id=`），本批删除该导出及 `getBasePath` 残留引用；`notice-deeplink-guard::F06` 同步改为「不得再有该导出」，而非保留空实现。
 - **断言只增不删**：本批未删除任何既有断言；`state-enum-guard::G4` 与 `mock-api-parity-structure` 的期望值改准已在表内写明理由（种子事实化后派生形状才是比较面）。
@@ -293,11 +293,11 @@ status: active
 | `ui-contrast-guard` | **K3** 判据改准：组名改为「12px / 10% 淡底 / **无边框** / 主题 soft-text 亮暗 ≥4.5:1 / 3px / ≥24px / ≤1280 只缩不隐藏」· **K6** 新增逾期文字档（`--status-warning-text` 亮 7.09:1 / 暗 11.68:1，warning 只作填充） | 5 | 6 | **+1** |
 | `theme-palette-guard` | **T10** 新增功能色分离：亮 / 暗齐备、功能红 / 金与 danger / warning / 主题 accent 逐值不同、文字 ≥4.5:1 | 14 | 15 | **+1** |
 | `page-title-guard` | **P4** 工作台静态壳不再输出 `<h2>` / `.page-frame__title`，唯一 H2 由 `renderTabHeader` 提供 · **P5** 活动 / 专班详情 H3/H4 顺序合法、原始 ID 移出正文 · **P6** 党委台卡头不复述页签名 | 4 | 7 | **+3** |
-| `ui-control-system-guard` | **V2** 胶囊判据改为「无 `display:none` 断点、≥24px、3px、**无边框 ＋ 10% 淡底**」· **V5** 纯文字动作改为「600 字重 ＋ 尾随箭头非 `neutral-400`」（下划线由 SD-49 清零） | 25 | 25 | 0（既有 test 内改判据） |
+| `ui-control-system-guard` | **V2** 胶囊判据改为「无 `display:none` 断点、≥24px、3px、**无边框 ＋ 10% 淡底**」· **V5** 纯文字动作改为「600 字重 ＋ 尾随箭头非 `neutral-400`」（下划线由 SD-411 清零） | 25 | 25 | 0（既有 test 内改判据） |
 | `link-color-guard` | **L3** `.link` 改为「`--color-link`、**无下划线**、600 字重 ＋ 淡底 hover」· **L6** 帮助链接同口径 | 8 | 8 | 0（既有 test 内改判据） |
 | `responsive-cards-guard` | **C7** 日历折叠卡 40×40 摘要槽只留 chevron ＋ `aria-label`，不塞整句 | 7 | 8 | **+1** |
 | `ui-tab-overflow`（非 guard 命名件） | **T5** 键盘起点：激活页签只改 `scrollLeft`，不用元素级滚动 · **T6** 页签条分层（组名行 / 页签行）· **T7** 分层样式（1440 放开、组名不隐藏） | 4 | 7 | **+3**（计入 daily 预算，不计入本表件数 / 断言） |
-| `ui-motion-guard` | 本批复核，无新增断言（加载动效由 `loading-experience-guard` 判；过渡时长仍按 SD-30 白名单） | 3 | 3 | 0 |
+| `ui-motion-guard` | 本批复核，无新增断言（加载动效由 `loading-experience-guard` 判；过渡时长仍按 SD-406 白名单） | 3 | 3 | 0 |
 | `test-tier-guard` | 预算登记：`DAILY_FILE_BUDGET` 234 → **237**、`DAILY_TEST_BUDGET` 1603 → **1631**（新增 3 件 ＋ 扩展 6 条）；静态断言实读 8 条（历史表记 6，属此前未校准，非本批新增） | 8 | 8 | 0（校准） |
 | `doc-consistency` | 本批复核，未改判据；静态实读 23 条（历史表记 21，属此前未校准） | 23 | 23 | 0（校准） |
 
@@ -368,9 +368,9 @@ status: active
 
 | 守卫 | 本批新增 / 改准 | 断言数（现行） | 近 3 批是否命中 |
 |---|---|---:|---|
-| `ui-first-screen-order` | **SD-57**：F6 注册页签集合 ≡ `TAB_BLOCK_BASELINE`（45 条双向相等）、F7 超限必须有非空 `reason`、F8 两条反例、F9 基线非空转 | 9 | 是 |
-| `filter-row` | **SD-58**：S14 `.lf-bar` 不得 `flex-direction: column`、行须 `display: contents`、`reset` 不得整行（含反例）；S15 四页真机 1440 ≤2 行 / ≤96px | 15 | 是 |
-| `field-shell-guard` | **SD-59**：R4 `docs/src` 原生 `list="` / `<datalist` 清零（含反例与 `data-*-list` 负例）；R5 `suggestInput` 产物 combobox ARIA 齐全、无 `list` 属性（含反例） | 11 | 是 |
+| `ui-first-screen-order` | **SD-509**：F6 注册页签集合 ≡ `TAB_BLOCK_BASELINE`（45 条双向相等）、F7 超限必须有非空 `reason`、F8 两条反例、F9 基线非空转 | 9 | 是 |
+| `filter-row` | **SD-510**：S14 `.lf-bar` 不得 `flex-direction: column`、行须 `display: contents`、`reset` 不得整行（含反例）；S15 四页真机 1440 ≤2 行 / ≤96px | 15 | 是 |
+| `field-shell-guard` | **SD-511**：R4 `docs/src` 原生 `list="` / `<datalist` 清零（含反例与 `data-*-list` 负例）；R5 `suggestInput` 产物 combobox ARIA 齐全、无 `list` 属性（含反例） | 11 | 是 |
 | `docs-governance-guard` | **G12 指针回潮**：当前状态类 8 份文档（`DESIGN_SYSTEM.md` / `design-system/README.md` / `04/README.md` / `DOC_MAP.md` / `REVIEW_QUESTION_SET.md` / `QUESTION_HIT_MATRIX.md` / `PARALLEL_SKILL_AUDIT.md` / `05/AGENTS.md`）不得再出现「五编」与「Q-01…Q-21」（`第五编` 不误伤）；合成反例必须判红；`CLAUDE.md` 批次 521 历史句与 `.ctx/logs/**` 不在扫描面 | 26 | 是 |
 
 > **Q-22 记录**：`REVIEW_QUESTION_SET.md` 新增 Q-22「页签密度与信息经济审查」（只写审查方法：块清单 → 三问 → 块数判定 → 筛选条行数 → 系统装饰）；`QUESTION_HIT_MATRIX.md` 增 Q22 列（历史行 `—`）。Q-22 是审查方法、不新增守卫，规范判据仍在 DS_06。

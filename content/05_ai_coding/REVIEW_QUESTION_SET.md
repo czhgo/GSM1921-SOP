@@ -2,7 +2,7 @@
 title: "审查问题集 v1——从 36 个 spec 与 42 个批次倒查出的可复用判据"
 type: guide
 role: "[工程师]+[AI]"
-last_updated: 2026-11-23
+last_updated: "2026-11-26"
 status: active
 ---
 
@@ -229,7 +229,7 @@ status: active
 
 - **输出：** 一张块清单（块名 / 块数 / 三问结论 / 例外理由）＋ 筛选条行数读数 ＋ 系统装饰命中清单；每项给 `文件:行号` 或真机读数。
 - **误报边界：** 页头不计入块数；跨角色同构的共享骨架按一套结构计；空态与列表分时出现不算两块；筛选条在 390 下控件自然换行不算「每控件一行」；`data-*-list` 等业务属性不是原生 `list` 属性。
-- **规范去向：** 上限、编号与守卫映射见 `content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md` §二（SD-57 / SD-58 / SD-59）；本文只写怎么审，不重复规范判据。
+- **规范去向：** 上限、编号与守卫映射见 `content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md` §二（SD-509 / SD-510 / SD-511）；本文只写怎么审，不重复规范判据。
 - **执行工具：** 一条命令跑单页签或全量、判据与例外口径见 `content/05_ai_coding/TAB_AUDIT_PLAYBOOK.md`。
 - **来源轮次：** `consolidate-tab-density-and-filter-bars`；批次 525。
 

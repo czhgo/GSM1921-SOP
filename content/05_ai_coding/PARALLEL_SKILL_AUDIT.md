@@ -2,7 +2,7 @@
 title: "多代理独立审查操作手册"
 type: methodology
 role: "[工程师]+[AI]"
-last_updated: "2026-11-24"
+last_updated: "2026-11-26"
 status: active
 related_files: [CLAUDE.md, .ctx/logs/archive/2026-10/specs/generalize-parallel-skill-audit/spec.md, .ctx/logs/archive/2026-10/specs/refine-ui-three-lenses/spec.md, .trae/specs/_TEMPLATE/tasks.md]
 ---
@@ -633,7 +633,7 @@ related_files: [CLAUDE.md, .ctx/logs/archive/2026-10/specs/generalize-parallel-s
 
 | 日期 | 报告（判例原文） | 已沉淀去向 |
 |---|---|---|
-| 2026-10-27 | `.ctx/logs/archive/2026-10/specs/refine-ui-three-lenses/` 三件套 | 本文 §13；`DESIGN_SYSTEM.md` SD-49…SD-52；`CASES.md` CASE-DESIGN-026/027 |
+| 2026-10-27 | `.ctx/logs/archive/2026-10/specs/refine-ui-three-lenses/` 三件套 | 本文 §13；`DESIGN_SYSTEM.md` 旧号 49…52；`CASES.md` CASE-DESIGN-026/027 |
 | 2026-10-27 | 批次 514 交接的硬裁定 R1–R10 与 8 项待办（交接文件已在批次 515 按纪律删除） | 硬裁定并入本文 §13.4 / §13.5；未执行项转入 `CLAUDE.md` 乙部 `B-515-5` |
 | 2026-10-27 | `.trae/specs/_TEMPLATE/tasks.md`（三阶段模板） | 本文 §13.2 / §13.3 |
 

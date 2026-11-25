@@ -289,7 +289,7 @@ function _manageRowHtml(row, selected, issues, leaderAssign, canManage) {
   const leaderText = leaderIds.length
     ? leaderIds.map(id => esc(getPersonName(id))).join('、')
     : '<span class="text-gray-500">未设置</span>';
-  // 边线色随选中态变（内联只引令牌，不新增 hex）；`border` 与 `border-color` 同串，SD-2 可静态回读
+  // 边线色随选中态变（内联只引令牌，不新增 hex）；`border` 与 `border-color` 同串，SD-101 可静态回读
   const borderColor = isActive ? 'var(--app-accent-soft-border)' : 'var(--neutral-100)';
   const stateCls = isActive
     ? 'bg-[var(--app-accent-soft-bg)]'

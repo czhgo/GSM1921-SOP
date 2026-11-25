@@ -2,7 +2,7 @@
 title: "设计系统 · 第五编 地图与速查"
 type: design
 role: "[工程师]+[AI]"
-last_updated: "2026-11-24"
+last_updated: "2026-11-26"
 status: active
 related_files: [DESIGN_SYSTEM.md, DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONENTS.md, DS_04_INTERACTION_AND_RESPONSIVE.md, CASES.md]
 ---
@@ -65,10 +65,10 @@ related_files: [DESIGN_SYSTEM.md, DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.
 | 首页（未登录/访客态） | 跳 login.html（带对象 ID 意图） | 未登录统一直达登录页，消除绕路 |
 | 工作台内日历/列表 | 同页详情面板（setState 内嵌） | 工作台上下文内处理，不跳页 |
 | 参与者活动动态 tab | 独立详情页 `activity.html?id=` | visitor 只读浏览视角 |
-| 通知内的活动/专班链接 | 消息详情 `notice.html?id=` → 对象卡唯一动作（`activity.html?id=` / `taskforce.html?id=`） | 先落全貌，再由对象卡按 `targetType+targetId` 直达（`resolveNoticeUrl` 已退役，SD-33） |
+| 通知内的活动/专班链接 | 消息详情 `notice.html?id=` → 对象卡唯一动作（`activity.html?id=` / `taskforce.html?id=`） | 先落全貌，再由对象卡按 `targetType+targetId` 直达（`resolveNoticeUrl` 已退役，SD-408） |
 | 归档库条目 | 弹窗展示归档详情 | 档案浏览场景（archive-entry） |
 
-**统一出口**：跨页跳转统一经 `core/session/cross-page-state.js` 的 `buildURL`；消息链接统一先落 `notice.html?id=`，对象跳转由详情页唯一动作承担（SD-33，不再有页面级兜底）。
+**统一出口**：跨页跳转统一经 `core/session/cross-page-state.js` 的 `buildURL`；消息链接统一先落 `notice.html?id=`，对象跳转由详情页唯一动作承担（SD-408，不再有页面级兜底）。
 
 ### 10.2 活动条目落点映射表
 

@@ -136,7 +136,7 @@ function _shortDate(dateStr) {
 
 /** 卡尾「最近动态 / 下一步动作」（2026-11-21 批次 588 · B-522-1）：
  *  最近 3 条已发生活动（同一可见性单一源，纯展示派生）＋ 最高优先动作组的直达入口；
- *  两者都并进「要办」卡内，不新增顶层块（SD-57）。 */
+ *  两者都并进「要办」卡内，不新增顶层块（SD-509）。 */
 function _recentStripHtml(recent = [], nextGroup = null) {
   const rows = recent.map((r) => _row(
     'var(--neutral-400)',

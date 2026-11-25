@@ -20,7 +20,7 @@ import { TAB_BLOCK_BASELINE, TAB_BLOCK_LIMIT } from '../../test/style-baseline.m
 import { buildCollectDomProbe } from './dom-probe.mjs';
 import { severityOf } from './severity.mjs';
 
-/** 筛选条控件行数上限（SD-58；高度只作 evidence） */
+/** 筛选条控件行数上限（SD-510；高度只作 evidence） */
 const BAR_ROW_LIMIT = 2;
 /** 长列表分页门槛：>10 行必须有分页（与 page-sweep P1/P3 同口径；检索条门槛另用 SEARCH_FILTER_MIN_ROWS） */
 const PAGE_ROWS = 10;

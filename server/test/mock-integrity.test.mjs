@@ -16,7 +16,7 @@ async function collectAll(page) {
     const seed = await import('/src/data/mock/seed.js?v=20261120a');
     const accounts = await import('/src/data/mock/accounts.js?v=20261120a');
     const derive = await import('/src/data/mock/derive.js?v=20261120a');
-    // 2026-10-25 批次 510（SD-34）：种子只存事实，状态/进度/过期等结果由唯一派生器补齐。
+    // 2026-10-25 批次 510（SD-602）：种子只存事实，状态/进度/过期等结果由唯一派生器补齐。
     //   审计必须针对「运行时形状」而不是原始种子行，否则会把「没有手写结果」误报成缺字段。
     derive.applyDerivedFacts({
       users: mock.PEOPLE,

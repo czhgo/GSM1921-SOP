@@ -5,7 +5,7 @@
 //   收敛为「页头 ＋ 一行分段」。
 //   2026-11-08 波次 C（IA-E05）：撤二级切换——原「确认与录入 / 数据查看」是同一批考勤数据的两个视图，
 //   切换本身不改变任何数据口径，只让「确认」多一次点击 ⇒ 合并为**单一层级视图**（分段只剩 考勤 / 补课）；
-//   确认队列、出勤申诉、会议录入与矩阵 / 总表同屏顺读，矩阵与总表共用一条筛选条（DS_06 SD-58）。
+//   确认队列、出勤申诉、会议录入与矩阵 / 总表同屏顺读，矩阵与总表共用一条筛选条（DS_06 SD-510）。
 //   「补课」分段整段复用 makeup-tab 渲染（补课原为独立 tab，并入本 tab）；「?tab=makeup」旧深链兼容见 renderContent 首段。
 // 「考勤」分段单一层级视图（三项顺读，不再是三段互斥视图）：
 //        ① 待确认队列（卡片式，进入即见，确认即闭环+聚焦下一条）
@@ -14,7 +14,7 @@
 //           矩阵＝人×活动 二元关系单一源组件 relation-matrix（行=人/列=活动 与 行=活动/列=人 互为转置；
 //           **默认「按人」宽表**——支书 2026-09-14 批次 35 裁定「long form 不该为主」；项目维列封顶最近 6 项，
 //           可一键展开全部）；总表＝long form，定位＝明细 / 导出下钻（分页铁律）；
-//           筛选条（DS_06 SD-58 两行）＝活动范围 / 时间区间 / 姓名或活动关键词 / 状态 / 活动类型 / 清除。
+//           筛选条（DS_06 SD-510 两行）＝活动范围 / 时间区间 / 姓名或活动关键词 / 状态 / 活动类型 / 清除。
 // 设计裁定（支书 2026-08-29）：
 //   - 矩阵两个方向是转置关系，不是 long/wide 长表与矩阵的区别
 //   - 活动无上限 → 必须提供活动筛选（含时间区间）便于考察
@@ -446,7 +446,7 @@ export function renderContent(ctx) {
       renderMatrix();
     });
   });
-  // ── 共用一条筛选条（2026-11-08 波次 C · DS_06 SD-58）：矩阵与总表同页，筛选只留一组 ──
+  // ── 共用一条筛选条（2026-11-08 波次 C · DS_06 SD-510）：矩阵与总表同页，筛选只留一组 ──
   const renderData = () => { _page = 1; renderMatrix(); renderTable(); };
   container.querySelector('#att-table-search')?.addEventListener('input', renderData);
   container.querySelector('#att-table-status')?.addEventListener('change', renderData);
@@ -1193,7 +1193,7 @@ function _syncReasonNote(rowsContainer, pid) {
 // ════════════════════════════════════════════════════════════════
 //  ② 考勤数据 = 考勤矩阵 ＋ 全量总表（2026-11-08 波次 C 合卡）
 //     为什么合卡：原「数据查看」视图里矩阵与总表各挂一条筛选条 ⇒ 同页两条筛选条
-//     （DS_06 SD-58 违例），而两组筛选本就是同一批考勤记录的口径（活动 / 时间 / 关键词）。
+//     （DS_06 SD-510 违例），而两组筛选本就是同一批考勤记录的口径（活动 / 时间 / 关键词）。
 //     合卡后共用一条筛选条：第 1 行＝活动＋时间区间，第 2 行＝关键词＋状态 / 类型＋清除；
 //     矩阵在上、明细总表在下，导出 / 打印 / 提交等低频动作收进卡头。
 // ════════════════════════════════════════════════════════════════
@@ -1220,7 +1220,7 @@ function _buildDataCardHTML(matrixModel, allRecords, longData, filterActivityId)
     <div class="card rounded-xl card-standard">
       ${renderCardHeader({ title: '考勤数据', meta: headMeta, actions: headActions })}
       <div class="text-xs text-gray-500 mb-3">留痕台账 · 不提供删除（更正 / 打回走状态）</div>
-      <!-- 共用筛选条（DS_06 SD-58 · 两行上限）：范围在上、关键词与分面在下，清除不独占一行 -->
+      <!-- 共用筛选条（DS_06 SD-510 · 两行上限）：范围在上、关键词与分面在下，清除不独占一行 -->
       <div class="lf-bar mb-3">
         <div class="lf-bar__row" data-seg="scope">
           ${selectInput({

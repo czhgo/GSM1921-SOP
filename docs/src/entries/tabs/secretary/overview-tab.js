@@ -85,7 +85,7 @@ export async function renderContent(ctx = {}) {
 }
 
 // 知情查看页内卡（2026-10-25 IA 62→45）：支书台「知情查看」页签已删，改为全局概况页内卡。
-//   一级分段仍只「活动工作组 / 专班工作组」两枚（同层对象；SD-37），组件单一源＝
+//   一级分段仍只「活动工作组 / 专班工作组」两枚（同层对象；SD-504），组件单一源＝
 //   `components/record/insight-view.js`（embedded 形态，不重复页头 H2）。
 let _insightMounted = false;
 function _mountInsightCard(host, ctx = {}) {

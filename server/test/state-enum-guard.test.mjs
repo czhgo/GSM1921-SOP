@@ -196,14 +196,14 @@ test('G6 文档同步：DATA_MODEL.md 写明 canonical 集合与状态分离', (
 });
 
 // ═════════════════════════════════════════════════════════════════════════════
-// 二、活动 / 消息状态单一源（批次 510 · SD-34）
+// 二、活动 / 消息状态单一源（批次 510 · SD-602）
 //   判据：状态集合由 UI 流程反推，页面不得再写本地状态机；同一状态只能有一个派生器 / 一个种类判定。
 //   G7 支委会页签：会议状态只认 `deriveMeetingStatus`，不得回落本地 `meetingStatus()`；
 //   G8 派生器：`deriveActivityStatus` / `deriveMeetingStatus` 必须导出，活动状态返回值 ⊆ 五态；
 //   G9 消息种类：`kindOf` 单一源，kind 只认 announcement / system / message，规范化必须处理逐人归档。
 // ═════════════════════════════════════════════════════════════════════════════
 
-test('G7 支委会页签：会议状态不再本地判定，统一走 deriveMeetingStatus（批次 510 · SD-34）', () => {
+test('G7 支委会页签：会议状态不再本地判定，统一走 deriveMeetingStatus（批次 510 · SD-602）', () => {
   const rel = 'docs/src/entries/tabs/secretary/committee-meeting-tab.js';
   const source = read(rel);
   assert.ok(source.length > 1000,
@@ -218,7 +218,7 @@ test('G7 支委会页签：会议状态不再本地判定，统一走 deriveMeet
     `${rel} 未从 data/mock/derive.js 导入 deriveMeetingStatus（会议状态单一源）`);
 });
 
-test('G8 派生器单源：deriveActivityStatus / deriveMeetingStatus 必须导出，活动状态返回值 ⊆ 五态（批次 510 · SD-34）', () => {
+test('G8 派生器单源：deriveActivityStatus / deriveMeetingStatus 必须导出，活动状态返回值 ⊆ 五态（批次 510 · SD-602）', () => {
   const rel = 'docs/src/data/mock/derive.js';
   const source = read(rel);
   assert.ok(source.length > 1000,
@@ -242,7 +242,7 @@ test('G8 派生器单源：deriveActivityStatus / deriveMeetingStatus 必须导�
     `（允许集合 = draft / published / ongoing / completed / cancelled）——请改派生器，不要放宽本断言`);
 });
 
-test('G9 消息种类单一源：notice.js 导出 kindOf，kind 判定只认三种身份，规范化含 archivedBy（批次 510 · SD-34）', () => {
+test('G9 消息种类单一源：notice.js 导出 kindOf，kind 判定只认三种身份，规范化含 archivedBy（批次 510 · SD-602）', () => {
   const rel = 'docs/src/services/governance/notice.js';
   const source = read(rel);
   assert.ok(source.length > 1000,

@@ -3,9 +3,9 @@ title: "Active Context — 当前判断入口"
 type: active_context
 role: "[AI]"
 layer: active
-last_updated: 2026-11-25
-last_verified: "2026-11-25"
-latest_decision: "D-937"
+last_updated: "2026-11-26"
+last_verified: "2026-11-26"
+latest_decision: "D-938"
 budget: "≤300 行 / ≤30KB"
 source: [CLAUDE.md, .ctx/SNAPSHOT.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/ACTIVE_RULINGS.md, .ctx/logs/2026-11-DECISION_LOG.md]
 status: active
@@ -73,6 +73,7 @@ status: active
 4. **发布前阻断**：本机门禁改为 `test:precommit`（`D-923`）；`S21` 已按 `D-924` 转绿；余外部门 `L-02` 的 systemd / nginx 真机段、M-01 真机点击与 `/signoff` 签收。
 5. **已撤销**：`C-5`（`D-914`）——`text-xs` 是 DS_02 允许的「说明句」档，不设「全部上迁 13px」任务；新增由 `style-ratchet-guard::Q6` 的只减不增基线守住。
 6. **脏乱繁专项 627–638 已落**：主色按场域（`D-925`）、括注准入（`D-926`）、按钮三层与党小组降密（`D-927`）、mock 时效（`D-928`）、死代码分两类（`D-929`）、判例-守卫覆盖审计（`D-930`）、死代码第一类删除与审计升级（`D-931`）、上报入口与块配置形态（`D-932`/`D-933`）、mock 派生窗口（`D-934`）、提交／推送纪律与批次粒度（`D-935`）、表单外壳收口（`D-936`）、活动详情与会议页结构（`D-937`）；遗留 `B-632-1`（27 条人工核判例）与零引用导出 334（只登记不删）。
+7. **编号体系已收口（批次 639 · `D-938`）**：SD 按域重排为六段（`SD-101…SD-605`），旧号→新号映射与全量清单在 `content/03_doc_system/NUMBERING_REGISTRY.md`；**新增任何 SD / CASE / H / D 编号前先读注册表 §一 的「下一号」**，机检 `server/scripts/numbering-audit.mjs` 并入 `doc-consistency::S22`。历史日志与 `archive/` 保留旧号（`H26.1`）。
 
 ## §4 文件地图（读什么 / 不读什么）
 

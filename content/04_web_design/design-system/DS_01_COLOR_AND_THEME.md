@@ -2,7 +2,7 @@
 title: "设计系统 · 第一编 色彩与主题"
 type: design
 role: "[工程师]+[AI]"
-last_updated: 2026-11-25
+last_updated: "2026-11-26"
 status: active
 related_files: [DESIGN_SYSTEM.md, DS_03_COMPONENTS.md, DS_04_INTERACTION_AND_RESPONSIVE.md, ../../../docs/src/styles.css, CASES.md]
 ---
@@ -497,7 +497,7 @@ related_files: [DESIGN_SYSTEM.md, DS_03_COMPONENTS.md, DS_04_INTERACTION_AND_RES
    走 `_C.partyGold / _C.partyRedBrand / _C.yellow700` 与 `--party-gold / --party-red`；主题金是另一档更沉稳的琥珀金
    （亮 `#A97A12`、暗 `#E0B24C`）。两者同屏时**不要求同值**。
 2. **活动类别色固定**。`ACTIVITY_CAT_COLOR` / `ACTIVITY_CLASSIFICATION` / `_ACTIVITY_TYPE_BASE` 只消费固定常量，
-   **不读任何主题 token**——用户把主题从红切到蓝，三会一课徽章仍是党建红、主题党日仍是亮金（spec SD-19）。
+   **不读任何主题 token**——用户把主题从红切到蓝，三会一课徽章仍是党建红、主题党日仍是亮金（spec SD-105）。
    只用于徽章 / 圆点等小面积标记，不整卡铺色。
 3. **沉稳但是鲜活**。大面积表面保持中性或低彩度 `softBg`（与白 1.11–1.15）；正文深墨；每个视图最多一个高强调
    （主 CTA 或一个语义徽章）；高饱和只允许出现在按钮 / 徽章 / 圆点等小面积元素。
@@ -610,7 +610,7 @@ origin 的「主题色字」在绿 / 天蓝 / 雾紫 / 亮蓝上只有 2.09 / 2.
 T2（soft/ink/strong/sat 全量读数）、G2（gold 逐值冻结）保持绿；Task 4 diff 只新增 `--status-*`、
 `--color-category-*`、`--color-identity-*`、`--color-link`、`--color-text-*`、`--color-border-*`，未触碰 `ACCENT_COLORS`。
 
-**规范编号**：SD-46（两层分工的布尔判据与守卫见 §12.15）· **判例**：CASE-DESIGN-024。
+**规范编号**：SD-112（两层分工的布尔判据与守卫见 §12.15）· **判例**：CASE-DESIGN-024。
 
 ### 2.13 功能色层（2026-10-26 Task 4 立 · 与主题色层并列）
 
@@ -672,7 +672,7 @@ warning `#92400E` on `#FEF3C7` = 6.37:1；danger `#B91C1C` on `#FEF2F2` = 5.91:1
 ⇒ 角色卡 / inspector 横幅的**文字保持中性**，身份色只作底 / 边框 / 圆点 / 徽章（不承担正文对比度）。
 **不达标只报告、不改主题色盘值**（唯一同值 bug：暗色 `party-red` ≡ `danger`，本批已改为可辨值）。
 
-**规范编号**：SD-46（两层分工的布尔判据与守卫见 §12.15）· **判例**：CASE-DESIGN-024。
+**规范编号**：SD-112（两层分工的布尔判据与守卫见 §12.15）· **判例**：CASE-DESIGN-024。
 
 ---
 

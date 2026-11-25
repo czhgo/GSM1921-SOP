@@ -2,7 +2,7 @@
 title: "设计系统 · 第四编 交互与响应式"
 type: design
 role: "[工程师]+[AI]"
-last_updated: "2026-11-08"
+last_updated: "2026-11-26"
 status: active
 related_files: [DESIGN_SYSTEM.md, DS_03_COMPONENTS.md, ../../../docs/src/styles.css, CASES.md]
 ---
@@ -31,7 +31,7 @@ related_files: [DESIGN_SYSTEM.md, DS_03_COMPONENTS.md, ../../../docs/src/styles.
 - 可复用类只保留三件：`.motion-enter`（opacity + transform）、`.motion-collapse`（`grid-template-rows` 0fr→1fr）、`.motion-press`（内阴影）。`.motion-scale-in` 已删除。
 - 循环动画（骨架 spinner / pulse）用 `calc(var(--motion-emphasis) * N)` 表达周期，不写裸 `0.8s / 1.2s`。
 - **关于页例外**：`about.css` 的 0.9–1s 级叙事长时长、`rotateX` / `clip-path` / `scale()` 属叙事页例外，**只登记不改**，不得扩散到产品页；守卫 `motion-guard` 的 M2 / M7 整文件登记 `docs/src/about.css`。
-- 守卫：`motion-guard` M1–M10（全 CSS + JS 内联 + 滚动出口）· 判例：CASE-DESIGN-009（SD-30）
+- 守卫：`motion-guard` M1–M10（全 CSS + JS 内联 + 滚动出口）· 判例：CASE-DESIGN-009（SD-406）
 
 ### 5.2 反馈模式速查
 
