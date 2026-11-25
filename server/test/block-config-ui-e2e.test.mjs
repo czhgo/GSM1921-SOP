@@ -2,10 +2,10 @@
 // 党委组织员登录 →「支部配置」tab（换组织向导 embed）→ 步骤②「模块/块组合」→ 目标支部 br-b1
 // → 断言工作流块 manifest 目录 chips（含制度来源标签）
 // → 停用 theme-party-day（data-wz-chip="wblock"）→ 保存本步 → reload 重进持久化（置灰）→ 恢复默认回归。
-// 现行 UI 事实：原 [data-pc-wblock]/#pc-save/#pc-reset 已并入向导步骤②；
-//   wblock chips = data-wz-chip="wblock" data-id=<manifest blockId>，标签=块名 · 制度来源
-//   （主题党日组织块·通用制度 / 专班运行块·支部自创）；停用态=class opacity-45；
-//   写口=PATCH /branches/:id/config（config.blocks.workflowBlocks.hiddenBlockIds）。
+// 现行 UI 事实（2026-11-25 批次 637 · D-933：chip 堆叠改表格式）：
+//   工作流块行 = `[data-wz-row="wblock"][data-id=<manifest blockId>]`，列＝块名 / 制度来源 / 启用 / 顺序；
+//   启用开关 = 行内 `input[data-wz-chip="wblock"]`（checked=启用）；状态下 = 未勾选；写口不变
+//   PATCH /branches/:id/config（config.blocks.workflowBlocks.hiddenBlockIds）。
 // 自包含：createApp(:memory:) + seedDatabase + 账号密码登录。
 
 import { test, before, after } from 'node:test';
@@ -78,12 +78,13 @@ async function gotoWizardStep2(page) {
   await page.waitForSelector('[data-wz-chip="wblock"]', { timeout: 10000 });
 }
 
-/** 读取工作流块 chips 目录态（id/label/dimmed） */
+/** 读取工作流块表格行态（id/label/enabled） */
 async function wblockChips(page) {
-  return page.evaluate(() => [...document.querySelectorAll('[data-wz-chip="wblock"]')].map(b => ({
-    id: b.dataset.id,
-    label: b.textContent.trim(),
-    dimmed: b.classList.contains('opacity-45'),
+  return page.evaluate(() => [...document.querySelectorAll('[data-wz-row="wblock"]')].map((tr) => ({
+    id: tr.dataset.id,
+    label: (tr.querySelector('td')?.textContent || '').trim(),
+    prov: (tr.querySelectorAll('td')[1]?.textContent || '').trim(),
+    enabled: !!tr.querySelector('input[data-wz-chip="wblock"]')?.checked,
   })));
 }
 /** 等向导保存的 config PATCH 落库（确定性闭环） */
@@ -106,10 +107,10 @@ test('S3 工作流块配置区：manifest 目录呈现 → 停用保存 → 重�
     assert.ok(chips.some(c => c.id === 'taskforce'), '专班块 chip 呈现');
     const themeChip = chips.find(c => c.id === 'theme-party-day');
     const tfChip = chips.find(c => c.id === 'taskforce');
-    assert.ok(themeChip.label.includes('主题党日组织块') && themeChip.label.includes('通用制度'),
-      `主题党日标注「通用制度」，实际：${themeChip.label}`);
-    assert.ok(tfChip.label.includes('支部自创'), `专班块标注「支部自创」，实际：${tfChip.label}`);
-    assert.equal(chips.every(c => !c.dimmed), true, '默认全开（无置灰）');
+    assert.ok(themeChip.label.includes('主题党日组织块') && themeChip.prov.includes('通用制度'),
+      `主题党日标注「通用制度」，实际：${themeChip.label} · ${themeChip.prov}`);
+    assert.ok(tfChip.prov.includes('支部自创'), `专班块标注「支部自创」，实际：${tfChip.prov}`);
+    assert.equal(chips.every(c => c.enabled), true, '默认全开（全部勾选）');
 
     // ② 停用 theme-party-day → 保存本步
     await party.click('[data-wz-chip="wblock"][data-id="theme-party-day"]');
@@ -117,16 +118,16 @@ test('S3 工作流块配置区：manifest 目录呈现 → 停用保存 → 重�
     await party.click('[data-wz-act="save-step"][data-step="2"]');
     await save1;
     await party.waitForFunction(() => {
-      const b = document.querySelector('[data-wz-chip="wblock"][data-id="theme-party-day"]');
-      return b && b.classList.contains('opacity-45');
+      const b = document.querySelector('input[data-wz-chip="wblock"][data-id="theme-party-day"]');
+      return b && b.checked === false;
     }, null, { timeout: 8000 });
 
-    // ③ 重进配置页（reload，自服务端重读）→ theme-party-day 置灰（持久化）
+    // ③ 重进配置页（reload，自服务端重读）→ theme-party-day 未勾选（持久化）
     await party.reload({ waitUntil: 'domcontentloaded' });
     await gotoWizardStep2(party);
     chips = await wblockChips(party);
-    assert.equal(chips.find(c => c.id === 'theme-party-day')?.dimmed, true, '停用持久化：重进后置灰');
-    assert.equal(chips.find(c => c.id === 'taskforce')?.dimmed, false, '专班块保持启用');
+    assert.equal(chips.find(c => c.id === 'theme-party-day')?.enabled, false, '停用持久化：重进后未勾选');
+    assert.equal(chips.find(c => c.id === 'taskforce')?.enabled, true, '专班块保持启用');
 
     // ④ 恢复默认（全开）→ reload 重进回归
     // 2026-11-04 批次 533：恢复默认已从原生 confirm 改为 `confirmDanger` 确认面（SD-53），
@@ -139,9 +140,9 @@ test('S3 工作流块配置区：manifest 目录呈现 → 停用保存 → 重�
     await party.reload({ waitUntil: 'domcontentloaded' });
     await gotoWizardStep2(party);
     const afterReset = await wblockChips(party);
-    assert.equal(afterReset.length > 0 && afterReset.every(c => !c.dimmed), true, '恢复默认后工作流块全开');
+    assert.equal(afterReset.length > 0 && afterReset.every(c => c.enabled), true, '恢复默认后工作流块全开');
 
-    console.log('[S3] 工作流块配置区: chips 呈现 + 停用持久化 + 恢复默认 闭环通过');
+    console.log('[S3] 工作流块配置区: 表格式呈现 + 停用持久化 + 恢复默认 闭环通过');
   } finally {
     await party.close();
   }

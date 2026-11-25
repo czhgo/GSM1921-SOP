@@ -145,7 +145,7 @@ async function _confirmDiscard(id) {
     title: '放弃未保存的改动？',
     confirmLabel: '放弃并关闭',
     cancelLabel: '继续编辑',
-    bodyHtml: '<p style="margin:0;font-size:0.8rem;line-height:1.75;color:var(--neutral-700);">表单里有尚未保存的改动，关闭后这些内容会丢失。</p>',
+    bodyHtml: '<p class="modal-note">表单里有尚未保存的改动，关闭后这些内容会丢失。</p>',
   });
 }
 
@@ -825,8 +825,8 @@ export function confirmDanger({ id, title, bodyHtml, confirmLabel = '确认', ca
 function _noGrantNoteHtml(subject, context = '') {
   const s = _nudgeEsc(subject);
   const who = context ? `本${s}（${_nudgeEsc(context)}）` : `本${s}`;
-  return `<p style="margin:10px 0 0;font-size:0.8rem;line-height:1.75;color:var(--neutral-700);">另外，${who}尚未指定<b>组织者</b>（也就是还没有完成赋权）。</p>
-        <p style="margin:6px 0 0;font-size:0.8rem;line-height:1.75;color:var(--neutral-700);">按支部惯例，<b>写入时同时指定组织者</b>——指定即完成本${s}的赋权，任务与通知发布随之归到组织者；如确需先写入、稍后补指定，确认继续即可。</p>`;
+  return `<p class="modal-note">另外，${who}尚未指定<b>组织者</b>（也就是还没有完成赋权）。</p>
+        <p class="modal-note">按支部惯例，<b>写入时同时指定组织者</b>——指定即完成本${s}的赋权，任务与通知发布随之归到组织者；如确需先写入、稍后补指定，确认继续即可。</p>`;
 }
 
 /**
@@ -854,8 +854,8 @@ export function confirmNudge({ nudgeKey, who, why, context = '', noGrant = null 
     id: `nudge-${nudgeKey}`,
     title: `本步一般由${_nudgeEsc(whoText)}${_nudgeEsc(verbText)}`,
     bodyHtml: `
-        <p style="margin:0;font-size:0.8rem;line-height:1.75;color:var(--neutral-700);">${context ? `本场（${_nudgeEsc(context)}）` : '这一步'}一般由<b>${_nudgeEsc(whoText)}</b>${_nudgeEsc(verbText)}。${_nudgeEsc(whyText)}</p>${grantNote}
-        <p style="margin:10px 0 0;font-size:0.72rem;line-height:1.7;color:var(--neutral-500);">确需由您经办时，点「仍由我继续」即可——这只表示本次按例外办法办，不改动任何权限。</p>`,
+        <p class="modal-note">${context ? `本场（${_nudgeEsc(context)}）` : '这一步'}一般由<b>${_nudgeEsc(whoText)}</b>${_nudgeEsc(verbText)}。${_nudgeEsc(whyText)}</p>${grantNote}
+        <p class="modal-note--hint">确需由您经办时，点「仍由我继续」即可——这只表示本次按例外办法办，不改动任何权限。</p>`,
     onPanel: (panel) => { panel.dataset.nudgeKey = nudgeKey; }, // 统计 / 测试锚定（`#modal-overlay-nudge-<key>` 亦可定位）
   });
 }
@@ -879,7 +879,7 @@ export function confirmWriteWithoutGrant({ subject = '活动', context = '' } = 
     confirmLabel: '仍然提交',
     cancelLabel: '返回指定',
     bodyHtml: `${_noGrantNoteHtml(subject, context)}
-        <p style="margin:10px 0 0;font-size:0.72rem;line-height:1.7;color:var(--neutral-500);">点「仍然提交」＝本次先写入、稍后补指定；点「返回指定」＝回到表单先指定组织者。这不改动任何权限。</p>`,
+        <p class="modal-note--hint">点「仍然提交」＝本次先写入、稍后补指定；点「返回指定」＝回到表单先指定组织者。这不改动任何权限。</p>`,
   });
 }
 

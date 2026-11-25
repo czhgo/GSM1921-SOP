@@ -5,7 +5,7 @@ role: "[AI]"
 layer: active
 last_updated: 2026-11-25
 last_verified: "2026-11-25"
-latest_decision: "D-931"
+latest_decision: "D-935"
 budget: "≤300 行 / ≤30KB"
 source: [CLAUDE.md, .ctx/SNAPSHOT.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/ACTIVE_RULINGS.md, .ctx/logs/2026-11-DECISION_LOG.md]
 status: active
@@ -28,7 +28,7 @@ status: active
 - **审计**：46 页签 **P0 0 / P1 0 / P2 0 / exception 44**（批次 603 实跑 239.7s，同值；source：`.ctx/evidence/2026-11-21/tab-audit/summary.md`）；D/C 维度（批次 605 实跑，批次 606 复跑同值）：**D2 处置 46/46**（5 条规则 pass ＋ 41 条 `countSkip` 理由）、**C2 37 pass** / 12 destructive exception、P0/P1/P2 0；复跑读数：`.ctx/evidence/2026-11-23/tab-audit/summary.md`。
 - **测试（四层）**：daily **32 文件 / 264 断言**；guards **81 文件 / 907 断言**（52 源件已并 5 件，预算软告警）；`npm run probe:stage` 6 步断点探针。source：`server/test-tier-registry.mjs`。
 - **换轨**：`preflight-cutover --strict` exit 0；契约 50 表；生产只走个人密码（`D-882`）。source：`deploy/CUTOVER_RUNBOOK.md`。
-- **分支 / CI**：当前在 `main`（已合并 `release/2026-11-launch` 88 条）；远端 main = `b2522f3fb`；619–635 已推送（含脏乱繁专项七批 ＋ 四次收口）；CI run `45572866398`（daily / deploy-verify / install-linux 三 job success）@ `b2522f3fb`；`P-7` 已按 `D-924` 恢复深链展开。
+- **分支 / CI**：当前在 `main`（已合并 `release/2026-11-launch` 88 条）；远端 main = `f3c94848b`；619–636 已推送（含脏乱繁专项七批 ＋ 五次收口）；CI run `45573630775`（daily / deploy-verify / install-linux 三 job success）@ `f3c94848b`；`P-7` 已按 `D-924` 恢复深链展开；**637 起不主动 push**（`D-935`）。
 
 ## §2 现行裁定摘要（只留仍影响下一步）
 
@@ -62,17 +62,17 @@ status: active
 - `L-02`（**外部门**）Linux：CI `install-linux` 全链已绿（run `45572866398`）；systemd / useradd / cron / nginx 待真机。
 - `M-01`（**外部门**）手机验收台已备（`npm run acceptance` → `/mobile`）；三任务真机点击待支书完成。
 - `CI`（**外部门**）daily / deploy-verify / install-linux 三 job 已绿（run `45572866398`）；nightly 四片 run `45528018581` 均止于「安装 Playwright 浏览器」步（环境类，待重跑）。
-- `L-13` 页签 IA：A 40 / B 6 / C 0；6 个超 4 块页签登记例外；F-2 待裁（`P-5`）。
+- `L-13` 页签 IA：A 40 / B 6 / C 0；6 个超 4 块页签登记例外；F-2 已按 `D-932` 落地（卡头 CTA＋合卡）。
 - `L-14` / `L-15` 工作流新维度：先出方案；`L-17` 宽表阈值：单表 ≥ 1 万行触发；`L-18` 组件散件：随改动收敛。
 
 ### 下一批任务
 
 1. **合并与推送已落**：`release/2026-11-launch` → `main`（merge `10c22ba0d`）；619–624 已 push（远端 `f51e2d7f2`）；nightly 四片待次日定时。
 2. **外部门剩余真人动作**：M-01 手机三任务（`npm run acceptance` → `/mobile`）＋ `/signoff` 签收；SMTP 第三方实投需 `SMTP_*`。
-3. **backlog（触发即做）**：`L-13`（余 8 条，F-2 见 `P-5`）、`L-14`·`L-15`（方案见 `WORKFLOW_BLOCK_CONTRACT §8.5`，形态见 `P-6`）、`L-17`（`probe:scale` 未触发）、`L-18`。
+3. **backlog（触发即做）**：`L-13`（余 8 条，F-2 已按 `D-932` 落地）、`L-14`·`L-15`（方案见 `WORKFLOW_BLOCK_CONTRACT §8.5`，形态已按 `D-933` 定稿）、`L-17`（`probe:scale` 未触发）、`L-18`。
 4. **发布前阻断**：本机门禁改为 `test:precommit`（`D-923`）；`S21` 已按 `D-924` 转绿；余外部门 `L-02` 的 systemd / nginx 真机段、M-01 真机点击与 `/signoff` 签收。
 5. **已撤销**：`C-5`（`D-914`）——`text-xs` 是 DS_02 允许的「说明句」档，不设「全部上迁 13px」任务；新增由 `style-ratchet-guard::Q6` 的只减不增基线守住。
-6. **脏乱繁专项 627–635 已落**：主色按场域（`D-925`）、括注准入（`D-926`）、按钮三层与党小组降密（`D-927`）、mock 时效（`D-928`）、死代码分两类（`D-929`）、判例-守卫覆盖审计（`D-930`）、死代码第一类删除与审计升级（`D-931`）；待推送；遗留 `P-9`（整库锚点化的滚动窗口）、`B-632-1`（38 条人工核判例）与零引用导出 334（只登记不删）。
+6. **脏乱繁专项 627–637 已落**：主色按场域（`D-925`）、括注准入（`D-926`）、按钮三层与党小组降密（`D-927`）、mock 时效（`D-928`）、死代码分两类（`D-929`）、判例-守卫覆盖审计（`D-930`）、死代码第一类删除与审计升级（`D-931`）、上报入口与块配置形态（`D-932`/`D-933`）、mock 派生窗口（`D-934`）、提交／推送纪律与批次粒度（`D-935`）；表单迁移与两个详情页改造排 638 / 639（设计见 `DS_06 SD-69/70`）；遗留 `B-632-1`（27 条人工核判例）与零引用导出 334（只登记不删）。
 
 ## §4 文件地图（读什么 / 不读什么）
 

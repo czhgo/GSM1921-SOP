@@ -29,6 +29,10 @@ import { filterActivitiesForViewer } from '../core/visibility.js?v=20261120a';
 import { tokenOf } from '../../core/base/version-token.js?v=20261120a'; // P1 消费方会话缓存失效（spec §三.4）
 // 成员基础数据预览键（仅作 raw 源指纹；person.js 读链叠加预览，见 org-base-data-preview）
 import { PREVIEW_KEY } from '../branch/org-base-data-preview.js?v=20261120a';
+// P-9（2026-11-25 批次 637 · D-934）：演示态（数据源 mock）以窗口末日为「今天」——只影响本文件的
+//   今日／近期派生，种子与守卫仍按真实日期；API 形态（真实数据）继续用系统日期；显式传 now 优先。
+import { demoTodayDate } from '../../data/mock/demo-window.js?v=20261120a';
+import { getRuntimeMode } from '../../data/data-adapter.js?v=20261120a';
 
 /**
  * 「今天有会」按应到口径判定的会议类型（R7-14 单一源 · call-time）：
@@ -133,7 +137,7 @@ export const TODO_ACTION_LABELS = {
  * @param {Object} params
  * @param {string} params.personId 当前登录人成员档案 id（如 p1/p13）
  * @param {string} params.role     待办角色键（TodoStore.getGroupedByAction 用；如 secretary/leader）
- * @param {Date}   [params.now]    可注入的"现在"（缺省=系统当前时间；测试注入固定日期）
+ * @param {Date}   [params.now]    可注入的"现在"（缺省：演示态取 `DEMO_WINDOW.to`，API 形态取系统当前时间；测试注入固定日期）
  * @returns {{date:string, hasMeeting:Array, overdue:Array, dueToday:Array, myDuties:Array, todoSummary:{total:number,overdue:number,dueToday:number}, byAction:Array, upcoming:Array}}
  *   **byAction**（2026-10-01 批次 320 立）：按**动作性质**分组的在办待办
  *     `[{actionType, label, count, items:[{id,title,deadline,domain,domainLabel,actionKey,sourceId,groupKey}]}]`
@@ -149,8 +153,15 @@ export const TODO_ACTION_LABELS = {
  *   todoSummary：本岗未完成待办摘要（total=总数含无截止项；overdue/dueToday=按 deadline 划分）
  *   upcoming 项：{activityId, title, type, start, date}（未来 7 天，不含今天；按日期+时间升序）
  */
-export function buildTodaySummary({ personId, role, now = new Date() } = {}) {
-  const dateKey = _localDateKey(now);
+/** 缺省「今天」：演示态（mock）取窗口末日；API 形态取系统日期（P-9 · `D-934`） */
+function _defaultNow() {
+  try { if (getRuntimeMode().source === 'api') return new Date(); } catch (_) { /* 取不到形态时按演示处理 */ }
+  return demoTodayDate();
+}
+
+export function buildTodaySummary({ personId, role, now = null } = {}) {
+  const effectiveNow = now || _defaultNow();
+  const dateKey = _localDateKey(effectiveNow);
   // P1：getEffectiveMembers 会话缓存读（键=member token + 覆盖/预览 raw 源；见 _cachedEffectiveMembers）
   const person = _cachedEffectiveMembers().find(p => p.id === personId) || null;
   const branchId = person && person.branchId ? person.branchId : DEFAULT_BRANCH_ID;

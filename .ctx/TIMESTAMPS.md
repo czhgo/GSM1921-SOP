@@ -55,7 +55,7 @@ dynamic_role:
 | .ctx/TIMESTAMPS.md | 2026-11-24 | — | [工程师]+[AI] | 文件时间戳注册表；备注列只写**现状 / 边界 / 指针**（`R-89`）；纯代码行（`.js` / `.mjs`）不再逐条登记，改动日以 git 为准（批次 597）。 |
 | .ctx/SNAPSHOT.md | 2026-11-22 | — | [AI] | 系统现状基线（reference）：只答「系统现在长什么样」；schema v19 / 业务 50 表。 |
 | .ctx/ACTIVE_RULINGS.md | 2026-11-24 | — | [工程师]+[AI] | 现行有效裁定**索引**（reference）：只答「到哪找某条现行口径」；跨域摘要 + 18 领域索引，规则正文在 `content/01–05`。 |
-| .ctx/ENGINEERING_ASSESSMENT.md | 2026-11-25 | — | [工程师]+[AI] | 见日志批次 636（CI run `45572866398` 三 job success；nightly `45528018581` 四片止于 Playwright 安装步）；批次 635 死代码第一类清零（不可达 0 / 删 7 模块 / 零引用导出 334 只降不升）；六维 78/77/75/70/72/70（`D-918`） |
+| .ctx/ENGINEERING_ASSESSMENT.md | 2026-11-25 | — | [工程师]+[AI] | 见日志批次 637（D-935 提交／推送纪律；判例覆盖 36 有机检 / 27 人工核）；批次 635 死代码第一类清零；六维 78/77/75/70/72/70（`D-918`） |
 | .ctx/REVIEW_QUEUE.md | 2026-11-23 | — | [工程师]+[AI] | 支书评议队列（reference）：只答「要评议什么 ＋ 评议怎么做」；2026-11-23 批次 606 `B-541-3` 闭环删行。 |
 | .ctx/logs/archive/2026-10/AUDIT_ROUND1_WORKBENCH_STRUCTURE.md | 2026-10-19 | — | [工程师]+[AI] | Round 1 工作台结构审计报告（53 条 triage + 三路审查 + 共识/分歧/裁定 + 证据门）；修复 spec 落盘后可归档或删除。 |
 | .ctx/logs/archive/2026-10/AUDIT_ROUND2_MINIMUM_THREE_COSTS.md | 2026-10-19 | — | [工程师]+[AI] | 见日志批次 597 |
@@ -65,7 +65,7 @@ dynamic_role:
 | .ctx/logs/archive/2026-10/snapshots/INDEX.md | 2026-07-11 | — | [工程师]+[AI] | 快照历史索引 |
 | .ctx/logs/archive/2026-10/snapshots/SNAPSHOT_v3_20260502.md | 2026-08-05 | — | [工程师]+[AI] | v3 快照 |
 | .ctx/logs/EXECUTION_LOG_INDEX.md | 2026-11-22 | — | [工程师]+[AI] | 日志索引：月份目录 ＋ 批次 529–568；569+ 见当月执行日志各节标题。 |
-| .ctx/logs/2026-11-EXECUTION_LOG.md | 2026-11-25 | — | [工程师]+[AI] | 11 月执行日志（当月活跃，批次 635 在最上）。 |
+| .ctx/logs/2026-11-EXECUTION_LOG.md | 2026-11-25 | — | [工程师]+[AI] | 11 月执行日志（当月活跃，批次 637 在最上）。 |
 | .ctx/logs/DECISION_LOG.md | 2026-11-25 | — | [工程师]+[AI] | 决策日志月度索引；概要只留条数与主题词（沿革见各月文件）。 |
 | .ctx/logs/archive/2026-02-EXECUTION_LOG.md | 2026-02-28 | 2026-07-31 | [工程师]+[AI] | 已归档 |
 | .ctx/logs/archive/2026-03-EXECUTION_LOG.md | 2026-03-02 | 2026-07-31 | [工程师]+[AI] | 已归档 |
@@ -82,7 +82,7 @@ dynamic_role:
 | .ctx/logs/archive/2026-09-EXECUTION_LOG.md | 2026-10-06 | 2026-10-06 | [工程师]+[AI] | 见日志批次 597 |
 | .ctx/logs/2026-10-EXECUTION_LOG.md | 2026-10-27 | — | [工程师]+[AI] | 见日志批次 597 |
 | .ctx/logs/2026-10-DECISION_LOG.md | 2026-10-22 | — | [工程师]+[AI] | 见日志批次 597 |
-| .ctx/logs/2026-11-DECISION_LOG.md | 2026-11-25 | — | [工程师]+[AI] | 11 月决策日志（当月活跃 · 决议权威源）；当前 `D-827`…`D-931`。 |
+| .ctx/logs/2026-11-DECISION_LOG.md | 2026-11-25 | — | [工程师]+[AI] | 11 月决策日志（当月活跃 · 决议权威源）；当前 `D-827`…`D-935`。 |
 | .ctx/logs/archive/2026-10/2026-10-AUDIT_R10_DATA_LIFECYCLE.md | 2026-10-23 | — | [工程师]+[AI] | 第十轮数据生命周期审查（75 条；R10 四批的依据）。 |
 | .ctx/logs/archive/2026-10/2026-10-AUDIT_UI_R11.md | 2026-10-23 | — | [工程师]+[AI] | 第十一轮前端脏乱繁审查（P0/P1/P2 与 SD-1…SD-11）。 |
 | .ctx/logs/archive/2026-10/2026-10-R10_P3_CLOSURE.md | 2026-10-23 | — | [工程师]+[AI] | R10 P3 收口对账（R6 21 / R7 18 / 帮助注释 9）。 |
@@ -140,13 +140,13 @@ dynamic_role:
 
 | 文件路径 | last_updated | 移入归档日 | 角色 | 备注 |
 | --------- | ------------- | -------- | ------ | ------ |
-| content/04_web_design/design-system/DESIGN_SYSTEM.md | 2026-11-22 | — | [工程师]+[AI] | 父索引：§一 设计哲学 ＋ 编目（SD-1…SD-68）；2026-11-22 批次 603 增 SD-68 指针。 |
+| content/04_web_design/design-system/DESIGN_SYSTEM.md | 2026-11-25 | — | [工程师]+[AI] | 父索引：§一 设计哲学 ＋ 编目（SD-1…SD-70）；批次 637 增 SD-69 / SD-70 指针（详情页 / 会议详情）。 |
 | content/04_web_design/design-system/DS_01_COLOR_AND_THEME.md | 2026-11-25 | — | [工程师]+[AI] | 第一编 色彩与主题（§2 增「场域固定色」条：登录 / 党委 / 支部治理四台固定党建红）。 |
 | content/04_web_design/design-system/DS_02_TYPE_AND_SIZE.md | 2026-11-23 | — | [工程师]+[AI] | 第二编 排版与尺寸（增正文/说明边界与棘轮）；2026-11-23 批次 604 续守卫指针改归并件名（`GC-1`）。 |
-| content/04_web_design/design-system/DS_03_COMPONENTS.md | 2026-11-25 | — | [工程师]+[AI] | 第三编 组件；C5 增「括注准入」（字段状态 / 只读 / 日期范围 / 单位换算不得进括注，`copy-guard::C5b` 基线 0） |
+| content/04_web_design/design-system/DS_03_COMPONENTS.md | 2026-11-25 | — | [工程师]+[AI] | 第三编 组件；§4.12 载体门槛数值化（≤3 / 4–8 / >8 字段）＋ §4.27 M-8（字段声明式、`.modal-note`）；C5 括注准入（`copy-guard::C5b` 基线 0） |
 | content/04_web_design/design-system/DS_04_INTERACTION_AND_RESPONSIVE.md | 2026-11-08 | — | [工程师]+[AI] | 第四编 交互与响应式（P10 三档动效令牌）。 |
 | content/04_web_design/design-system/DS_05_MAP_AND_REFERENCE.md | 2026-11-24 | — | [工程师]+[AI] | 第五编 地图与速查。 |
-| content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md | 2026-11-25 | — | [工程师]+[AI] | 第六编 布局与密度：SD-57 页签密度 46；等尺寸指标卡改回等分等高（`D-925`）；SD-60 增按钮组三层算法（`D-927`）。 |
+| content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md | 2026-11-25 | — | [工程师]+[AI] | 第六编 布局与密度：SD-57 页签密度 46；等尺寸指标卡改回等分等高（`D-925`）；SD-60 按钮组三层（`D-927`）；批次 637 增 SD-69 详情页下一步优先 / SD-70 会议详情议程主列。 |
 | content/04_web_design/design-system/README.md | 2026-11-03 | — | [工程师]+[AI] | 设计系统目录索引；文件清单含 DS_06，权威源指向 DESIGN_SYSTEM.md。 |
 | content/04_web_design/design-system/CASES.md | 2026-11-25 | — | [工程师]+[AI] | 设计＋数据域判例库：CASE-DESIGN-020…046、CASE-DATA-001；批次 629 增 046（按钮组三层）。 |
 | content/04_web_design/design-system/COLOR_SYSTEM.md | 2026-09-24 | — | [工程师]+[AI] | 🗑️ **已删除**：正文**整体并入** `content/04_web_design/design-system/DESIGN_SYSTEM.md` 的  |
@@ -225,7 +225,7 @@ dynamic_role:
 | content/05_ai_coding/GUARD_INVENTORY.md | 2026-11-22 | — | [工程师]+[AI] | 守卫台账；历史总表停 66 件（已滞后），现行件数以 `test-tier-registry.mjs` 为准。 |
 | content/03_doc_system/CASES_INDEX.md | 2026-11-25 | — | [工程师]+[AI] | 判例总索引（design 46 / data 1 / institution 5 / ai-coding 11，合计 63）；批次 629 登记 CASE-DESIGN-046。 |
 | .ctx/README.md | 2026-11-21 | — | [工程师]+[AI] | 见日志批次 597 |
-| .ctx/ACTIVE_CONTEXT.md | 2026-11-25 | — | [AI] | active 投影（≤300 行 / 30KB）：系统现状、现行裁定摘要、风险与下一步、文件地图、保鲜规则；latest_decision `D-931`；六维 78/77/75/70/72/70。 |
+| .ctx/ACTIVE_CONTEXT.md | 2026-11-25 | — | [AI] | active 投影（≤300 行 / 30KB）：系统现状、现行裁定摘要、风险与下一步、文件地图、保鲜规则；latest_decision `D-935`；六维 78/77/75/70/72/70。 |
 | server/README.md | 2026-11-23 | — | [工程师]+[AI] | 服务端说明；604 续守卫清单旧文件名改归并件名（`GC-1`） |
 | server/package.json | 2026-11-23 | — | [工程师]+[AI] | 2026-11-23 批次 606/607/609 增 `test:multi-branch` / `verify:smtp` / `acceptance` / `probe:scale` |
 | server/package-lock.json | 2026-08-30 | — | [工具] |  |
@@ -492,7 +492,7 @@ dynamic_role:
 | docs/src/core/domain/work-map.js | 2026-10-06 | — | [工程师]+[AI] | 支部工作地图的**代码单一源**：`WORK_MAP_MOD |
 | docs/src/services/branch/config-clean.js | 2026-09-29 | — | [工程师]+[AI] | 支部 config 净化唯一实现（**2026-09-22 |
 | docs/src/components/shell/header.js | 2026-10-18 | — | [工程师]+[AI] | 页头组件（未读角标 / 主题色标签；数据层按需加载 ＋ st |
-| docs/src/components/governance/org-setup-wizard.js | 2026-10-22 | — | [工程师]+[AI] | 换组织向导的嵌入配置模式使用分区导航、单一活动面板和窄屏切换 |
+| docs/src/components/governance/org-setup-wizard.js | 2026-11-25 | — | [工程师]+[AI] | 换组织向导；批次 637 把模块/产出块/工作流块三组 chip 改表格式（`D-933`），写路径不变 |
 | docs/src/components/governance/branch-roster-import-panel.js | 2026-10-18 | — | [工程师]+[AI] | 支部配置中的名册导入与校验面板。 |
 | docs/src/components/shell/sidebar.js | 2026-10-03 | — | [工程师]+[AI] | 侧边栏组件（字号+主题色设置；AuthStore 按需加载 |
 | docs/src/components/record/calendar.js | 2026-09-30 | — | [工程师]+[AI] | **（2026-09-28 批次 225：存量色彩清理——` |

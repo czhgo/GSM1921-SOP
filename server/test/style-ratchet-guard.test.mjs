@@ -2109,8 +2109,8 @@ await (async () => {
   //   W5 `.lf-bar` 仍为 flex-wrap:wrap（不得以「防换行」改坏筛选条）
   const { test } = await import('node:test');
   const assert = (await import('node:assert/strict')).default;
-  const { readFileSync } = await import('node:fs');
-  const { join } = await import('node:path');
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const { join, relative } = await import('node:path');
   const ROOT = join(import.meta.dirname, '..', '..');
   const CSS = readFileSync(join(ROOT, 'docs', 'src', 'styles.css'), 'utf8');
   
@@ -2172,6 +2172,39 @@ await (async () => {
     assert.match(formActions, /flex-wrap:\s*nowrap/, '.form-actions 应 nowrap（按钮恒同组，不拆两行）');
     assert.match(CSS, /\.form-actions\s*>\s*\*\s*\{[^}]*flex:\s*0 0 auto/,
       '.form-actions 子项应 flex:0 0 auto（按钮不被压缩）');
+  });
+
+  // W8（2026-11-25 批次 637 · D-935 · DS_03 M-8）：浮窗体部手写内联样式**只减不增**。
+  //   口径与 `style-baseline.mjs` 的 INLINE_FONT_BASELINE / INLINE_P_STYLE_BASELINE 同源；
+  //   迁移一处浮窗到 `.modal-note` / `openFormModal` 即同批下调一行。
+  test('W8 浮窗体部手写内联样式只减不增（DS_03 M-8 · D-935）', async () => {
+    const { INLINE_FONT_BASELINE, INLINE_P_STYLE_BASELINE } = await import('./style-baseline.mjs');
+    const SRC = join(ROOT, 'docs', 'src');
+    const walk = (dir, out = []) => {
+      for (const e of readdirSync(dir, { withFileTypes: true })) {
+        const p = join(dir, e.name);
+        if (e.isDirectory()) walk(p, out);
+        else if (p.endsWith('.js')) out.push(p);
+      }
+      return out;
+    };
+    let fontTotal = 0;
+    let pTotal = 0;
+    const ledger = [];
+    for (const f of walk(SRC)) {
+      const text = readFileSync(f, 'utf8');
+      const fonts = (text.match(/font-size:\s*0?\.\d+rem/g) || []).length;
+      const ps = (text.match(/<p style=/g) || []).length;
+      if (!fonts && !ps) continue;
+      fontTotal += fonts;
+      pTotal += ps;
+      ledger.push(`  ${relative(ROOT, f).replace(/\\/g, '/')}  font=${fonts} p=${ps}`);
+    }
+    console.log(`[form-inline-style] 内联字号 ${fontTotal}（上限 ${INLINE_FONT_BASELINE}）· 手写段落样式 ${pTotal}（上限 ${INLINE_P_STYLE_BASELINE}）：\n${ledger.join('\n')}`);
+    assert.ok(fontTotal <= INLINE_FONT_BASELINE,
+      `浮窗内联字号 ${fontTotal} 超过基线 ${INLINE_FONT_BASELINE} ⇒ 说明句请用 .modal-note；迁移后同批下调基线。`);
+    assert.ok(pTotal <= INLINE_P_STYLE_BASELINE,
+      `手写 <p style=> ${pTotal} 超过基线 ${INLINE_P_STYLE_BASELINE} ⇒ 浮窗说明请用 .modal-note；迁移后同批下调基线。`);
   });
 
 })();

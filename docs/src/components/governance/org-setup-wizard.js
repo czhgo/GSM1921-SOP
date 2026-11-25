@@ -707,29 +707,46 @@ function _step2Html(S, branch, isStaff = false) {
   // L3 流程组合（2026-09-28 批次 246）：工作流块**可排序**（▲▼）——「做哪些流程（启停）＋ 什么顺序」两面都归支部
   if (S.wbOrder === null) S.wbOrder = orderByIds(BLOCK_MANIFESTS.map(m => m.blockId), wPolicy.order);
   if (S.capabilityPackages === null) S.capabilityPackages = getBranchCapabilityPackageState(S.branchId);
-  const { accent, accentRgba, accentBorder } = _presetAccent(getBranchOrg(S.branchId).themePreset || 'red');
-  const chipStyle = (on) => on
-    ? `background:${accentRgba};border-color:${accentBorder};color:${accent};`
-    : 'border:1px solid var(--neutral-200);color:var(--neutral-500);background:var(--neutral-100);';
+  // P-6（2026-11-25 批次 637 · D-933）：配置面由 chip 堆叠改**表格式**——行＝块，列＝块名 / 归属 / 启用 / 顺序。
+  //   写路径零变化（仍只改 S.modHidden / S.bHidden / S.wbHidden / S.wbOrder）。
   // 2026-10-21 批次 501（D-825）：党委可**代支部**配置——选中支部后不再置 disabled；
   //   只有「未选支部」时保持只读（此时没有写入对象）。留痕 `byRole` 标明是党委代配。
   const locked = isStaff && !S.branchId;
-  const chip = (attr, id, label, on) =>
-    `<button type="button" data-wz-chip="${attr}" data-id="${esc(id)}"${locked ? ' disabled aria-disabled="true"' : ''} class="btn-tab text-xs px-3 py-1.5 rounded-lg transition-[border-color,background-color,opacity] ${on ? '' : 'opacity-45'} ${locked ? 'cursor-not-allowed' : ''}" style="${chipStyle(on)}">${esc(label)}</button>`;
-  const chipOn = (attr, set) => !set.has(attr);
-  // 可排序块行（工作流块专用）：chip 本体不变（`_paintChips` 仍按 `[data-wz-chip]` 重绘），右侧 ▲▼ 是
-  //   **键盘可达的按钮等价路径**（拖拽只在设置页的 tab 顺序上；向导侧不引拖拽，免与 chip 点击混手势）。
+  const toggleCell = (attr, id, on) => `
+    <label class="inline-flex items-center gap-2 text-xs ${locked ? 'text-gray-500 cursor-not-allowed' : 'cursor-pointer'}">
+      <input type="checkbox" data-wz-chip="${attr}" data-id="${esc(id)}"${on ? ' checked' : ''}${locked ? ' disabled aria-disabled="true"' : ''}>
+      <span data-wz-state class="text-xs ${on ? 'text-gray-700' : 'text-gray-500'}">${on ? '启用' : '停用'}</span>
+    </label>`;
+  // 可排序块（工作流块专用）：▲▼ 是**键盘可达的按钮等价路径**（拖拽只在设置页的 tab 顺序上；
+  //   向导侧不引拖拽，免与行内勾选混手势）。
   const moveBtn = (id, label, dir, disabled) =>
     `<button type="button" data-wz-move="wblock" data-id="${esc(id)}" data-dir="${dir}"${disabled || locked ? ' disabled' : ''} class="btn-outline px-1.5 py-0.5 text-xs leading-none" aria-label="${dir < 0 ? '上移' : '下移'}工作流块 ${esc(label)}">${dir < 0 ? '▲' : '▼'}</button>`;
-  const wblockRow = (id, label, on, i, len) =>
-    `<span class="inline-flex items-center gap-1">${chip('wblock', id, label, on)}<span class="inline-flex flex-col gap-0.5">${moveBtn(id, label, -1, i === 0)}${moveBtn(id, label, 1, i === len - 1)}</span></span>`;
   // 目录内、按支部顺序 → 行；**目录外 id**（配置持久化后目录变更）由下方体检点名（不静默丢）
   const wbById = new Map(BLOCK_MANIFESTS.map(m => [m.blockId, m]));
   const wbEffective = S.wbOrder.filter(id => wbById.has(id));
   const wbRows = wbEffective.map((id, i) => {
     const m = wbById.get(id);
-    return wblockRow(id, m.name + ' · ' + (PROV_LABEL[m.provenance] || m.provenance || ''), !wbHidden.has(id), i, wbEffective.length);
+    const prov = PROV_LABEL[m.provenance] || m.provenance || '';
+    return `<tr data-wz-row="wblock" data-id="${esc(id)}">
+      <td class="text-xs text-gray-800">${esc(m.name)}</td>
+      <td class="text-xs text-gray-500">${esc(prov)}</td>
+      <td>${toggleCell('wblock', id, !wbHidden.has(id))}</td>
+      <td class="whitespace-nowrap">${moveBtn(id, m.name + ' · ' + prov, -1, i === 0)} ${moveBtn(id, m.name + ' · ' + prov, 1, i === wbEffective.length - 1)}</td>
+    </tr>`;
   }).join('');
+  const moduleRows = [
+    ...coreTabs.map(t => `<tr><td class="text-xs text-gray-800">${esc(t.label)}</td><td class="text-xs text-gray-500">核心固定</td><td class="text-xs text-gray-500">固定</td></tr>`),
+    ...businessTabs.map(t => `<tr data-wz-row="module" data-id="${esc(t.id)}">
+      <td class="text-xs text-gray-800">${esc(t.label)}</td>
+      <td class="text-xs text-gray-500">支书工作台 tab</td>
+      <td>${toggleCell('module', t.id, !hidden.has(t.id))}</td>
+    </tr>`),
+  ].join('');
+  const outputRows = OUTPUT_BLOCK_DEFS.map(d => `<tr data-wz-row="block" data-id="${esc(d.id)}">
+    <td class="text-xs text-gray-800">${esc(d.label)}</td>
+    <td class="text-xs text-gray-500">活动详情「添加记录」</td>
+    <td>${toggleCell('block', d.id, !bHidden.has(d.id))}</td>
+  </tr>`).join('');
   // 组合体检：`composePlan`（内核在**生产路径**上的第一个消费点）＋ 目录外 id 检测
   const unknownWbIds = [...new Set([...(wPolicy.order || []), ...wbHidden])].filter(id => !wbById.has(id));
   const wbEnabled = wbEffective.filter(id => !wbHidden.has(id));
@@ -769,16 +786,24 @@ function _step2Html(S, branch, isStaff = false) {
       </div>
       <div>
         <p class="text-xs font-bold text-gray-600 mb-1.5">业务模块 <span class="text-xs font-normal text-gray-500">（支书工作台 tab；核心组固定不可关）</span></p>
-        <div class="flex flex-wrap gap-2 mb-1">${coreTabs.map(t => `<span class="inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-lg border border-gray-200 bg-gray-50 text-gray-500">${esc(t.label)}<span class="text-xs text-gray-500">固定</span></span>`).join('')}</div>
-        <div class="flex flex-wrap gap-2 mt-2">${businessTabs.map(t => chip('module', t.id, t.label, !hidden.has(t.id))).join('')}</div>
+        <table class="data-table w-full text-xs">
+          <thead><tr><th class="text-left">业务模块</th><th class="text-left">归属</th><th class="text-left">启用</th></tr></thead>
+          <tbody>${moduleRows}</tbody>
+        </table>
       </div>
       <div>
         <p class="text-xs font-bold text-gray-600 mb-1.5">活动产出块 <span class="text-xs font-normal text-gray-500">（活动详情「添加记录」按钮集）</span></p>
-        <div class="flex flex-wrap gap-2">${OUTPUT_BLOCK_DEFS.map(d => chip('block', d.id, d.label, !bHidden.has(d.id))).join('')}</div>
+        <table class="data-table w-full text-xs">
+          <thead><tr><th class="text-left">产出块</th><th class="text-left">归属</th><th class="text-left">启用</th></tr></thead>
+          <tbody>${outputRows}</tbody>
+        </table>
       </div>
       <div>
-        <p class="text-xs font-bold text-gray-600 mb-1.5">工作流块 <span class="text-xs font-normal text-gray-500">（整条 SOP 入口，L3 愿景；目录源 workflow/blocks。▲▼ 调顺序＝流程组合）</span></p>
-        <div class="flex flex-wrap items-center gap-2">${wbRows}</div>
+        <p class="text-xs font-bold text-gray-600 mb-1.5">工作流块 <span class="text-xs font-normal text-gray-500">（整条 SOP 入口，L3 愿景；目录源 workflow/blocks。 ▲▼ 调顺序＝流程组合）</span></p>
+        <table class="data-table w-full text-xs">
+          <thead><tr><th class="text-left">工作流块</th><th class="text-left">制度来源</th><th class="text-left">启用</th><th class="text-left">顺序</th></tr></thead>
+          <tbody>${wbRows}</tbody>
+        </table>
         ${composeHint}
       </div>
       <div class="border-t border-gray-100 pt-3">
@@ -1651,19 +1676,18 @@ function _applyBaseDraft(S) {
   showToast('success', '已应用成员基础数据预览（应到数字/党员分布即时生效，可清除回种子）');
 }
 
-/** 局部重绘 chips（保住 DOM 与滚动，不重建整步） */
+/** 局部重绘勾选态（保住 DOM 与滚动，不重建整步；2026-11-25 批次 637 表格式后只改 checkbox 与状态字） */
 function _paintChips(S) {
-  const { accent, accentRgba, accentBorder } = _presetAccent(getBranchOrg(S.branchId).themePreset || 'red');
-  const chipOn = (attr) => {
+  S.host.querySelectorAll('[data-wz-chip]').forEach((el) => {
+    const attr = el.getAttribute('data-wz-chip');
     const set = attr === 'module' ? S.modHidden : (attr === 'block' ? S.bHidden : S.wbHidden);
-    return (id) => !set.has(id);
-  };
-  S.host.querySelectorAll('[data-wz-chip]').forEach((btn) => {
-    const attr = btn.getAttribute('data-wz-chip');
-    const on = chipOn(attr)(btn.getAttribute('data-id'));
-    btn.className = `text-xs px-3 py-1.5 rounded-lg border transition-[border-color,background-color,opacity] ${on ? '' : 'opacity-45'}`;
-    btn.style.cssText = on
-      ? `background:${accentRgba};border-color:${accentBorder};color:${accent};`
-      : 'border:1px solid var(--neutral-200);color:var(--neutral-500);background:var(--neutral-100);';
+    if (!set) return;
+    const on = !set.has(el.getAttribute('data-id'));
+    if (el.type === 'checkbox') el.checked = on;
+    const state = el.closest('label')?.querySelector('[data-wz-state]');
+    if (state) {
+      state.textContent = on ? '启用' : '停用';
+      state.className = `text-xs ${on ? 'text-gray-700' : 'text-gray-500'}`;
+    }
   });
 }

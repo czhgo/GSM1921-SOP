@@ -39,30 +39,31 @@ export function renderContent() {
   if (tc.dataset.currentTab !== 'report-up') {
     tc.innerHTML = `
       ${renderTabHeader({ title: '上报党委', description: '一次性地向院党委发起上报，并在此跟批复回执。' })}
-      <div class="space-y-4">
-        <!-- 统计（数字组单一语法 2026-10-29 P2：图标在左、数值/标签在右；三项三列） -->
-        <div id="rq-stats" class="stat-grid stat-grid--3"></div>
-        <div class="rounded-lg border border-gray-200 bg-white p-4 disclosure-host">
-          <div class="flex items-center justify-between gap-3">
-            <div class="min-w-0 flex items-center gap-2">
-              <p class="font-title-cn text-base font-bold text-gray-800" id="rq-submit-title">上报党委</p>
-              <span class="text-xs px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-600">动作</span>
-            </div>
+      <!-- P-5（2026-11-25 批次 637 · D-932）：入口从 40×40 空壳 summary 改为卡头可见 CTA；
+           三项统计与记录列表同卡，行改分隔线（卡内不再套卡）。 -->
+      <div class="rounded-lg border border-gray-200 bg-white" aria-labelledby="rq-list-title">
+        <div class="flex items-center justify-between gap-3 px-4 pt-4">
+          <div class="min-w-0">
+            <p class="font-title-cn text-base font-bold text-gray-800" id="rq-list-title">上报记录</p>
+            <p class="text-xs text-gray-500 mt-0.5">一次性地向院党委发起上报（发展节点 / 活动报备），并在此跟批复回执；不承载对象台账。</p>
           </div>
-          <p class="text-xs text-gray-500 mt-1">本页是<strong>动作</strong>页：一次性地向院党委发起上报（发展节点 / 活动报备），并在此跟批复回执；不承载对象台账。</p>
-          <details class="disclosure" id="rq-submit">
-            <summary class="disclosure__summary" id="rq-submit-toggle" aria-label="发起上报"></summary>
-            <div id="rq-form-wrap" class="disclosure__body"></div>
-          </details>
+          <button id="rq-submit-btn" type="button" class="btn-accent btn-sm flex-shrink-0" aria-expanded="false" aria-controls="rq-form-wrap">发起上报</button>
         </div>
-        <div id="rq-list" class="space-y-3"></div>
+        <div id="rq-stats" class="stat-grid stat-grid--3 px-4 pt-3"></div>
+        <div id="rq-form-wrap" class="px-4 pt-3" hidden></div>
+        <div id="rq-list" class="px-4 pb-4"></div>
       </div>`;
     tc.dataset.currentTab = 'report-up';
-    // 2026-10-25 Task 3：折叠改原生 details（summary 只用 aria-labelledby 关联标题，展开态在 `open`）
-    const rqDetails = tc.querySelector('#rq-submit');
-    const ensureForm = () => { if (rqDetails?.open) renderForm(branchId, me, tc); };
-    rqDetails?.addEventListener('toggle', ensureForm);
-    ensureForm();
+    const submitBtn = tc.querySelector('#rq-submit-btn');
+    const formWrap = tc.querySelector('#rq-form-wrap');
+    const setFormOpen = (open) => {
+      if (!submitBtn || !formWrap) return;
+      formWrap.hidden = !open;
+      submitBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      submitBtn.textContent = open ? '收起' : '发起上报';
+      if (open) renderForm(branchId, me, tc);
+    };
+    submitBtn?.addEventListener('click', () => setFormOpen(formWrap.hidden));
   }
   refreshStats(tc, branchId);
   renderList(tc, branchId);
@@ -115,10 +116,13 @@ function renderForm(branchId, me, tc) {
       <button id="rq-form-cancel" class="btn-outline text-xs px-3 py-1.5">取消</button>
       <button id="rq-form-submit" class="btn-accent text-xs px-3 py-1.5 font-medium">提交上报</button>
     </div>`;
-  wrap.querySelector('#rq-form-cancel')?.addEventListener('click', () => {
-    wrap.classList.add('hidden');
+  const closeForm = () => {
+    wrap.hidden = true;
     delete wrap.dataset.built;
-  });
+    const btn = tc.querySelector('#rq-submit-btn');
+    if (btn) { btn.textContent = '发起上报'; btn.setAttribute('aria-expanded', 'false'); }
+  };
+  wrap.querySelector('#rq-form-cancel')?.addEventListener('click', closeForm);
   // 类型切换：高亮所选 label（不依赖 has- 变体，兼容 CDN Tailwind）
   const markType = () => {
     wrap.querySelectorAll('[data-rq-type-label]').forEach(l => {
@@ -156,9 +160,9 @@ function renderForm(branchId, me, tc) {
       return;
     }
     showToast('success', `已提交：${TYPE_META[type].label}——等待党委批复`);
-    wrap.classList.add('hidden');
-    delete wrap.dataset.built;
-    renderContent();
+    closeForm();
+    refreshStats(tc, branchId);
+    renderList(tc, branchId);
   });
 }
 
@@ -180,7 +184,7 @@ function renderList(tc, branchId) {
       const t = TYPE_META[r.type] || { label: r.type || '上报' };
       const s = STATUS_META[r.status] || { label: r.status, tone: 'neutral' };
       return `
-      <div class="rounded-lg border border-gray-200 bg-white p-4" data-rq-id="${esc(r.id)}">
+      <div class="border-b border-gray-100 py-3 last:border-0" data-rq-id="${esc(r.id)}">
         <div class="flex items-center gap-2 flex-wrap mb-1.5">
           ${badgeHtml(t.label, r.type === 'develop-node' ? 'danger' : 'info')}
           ${badgeHtml(s.label, s.tone)}

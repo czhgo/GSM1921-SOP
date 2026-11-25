@@ -13,6 +13,20 @@
 /** 演示窗口（含首尾）。 */
 export const DEMO_WINDOW = Object.freeze({ from: '2026-08-01', to: '2026-11-30' });
 
+/**
+ * 演示态「今天」（P-9 · 2026-11-25 批次 637 · D-934）：以窗口末日为今天。
+ * 只供**派生展示**（今天页 / 近期窗口）使用；种子、守卫与生产形态仍用系统日期。
+ */
+export function demoTodayKey() {
+  return DEMO_WINDOW.to;
+}
+
+/** 演示态「今天」的本地 Date（同 demoTodayKey；避免调用方各写一份解析）。 */
+export function demoTodayDate() {
+  const [y, m, d] = DEMO_WINDOW.to.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
 const DATE_PREFIX = /^(\d{4}-\d{2}-\d{2})/;
 
 /** 取字符串里的日期键（YYYY-MM-DD）；非法输入返回 null。 */

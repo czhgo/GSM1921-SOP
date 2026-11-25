@@ -570,6 +570,13 @@ export const P_TEXT_TIER_BASELINE = {
  *    其唯一 11px `<p>`（「报送人…」）随之清零 ⇒ 按收基线删条目，文件数 **3 → 2**、段落处数 **7 → 6**。 */
 export const P_TEXT_TIER_TOTAL_BASELINE = 6;
 export const P_TEXT_TIER_FILE_BASELINE = 2;
+
+// 浮窗体部内联手写样式「只减不增」基线（`DS_03 §4.27 M-8` · 2026-11-25 批次 637 / `D-935`）：
+//   INLINE_FONT_BASELINE     —— `docs/src/**/*.js` 内联 `font-size:0.x rem` 声明总数（现存 19）
+//   INLINE_P_STYLE_BASELINE  —— 同范围 `<p style=` 手写段落样式总数（现存 18）
+// 迁移一处即同批下调一行；不得为变绿上调。批次 637 已把 modal.js 的 nudge / 放弃确认 6 处迁到 `.modal-note`。
+export const INLINE_FONT_BASELINE = 19;
+export const INLINE_P_STYLE_BASELINE = 18;
 /** 按值台账（只报不判；9/10px 是禁止档，恒为 0）——11 档总数 6（2026-10-24 Task 4.3 收基线） */
 export const P_TEXT_TIER_BY_VALUE_BASELINE = { 11: 6, 10: 0, 9: 0 };
 

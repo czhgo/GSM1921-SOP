@@ -122,7 +122,7 @@ export const VALIDATION_SITES = [
   //   空必填路径（本台账的真机形态）到不了，且对话框会污染同一会话的一次性应答器。
   { file: SRC + 'entries/tabs/secretary/calendar-tab.js', line: 1634, field: '组织者跨组说明', flow: 'secretary/写入活动·组织落点', machine: false, msg: '请填写组织者跨组说明（将随活动留存）', reason: '【批次 499 新增 · 待解锁】同一浮窗内，但须先选**他组**组织者并通过 `confirmNudge` 软提示对话框；空必填路径不可达，机跑还会与「一次性 dialog 应答器」互相冒充（见本文件头部会话复用的说明）。本批只登记、不造前置。' },
   { file: SRC + 'entries/tabs/org/activity-calendar-tab.js', line: 140, field: '责任党小组（补选）', flow: 'org/活动日历·待补责任党小组', machine: false, msg: '请选择责任党小组', reason: '【批次 499 新增 · 待解锁】入口只对**缺责任组的存量活动**出现；v8 迁移已把能判定的历史活动补齐承办范围，演示库里没有稳定的「待补」行 ⇒ 造不出稳定前置。改动路径本身由 `activity-party-group-assignment` / `cross-group-activity-probe` 的 API 用例覆盖。' },
-  { file: SRC + 'entries/tabs/secretary/report-up-tab.js', line: 136, field: '事项类型、标题与说明', flow: 'secretary/上报党委', machine: true, msg: '请填写事项类型、标题与说明' },
+  { file: SRC + 'entries/tabs/secretary/report-up-tab.js', line: 140, field: '事项类型、标题与说明', flow: 'secretary/上报党委', machine: true, msg: '请填写事项类型、标题与说明' },
   // 2026-09-23（裁定乙）：支书台「赋权管理」按三个情景分块（情景② 活动 / 情景③ 专班各一套表单，
   //   校验共用一个实现）⇒ 台账行号随块位移（`:217,218,219` → `:243,244,245`；`:419,423` → `:447,451`）。
   //   校验实现只有一处（同一 `bindConfirmProjectAuth` 两处绑）⇒ **校验点条数与流程条数均不变**（不加新条目）。
@@ -560,7 +560,7 @@ export const MACHINE_FLOWS = [
     page: 'secretary',
     tab: '上报党委',
     open: [
-      { click: '#rq-submit-toggle' },
+      { click: '#rq-submit-btn' },
       { waitFor: '#rq-form-submit' },
     ],
     submit: [{ click: '#rq-form-submit' }],
@@ -2067,7 +2067,7 @@ export const SUCCESS_FLOWS = [
     page: 'secretary',
     tab: '上报党委',
     open: [
-      { click: '#rq-submit-toggle' },
+      { click: '#rq-submit-btn' },
       { waitFor: '#rq-form-submit' },
     ],
     ready: '#rq-title',

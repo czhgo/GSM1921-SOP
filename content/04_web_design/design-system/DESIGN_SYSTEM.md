@@ -2,7 +2,7 @@
 title: "设计系统（父索引）"
 type: design
 role: "[工程师]+[AI]"
-last_updated: "2026-11-22"
+last_updated: "2026-11-25"
 status: active
 related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONENTS.md, DS_04_INTERACTION_AND_RESPONSIVE.md, DS_05_MAP_AND_REFERENCE.md, DS_06_LAYOUT_AND_DENSITY.md, CASES.md, ../../../docs/src/styles.css, ../evolution/archive/DESIGN_METHODOLOGY.md, ../data/DATA_MODEL.md]
 ---
@@ -40,7 +40,7 @@ related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONEN
 > 4. **组件**（[DS_03_COMPONENTS.md](DS_03_COMPONENTS.md)）——组件交互态与硬性规则 + 组件层执行口径（SD 编号）
 > 5. **交互与响应式**（[DS_04_INTERACTION_AND_RESPONSIVE.md](DS_04_INTERACTION_AND_RESPONSIVE.md)）——动效/反馈/焦点/断点/窄屏
 > 6. **地图与速查**（[DS_05_MAP_AND_REFERENCE.md](DS_05_MAP_AND_REFERENCE.md)）——资产清单/快速参考/点击落点/边界
-> 7. **布局与密度**（[DS_06_LAYOUT_AND_DENSITY.md](DS_06_LAYOUT_AND_DENSITY.md)）——一页几块/筛选条两行/建议输入无系统装饰（SD-57…SD-59）
+> 7. **布局与密度**（[DS_06_LAYOUT_AND_DENSITY.md](DS_06_LAYOUT_AND_DENSITY.md)）——一页几块/筛选条两行/建议输入无系统装饰/详情页下一步优先（SD-57…SD-59、SD-69、SD-70）
 >
 > **关键术语速查**（色系三色定义的权威详表见 §2.1，下表为入口级速查）：
 > | 术语 | 含义 |
@@ -119,7 +119,7 @@ related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONEN
 | 第三编 | [DS_03_COMPONENTS.md](DS_03_COMPONENTS.md) | §四 组件规范（含 §4.29 / §4.30）＋ §十二 组件层执行口径 | 某类组件长什么样、有哪些强制结构 |
 | 第四编 | [DS_04_INTERACTION_AND_RESPONSIVE.md](DS_04_INTERACTION_AND_RESPONSIVE.md) | §五 交互反馈规范（含 §5.8）＋ §六 响应式设计规则 | 悬停、按下、聚焦怎么表现；窄屏怎么变 |
 | 第五编 | [DS_05_MAP_AND_REFERENCE.md](DS_05_MAP_AND_REFERENCE.md) | §八 设计资产清单 ＋ §九 快速参考 ＋ §十 点击落点映射 ＋ §十一 边界与引用 | 点哪里去哪、速查、边界 |
-| 第六编 | [DS_06_LAYOUT_AND_DENSITY.md](DS_06_LAYOUT_AND_DENSITY.md) | §一 设计原则（十条）＋ §二 规范 SD-57 页签密度 / SD-58 筛选条两行 / SD-59 建议输入无系统图标 ＋ §三 判定流程 ＋ §四 边界 | 一页几块、筛选条几行、输入框有无系统装饰 |
+| 第六编 | [DS_06_LAYOUT_AND_DENSITY.md](DS_06_LAYOUT_AND_DENSITY.md) | §一 设计原则（十条）＋ §二 规范 SD-57 页签密度 / SD-58 筛选条两行 / SD-59 建议输入无系统图标 / SD-69 详情页下一步优先 / SD-70 会议详情议程主列 ＋ §三 判定流程 ＋ §四 边界 | 一页几块、筛选条几行、输入框有无系统装饰、详情页怎么分段 |
 | 判例 | [CASES.md](CASES.md) | CASE-DESIGN-* / CASE-DATA-* ＋ 三份迁移登记 | 这条为什么这样定、什么条件下不适用 |
 
 > **编号未改**：拆编只换文件，不改章节号。搜索「§4.20」在任何一编里仍是同一个编号；跨编引用写「文件 ＋ 编号」，如 `DS_03_COMPONENTS.md §4.21`。
@@ -151,7 +151,7 @@ related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONEN
 | 点哪里去哪、可点击性规范、承载面唯一性 | DS_05 | §10.1–§10.7 |
 | 首屏浏览顺序（主对象优先、说明后置） | DS_05 | §10.5 |
 | 帮助注释与界面文案规范 | DS_03 | §4.24 / §4.18 |
-| 组件层执行口径 SD-1…SD-68（SD-57…59 见 DS_06；SD-62…65 正文在 `contracts/*` 与 `module/*`；SD-66…67 正文在 DS_03 §4.3；SD-68 壳层两档见 DS_03 §12.7） | DS_03 / DS_06 | §12.1–§12.16 / §二 / §4.3 |
+| 组件层执行口径 SD-1…SD-70（SD-57…59 / SD-69…70 见 DS_06；SD-62…65 正文在 `contracts/*` 与 `module/*`；SD-66…67 正文在 DS_03 §4.3；SD-68 壳层两档见 DS_03 §12.7） | DS_03 / DS_06 | §12.1–§12.16 / §二 / §4.3 |
 | 未登录公开面出什么（门厅、匿名字段白名单） | DS_03 §12.15（SD-62）＋ `module/PUBLIC_ENTRANCE.md` | §二–§六 |
 | 待办 / 今天点击去哪、未命中怎么办 | DS_03 §12.15（SD-63）＋ `contracts/INTERACTION_AND_NAVIGATION_CONTRACT.md` | §一–§二 |
 | 「拟上会」事项按哪一档上会 | DS_03 §12.15（SD-64）＋ `contracts/AGENDA_DERIVATION_CONTRACT.md` | §一–§三 |
@@ -159,6 +159,8 @@ related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONEN
 | 页签密度（单页顶层区块 ≤4、超限登记） | DS_06 | §二 SD-57 |
 | 筛选条两行结构、清除不独占一行 | DS_06 | §二 SD-58 |
 | 建议输入（自建下拉、无原生三角 / datalist） | DS_06 | §二 SD-59 |
+| 活动 / 专班详情页怎么分段（下一步优先、人员一张表） | DS_06 | §二 SD-69 |
+| 会议详情页（议程主列、表决同卡） | DS_06 | §二 SD-70 |
 | 快速参考、资产清单、本文不展开的权威源 | DS_05 | §9 / §8 / §11 |
 | 这条为什么这么定、边界在哪 | CASES.md | CASE-DESIGN-001…031、CASE-DATA-001 |
 | 沿革「哪一批做了什么」 | 不在本系统内 | `.ctx/logs/YYYY-MM-EXECUTION_LOG.md` |

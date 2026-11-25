@@ -7,6 +7,8 @@
 //   - 禁止为「把 hash 回填到执行日志」而追加第二个 commit。
 //   - **资产命中**（H80-6）：body 必须有一行 `资产命中：…`，且至少列一个 `EA §` 或 `D-xxx`，
 //     防止下一轮重复探查同一结论。
+//   - **指令行**（H20.6，2026-11-25 `D-935`）：body 必须有一行 `指令：<一句话>`——一次支书指令一条
+//     commit；缺行判红（--limit 1），历史体检只告警。
 //
 // 只检查「批次号开头」的提交；非批次号风格的历史提交一律跳过，避免误伤。
 // 默认（--limit 1）检查 HEAD 与 HEAD~1：五段、回填、同批重复三项都判红。
@@ -24,6 +26,7 @@ const USAGE = `用法：node scripts/check-batch-commits.mjs [--limit <N>] [--he
 
 判据：批次号开头的提交，message 必须五段（批次 N｜为什么｜改动面｜验证读数｜D/任务号）；
 body 必须写「资产命中：<EA §x / D-xxx>」（H80-6，避免重复探查）；
+body 必须写「指令：<一句话>」（H20.6，一次指令一条 commit）；
 带 a 后缀且含「回填 / 补记」的提交视为 hash 回填 commit，应并入主记录；
 同一批不得出现两条都以「批次 N｜」开头的提交（第二条须用「批次 N 续：/ 更正：」）。`;
 
@@ -104,6 +107,14 @@ for (let i = 0; i < checked.length; i += 1) {
     bucket.push({ hash, subject, reason: 'body 缺「资产命中：」行（H80-6）' });
   } else if (!/(?:EA\s*§|D-\d{3})/.test(assetLine)) {
     bucket.push({ hash, subject, reason: '「资产命中：」须至少列一个 EA §x 或 D-xxx' });
+  }
+
+  // 指令行（H20.6）：一次支书指令一条 commit——body 必须写清这次要什么
+  const instructionLine = String(body).split(/\r?\n/).find((line) => line.trim().startsWith('指令：'));
+  if (!instructionLine) {
+    bucket.push({ hash, subject, reason: 'body 缺「指令：」行（H20.6，一次指令一条 commit）' });
+  } else if (instructionLine.replace(/^指令：/, '').trim().length < 4) {
+    bucket.push({ hash, subject, reason: '「指令：」须写清这次要什么（≥4 字）' });
   }
 
   // 同批重复：与父提交批次号相同，且父 / 本提交都不是「续 / 更正」

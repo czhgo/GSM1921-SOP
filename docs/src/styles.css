@@ -7111,6 +7111,20 @@ details[open] > .modal-fieldset__summary::after {
   gap: 8px;
   padding: 6px 0;
 }
+/* 浮窗说明句唯一类（DS_03 §4.27 M-8 · 2026-11-25 批次 637 / D-935）：
+   替代各调用点手写 `<p style="margin:…;font-size:0.8rem;…">`；新浮窗说明一律用本类。 */
+.modal-note {
+  margin: var(--space-3) 0 0;
+  font-size: 0.75rem;
+  line-height: 1.75;
+  color: var(--neutral-700);
+}
+.modal-note--hint {
+  margin: var(--space-3) 0 0;
+  font-size: 0.6875rem;
+  line-height: 1.7;
+  color: var(--neutral-500);
+}
 
 /* ≤640px：单列 + 底部抽屉；不强制两列（日期 / 时间在 390px 会挤压溢出） */
 @media (max-width: 640px) {
