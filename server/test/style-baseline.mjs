@@ -262,9 +262,6 @@ export const HEX_BASELINE = {
   'docs/src/entries/tabs/secretary/notification-tab.js': { c: 1, v: [
       '#ce1126',
   ] },
-  'docs/src/entries/tabs/secretary/todo-tab.js': { c: 1, v: [
-      '#6b7280',
-  ] },
   'docs/src/entries/tabs/visitor/activities-tab.js': { c: 6, v: [
       '#6b7280', '#ce1126', '#f9fafb',
   ] },
@@ -327,7 +324,7 @@ export const HEX_BASELINE = {
 //   H4 的缩减读数以「上一批基线」为参照，不再固定盯 2025 起点。
 //   H3 的防呆下限随实况下沉（文件 47→45、处数 1400→800）；**不是放宽**——真正的判红项是
 //   H1（新增值）/ H2（处数上涨）/ 僵尸登记，本下限只防「台账被悄悄删空」。
-export const HEX_TOTAL_BASELINE = 815;
+export const HEX_TOTAL_BASELINE = 814;
 // 93 → 92（2026-09-25）：`docs/settings.html` 整体重做后其硬编码 hex 清零 ⇒ 该条目按收基线纪律删除，
 //   条目数随之 −1（H3 要求「基线条目数 ＝ 声明文件数」，两处必须同步动）。
 //   `HEX_TOTAL_BASELINE` **有意保持 2025**：它是「存量起点」，H4 会据此显示 ↓15 的缩减进度（该文件真少了 15 处）。
@@ -417,7 +414,7 @@ export const HEX_TOTAL_BASELINE = 815;
 //   H3 防呆下限同步下沉）。**不是放宽**：判红项仍是 H1（新增值）/ H2（处数上涨）/ 僵尸登记。
 // ⚠ 2026-11-21 批次 591（P2 清零）：`dashboard/stats.js` 的 15 处内联色全部改 `--status-*` / `--neutral-*`
 //   ⇒ 该文件 hex 清零，按收基线纪律删条目，文件数 43 → **42**（与实况同值；H3 防呆下限同步下沉）。
-export const HEX_FILE_BASELINE = 42;
+export const HEX_FILE_BASELINE = 41;
 export const HEX_VALUE_BASELINE = 302;
 
 /** 搬移例外台账（**人工填写**；守卫**不自动放宽**）——2026-09-25 支书裁定「开搬移例外」。
@@ -781,15 +778,14 @@ export const RAW_INPUT_BASELINE = {
   'docs/src/entries/tabs/secretary/notification-tab.js': 8,
   'docs/src/entries/tabs/secretary/overview-tab.js': 1,
   'docs/src/entries/tabs/secretary/report-up-tab.js': 2,
-  'docs/src/entries/tabs/secretary/todo-tab.js': 3,
   'docs/src/entries/tabs/secretary/workforce-panel.js': 4,
   'docs/src/entries/tabs/shared/activity-calendar-tab.js': 1,
   'docs/src/entries/tabs/visitor/inspection-tab.js': 2,
   'docs/src/entries/tabs/visitor/thought-report-tab.js': 2,
   'docs/src/services/governance/review.js': 2,
 };
-export const RAW_INPUT_TOTAL_BASELINE = 192;
-export const RAW_INPUT_FILE_BASELINE = 57;
+export const RAW_INPUT_TOTAL_BASELINE = 189;
+export const RAW_INPUT_FILE_BASELINE = 56;
 
 /* ════════════════════════════════════════════════════════════════
    页签顶层区块数基线（2026-11-01 · spec consolidate-tab-density-and-filter-bars Task 1）

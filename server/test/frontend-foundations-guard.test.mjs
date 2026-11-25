@@ -146,8 +146,8 @@ test('F7 活动详情：7 处原生对话框已全部改为 openModal', () => {
   assert.doesNotMatch(ACTIVITY, /window\.(confirm|prompt|alert)\s*\(/,
     'activity-entry 不应再使用 window.confirm / prompt / alert');
   assert.match(ACTIVITY, /_openConfirm\(\{/, '应使用 _openConfirm 二次确认');
-  assert.match(ACTIVITY, /_openNotePrompt\(\{/, '复盘要求应使用 _openNotePrompt（textarea 必填）');
-  assert.match(ACTIVITY, /activity-note-input/, '复盘要求应有 textarea');
+  assert.match(ACTIVITY, /_openNotePrompt\(\{/, '复盘要求应使用 _openNotePrompt');
+  assert.match(ACTIVITY, /openFormModal\(\{/, '复盘要求应走 openFormModal（字段声明式）');
   assert.match(ACTIVITY, /请写明一句要求内容/, '空值应就地报错');
 });
 

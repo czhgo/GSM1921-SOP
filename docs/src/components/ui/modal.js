@@ -493,7 +493,7 @@ export function openFormModal({
   id, title, fields, onSubmit, submitLabel = '保存',
   accentColor = 'var(--app-accent)', initialValues = {},
   size = 'md', footerSticky = true, onCancel = null,
-  groupTitle = '填写内容',
+  groupTitle = '填写内容', description = '',
 }) {
   const labelStyle = 'display:block;font-weight:500;color:var(--neutral-700);margin-bottom:4px;';
   const controlStyle = 'color:var(--neutral-700);';
@@ -544,7 +544,9 @@ export function openFormModal({
     </fieldset>`).join('');
 
   const formId = `${id}-modal-form`;
-  const bodyHtml = `<form id="${escHtml(formId)}" data-modal-form="${escHtml(id)}" novalidate>${fieldsHtml}</form>`;
+  // 说明句唯一出口（DS_03 M-8）：调用方只传纯文本，不各写 `<p style>`。
+  const descHtml = description ? `<p class="modal-note">${escHtml(description)}</p>` : '';
+  const bodyHtml = `<form id="${escHtml(formId)}" data-modal-form="${escHtml(id)}" novalidate>${descHtml}${fieldsHtml}</form>`;
 
   const footerHtml = `
     <p class="modal-form-error" data-modal-error role="alert" hidden></p>

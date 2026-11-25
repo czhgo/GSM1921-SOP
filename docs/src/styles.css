@@ -7125,6 +7125,22 @@ details[open] > .modal-fieldset__summary::after {
   line-height: 1.7;
   color: var(--neutral-500);
 }
+/* 活动详情「跟随滚动的报名按钮」（2026-11-25 批次 638 · D-937）：
+   仅可报名且本人未报名时渲染；颜色/形状复用 .btn-accent，本类只管定位。 */
+.detail-signup-cta {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: 300;
+}
+@media (max-width: 640px) {
+  .detail-signup-cta {
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+    justify-content: center;
+  }
+}
 
 /* ≤640px：单列 + 底部抽屉；不强制两列（日期 / 时间在 390px 会挤压溢出） */
 @media (max-width: 640px) {

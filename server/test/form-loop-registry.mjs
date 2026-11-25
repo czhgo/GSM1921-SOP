@@ -175,7 +175,7 @@ export const VALIDATION_SITES = [
   // 2026-10-04 批次 373：删「党小组活动」分区 + 撤独立「组长指派」块（该文件尾段缩短、上部加组长/副组长行内管理）
   //   ⇒ 「组名不能为空」再按实况改准 `775` → `833` → `835`（file/field/msg 不变）。
   // 2026-11-01 批次 525 Task 4（主从双栏重做，整页重排）⇒ 按实况再改准 `897` → `848`（file/field/msg 不变）。
-  { file: SRC + 'entries/tabs/secretary/group-progress-tab.js', line: 910, field: '组名', flow: 'secretary/党小组·改名', machine: true, msg: '组名不能为空' },
+  { file: SRC + 'entries/tabs/secretary/group-progress-tab.js', line: 885, field: '组名', flow: 'secretary/党小组·改名', machine: true, msg: '组名不能为空' },
   // 批次 47-Z（2026-09-17）：**由 `machine:false` 转 `machine:true`**。原 reason 两句话各有问题，逐句更正：
   //   · 对的一半：「退回浮态（`#mc-reject-note`）只在**有 pending 成员变更确认**时挂载」——实测计数 0 属实。
   //   · 错的一半：「纳入条件：**组织委员**在某台发起一次成员变更」——**跨人不成立**。该队列是
@@ -188,14 +188,14 @@ export const VALIDATION_SITES = [
   // 2026-09-27（本位 nudge 两处增设批）：`secretary/todo-tab.js` 接入催办 nudge（import 1 行 ＋ 外层包装 15 行）
   //   令本文件既有登记下移 ⇒ `672` → `691`（S6：行号须落在文案那一行；file/field/msg 不变）。
   // 2026-10-02（批次 340 · `#1`/`D-742` 作废落地）：同文件新增作废裁决区（约 +65 行）⇒ 本条再下移 `691` → `756`。
-  { file: SRC + 'entries/tabs/secretary/todo-tab.js', line: 861, field: '退回原因', flow: 'secretary/待办·退回', machine: true, msg: '请填写退回原因' }, // 2026-10-21 批次 497（浮层体例）⇒ 851 → 855；2026-10-29 ESM 修复后校准 ⇒ 860；批次 534（Task 9）实时组派生改造 +4 行 ⇒ 864；批次 564 后按实况改准 ⇒ 861
+  { file: SRC + 'entries/tabs/secretary/todo-tab.js', line: 854, field: '退回原因', flow: 'secretary/待办·退回', machine: true, msg: '请填写退回原因' }, // 2026-10-21 批次 497（浮层体例）⇒ 851 → 855；2026-10-29 ESM 修复后校准 ⇒ 860；批次 534（Task 9）实时组派生改造 +4 行 ⇒ 864；批次 564 后按实况改准 ⇒ 861
   { file: SRC + 'entries/tabs/secretary/overview-tab.js', line: 199, field: '退回说明', flow: 'secretary/周期归档待审·退回', machine: false, reason: '演示种子（PERIODIC_ARCHIVES_SEED）只有 submitted / draft，没有待审（pending_review）记录 ⇒ 支书台「退回周期归档」入口结构性不出现；本校验点由服务层 reviewPeriodicArchive 单测覆盖。', msg: '请填写退回说明' }, // 2026-10-19 批次 485（U-01 周期归档完整闭环）
   // 2026-10-02 批次 340（`#1`/`D-742` 待办「作废」落地）：新增两处「原因必填」校验点，均 `machine:false`
   //   ——**演示种子下无「待支委会确认的作废申请」过渡态**（须先由非支委 `requestVoid` 生成 `voidPending`，
   //   再由支书台确认/驳回；跨角色两步、无种子）⇒ 这两处弹窗在真机演示数据下结构性不可达；
   //   同批新定向件 `todo-void-flow.test.mjs` 已在**服务层**覆盖状态机（含「无原因不得作废」/确认/驳回）。
   { file: SRC + 'components/record/todo-tab-shell.js', line: 1064, field: '作废原因', flow: 'shell/待办·作废', machine: false, reason: '演示种子下无「待支委会确认的作废申请」过渡态（须先由非支委 requestVoid 生成 voidPending）⇒ 作废弹窗在真机演示数据下不可达；状态机由新定向件在服务层覆盖。', msg: '请填写作废原因' }, // 批次 534（B-500-7b-1 Task 9）：服务端实时组收集函数上提（+130 行）⇒ 行号随插入下移，改准到文案行 965
-  { file: SRC + 'entries/tabs/secretary/todo-tab.js', line: 936, field: '驳回意见', flow: 'secretary/待办·驳回作废', machine: false, reason: '同壳体作废弹窗：驳回入口只在「存在 voidPending 申请」时渲染，演示种子无该过渡态 ⇒ 真机不可达；驳回落库由新定向件在服务层覆盖。（批次 346 起「记录作废驳回」复用同一文案，登记只此一条、按 (file, 文案) 覆盖两处弹窗，行号取首处；批次 407 起「记录作废裁决」两分支发 `record-void-decided` 知会，本行号随该批插入位移改准；2026-10-21 批次 497 再随浮层体例 885 → 930〔文案在 930 / 963 两行〕。）', msg: '请填写驳回意见' },
+  { file: SRC + 'entries/tabs/secretary/todo-tab.js', line: 922, field: '驳回意见', flow: 'secretary/待办·驳回作废', machine: false, reason: '同壳体作废弹窗：驳回入口只在「存在 voidPending 申请」时渲染，演示种子无该过渡态 ⇒ 真机不可达；驳回落库由新定向件在服务层覆盖。（批次 346 起「记录作废驳回」复用同一文案，登记只此一条、按 (file, 文案) 覆盖两处弹窗，行号取首处；批次 407 起「记录作废裁决」两分支发 `record-void-decided` 知会，本行号随该批插入位移改准；2026-10-21 批次 497 再随浮层体例 885 → 930〔文案在 930 / 963 两行〕。）', msg: '请填写驳回意见' },
   { file: SRC + 'entries/tabs/secretary/feedback-tab.js', line: 612, field: '评论内容', flow: 'secretary/反馈管理·议题评论', machine: true, msg: '请输入评论内容' },
   { file: SRC + 'entries/tabs/secretary/feedback-tab.js', line: 623, field: '批复内容', flow: 'secretary/反馈管理·议题批复', machine: true, msg: '请输入批复内容' },
   { file: SRC + 'entries/tabs/secretary/feedback-tab.js', line: 633, field: '正式答复内容', flow: 'secretary/反馈管理·正式答复', machine: true, msg: '请输入正式答复内容' },
@@ -382,7 +382,7 @@ export const VALIDATION_SITES = [
   { file: SRC + 'components/record/inspector.js', line: 1431, field: '活动名称', flow: 'component/活动巡查·信息编辑', machine: true, msg: '请填写活动名称' },
   { file: SRC + 'components/record/inspector.js', line: 1432, field: '日期', flow: 'component/活动巡查·信息编辑', machine: true, msg: '请选择日期' },
   { file: SRC + 'components/record/inspector.js', line: 1433, field: '活动地点', flow: 'component/活动巡查·信息编辑', machine: true, msg: '请填写活动地点' },
-  { file: SRC + 'components/governance/person-edit-modal.js', line: 401, field: '成员姓名', flow: 'component/人员编辑浮窗', machine: true, msg: '成员姓名不能为空' },
+  { file: SRC + 'components/governance/person-edit-modal.js', line: 429, field: '成员姓名', flow: 'component/人员编辑浮窗', machine: true, msg: '成员姓名不能为空' },
   // 批次 47-M（2026-09-16）：**独立页 `docs/wizard.html` · 「新建支部…」面板**——一条流程覆盖该面板**两处**校验点。
   // ⚠ 原 reason「需进入支部配置向导的对应步（多步向导）」/「同上：多步向导」**两条都错**：
   //   `_doCreate` 的两处守卫根本不在「多步向导的某一步」里，而在**页顶常驻的「新建支部…」小面板**上，
@@ -395,7 +395,7 @@ export const VALIDATION_SITES = [
   //   党委账号在向导页（未选支部）`PersonStore.getMembers()` 为空 ⇒ `appointable=false` ⇒ **整块不渲染**
   //   （真机探针 500ms/2s/5s/10s 均无 `#wz-create-appoint`）⇒ 该支在本形态不可达，改 `machine:false` 登记。
   //   校验序：① 模式切「复制现有」后源支部为空 →「请选择源支部」；② 放行后 →「请选择首任支书…」（仅支部账号）。
-  { file: SRC + 'components/governance/org-setup-wizard.js', line: 1495, field: '源支部', flow: 'component/组织配置向导', machine: true, msg: '请选择源支部' },
+  { file: SRC + 'components/governance/org-setup-wizard.js', line: 1520, field: '源支部', flow: 'component/组织配置向导', machine: true, msg: '请选择源支部' },
   { file: SRC + 'components/governance/org-setup-wizard.js', line: 434, field: '首任支书', flow: 'component/组织配置向导', machine: false, msg: '请选择首任支书', reason: '【批次 531（B-515-6）改准 · 原判「结构不可达」已被前置修复推翻】就地任命区块的渲染前提是 `appointable`（现役成员候选非空），而党委账号在向导页未选支部时 `GET /users` 不回支部成员（`resourceRowsForActor`：party-staff 无 branchId ⇒ `[]`）⇒ `#wz-create-appoint` 不渲染、该支不可达。本批把真机流程的入口补成 `/wizard.html?branchId=br-b1`（`api-adapter._withSelectedBranch` 为党委读口补支部范围）⇒ 候选名册非空、`#wz-create-appoint` 按设计渲染且 id 不漂移；「无可任命成员」时该区块改为渲染说明（不再静默消失）。校验本体已就位（勾选且未选首任支书 ⇒ `#wz-create-appoint-secretary-err` 显示错误 + 控件 `aria-invalid` + 阻止提交）。**仍保留 machine:false**：本批只修前置/选择器、不新增判据条目（该支尚未编入真机流），下一批纳管时同批改成 machine:true 并补流程。' },
   { file: SRC + 'components/sections/references.js', line: 909, field: '标题', flow: 'module/制度参考·写入', machine: true, msg: '请填写标题' },
   { file: SRC + 'components/sections/references.js', line: 913, field: '制度正文', flow: 'module/制度参考·写入', machine: true, msg: '请填写制度正文' },
@@ -1410,7 +1410,7 @@ export const MACHINE_FLOWS = [
       { waitFor: '#gp-rename-name' },
       { setValue: { selector: '#gp-rename-name', value: '' } },
     ],
-    submit: [{ click: '#gp-rename-confirm' }],
+    submit: [{ click: '[data-modal-submit="gp-rename"]' }],
     expect: [
       { file: SRC + 'entries/tabs/secretary/group-progress-tab.js', field: '组名', msg: '组名不能为空', carrier: '#gp-rename-name' },
     ],
@@ -1659,11 +1659,11 @@ export const MACHINE_FLOWS = [
       { click: '.secretary-todo-item-main[data-group-key="secretary:member-confirm"]' },
       { waitFor: '[data-mc-id][data-decision="rejected"]' },
       { click: '[data-mc-id][data-decision="rejected"]' },
-      { waitFor: '#mc-reject-note' },
+      { waitFor: '#mc-reject-modal-note' },
     ],
-    submit: [{ click: '[data-mc-reject-ok]' }],
+    submit: [{ click: '[data-modal-submit="mc-reject-modal"]' }],
     expect: [
-      { file: SRC + 'entries/tabs/secretary/todo-tab.js', field: '退回原因', msg: '请填写退回原因', carrier: '#mc-reject-note' },
+      { file: SRC + 'entries/tabs/secretary/todo-tab.js', field: '退回原因', msg: '请填写退回原因', carrier: '#mc-reject-modal-note' },
     ],
   },
   // 批次 47-R（2026-09-16，支书裁定「过渡态种子都补」）：**过渡态种子簇**——三处，两改种子 + 一处补登记。

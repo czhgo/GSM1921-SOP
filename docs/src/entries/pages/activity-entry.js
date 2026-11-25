@@ -74,7 +74,7 @@ import { ApiAdapter } from '../../data/api-adapter.js?v=20261120a';
 import { beginWriteScope, endWriteScope } from '../../core/session/pending-writes.js?v=20261120a';
 import { getAdapter } from '../../data/data-adapter.js?v=20261120a';
 import { renderWorkgroupMemberEditor, bindWorkgroupMemberEditor } from '../../components/governance/workgroup-member-editor.js?v=20261120a';
-import { openModal, closeModal, confirmDanger, confirmAction } from '../../components/ui/modal.js?v=20261120a';
+import { openModal, closeModal, openFormModal, confirmDanger, confirmAction } from '../../components/ui/modal.js?v=20261120a';
 // 汇报汇总（批次 500 · B-499-2）：活动 / 专班上下文按工作组汇总；渲染复用汇报收件箱，不另造第二套。
 import { IssueStore } from '../../services/governance/issues.js?v=20261120a';
 import { renderReportInboxHtml, bindReportInbox, filterReportsByScope } from '../../components/record/reporting.js?v=20261120a';
@@ -115,38 +115,20 @@ function _openConfirm({ title, message, consequence = '', confirmLabel = '确认
 }
 
 /** 单句输入：textarea 必填校验（空值就地报错并聚焦，不关闭浮窗） */
+/** 单句输入（2026-11-25 批次 638 起走 openFormModal：统一错误行 / 提交态 / 取消语义） */
 function _openNotePrompt({ title, label, placeholder, confirmLabel, onConfirm }) {
   const id = `activity-note-${++_activityDialogSeq}`;
-  openModal({
+  openFormModal({
     id,
     title,
-    width: '440px',
-    bodyHtml: `
-      <label for="activity-note-input" style="display:block;font-weight:500;color:var(--neutral-700);margin-bottom:4px;" class="text-body-sm">${esc(label)} <span style="color:var(--status-error-text);">*</span></label>
-      <textarea id="activity-note-input" rows="3" required aria-required="true" placeholder="${esc(placeholder)}" class="input-flat-sm w-full" style="color:var(--neutral-700);resize:vertical;"></textarea>
-      <p id="activity-note-error" class="text-xs text-red-600 mt-1" hidden></p>`,
-    footerHtml: `
-      <button type="button" data-note-cancel class="btn-outline text-sm px-4 py-1.5" style="cursor:pointer;">取消</button>
-      <button type="button" data-note-ok class="btn-accent text-sm px-4 py-1.5 font-medium">${esc(confirmLabel)}</button>`,
-    onMount: (panel) => {
-      const input = panel.querySelector('#activity-note-input');
-      const errorEl = panel.querySelector('#activity-note-error');
-      panel.querySelector('[data-note-cancel]')?.addEventListener('click', () => closeModal(id));
-      panel.querySelector('[data-note-ok]')?.addEventListener('click', () => {
-        const value = String(input?.value || '').trim();
-        if (!value) {
-          if (errorEl) {
-            errorEl.textContent = '请写明一句要求内容';
-            errorEl.hidden = false;
-          }
-          input?.setAttribute('aria-invalid', 'true');
-          input?.setAttribute('aria-describedby', 'activity-note-error');
-          input?.focus();
-          return;
-        }
-        closeModal(id);
-        onConfirm(value);
-      });
+    size: 'sm',
+    fields: [{ key: 'note', label, type: 'textarea', required: true, placeholder }],
+    submitLabel: confirmLabel,
+    onSubmit: async ({ note }) => {
+      const value = String(note || '').trim();
+      if (!value) return { ok: false, errors: { note: '请写明一句要求内容' } };
+      onConfirm(value);
+      return true;
     },
   });
 }
@@ -757,23 +739,31 @@ async function renderActivity(id) {
               <span class="text-xs font-medium text-gray-700">${esc(getPersonById(x.personId)?.name || x.personId)}</span>
             </span>`).join('')}</div>`}
     </div>`
-    : (canRevealMemberNames ? memberEditorHtml : '<p class="text-sm text-gray-500">当前无权查看人员名单。</p>');
+    : '';
+  // 成员与分工的宿主（`renderWorkgroupMemberEditor`）移到页尾管理动作；此处不再渲染第二份。
+  // 2026-11-25 批次 638 · D-937：参与区只显示该场真实名单——
+  //   正式会议＝应到名单（不再出现空的「报名名单」）；可报名活动＝报名名单＋顶部报名区（无 tab）。
   const participationViews = [];
-  if (showSignupCard) {
-    participationViews.push({
-      key: 'signup',
-      label: '报名',
-      html: `<div id="activity-signup-section">${renderSignupSection({ sourceType: 'activity', sourceId: act.id, source: act, title: act.title, signups, myId })}</div>`,
-    });
+  if (formalRoster) {
+    participationViews.push({ key: 'roster', label: `应到名单（${assignments.length}）`, html: rosterViewHtml });
+  } else {
+    participationViews.push({ key: 'list', label: '报名名单', html: signupListHtml });
   }
-  participationViews.push({ key: 'list', label: '报名名单', html: signupListHtml });
-  if (formalRoster || canRevealMemberNames) {
-    participationViews.push({
-      key: 'roster',
-      label: formalRoster ? `应到名单（${assignments.length}）` : '成员与分工',
-      html: rosterViewHtml,
-    });
-  }
+  // 报名区（含已报名后的取消）：从 tab 改为参与区顶部内联，保留 `#activity-signup-section` 宿主与事件绑定。
+  const signupInlineHtml = showSignupCard
+    ? `<div id="activity-signup-section" class="mb-3">${renderSignupSection({ sourceType: 'activity', sourceId: act.id, source: act, title: act.title, signups, myId })}</div>`
+    : '';
+  // 成员与分工编辑不再占参与区（不同问句：名单 vs 授权），收进页尾管理动作。
+  const memberEditorCardHtml = (!formalRoster && canRevealMemberNames && memberEditorHtml)
+    ? `<details class="rounded-xl border border-gray-100 bg-white px-4 py-3">
+        <summary class="cursor-pointer select-none text-sm font-semibold text-gray-800">成员与分工</summary>
+        <div class="mt-3">${memberEditorHtml}</div>
+      </details>`
+    : '';
+  // 跟随滚动的报名按钮：仅「可报名且本人未报名」时出现；点击滚到报名区并聚焦首个控件（不直接提交）。
+  const stickySignupHtml = (canSignup && !myActiveSignup && !readOnly && !committeeActivity && !formalRoster)
+    ? '<a class="btn-accent detail-signup-cta" href="#activity-signup-section" data-sticky-signup>报名参加</a>'
+    : '';
   const multiView = participationViews.length > 1;
   // 默认视图：正式会议（应到名单）落在「应到」；可报名活动落在「报名」；其余落在第一视图。
   const defaultView = formalRoster ? 'roster' : participationViews[0].key;
@@ -800,7 +790,7 @@ async function renderActivity(id) {
       <span class="text-xs text-gray-500">报名管理</span>
       <button id="signup-close-btn" class="btn-outline text-xs px-3 py-1.5" style="cursor:pointer;">关闭报名</button>
     </div>` : '';
-  const manageCards = [brandCardHtml, reviewRequestCardHtml, transferCardHtml, emphasisCardHtml, closeSignupCardHtml].filter(Boolean);
+  const manageCards = [memberEditorCardHtml, brandCardHtml, reviewRequestCardHtml, transferCardHtml, emphasisCardHtml, closeSignupCardHtml].filter(Boolean);
   const manageSectionHtml = manageCards.length ? `
     <!-- 管理动作（批次 540 波次 4）：主路径（参与 → 议程 → 收口）不被打断，管理项收进页尾折叠。 -->
     <details id="activity-manage-section" class="mt-4 border-t border-gray-100 pt-4">
@@ -877,11 +867,12 @@ async function renderActivity(id) {
       </div>
     </section>
 
-    <!-- ② 参与（报名 ＋ 报名名单 ＋ 应到名单 三视图合一；管理动作另收页尾折叠）。
-         容器用 div：内嵌「成员与分工」自带 section ⇒ 不得嵌套 section（H40.3-1）。 -->
+    <!-- ② 参与（2026-11-25 批次 638 · D-937）：报名区在顶部内联；名单只显示该场真实的一份
+         （正式会议＝应到名单；可报名活动＝报名名单），不再并列空视图。 -->
     <div class="mt-4 border-t border-gray-100 pt-4">
       <h3 id="activity-participation-title" class="text-sm font-semibold text-gray-800 mb-2">参与</h3>
       ${signupClosed ? '<p class="mb-2 text-xs text-gray-500">报名已关闭</p>' : ''}
+      ${signupInlineHtml}
       ${participationTabsHtml}
       <div class="mt-3">${participationPanelsHtml}</div>
       <!-- 工作分工（服务端表 assignments · 2026-10-03 批次 359 · D-750 续答「全 CRUD」）：
@@ -912,6 +903,7 @@ async function renderActivity(id) {
       ${reportsSummaryHtml}
     </section>
 
+    ${stickySignupHtml}
     ${manageSectionHtml}
   `;
 
@@ -919,6 +911,14 @@ async function renderActivity(id) {
   enhanceSelects(cardEl);
   bindSignupEvents({ sourceType: 'activity', sourceId: act.id, source: act, title: act.title, myId, cardEl });
   bindShareButton(cardEl);
+  // 跟随滚动报名按钮（2026-11-25 批次 638 · D-937）：滚到报名区并聚焦首个控件，不直接提交。
+  cardEl.querySelector('[data-sticky-signup]')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const host = cardEl.querySelector('#activity-signup-section');
+    if (!host) return;
+    smoothScroll(host, { block: 'start' });
+    host.querySelector('button, input, select, textarea')?.focus({ preventScroll: true });
+  });
   if (canViewWorkgroupReports) {
     bindReportInbox(cardEl, {
       role: reportInboxRole,

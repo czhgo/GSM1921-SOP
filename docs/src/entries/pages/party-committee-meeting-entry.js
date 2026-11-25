@@ -398,7 +398,7 @@ function extractSectionHtml(act, candidates = [], step = 1) {
     }).join('')
     : emptyStateHtml({ text: "暂无可上会事项。", variant: 'inline' });
   return `
-    <div class="card rounded-xl card-standard">
+    <div>
       <p class="text-sm font-semibold text-gray-700 mb-1">提取议程</p>
       <p class="help-note mb-3">勾选后加入本场议程，不改动来源本身。<a href="./help.html#card-dom31-vote" class="help-note__link">见帮助 · 线上异步表决</a></p>
       <div class="space-y-3">${groupsHtml}</div>
@@ -409,8 +409,9 @@ function extractSectionHtml(act, candidates = [], step = 1) {
     </div>`;
 }
 
-/** 议程与「我的表态」（复用既有表决组件；委员端） */
-function agendaSectionHtml(act) {
+/** 议程主列（2026-11-25 批次 638 · D-937）：议程与纪要同卡——每项议程展开即「会议纪要」；
+ *  提取议程收为本卡内的折叠动作（committee 才渲染）。 */
+function agendaSectionHtml(act, { extractHtml = '', resultMap = new Map() } = {}) {
   const me = AuthStore.getCurrentUser();
   const voterIds = Array.isArray(act.voteConfig?.voterIds) ? act.voteConfig.voterIds : [];
   const canVote = !!me && voterIds.includes(me.personId);
@@ -418,14 +419,23 @@ function agendaSectionHtml(act) {
   const stepBadge = (a) => a.agendaStep === 'discussion'
     ? badgeHtml('讨论项', 'info')
     : (a.agendaStep === 'vote' ? badgeHtml('表决项', 'warning') : '');
+  const head = `
+      <p class="text-sm font-semibold text-gray-700 mb-1">议程 · 表态 · 纪要留存</p>
+      <p class="help-note mb-3">${canVote ? '你是本场应到表决人，可就表决项表态。<a href="./help.html#card-dom31-vote" class="help-note__link">见帮助 · 线上异步表决</a>' : '你不在本场应到表决名单内，以下为只读议程。'}</p>
+      ${extractHtml ? `<details class="rounded-lg border border-gray-100 px-3 py-2 mb-3">
+        <summary class="cursor-pointer select-none text-xs font-semibold text-gray-700">从来源提取议程（拟上会清单）</summary>
+        <div class="mt-3">${extractHtml}</div>
+      </details>` : ''}`;
   if (!items.length) {
     return `
       <div class="card rounded-xl card-standard">
-        <p class="text-sm font-semibold text-gray-700 mb-1">表态 · 议程与表态</p>
-        <p class="text-sm text-gray-500">本场议程为空：先在上一步提取议程。</p>
+        ${head}
+        <p class="text-sm text-gray-500">本场议程为空：先在上方「从来源提取议程」加入条目。</p>
       </div>`;
   }
-  const rows = items.map((a, i) => `
+  const rows = items.map((a, i) => {
+    const resultRow = resultMap.get(a.id);
+    return `
     <div class="rounded-xl border border-gray-100 p-4">
       <div class="flex items-start gap-2 text-sm">
         <span class="text-xs text-gray-500 flex-shrink-0 w-5 pt-0.5">${i + 1}.</span>
@@ -442,12 +452,16 @@ function agendaSectionHtml(act) {
       ${a.agendaStep === 'discussion'
         ? '<div class="text-xs text-gray-500 mt-2">讨论过程项；表态与决议结果记录在关联表决项</div>'
         : (a.id ? `<div class="vote-widget-slot mt-2" data-vote-item-id="${esc(a.id)}"></div>` : '<div class="text-xs text-gray-500 mt-2">该条无表决编号，仅作议程记录。</div>')}
-    </div>`).join('');
+      ${resultRow ? `<details class="mt-2 rounded-lg border border-gray-100 px-3 py-2">
+        <summary class="cursor-pointer select-none text-xs text-gray-600">会议纪要（第 ${i + 1} 项）</summary>
+        <div class="mt-2">${resultRow}</div>
+      </details>` : ''}
+    </div>`;
+  }).join('');
   return `
     <div class="card rounded-xl card-standard">
-      <p class="text-sm font-semibold text-gray-700 mb-1">表态 · 议程与表态</p>
-      <p class="help-note mb-3">${canVote ? '你是本场应到表决人，可就表决项表态。<a href="./help.html#card-dom31-vote" class="help-note__link">见帮助 · 线上异步表决</a>' : '你不在本场应到表决名单内，以下为只读议程。'}</p>
-      <div class="space-y-3">${rows}</div>
+      ${head}
+      <div class="space-y-3" id="pcm-agenda">${rows}</div>
     </div>`;
 }
 
@@ -461,39 +475,37 @@ function summarySectionHtml(act) {
     </div>`;
 }
 
-/** 讨论结果（留存 / 查阅位）——读既有留存：议程项 result + 表决记录 */
-function resultSectionHtml(act, votes) {
+/** 单项议程的纪要行（2026-11-25 批次 638 · D-937：并入议程项展开，不再单独成块） */
+function resultRowHtml(act, a, votes, i) {
   const os = optionSetOf(act);
   const anonymous = isAnonymousActivity(act);
   const labelOf = (pos) => (os.labels && os.labels[pos]) || pos;
-  const items = (act.agenda || []).filter((a) => a && a.id);
   const canRecord = isSecretaryOrDeputy();
-  const body = items.length ? items.map((a, i) => {
-    const isDiscussion = a.agendaStep === 'discussion';
-    const decisionSource = agendaDecisionSource(act.agenda, a);
-    const rows = (votes || []).filter((v) => v && v.agendaItemId === a.id);
-    const ballots = rows.filter((v) => v.personId);
-    let detail;
-    if (isDiscussion) {
-      detail = '讨论过程项不单独表态';
-    } else if (anonymous) {
-      const t = tallyForItem(votes, a.id);
-      const parts = Object.entries(t).map(([k, n]) => `${labelOf(k)} ${n}`).join(' · ');
-      detail = `${parts || '暂无人表态'}（无记名：${ballots.length} 人已表态，不展示个人选项）`;
-    } else {
-      detail = ballots.length
-        ? ballots.map((v) => `${getPersonName(v.personId) || v.personId}：${labelOf(v.position)}${v.note ? '（' + v.note + '）' : ''}`).join('；')
-        : '暂无人表态';
-    }
-    const resultLabel = isDiscussion ? '过程项；决议结果在关联表决项记录'
-      : a.result === 'passed' ? '已记录：通过'
-      : a.result === 'rejected' ? '已记录：未通过'
-        : a.result === 'partial' ? '已记录：部分通过' : '尚未记录结果';
-    const recorder = a.recordedBy ? `${getPersonName(a.recordedBy) || a.recordedBy}${a.recordedAt ? ' · ' + String(a.recordedAt).slice(0, 16).replace('T', ' ') : ''}` : '';
-    // 2026-09-21 批次 129（制度链）：支委会审议**制度草案**时，在记录结果处定「是否报送党员大会表决」
-    // （母本「在审议时确定」）——判据单一源在 branch-doc.js::isInstitutionDraftAgendaItem。
-    const instDraft = canRecord && !isDiscussion && isInstitutionDraftAgendaItem(decisionSource, mockDB.branchDocs || []);
-    return `
+  const isDiscussion = a.agendaStep === 'discussion';
+  const decisionSource = agendaDecisionSource(act.agenda, a);
+  const rows = (votes || []).filter((v) => v && v.agendaItemId === a.id);
+  const ballots = rows.filter((v) => v.personId);
+  let detail;
+  if (isDiscussion) {
+    detail = '讨论过程项不单独表态';
+  } else if (anonymous) {
+    const t = tallyForItem(votes, a.id);
+    const parts = Object.entries(t).map(([k, n]) => `${labelOf(k)} ${n}`).join(' · ');
+    detail = `${parts || '暂无人表态'}（无记名：${ballots.length} 人已表态，不展示个人选项）`;
+  } else {
+    detail = ballots.length
+      ? ballots.map((v) => `${getPersonName(v.personId) || v.personId}：${labelOf(v.position)}${v.note ? '（' + v.note + '）' : ''}`).join('；')
+      : '暂无人表态';
+  }
+  const resultLabel = isDiscussion ? '过程项；决议结果在关联表决项记录'
+    : a.result === 'passed' ? '已记录：通过'
+    : a.result === 'rejected' ? '已记录：未通过'
+      : a.result === 'partial' ? '已记录：部分通过' : '尚未记录结果';
+  const recorder = a.recordedBy ? `${getPersonName(a.recordedBy) || a.recordedBy}${a.recordedAt ? ' · ' + String(a.recordedAt).slice(0, 16).replace('T', ' ') : ''}` : '';
+  // 2026-09-21 批次 129（制度链）：支委会审议**制度草案**时，在记录结果处定「是否报送党员大会表决」
+  // （母本「在审议时确定」）——判据单一源在 branch-doc.js::isInstitutionDraftAgendaItem。
+  const instDraft = canRecord && !isDiscussion && isInstitutionDraftAgendaItem(decisionSource, mockDB.branchDocs || []);
+  return `
       <div class="rounded-xl border border-gray-100 p-4">
         <div class="flex items-start gap-2">
           <span class="text-xs text-gray-500 flex-shrink-0 w-5 pt-0.5">${i + 1}.</span>
@@ -512,14 +524,13 @@ function resultSectionHtml(act, votes) {
           </div>
         </div>
       </div>`;
-  }).join('') : emptyStateHtml({ text: "本场暂无带编号的议程，暂无可查阅的讨论结果。", variant: 'inline' });
-  return `
-    <div class="card rounded-xl card-standard">
-      <p class="text-sm font-semibold text-gray-700 mb-1">留存 · 讨论结果</p>
-      <p class="help-note mb-3"><a href="./help.html#card-copy-pcm-scope" class="help-note__link">见帮助 · 支委会页可见范围</a></p>
-      <div class="space-y-3" id="pcm-result">${body}</div>
-      <p class="text-body-sm text-gray-500 mt-3">也可在 <a href="./${objectDetailHref('activity', act.id, { entry: 'cross-page-deeplink' })}" class="text-accent">活动详情</a> 查看全部记录。</p>
-    </div>`;
+}
+
+/** 议程项 → 纪要行（Map：itemId → row html） */
+function resultMapOf(act, votes) {
+  const map = new Map();
+  (act.agenda || []).filter((a) => a && a.id).forEach((a, i) => map.set(a.id, resultRowHtml(act, a, votes, i)));
+  return map;
 }
 
 async function render() {
@@ -558,11 +569,17 @@ async function render() {
          </div>
          ${isAsync(act) ? '' : '<p class="text-body-sm text-[var(--status-warning-text)] bg-amber-50 rounded-lg px-3 py-2 mt-3">本场未启用线上表决配置：如需委员线上表态，可在「活动管理」写入线上异步表决，或上方新建一场线上支委会。</p>'}
        </div>
-       ${isAsync(act) ? scopeSectionHtml(act, step) : ''}
-       ${extractSectionHtml(act, candidates, step)}
-       ${agendaSectionHtml(act)}
-       ${summarySectionHtml(act)}
-       ${resultSectionHtml(act, votes)}`;
+       <!-- 2026-11-25 批次 638 · D-937：四块布局——会议头 / 议程主列（含提取议程与纪要）/
+            右栏（参会范围＋表决汇总）。≤1023 右栏落到主列下方。 -->
+       <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-4 items-start">
+         <div class="space-y-4 min-w-0">
+           ${agendaSectionHtml(act, { extractHtml: extractSectionHtml(act, candidates, step), resultMap: resultMapOf(act, votes) })}
+         </div>
+         <aside class="space-y-4">
+           ${isAsync(act) ? scopeSectionHtml(act, step) : ''}
+           ${summarySectionHtml(act)}
+         </aside>
+       </div>`;
 
   // 正常视图的返回入口（2026-09-27）：与「被拒 / 越权」态（renderShellDenied）**逐字同款**——
   //   原正常视图只有 html 级「← 返回首页」，进得来却回不到自己的工作台。落点＝页头卡内、

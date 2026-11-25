@@ -63,7 +63,7 @@ import { AuthStore, currentUserId } from '../../../services/core/auth.js?v=20261
 // 逐条催办（2026-09-10 支书裁定；2026-09-18 批次 88 抽到共享壳 createUrgeController，
 // 与组织委员台共用同一实现；判据仍在 services/governance/todo.js::urgeRolesOf，未改）
 import { setState } from '../../../core/base/state.js?v=20261120a';
-import { openModal, closeModal } from '../../../components/ui/modal.js?v=20261120a';
+import { openModal, closeModal, openFormModal } from '../../../components/ui/modal.js?v=20261120a';
 
 // 生效强调色三件套（R1-A 点⑤：登录人强调色=person 键覆盖，禁止模块加载期快照写死——
 // 一律渲染时经 getAppliedAccentColors 动态解析，改色后随重渲染/刷新生效，与 --app-accent 同源）
@@ -839,35 +839,27 @@ function _mcApprovedToast(req) {
   return `「${name}」在册状态已确认：${req.from || ''} → ${req.to || ''}`;
 }
 
-/** 退回弹窗（可填原因，透传 decideConfirmation rejectNote） */
+/** 退回弹窗（可填原因，透传 decideConfirmation rejectNote；2026-11-25 批次 638 起走 openFormModal 统一外壳） */
 function _askMcReject(reqId, api) {
   const pend = listPendingConfirmations().find(r => r.id === reqId);
   const name = pend ? (pend.name || pend.personId) : '';
-  openModal({
+  openFormModal({
     id: 'mc-reject-modal',
     title: '退回变更请求',
-    accentColor: '#6B7280',
-    bodyHtml: `
-      <p class="text-sm text-gray-700 mb-1">确认退回${name ? `「${esc(name)}」` : '该成员'}的变更请求？退回后不生效，组织委员可在名册重新发起。</p>
-      <textarea id="mc-reject-note" class="input-flat text-xs w-full mt-2" rows="3" maxlength="200" placeholder="退回原因"></textarea>`,
-    footerHtml: `
-      <button type="button" data-mc-reject-cancel class="btn-outline text-sm px-4 py-1.5" style="cursor:pointer;">取消</button>
-      <button type="button" data-mc-reject-ok class="btn-neutral text-sm px-4 py-1.5">确认退回</button>`,
-    onMount: (panel) => {
-      panel.querySelector('[data-mc-reject-cancel]')?.addEventListener('click', () => closeModal('mc-reject-modal'));
-      panel.querySelector('[data-mc-reject-ok]')?.addEventListener('click', async () => {
-        const note = panel.querySelector('#mc-reject-note')?.value || '';
-        // 2026-09-08 裁决批一（D1/D3）：支书名册报送退回意见必填（空意见拦截，不关弹窗）
-        if (!note.trim()) { showToast('error', '请填写退回原因'); return; }
-        closeModal('mc-reject-modal');
-        const by = _requireSecActor();
-        if (!by) return;
-        const r = await decideConfirmation(reqId, { decision: 'rejected', by, note });
-        if (r.ok) showToast('info', `已退回${name ? `「${name}」` : ''}的变更请求（未生效）`);
-        else showToast('error', r.reason || '退回失败，请重试');
-        api.clearSelection();
-        api.renderContent();
-      });
+    description: `确认退回${name ? `「${name}」` : '该成员'}的变更请求？退回后不生效，组织委员可在名册重新发起。`,
+    fields: [{ key: 'note', label: '退回原因', type: 'textarea', required: true, placeholder: '退回原因' }],
+    submitLabel: '确认退回',
+    onSubmit: async ({ note }) => {
+      const text = String(note || '').trim();
+      if (!text) return { ok: false, errors: { note: '请填写退回原因' } };
+      const by = _requireSecActor();
+      if (!by) return { ok: false, reason: '未识别当前操作人' };
+      const r = await decideConfirmation(reqId, { decision: 'rejected', by, note: text });
+      if (!r.ok) return { ok: false, reason: r.reason || '退回失败，请重试' };
+      showToast('info', `已退回${name ? `「${name}」` : ''}的变更请求（未生效）`);
+      api.clearSelection();
+      api.renderContent();
+      return true;
     },
   });
 }
@@ -916,70 +908,52 @@ async function _onRecordVoidDecide(btn, api, rv) {
   api.renderContent();
 }
 
-/** 记录作废驳回弹窗（原因必填；文案与待办作废驳回同款） */
+/** 记录作废驳回弹窗（原因必填；2026-11-25 批次 638 起走 openFormModal 统一外壳） */
 function _askRecordVoidReject(btn, api, rv) {
   const label = btn.closest('[data-void-card]')?.dataset?.voidLabel || '该记录';
-  openModal({
+  openFormModal({
     id: 'record-void-reject-modal',
     title: '驳回报废申请',
-    accentColor: 'var(--status-error)',
-    bodyHtml: `
-      <p class="text-sm text-gray-700 mb-1">确认驳回「${esc(label)}」的作废申请？驳回后该记录回到原状（仍按原流程办结）。可恢复：如仍有作废需要，可由本人重新提交申请。</p>
-      <textarea id="record-void-reject-note" class="input-flat text-xs w-full mt-2" rows="3" maxlength="200" placeholder="驳回意见"></textarea>`,
-    footerHtml: `
-      <button type="button" data-record-void-reject-cancel class="btn-outline text-sm px-4 py-1.5" style="cursor:pointer;">取消</button>
-      <button type="button" data-record-void-reject-ok class="btn-neutral text-sm px-4 py-1.5">确认驳回</button>`,
-    onMount: (panel) => {
-      panel.querySelector('[data-record-void-reject-cancel]')?.addEventListener('click', () => closeModal('record-void-reject-modal'));
-      panel.querySelector('[data-record-void-reject-ok]')?.addEventListener('click', async () => {
-        const note = (panel.querySelector('#record-void-reject-note')?.value || '').trim();
-        if (!note) { showToast('error', '请填写驳回意见'); return; }
-        closeModal('record-void-reject-modal');
-        const by = _requireSecActor();
-        if (!by) return;
-        const r = await SoftVoid.rejectVoid(rv.resource, rv.id, { byPersonId: by, note });
-        if (r) {
-          showToast('success', '已驳回（记录回原状）');
-          _notifyRecordVoidDecision(rv, { label, decision: 'rejected', reason: note });
-        } else showToast('error', '驳回失败，请重试');
-        api.clearSelection();
-        api.renderContent();
-      });
+    description: `确认驳回「${label}」的作废申请？驳回后该记录回到原状（仍按原流程办结）。可恢复：如仍有作废需要，可由本人重新提交申请。`,
+    fields: [{ key: 'note', label: '驳回意见', type: 'textarea', required: true, placeholder: '驳回意见' }],
+    submitLabel: '确认驳回',
+    onSubmit: async ({ note }) => {
+      const text = String(note || '').trim();
+      if (!text) return { ok: false, errors: { note: '请填写驳回意见' } };
+      const by = _requireSecActor();
+      if (!by) return { ok: false, reason: '未识别当前操作人' };
+      const r = await SoftVoid.rejectVoid(rv.resource, rv.id, { byPersonId: by, note: text });
+      if (!r) return { ok: false, reason: '驳回失败，请重试' };
+      showToast('success', '已驳回（记录回原状）');
+      _notifyRecordVoidDecision(rv, { label, decision: 'rejected', reason: text });
+      api.clearSelection();
+      api.renderContent();
+      return true;
     },
   });
 }
 
-/** 驳回弹窗（原因必填，与成员变更退回同款口径） */
+/** 驳回弹窗（原因必填，与成员变更退回同款口径；2026-11-25 批次 638 起走 openFormModal） */
 function _askVoidReject(todo, api) {
   const id = todo.id;
-  openModal({
+  openFormModal({
     id: 'todo-void-reject-modal',
     title: '驳回作废申请',
-    accentColor: 'var(--status-error)',
-    bodyHtml: `
-      <p class="text-sm text-gray-700 mb-1">确认驳回「${esc(todo.title || '该待办')}」的作废申请？驳回后该待办回到原状（仍须办结），并知会相关委员。可恢复：如仍有作废需要，可由本人重新提交申请。</p>
-      <textarea id="todo-void-reject-note" class="input-flat text-xs w-full mt-2" rows="3" maxlength="200" placeholder="驳回意见"></textarea>`,
-    footerHtml: `
-      <button type="button" data-todo-void-reject-cancel class="btn-outline text-sm px-4 py-1.5" style="cursor:pointer;">取消</button>
-      <button type="button" data-todo-void-reject-ok class="btn-neutral text-sm px-4 py-1.5">确认驳回</button>`,
-    onMount: (panel) => {
-      panel.querySelector('[data-todo-void-reject-cancel]')?.addEventListener('click', () => closeModal('todo-void-reject-modal'));
-      panel.querySelector('[data-todo-void-reject-ok]')?.addEventListener('click', () => {
-        const note = (panel.querySelector('#todo-void-reject-note')?.value || '').trim();
-        if (!note) { showToast('error', '请填写驳回意见'); return; }
-        closeModal('todo-void-reject-modal');
-        const by = _requireSecActor();
-        if (!by) return;
-        const r = TodoStore.rejectVoid(id, { byPersonId: by, note });
-        if (r) {
-          showToast('info', '已驳回，该待办回到原状');
-          _notifyVoidDecision(todo, { decision: 'rejected', reason: note });
-        } else {
-          showToast('error', '驳回失败，请重试');
-        }
-        api.clearSelection();
-        api.renderContent();
-      });
+    description: `确认驳回「${todo.title || '该待办'}」的作废申请？驳回后该待办回到原状（仍须办结），并知会相关委员。可恢复：如仍有作废需要，可由本人重新提交申请。`,
+    fields: [{ key: 'note', label: '驳回意见', type: 'textarea', required: true, placeholder: '驳回意见' }],
+    submitLabel: '确认驳回',
+    onSubmit: async ({ note }) => {
+      const text = String(note || '').trim();
+      if (!text) return { ok: false, errors: { note: '请填写驳回意见' } };
+      const by = _requireSecActor();
+      if (!by) return { ok: false, reason: '未识别当前操作人' };
+      const r = TodoStore.rejectVoid(id, { byPersonId: by, note: text });
+      if (!r) return { ok: false, reason: '驳回失败，请重试' };
+      showToast('info', '已驳回，该待办回到原状');
+      _notifyVoidDecision(todo, { decision: 'rejected', reason: text });
+      api.clearSelection();
+      api.renderContent();
+      return true;
     },
   });
 }

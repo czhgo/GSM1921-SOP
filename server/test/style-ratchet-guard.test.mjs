@@ -1102,7 +1102,8 @@ await (async () => {
   const { join, relative } = await import('node:path');
   const ROOT = join(import.meta.dirname, '..', '..');
   const SRC = join(ROOT, 'docs', 'src');
-  const FREE_SPACING_BASELINE = 1192;
+  // 2026-11-25 批次 638：浮窗体例迁移（openFormModal + fieldset）后实测 1192 → 1148，基线同批下调。
+  const FREE_SPACING_BASELINE = 1148;
   const DARK_TEXT_BASELINE = 22;
   
   function walk(dir, out = []) {

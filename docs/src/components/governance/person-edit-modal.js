@@ -300,26 +300,32 @@ export function openPersonEditModal(opts = {}) {
   ]).join('');
   // ③ 下区「可改字段」（按写路径分组：档案属性立即生效 / 自我描述本人可填 / 制度变更报支书确认）
   //    ⚠ `selfOnly`（本人自助）：只出「自我描述」一组；其余组与治理字段说明不出（本人无权写）。
+  //    2026-11-25 批次 638 · D-936：非 selfOnly 拆两步（① 基本信息＋自我描述；② 制度变更），
+  //      两段都在 DOM 内（hidden 切换），提交仍一次读全部 [data-field]，写路径与校验零变化。
+  const step2Html = selfOnly ? '' : `<div data-pe-step="2" hidden>${groupBox({
+    title: '制度变更 · 报支书确认',
+    rows: [
+      formRow('发展阶段', stageSelect(member.developStage), { tag: TAG_CONFIRM }),
+      formRow('在册状态', residenceSelect(member.residenceStatus), { tag: TAG_CONFIRM }),
+      formRow('在册备注', `<textarea data-field="residenceNote" rows="3" class="input-flat text-xs w-full" disabled placeholder="随在册状态变更填写；状态变更时必填说明" aria-describedby="pe-note-err">${esc(member.residenceNote || '')}</textarea><p class="mt-1 text-[11px] text-gray-500" data-note-hint>随在册状态变更填写</p><p id="pe-note-err" data-field-error hidden class="mt-1 text-xs text-red-600" role="alert"></p>`, { tag: TAG_CONFIRM }),
+    ].join(''),
+  })}</div>`;
   const formHtml = `
     <form id="${MODAL_ID}-form">
       <p id="pe-save-err" data-save-error hidden class="mb-3 text-xs text-[var(--status-error-text)]" role="alert"></p>
-      ${selfOnly ? '' : groupBox({
-        title: '档案资料 · 立即生效',
-        rows: [
-          formRow('姓名', textInput({ value: member.name || '', placeholder: '成员姓名', className: 'w-full', attrs: 'data-field="name" aria-describedby="pe-name-err"' }), { required: true, tag: TAG_INSTANT, errId: 'pe-name-err' }),
-          formRow('届别', textInput({ value: member.enrollYear || '', placeholder: '入学年份 / 届别（如 2026，可空）', className: 'w-full', attrs: 'data-field="enrollYear"' }), { tag: TAG_INSTANT }),
-          formRow('党小组', textInput({ value: member.partyGroup || '', placeholder: '党小组归属', className: 'w-full', attrs: 'data-field="partyGroup"' }), { tag: TAG_INSTANT }),
-        ].join(''),
-      })}
-      ${selfProfileGroup(spCurrent)}
-      ${selfOnly ? '' : groupBox({
-        title: '制度变更 · 报支书确认',
-        rows: [
-          formRow('发展阶段', stageSelect(member.developStage), { tag: TAG_CONFIRM }),
-          formRow('在册状态', residenceSelect(member.residenceStatus), { tag: TAG_CONFIRM }),
-          formRow('在册备注', `<textarea data-field="residenceNote" rows="3" class="input-flat text-xs w-full" disabled placeholder="随在册状态变更填写；状态变更时必填说明" aria-describedby="pe-note-err">${esc(member.residenceNote || '')}</textarea><p class="mt-1 text-[11px] text-gray-500" data-note-hint>随在册状态变更填写</p><p id="pe-note-err" data-field-error hidden class="mt-1 text-xs text-red-600" role="alert"></p>`, { tag: TAG_CONFIRM }),
-        ].join(''),
-      })}
+      <p class="text-xs text-gray-500 mb-2" data-pe-step-label>${selfOnly ? '填写自我描述' : '第 1 步 / 共 2 步 · 基本信息与自我描述'}</p>
+      <div data-pe-step="1">
+        ${selfOnly ? '' : groupBox({
+          title: '档案资料 · 立即生效',
+          rows: [
+            formRow('姓名', textInput({ value: member.name || '', placeholder: '成员姓名', className: 'w-full', attrs: 'data-field="name" aria-describedby="pe-name-err"' }), { required: true, tag: TAG_INSTANT, errId: 'pe-name-err' }),
+            formRow('届别', textInput({ value: member.enrollYear || '', placeholder: '入学年份 / 届别（如 2026，可空）', className: 'w-full', attrs: 'data-field="enrollYear"' }), { tag: TAG_INSTANT }),
+            formRow('党小组', textInput({ value: member.partyGroup || '', placeholder: '党小组归属', className: 'w-full', attrs: 'data-field="partyGroup"' }), { tag: TAG_INSTANT }),
+          ].join(''),
+        })}
+        ${selfProfileGroup(spCurrent)}
+      </div>
+      ${step2Html}
     </form>`;
 
   // 完整档案独立页入口（body 内按钮；标题保持纯文本）
@@ -344,7 +350,8 @@ export function openPersonEditModal(opts = {}) {
     width: '560px',
     footerHtml: `
       <button type="button" data-modal-cancel="${MODAL_ID}" class="btn-outline text-sm px-4 py-1.5">取消</button>
-      <button type="submit" form="${MODAL_ID}-form" data-modal-submit="${MODAL_ID}" class="btn-accent text-sm px-4 py-1.5 font-medium">保存</button>`,
+      ${selfOnly ? '' : '<button type="button" data-pe-prev class="btn-outline text-sm px-4 py-1.5" hidden>上一步</button><button type="button" data-pe-next class="btn-outline text-sm px-4 py-1.5">下一步</button>'}
+      <button type="submit" form="${MODAL_ID}-form" data-modal-submit="${MODAL_ID}" class="btn-accent text-sm px-4 py-1.5 font-medium"${selfOnly ? '' : ' hidden'}>保存</button>`,
     onMount: (panelEl) => {
       panelEl.querySelector(`#${MODAL_ID}-form`)?.addEventListener('submit', onSubmit);
       // R7-02：在册备注只在「在册状态发生变更」时可编辑且必填；状态不变时禁用并标注归属。
@@ -362,6 +369,27 @@ export function openPersonEditModal(opts = {}) {
       };
       statusEl?.addEventListener('change', syncNoteState);
       syncNoteState();
+      // 2026-11-25 批次 638 · D-936：两步切换（两段都在 DOM；保存只在第 2 步出现）
+      const steps = [...panelEl.querySelectorAll('[data-pe-step]')];
+      const prevBtn = panelEl.querySelector('[data-pe-prev]');
+      const nextBtn = panelEl.querySelector('[data-pe-next]');
+      const saveBtn = panelEl.querySelector(`[data-modal-submit="${MODAL_ID}"]`);
+      const stepLabel = panelEl.querySelector('[data-pe-step-label]');
+      const setStep = (n) => {
+        steps.forEach((el) => { el.hidden = Number(el.dataset.peStep) !== n; });
+        if (prevBtn) prevBtn.hidden = n === 1;
+        if (nextBtn) nextBtn.hidden = n >= steps.length;
+        if (saveBtn) saveBtn.hidden = steps.length > 1 && n !== steps.length;
+        if (stepLabel) {
+          stepLabel.textContent = steps.length > 1
+            ? `第 ${n} 步 / 共 ${steps.length} 步 · ${n === 1 ? '基本信息与自我描述' : '制度变更（报支书确认）'}`
+            : '填写自我描述';
+        }
+        panelEl.querySelector(`[data-pe-step="${n}"] [data-field]:not([disabled])`)?.focus();
+      };
+      nextBtn?.addEventListener('click', () => setStep(2));
+      prevBtn?.addEventListener('click', () => setStep(1));
+      if (steps.length > 1) setStep(1);
       // 打开时聚焦第一个可编辑输入
       panelEl.querySelector('[data-field]:not([disabled])')?.focus();
     },

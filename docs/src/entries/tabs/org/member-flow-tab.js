@@ -315,33 +315,49 @@ function _openIntakeModal() {
         <button type="button" data-intake-mode="batch" class="btn-tab ${MODE_OFF}" style="cursor:pointer;">粘贴多行</button>
       </div>
       <div data-intake-pane="single">
-        <div style="margin-bottom:14px;">
-          <label for="flow-intake-name" class="text-body-sm" style="${labelStyle}">姓名 <span style="color:var(--status-error-text);">*</span></label>
-          <input id="flow-intake-name" data-intake="name" type="text" class="input-flat-sm w-full" placeholder="成员姓名" style="${inputStyle}" aria-describedby="flow-intake-name-err">
-          <p id="flow-intake-name-err" data-field-error hidden class="mt-1 text-xs text-red-700" role="alert"></p>
-        </div>
-        <div style="margin-bottom:14px;">
-          <label for="flow-intake-student-id" class="text-body-sm" style="${labelStyle}">学号 <span style="color:var(--status-error-text);">*</span></label>
-          <input id="flow-intake-student-id" data-intake="studentId" type="text" class="input-flat-sm w-full" placeholder="学号（账号由此派生，必填）" style="${inputStyle}" aria-describedby="flow-intake-student-id-err">
-          <p id="flow-intake-student-id-err" data-field-error hidden class="mt-1 text-xs text-red-700" role="alert"></p>
-        </div>
-        <div style="margin-bottom:14px;">
-          <label for="flow-intake-enroll-year" class="text-body-sm" style="${labelStyle}">届别</label>
-          <input id="flow-intake-enroll-year" data-intake="enrollYear" type="text" class="input-flat-sm w-full" placeholder="入学年份 / 届别（如 2026）" style="${inputStyle}">
-        </div>
-        <div style="margin-bottom:14px;">
-          <label for="flow-intake-party-group" class="text-body-sm" style="${labelStyle}">党小组</label>
-          <select id="flow-intake-party-group" data-intake="partyGroup" class="input-flat w-full">${groupOpts}</select>
-        </div>
-        <div style="margin-bottom:14px;">
-          <label for="flow-intake-develop-stage" class="text-body-sm" style="${labelStyle}">发展阶段 <span style="color:var(--status-error-text);">*</span></label>
-          <select id="flow-intake-develop-stage" data-intake="developStage" required aria-required="true" aria-describedby="flow-intake-develop-stage-err" class="input-flat w-full">${stageOpts}</select>
-          <p id="flow-intake-develop-stage-err" data-field-error hidden class="mt-1 text-xs text-red-700" role="alert"></p>
-        </div>
-        <div style="margin-bottom:14px;">
-          <label for="flow-intake-note" class="text-body-sm" style="${labelStyle}">备注</label>
-          <input id="flow-intake-note" data-intake="note" type="text" class="input-flat-sm w-full" placeholder="如：转入原因 / 原支部" style="${inputStyle}">
-        </div>
+        <!-- 2026-11-25 批次 638 · D-936：7 字段按 DS_03 §4.27 M-2 分三组（身份 / 归属 / 备注）；字段 id 与 data-intake 不变。 -->
+        <fieldset class="modal-fieldset">
+          <legend class="modal-fieldset__legend">身份</legend>
+          <div class="modal-fieldset__body">
+            <div style="margin-bottom:14px;">
+              <label for="flow-intake-name" class="text-body-sm" style="${labelStyle}">姓名 <span style="color:var(--status-error-text);">*</span></label>
+              <input id="flow-intake-name" data-intake="name" type="text" class="input-flat-sm w-full" placeholder="成员姓名" style="${inputStyle}" aria-describedby="flow-intake-name-err">
+              <p id="flow-intake-name-err" data-field-error hidden class="mt-1 text-xs text-red-700" role="alert"></p>
+            </div>
+            <div style="margin-bottom:14px;">
+              <label for="flow-intake-student-id" class="text-body-sm" style="${labelStyle}">学号 <span style="color:var(--status-error-text);">*</span></label>
+              <input id="flow-intake-student-id" data-intake="studentId" type="text" class="input-flat-sm w-full" placeholder="学号（账号由此派生，必填）" style="${inputStyle}" aria-describedby="flow-intake-student-id-err">
+              <p id="flow-intake-student-id-err" data-field-error hidden class="mt-1 text-xs text-red-700" role="alert"></p>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="modal-fieldset">
+          <legend class="modal-fieldset__legend">归属</legend>
+          <div class="modal-fieldset__body">
+            <div style="margin-bottom:14px;">
+              <label for="flow-intake-enroll-year" class="text-body-sm" style="${labelStyle}">届别</label>
+              <input id="flow-intake-enroll-year" data-intake="enrollYear" type="text" class="input-flat-sm w-full" placeholder="入学年份 / 届别（如 2026）" style="${inputStyle}">
+            </div>
+            <div style="margin-bottom:14px;">
+              <label for="flow-intake-party-group" class="text-body-sm" style="${labelStyle}">党小组</label>
+              <select id="flow-intake-party-group" data-intake="partyGroup" class="input-flat w-full">${groupOpts}</select>
+            </div>
+            <div style="margin-bottom:14px;">
+              <label for="flow-intake-develop-stage" class="text-body-sm" style="${labelStyle}">发展阶段 <span style="color:var(--status-error-text);">*</span></label>
+              <select id="flow-intake-develop-stage" data-intake="developStage" required aria-required="true" aria-describedby="flow-intake-develop-stage-err" class="input-flat w-full">${stageOpts}</select>
+              <p id="flow-intake-develop-stage-err" data-field-error hidden class="mt-1 text-xs text-red-700" role="alert"></p>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="modal-fieldset">
+          <legend class="modal-fieldset__legend">备注</legend>
+          <div class="modal-fieldset__body">
+            <div style="margin-bottom:14px;">
+              <label for="flow-intake-note" class="text-body-sm" style="${labelStyle}">备注</label>
+              <input id="flow-intake-note" data-intake="note" type="text" class="input-flat-sm w-full" placeholder="如：转入原因 / 原支部" style="${inputStyle}">
+            </div>
+          </div>
+        </fieldset>
       </div>
       <div data-intake-pane="batch" class="hidden">
         <label for="flow-intake-text" class="text-body-sm" style="${labelStyle}">粘贴多行</label>

@@ -57,7 +57,7 @@ import { renderFilteredList, personKeyword, personFacets, roleLabelOf } from '..
 import { activityTypeBadgeVariant, DEFAULT_BRANCH_ID } from '../../../core/domain/constants.js?v=20261120a';
 import { badgeHtml } from '../../../components/ui/badges.js?v=20261120a'; // 扎口出口（批次 304 收回，勿直连 badge.js）
 import { renderDataTable } from '../../../components/ui/data-table.js?v=20261120a'; // 活动台账表格单一出口（批次 540）
-import { openModal, closeModal } from '../../../components/ui/modal.js?v=20261120a';
+import { openModal, closeModal, openFormModal } from '../../../components/ui/modal.js?v=20261120a';
 import { renderTabHeader, renderCardHeader } from '../../../components/shell/page-frame.js?v=20261120a';
 // 党小组一等实体服务层（组清单 / 写口 / 权限门 / 留痕——组名唯一来源，禁本文件手写组名数组）
 import {
@@ -853,33 +853,19 @@ async function _onRevokeLeader(container, btn) {
 
 function _openAddGroupModal(container) {
   const defName = defaultGroupName(nextGroupSeq()); // 默认名与服务层同源（第 N 党小组）
-  openModal({
+  openFormModal({
     id: 'gp-add-group',
     title: '新增党小组',
-    width: '480px',
-    accentColor: '#CE1126',
-    bodyHtml: `
-      <div class="space-y-3">
-        <div>
-          <label class="text-xs text-gray-500 mb-1.5 block font-medium" for="gp-add-name">组名</label>
-          <input type="text" id="gp-add-name" class="input-flat w-full" placeholder="留空则用「${esc(defName)}」">
-        </div>
-        <p class="text-xs text-gray-500">同一支部内活组组名不得重复；成立后可在左栏行尾「管理」改名，成员在左栏「未分组」一行逐个归组。</p>
-      </div>`,
-    footerHtml: `
-      <button type="button" id="gp-add-cancel" class="btn-outline text-sm px-4 py-1.5" style="cursor:pointer;">取消</button>
-      <button type="button" id="gp-add-confirm" class="btn-accent text-sm px-4 py-1.5 font-medium">新增</button>`,
-    onMount: (panel) => {
-      panel.querySelector('#gp-add-cancel')?.addEventListener('click', () => closeModal('gp-add-group'));
-      panel.querySelector('#gp-add-confirm')?.addEventListener('click', async () => {
-        const name = panel.querySelector('#gp-add-name')?.value?.trim() || '';
-        const me = _me();
-        const r = await addGroup({ name, by: me.personId, role: me.role, branchId: _branchId() });
-        if (!r || r.ok === false) { showToast('error', (r && r.reason) || '新增失败'); return; }
-        closeModal('gp-add-group');
-        showToast('success', `已新增「${r.group.name}」`);
-        _renderAll(container);
-      });
+    description: `同一支部内活组组名不得重复；成立后可在左栏行尾「管理」改名，成员在左栏「未分组」一行逐个归组。留空则用「${defName}」。`,
+    fields: [{ key: 'name', label: '组名', type: 'text', placeholder: `留空则用「${defName}」` }],
+    submitLabel: '新增',
+    onSubmit: async ({ name }) => {
+      const me = _me();
+      const r = await addGroup({ name: String(name || '').trim(), by: me.personId, role: me.role, branchId: _branchId() });
+      if (!r || r.ok === false) return { ok: false, reason: (r && r.reason) || '新增失败' };
+      showToast('success', `已新增「${r.group.name}」`);
+      _renderAll(container);
+      return true;
     },
   });
 }
@@ -887,37 +873,25 @@ function _openAddGroupModal(container) {
 function _openRenameModal(container, id) {
   const g = loadPartyGroups().find(x => x.id === id);
   if (!g) return;
-  openModal({
+  openFormModal({
     id: 'gp-rename',
     title: '改组名',
-    width: '480px',
-    accentColor: '#CE1126',
-    bodyHtml: `
-      <div class="space-y-3">
-        <div>
-          <label class="text-xs text-gray-500 mb-1.5 block font-medium" for="gp-rename-name">组名</label>
-          <input type="text" id="gp-rename-name" class="input-flat w-full" value="${esc(g.name)}">
-        </div>
-        <p class="text-xs text-gray-500">改名将同步改写该组全部成员的档案归属（原「${esc(g.name)}」下的成员一并改为新组名），相关活动与考勤口径随之对齐。</p>
-      </div>`,
-    footerHtml: `
-      <button type="button" id="gp-rename-cancel" class="btn-outline text-sm px-4 py-1.5" style="cursor:pointer;">取消</button>
-      <button type="button" id="gp-rename-confirm" class="btn-accent text-sm px-4 py-1.5 font-medium">保存</button>`,
-    onMount: (panel) => {
-      panel.querySelector('#gp-rename-cancel')?.addEventListener('click', () => closeModal('gp-rename'));
-      panel.querySelector('#gp-rename-confirm')?.addEventListener('click', async () => {
-        const name = panel.querySelector('#gp-rename-name')?.value?.trim() || '';
-        if (!name) { showToast('error', '组名不能为空'); return; }
-        const me = _me();
-        const r = await renameGroup(id, name, { by: me.personId, role: me.role });
-        if (!r || r.ok === false) { showToast('error', (r && r.reason) || '改组失败'); return; }
-        closeModal('gp-rename');
-        if (_selectedGroup === g.name) _selectedGroup = name; // 右栏跟随新组名
-        showToast('success', r.movedCount
-          ? `已改名为「${name}」，同步 ${r.movedCount} 名成员档案归属`
-          : `已改名为「${name}」`);
-        _renderAll(container);
-      });
+    description: `改名将同步改写该组全部成员的档案归属（原「${g.name}」下的成员一并改为新组名），相关活动与考勤口径随之对齐。`,
+    fields: [{ key: 'name', label: '组名', type: 'text', required: true }],
+    initialValues: { name: g.name },
+    submitLabel: '保存',
+    onSubmit: async ({ name }) => {
+      const next = String(name || '').trim();
+      if (!next) return { ok: false, errors: { name: '组名不能为空' } };
+      const me = _me();
+      const r = await renameGroup(id, next, { by: me.personId, role: me.role });
+      if (!r || r.ok === false) return { ok: false, reason: (r && r.reason) || '改组失败' };
+      if (_selectedGroup === g.name) _selectedGroup = next; // 右栏跟随新组名
+      showToast('success', r.movedCount
+        ? `已改名为「${next}」，同步 ${r.movedCount} 名成员档案归属`
+        : `已改名为「${next}」`);
+      _renderAll(container);
+      return true;
     },
   });
 }

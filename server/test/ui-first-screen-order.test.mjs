@@ -299,6 +299,23 @@ test('F10 活动详情：对象头 + 事项轴，写口宿主与首屏块数守�
     assert.ok(src.includes(call), `重排后丢了既有调用 ${call}`);
   }
 
+  // 6b) 2026-11-25 批次 638 · D-937：参与区只显示该场真实名单；报名不再是 tab；
+  //     成员与分工归页尾管理动作；可报名且未报名时出现跟随滚动按钮。
+  assert.ok(!/participationViews\.push\(\{ key: 'signup'/.test(src),
+    '报名不得再作为参与区 tab（动作只在下一步行与跟随按钮）');
+  assert.match(src, /if \(formalRoster\) \{\s*participationViews\.push\(\{ key: 'roster'/,
+    '正式会议应只推「应到名单」视图（不得并列空的报名名单）');
+  assert.match(src, /else \{\s*participationViews\.push\(\{ key: 'list'/,
+    '非正式会议才推「报名名单」视图');
+  assert.match(src, /const signupInlineHtml[\s\S]{0,300}id="activity-signup-section"/,
+    '报名区应内联在参与区顶部并保留 activity-signup-section 宿主');
+  assert.match(src, /const memberEditorCardHtml[\s\S]{0,400}memberEditorHtml/,
+    '成员与分工应包成管理动作卡（memberEditorCardHtml）');
+  assert.match(src, /const manageCards = \[memberEditorCardHtml/,
+    '成员与分工卡应并进 manageCards（页尾管理动作）');
+  assert.match(src, /class="btn-accent detail-signup-cta"/,
+    '跟随滚动的报名按钮缺失（.detail-signup-cta）');
+
   // 7) 390 单列：基本信息走 grid-cols-1 sm:grid-cols-2，不得残留裸两列
   assert.match(tpl, /grid grid-cols-1 gap-3 sm:grid-cols-2/, '基本信息应为 grid-cols-1 sm:grid-cols-2（390 单列）');
   assert.ok(!/class="grid grid-cols-2 /.test(tpl), '不得残留 390 强制两列的裸 grid-cols-2');
