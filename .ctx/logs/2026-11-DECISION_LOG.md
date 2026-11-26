@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-940`，共 114 条**；下一条自 **`D-941`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-941`，共 115 条**；下一条自 **`D-942`**。
 
 ## 本月目录（2026-11）
 
@@ -134,6 +134,19 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 编号体系：SD 按域重排六段（1xx–6xx）＋ 独立注册表 ＋ 六类机检守卫 | `D-938` | 2026-11-26 | 已落（批次 639） |
 | 编号规则母本收敛到 `OPERATIONS_GUIDE §9.6/§9.7`；SSOT 复述准则＝「有对账 ∧ 已登记」，建登记表＋S23 | `D-939` | 2026-11-26 | 已落（批次 640） |
 | 日期口径改 `fmtLocalDate`；向导 3 表「删死类 ＋ 棘轮记 3」；判例守卫改「AI 逐条核对」 | `D-940` | 2026-11-26 | 已落（批次 641） |
+| 判例复核更正 3 条＋机检只定位原则入库；测试预算按静态口径校准；根 README 改产品 README | `D-941` | 2026-11-26 | 已落（批次 642） |
+
+## D-941 2026-11-26 — 判例复核更正 / 机检只定位 / 预算校准 / README 产品化（批次 642）
+
+> **评议 → 裁定 → 落点**：支书三问——① 「所谓人工核，AI 能否直接核对？」② `.ctx` 与 `content` 及根目录文件必须对齐最新工程状态，**根 README 必须是产品 README**，并构思更好的文档组织方式；③ 本轮待办**全部完成**才写 commit。支书三轮作答：机检能转的全转但**不要膨胀**（检查只为定位，改正靠 AI 按原则 / 规则 / 判例执行）；README 改产品化，工程信息由另两份根 README 与 `docs/README.md` 承接；允许结构性调整。
+> - **判例复核更正**：上一轮判「无覆盖」的 9 条里 3 条属误判——`CASE-INST-001` 早已由 `issue-anonymity.test.mjs` ①（提交回执脱敏 / 存储层必含 `_realPersonId` / 党委空列表 / 支书视角不含身份键）覆盖；`CASE-DESIGN-014` 由 `todo-deriver-domain.test.mjs` ② 部分覆盖；`CASE-AI-003` 由 `doc-lifecycle` R1/R2 部分覆盖。**误判根因**＝只按判例「证据指针」判断，未进测试文件读断言原文。改判后读数 **58 有机检 / 6 仅人工核**（真覆盖 12 / 部分 9 / 人工核 2 / 过程纪律 4）。
+> - **机检原则入库**：`CLAUDE.md H25` 增一句「机检只负责定位；改正由 AI 按原则 / 规则 / 判例执行——不得为覆盖而堆断言」；`TEST_AND_VERIFICATION.md` 增「判例什么时候不该转机检」一节（判的是过程 / 只能测形式 / 维护代价大于收益 三条判据 ＋ 人工核须写抽查判据）。
+> - **测试预算校准**：`DAILY_TEST_BUDGET` / `GUARDS_TEST_BUDGET` 按 `countTestCases`（静态 `test()` 调用点，与 `test-tier-guard::T4` 同源）实测校准为 **263 / 915**；此前台账与常量混用运行期读数。`SSOT_REGISTRY §三` 新增「测试断言预算」行；`doc-consistency::S14` 新增 ⑱ 一族两处 `eq`（实然值直接 import registry 常量）。
+> - **文档对齐**：`server/README.md` 四档读数（27/207、29/246、107/824、99/791）改准为 32/263 与 81/915，并补 guards 实测墙钟；`README-server.md` 测试行改为读数指针（不重复预算数）；`content/03_doc_system/README.md` 补 `NUMBERING_REGISTRY` / `SSOT_REGISTRY` 两行；`CASES_INDEX` 计数 63 → **64**（ai-coding 11 → 12）并把 DESIGN-045/046 归回 design 段；`.ctx` 八文件（AC / EA / ACTIVE_RULINGS / REVIEW_QUEUE / TIMESTAMPS / README / AGENTS / evidence 台账）逐项对齐。
+> - **README 产品化**：根 README 重排为「它解决什么（谁在用 / 一天里发生什么 / 换组织改哪四处）→ 三分钟试用 → 部署自己的实例 → 上线形态与边界 → 换组织 → 功能说明 → 功能地图（附录）→ 真机台账与测试 → 去哪找什么」；合并两份「快速开始」，`## ` 由 9 个编号章重排为 11 个产品章；工程细节（目录 / 测试清单 / `?v=` / 发版 / 运行档 / 纪律）下沉 `docs/README.md` 的 `#dev-path` 节；`<!--FUNC-MAP:*-->` 三锚点与 `S14` 四句真机台账原文原样保留。
+> - **未选**：① 给 9 条判例新写守卫（3 条已有覆盖，余 6 条只能测形式或判过程，会变假绿）；② 把 README 工程段整体删除（会丢 `S7` 单一源登记锚点与 `S10` 守卫登记处，改为下沉 ＋ 指针）；③ 预算按运行期断言数登记（与 `T4` 静态口径不同源，永远对不上）。
+> - **读数**：`case-guard-coverage` 58 / 6（总 64）；`ssot-audit` 5 条 0 红；`doc-consistency` 23/23；`npm run test:guards` 0 红；`npm run test:daily` 见执行日志。
+> - **落点**：三份 `CASES.md`、`.ctx/evidence/2026-11-26/case-guard-ai-review.md`、`CLAUDE.md`、`TEST_AND_VERIFICATION.md`、`server/test-tier-registry.mjs`、`server/test/doc-consistency.test.mjs`、`SSOT_REGISTRY.md`、两份 `README` ＋ `docs/README.md`、`.ctx` 八文件。
 
 ## D-940 2026-11-26 — 日期口径 / 向导死类与棘轮 / 判例守卫改 AI 核对（批次 641）
 
@@ -1066,7 +1079,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-940`**（共 **114** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-941`**（共 **115** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 

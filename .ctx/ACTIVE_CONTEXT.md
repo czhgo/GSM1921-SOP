@@ -5,7 +5,7 @@ role: "[AI]"
 layer: active
 last_updated: "2026-11-26"
 last_verified: "2026-11-26"
-latest_decision: "D-940"
+latest_decision: "D-941"
 budget: "≤300 行 / ≤30KB"
 source: [CLAUDE.md, .ctx/SNAPSHOT.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/ACTIVE_RULINGS.md, .ctx/logs/2026-11-DECISION_LOG.md]
 status: active
@@ -26,7 +26,7 @@ status: active
 - **权限**：写入口矩阵 **163 条**（156 enforced / 5 self-service / 2 public / **0 known-risk**）；守卫断言运行期写路由 ≡ 矩阵。source：`server/security/write-policy-matrix.mjs`。
 - **六维（`D-918` 重评）**：业务 **78** / 安全 **77** / 体验 **75** / 测试 **70** / 架构 **72** / 部署 **70**；只作诊断，不单独阻断合并（`D-894`）。
 - **审计**：46 页签 **P0 0 / P1 0 / P2 0 / exception 44**（批次 603 实跑 239.7s，同值；source：`.ctx/evidence/2026-11-21/tab-audit/summary.md`）；D/C 维度（批次 605 实跑，批次 606 复跑同值）：**D2 处置 46/46**（5 条规则 pass ＋ 41 条 `countSkip` 理由）、**C2 37 pass** / 12 destructive exception、P0/P1/P2 0；复跑读数：`.ctx/evidence/2026-11-23/tab-audit/summary.md`。
-- **测试（四层）**：daily **32 文件 / 264 断言**；guards **81 文件 / 907 断言**（52 源件已并 5 件，预算软告警）；`npm run probe:stage` 6 步断点探针。source：`server/test-tier-registry.mjs`。**guards 当前 0 红**（批次 641 清完 `B-639-2` 的 5 红）。
+- **测试（四层）**：daily **32 文件 / 263 断言**；guards **81 文件 / 915 断言**（静态 `test()` 调用点口径，与 `test-tier-guard::T4` 同源）；`npm run probe:stage` 6 步断点探针。source：`server/test-tier-registry.mjs`。**guards 当前 0 红**（批次 641 清完 `B-639-2` 的 5 红）。
 - **换轨**：`preflight-cutover --strict` exit 0；契约 50 表；生产只走个人密码（`D-882`）。source：`deploy/CUTOVER_RUNBOOK.md`。
 - **分支 / CI**：当前在 `main`（已合并 `release/2026-11-launch` 88 条）；远端 main = `f3c94848b`；619–636 已推送（含脏乱繁专项七批 ＋ 五次收口）；CI run `45573630775`（daily / deploy-verify / install-linux 三 job success）@ `f3c94848b`；`P-7` 已按 `D-924` 恢复深链展开；**637 起不主动 push**（`D-935`）。
 
@@ -47,7 +47,7 @@ status: active
 11. **前端三契约**：待办跳转 fail-closed、议程分类两端同源、表格 `renderDataTable` 单一出口。（`D-863`）→ `content/04_web_design/contracts/`。
 12. **表态按人存、只本人可撤**；出口只回计数与 `myReactions`，匿名反馈不回传表态人。（`D-906`）→ `server/routes/resources/index.js`。
 13. **编号规则只在 `OPERATIONS_GUIDE §9.6/§9.7` 写一次**；注册表只做清单 / 流水 / 机检投影；新号先改「下一号」再写条文。（`D-939`）→ `content/03_doc_system/NUMBERING_REGISTRY.md`。
-14. **信息与口径纪律（批次 640–641 · `D-939` / `D-940`）**：SSOT 复述须「有对账守卫 ∧ 已登记」，登记 ≡ 实测双向相等（`SSOT_REGISTRY`、`OPERATIONS_GUIDE §1.5`、`S23`）；判例守卫由 AI 逐条核对（真覆盖 / 部分 / 无覆盖，依据须带断言原文），台账 `.ctx/evidence/2026-11-26/case-guard-ai-review.md`。
+14. **信息与口径纪律（批次 640–642 · `D-939` / `D-940` / `D-941`）**：SSOT 复述须「有对账守卫 ∧ 已登记」，登记 ≡ 实测双向相等（`SSOT_REGISTRY`、`OPERATIONS_GUIDE §1.5`、`S23`）；判例守卫由 AI 逐条核对并**进测试文件读断言原文**（真覆盖 / 部分 / 无覆盖，依据须带断言原文）；**机检只负责定位，改正由 AI 按原则 / 规则 / 判例执行**（`H25`）；测试预算按静态 `test()` 调用点口径与 registry 同源（`S14 ⑱`）。
 
 ## §3 当前风险与下一步
 
@@ -69,14 +69,10 @@ status: active
 
 ### 下一批任务
 
-1. **合并与推送已落**：`release/2026-11-launch` → `main`（merge `10c22ba0d`）；619–624 已 push（远端 `f51e2d7f2`）；nightly 四片待次日定时。
-2. **外部门剩余真人动作**：M-01 手机三任务（`npm run acceptance` → `/mobile`）＋ `/signoff` 签收；SMTP 第三方实投需 `SMTP_*`。
-3. **backlog（触发即做）**：`L-13`（余 8 条，F-2 已按 `D-932` 落地）、`L-14`·`L-15`（方案见 `WORKFLOW_BLOCK_CONTRACT §8.5`，形态已按 `D-933` 定稿）、`L-17`（`probe:scale` 未触发）、`L-18`。
-4. **发布前阻断**：本机门禁改为 `test:precommit`（`D-923`）；`S21` 已按 `D-924` 转绿；余外部门 `L-02` 的 systemd / nginx 真机段、M-01 真机点击与 `/signoff` 签收。
-5. **已撤销**：`C-5`（`D-914`）——`text-xs` 是 DS_02 允许的「说明句」档，不设「全部上迁 13px」任务；新增由 `style-ratchet-guard::Q6` 的只减不增基线守住。
-6. **脏乱繁专项 627–638 已落**：主色按场域（`D-925`）、括注准入（`D-926`）、按钮三层与党小组降密（`D-927`）、mock 时效（`D-928`）、死代码分两类（`D-929`）、判例-守卫覆盖审计（`D-930`）、死代码第一类删除与审计升级（`D-931`）、上报入口与块配置形态（`D-932`/`D-933`）、mock 派生窗口（`D-934`）、提交／推送纪律与批次粒度（`D-935`）、表单外壳收口（`D-936`）、活动详情与会议页结构（`D-937`）；遗留 `B-632-1`（27 条人工核判例）与零引用导出 334（只登记不删）。
-7. **编号体系已收口（批次 639 · `D-938`；批次 640 · `D-939` 补 harness）**：SD 按域重排为六段（`SD-101…SD-605`）；**规则正文在 `OPERATIONS_GUIDE §9.6/§9.7`**，注册表只做清单 / 分配流水 / 机检投影；新增任何 SD / CASE / H / D 编号前先读注册表 §一「下一号」并同批写 §七 流水。机检 `numbering-audit.mjs`（`doc-consistency::S22`，含语义指纹与分配流水）。历史日志与 `archive/` 保留旧号（`H26.1`）。
-8. **SSOT 复述准入（批次 640 · `D-939`）**：一条事实值要在多份文档出现，必须「有对账守卫 ∧ 已登记」；登记 ≡ 实测双向相等（多一处＝未登记，少一处＝登记过期）。机检 `ssot-audit.mjs`（`doc-consistency::S23`）；台账 `SSOT_REGISTRY.md`。
+1. **外部门 5 项（不阻断本机合并，需支书本人或授权）**：`L-02` systemd / useradd / cron / nginx 真机段；`M-01` 手机三任务（`npm run acceptance` → `/mobile`）；`/signoff` 签收；SMTP 第三方实投（需 `SMTP_*`）；nightly 四片重跑（run `45528018581` 均止于 Playwright 安装步，环境类）。
+2. **backlog（触发即做）**：`L-13`（余 8 条，F-2 已按 `D-932` 落地）、`L-14`·`L-15`（方案见 `WORKFLOW_BLOCK_CONTRACT §8.5`，形态已按 `D-933` 定稿）、`L-17`（`probe:scale` 未触发）、`L-18`（组件散件随改动收敛）。
+3. **已撤销**：`C-5`（`D-914`）——`text-xs` 是 DS_02 允许的「说明句」档，不设「全部上迁 13px」任务；新增由 `style-ratchet-guard::Q6` 的只减不增基线守住。
+4. **627–642 收口**：脏乱繁专项七批（`D-925`…`D-937`）、编号体系与 harness（`D-938` / `D-939`）、SSOT 复述准入（`D-939`）、判例 AI 核对与 guards 归零（`D-940`）、判例复核更正 ＋ 机检只定位 ＋ 预算校准 ＋ README 产品化（`D-941`）均已落；`B-632-1` 余 6 条为过程纪律 / 抽查判据，非待办。新增任何 SD / CASE / H / D 编号前先读 `NUMBERING_REGISTRY §一`「下一号」并同批写 §七 流水（`numbering-audit` 机检）。
 
 ## §4 文件地图（读什么 / 不读什么）
 

@@ -68,6 +68,8 @@ related_files: [OPERATIONS_GUIDE.md, DOC_MAP.md, content/04_web_design/design-sy
 | CASE-DESIGN-042 | 必填只写星号不够：控件 required/aria-required＋错误行 role=alert | design | [CASES.md](../04_web_design/design-system/CASES.md) | SD-316（正文 §4.3） | 2026-11-21（批次 591） |
 | CASE-DESIGN-043 | 筛选行控件必须有字段级可访问名，首项文本不充当名字 | design | [CASES.md](../04_web_design/design-system/CASES.md) | SD-317（正文 §4.3） | 2026-11-21（批次 591） |
 | CASE-DESIGN-044 | 顶栏控件梯：六成员两档（36/44）；指示件与内联件为例外 | design | [CASES.md](../04_web_design/design-system/CASES.md) | SD-513（正文 §12.7） | 2026-11-22（批次 603） |
+| CASE-DESIGN-045 | 等尺寸指标卡收窄过度（1440 下 132–150px、空白 44%–50%、不等高、行高 1）；改为容器等分等高、行高 1.25 | design | [CASES.md](../04_web_design/design-system/CASES.md) | SD-509 ＋ `DS_03 §4.21.2` | 2026-11-25（批次 627） |
+| CASE-DESIGN-046 | 按钮组「该一行时不在一行」：守卫只锁外层；定三层算法（页头组间 / 卡头组内 / 表单按钮恒同组） | design | [CASES.md](../04_web_design/design-system/CASES.md) | SD-512 | 2026-11-25（批次 629） |
 | CASE-DATA-001 | api 形态不得回退 mock；本地 resolve 不算写成功 | data | [CASES.md](../04_web_design/design-system/CASES.md) | SD-603 | 批次 513 |
 | CASE-INST-001 | 匿名反馈改裁为支部内闭环、无系统揭名入口 | institution | [CASES.md](../02_institution/CASES.md) | `SYSTEM_ROLE_PERMISSION §9j`（SR 待编号） | 2026-10-16（D-824） |
 | CASE-INST-002 | 意见处置与品牌认定归支委会，支书主持 | institution | [CASES.md](../02_institution/CASES.md) | `SYSTEM_ROLE_PERMISSION §9j`（SR 待编号） | 2026-09-18 |
@@ -86,8 +88,6 @@ related_files: [OPERATIONS_GUIDE.md, DOC_MAP.md, content/04_web_design/design-sy
 | CASE-AI-010 | 同一指标多值并存（评分 / 矩阵 141 vs 162 / 页签 4 vs 5）；当前值必须单一源且跨文件相等 | ai-coding | [CASES.md](../05_ai_coding/CASES.md) | `CLAUDE.md H26.5` / `H30` ＋ G1 / G2 | 2026-11-19（批次 572） |
 | CASE-AI-011 | 未经批准改前端且改后不报告；UI 改动须「书面指令 ∧ 规则指针 ∧ D-xxx」三件齐，并单列 UI 变更清单 | ai-coding | [CASES.md](../05_ai_coding/CASES.md) | `CLAUDE.md H40.4` / `H10.6` | 2026-11-24（批次 619） |
 | CASE-AI-012 | 同一事实在多文档各写一遍却无对账（页签数 45 vs 46 并存 8 批）；允许复述 ⇔ 有对账 ∧ 已登记，登记 ≡ 实测双向相等 | ai-coding | [CASES.md](../05_ai_coding/CASES.md) | `OPERATIONS_GUIDE §1.5` / `§9.6` · `doc-consistency::S23` | 2026-11-26（批次 640） |
-| CASE-DESIGN-045 | 等尺寸指标卡收窄过度（1440 下 132–150px、空白 44%–50%、不等高、行高 1）；改为容器等分等高、行高 1.25 | design | [CASES.md](../04_web_design/design-system/CASES.md) | SD-509 ＋ `DS_03 §4.21.2` | 2026-11-25（批次 627） |
-| CASE-DESIGN-046 | 按钮组「该一行时不在一行」：守卫只锁外层；定三层算法（页头组间 / 卡头组内 / 表单按钮恒同组） | design | [CASES.md](../04_web_design/design-system/CASES.md) | SD-512 | 2026-11-25（批次 629） |
 
 ## 域入口
 
@@ -96,4 +96,5 @@ related_files: [OPERATIONS_GUIDE.md, DOC_MAP.md, content/04_web_design/design-sy
 | design（网站设计） | [04_web_design/design-system/CASES.md](../04_web_design/design-system/CASES.md) | 46 |
 | data（数据真相） | [04_web_design/design-system/CASES.md](../04_web_design/design-system/CASES.md) | 1 |
 | institution（制度） | [02_institution/CASES.md](../02_institution/CASES.md) | 5 |
-| ai-coding（AI 协作） | [05_ai_coding/CASES.md](../05_ai_coding/CASES.md) | 11 |
+| ai-coding（AI 协作） | [05_ai_coding/CASES.md](../05_ai_coding/CASES.md) | 12 |
+| **合计** | 三份 `CASES.md` | **64** |

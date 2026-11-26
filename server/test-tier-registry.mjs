@@ -86,8 +86,9 @@ export const DAILY_FILE_BUDGET = 32;
  *    `committee-multidomain` 增「档案写口推进 archiveRecords 版本键」1 条 ⇒ 静态调用点实测 258，按 262 登记（留 4 条余量）。
  *  2026-11-23 批次 604：`write-policy-matrix` 增 1 条（门名处理分支，属权限结果门禁）⇒ 实测 263；按 263 登记（余量 0）。
  *  2026-11-23 批次 605：`workbench-audit-coverage` 增 W7（D2 处置完整性：每页签有对账规则或 countSkip 理由、
- *    total 规则带 countSelector、规则数只增不减，含两条反例）⇒ 实测 **264**；按 264 登记（余量 0）。 */
-export const DAILY_TEST_BUDGET = 264;
+ *    total 规则带 countSelector、规则数只增不减，含两条反例）⇒ 实测 **264**；按 264 登记（余量 0）。
+ *  2026-11-26 批次 642：642 收口时按 `countTestCases`（静态 `test()` 调用点）实测校准为 **263**；此前常量与台账混用运行期读数，现统一到静态口径。 */
+export const DAILY_TEST_BUDGET = 263;
 
 /** guards 文件数预算（静态守卫；按需跑，不阻塞日常）
  *  2026-11-08 波次 A：daily 迁入 6 件 ⇒ 实测 99 文件，按 99 登记。
@@ -145,8 +146,9 @@ export const GUARDS_FILE_BUDGET = 81;
  *    本批新源件 16 `viewport-and-touch-guard` 5 条（顶栏避让 / 触控 / 滚动隔离 / 触控高亮 / 图片尺寸，每条带反例）
  *    ＋ `doc-lifecycle-guard` 源件 5 `guard-citation-guard` 2 条（文档引用的守卫文件必须存在 ＋ 反例自证）
  *    ⇒ 实测 **906**；按 906 登记（余量 0）。
- *  2026-11-24 批次 612：`id-uniqueness` 增 1 条反例（DOM id 白名单不得吞掉实体 id），实测 **907**；按 907 登记（余量 0）。 */
-export const GUARDS_TEST_BUDGET = 907;
+ *  2026-11-24 批次 612：`id-uniqueness` 增 1 条反例（DOM id 白名单不得吞掉实体 id），实测 **907**；按 907 登记（余量 0）。
+ *  2026-11-26 批次 642：按 `countTestCases`（静态 `test()` 调用点）实测校准为 **915**；预算口径与 T4 判据同源。 */
+export const GUARDS_TEST_BUDGET = 915;
 
 const group = (tier, reason, list) => list.map((file) => ({ file, tier, reason }));
 

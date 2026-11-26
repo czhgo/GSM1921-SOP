@@ -21,11 +21,15 @@
 ## 验证命令
 ```powershell
 # 定向（纯 node，秒级）
-cd server; node --test test/doc-lifecycle-guard.test.mjs test/doc-lifecycle-guard.test.mjs test/doc-consistency.test.mjs
+cd server; node --test test/doc-lifecycle-guard.test.mjs test/doc-consistency.test.mjs
+# 台账 / 编号 / SSOT 三类专项审计（改编号或事实复述时必跑）
+node server/scripts/numbering-audit.mjs --check
+node server/scripts/ssot-audit.mjs --check
+node server/scripts/case-guard-coverage.mjs
 # 已知：ctx-hygiene ① 当前为绿（顶层 10 项 = 白名单 10 项）；其余项应绿
-# 全量日常（实测 ≈150s，预算 ≤180s）
+# 全量日常（实测 ≈115–130s）
 cd server; npm run test:daily
-# 发布前（预算 ≤1200s；README 实测量级 ≈23 分钟）
+# 发布前（分片后单片 ≤1200s；README 实测量级 ≈23 分钟）
 cd server; npm run test:full
 ```
 

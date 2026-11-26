@@ -916,6 +916,30 @@ test('S14 可数事实对账：文档里的「枚举 / 计数」必须等于代�
     ['ENGINEERING_ASSESSMENT', join(ROOT, '.ctx', 'ENGINEERING_ASSESSMENT.md')],
   ]) checkWrite(label, file);
 
+  // ⑱ 测试断言预算（权威＝`server/test-tier-registry.mjs` 的 DAILY_TEST_BUDGET / GUARDS_TEST_BUDGET；
+  //   2026-11-26 批次 642 · D-941 立。病根：640/641 新增断言未同批上调预算，台账四处仍写 264 / 907）
+  const { DAILY_TEST_BUDGET, GUARDS_TEST_BUDGET } = await import('../test-tier-registry.mjs');
+  const checkAsserts = (label, file) => {
+    const src = read(file);
+    const seen = { daily: [], guards: [] };
+    for (const line of src.split(/\r?\n/)) {
+      for (const mm of line.matchAll(/(\d+)\s*断言/g)) {
+        const seg = line.slice(0, mm.index).split('；').pop();
+        const key = /guards/.test(seg) ? 'guards' : (/daily/.test(seg) ? 'daily' : null);
+        if (key) seen[key].push(Number(mm[1]));
+      }
+    }
+    for (const [key, real] of [['daily', DAILY_TEST_BUDGET], ['guards', GUARDS_TEST_BUDGET]]) {
+      if (!seen[key].length) { problems.push(`【测试断言预算】${label} 的 ${key}：数**抽不出来**（锚点或写法变了）`); continue; }
+      const bad = [...new Set(seen[key].filter((n) => n !== real))];
+      if (bad.length) problems.push(`【测试断言预算】${label} 的 ${key} 写 ${bad.join(' / ')}，实然 ${real}`);
+    }
+  };
+  for (const [label, file] of [
+    ['ACTIVE_CONTEXT', join(ROOT, '.ctx', 'ACTIVE_CONTEXT.md')],
+    ['ENGINEERING_ASSESSMENT', join(ROOT, '.ctx', 'ENGINEERING_ASSESSMENT.md')],
+  ]) checkAsserts(label, file);
+
   assert.deepEqual(problems, [],
     `文档里的「枚举 / 计数」与代码 / 数据实然值不符（口径：**以代码 / 数据实然值为准**）：\n  ${problems.join('\n  ')}`);
   // 非空转：实然值本身不得为 0 / NaN（否则公式写坏，断言会变成恒真）
@@ -929,6 +953,7 @@ test('S14 可数事实对账：文档里的「枚举 / 计数」必须等于代�
     ['路由数', routeExplicit + routeExpanded], ['设置分区数', secReal], ['队列未闭环命题节', qSections],
     ['真机台账校验点', vEntries.length], ['真机台账真机流程', flowsReal],
     ['注册页签数', tabReal], ['写口矩阵条数', wpReal],
+    ['测试断言预算 daily', DAILY_TEST_BUDGET], ['测试断言预算 guards', GUARDS_TEST_BUDGET],
   ].forEach(([k, v, allowZero]) => assert.ok(Number.isFinite(v) && (allowZero ? v >= 0 : v > 0), `S14 的实然值「${k}」＝${v}：解析式写坏了，断言会变成恒真`));
 });
 

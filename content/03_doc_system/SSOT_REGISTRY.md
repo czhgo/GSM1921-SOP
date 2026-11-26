@@ -37,8 +37,9 @@ related_files: [OPERATIONS_GUIDE.md, ARCHITECTURE.md, NUMBERING_REGISTRY.md, con
 | 写口矩阵 163 条 | `(?<!\d)163\s*条` | `server/security/write-policy-matrix.mjs::WRITE_POLICY_MATRIX` | `README-server.md`、`.ctx/ACTIVE_CONTEXT.md`、`.ctx/ACTIVE_RULINGS.md`、`.ctx/ENGINEERING_ASSESSMENT.md` | `server/test/doc-consistency.test.mjs::S14【写口矩阵条数】` | active |
 | 角色键 13 键 | `(?<!\d)13\s*键` | `docs/src/core/domain/constants.js::ROLE_KEYS` | `content/02_institution/SYSTEM_ROLE_PERMISSION.md`、`content/04_web_design/data/DATA_MODEL.md`、`README-server.md` | `server/test/doc-consistency.test.mjs::S14【角色键数（合计）】` | active |
 | 旧 67 页签台账（已退役） | `(?<!\d)67\s*页` | —（历史值，无唯一源） | `content/03_doc_system/OPERATIONS_GUIDE.md`、`content/05_ai_coding/GUARD_INVENTORY.md`、`content/05_ai_coding/TAB_AUDIT_PLAYBOOK.md` | 无（例外形态①：三处均带「旧 / 归档 / 不再作为现行口径」限定） | legacy |
+| 测试断言预算 263 / 915 | `(?<!\d)(?:26\d|9[0-9]{2})\s*断言` | `server/test-tier-registry.mjs::DAILY_TEST_BUDGET`＋`GUARDS_TEST_BUDGET` | `.ctx/ACTIVE_CONTEXT.md`、`.ctx/ENGINEERING_ASSESSMENT.md` | `server/test/doc-consistency.test.mjs::S14【测试断言预算】` | active |
 
-### 为什么只有四行（不登记的事实）
+### 为什么只有五行（不登记的事实）
 
 | 事实 | 实测出现处 | 为什么不进表 |
 |---|---|---|
@@ -55,6 +56,7 @@ related_files: [OPERATIONS_GUIDE.md, ARCHITECTURE.md, NUMBERING_REGISTRY.md, con
 | 640 | 注册页签数 | `DS_03` SD-509 行、`GUARD_INVENTORY` 两处、`README` 两处的页签数 45 → **46** | `TAB_CATALOG.length = 46`、`TAB_BLOCK_BASELINE = 46` |
 | 640 | 注册页签数 / 写口矩阵 | `S14` 新增两族 `eq`（此前无对账） | 见 `doc-consistency::S14` |
 | 640 | 旧 67 页签台账 | 不改正文，登记为 `legacy`（三处均带「旧 / 归档」限定） | 3 处 |
+| 642 | 测试断言预算 | 新增登记（daily 263 / guards 915，静态 `test()` 调用点口径）；`ACTIVE_CONTEXT` / `EA` 四处读数改准，`S14` 新增 `【测试断言预算】` 一族两处 `eq` | 见 `doc-consistency::S14` |
 
 ## 五、边界（本表不假装覆盖什么）
 

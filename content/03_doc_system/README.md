@@ -2,7 +2,7 @@
 title: "文档系统管理层索引——全仓库文档系统管理的技术方法"
 type: index
 role: "[工程师]+[AI]"
-last_updated: 2026-10-27
+last_updated: 2026-11-26
 status: active
 ---
 
@@ -31,12 +31,14 @@ status: active
 | [ARCHITECTURE.md](ARCHITECTURE.md) | 架构与单一事实源：分层、仓库结构、变更流水线与单一事实源注册表（§十）、服务目录（§十一） | **是**——架构与母本子本注册的唯一权威 |
 | [CASES_INDEX.md](CASES_INDEX.md) | 判例库总索引：编号、一句话、所属域、文件链接与对应规范编号 | 指针——判例正文在各域 `CASES.md` |
 | [INFORMATION_COMPUTATION.md](INFORMATION_COMPUTATION.md) | 信息计算口径：页面上的计数、派生值与统计口径以谁为准 | **是**——信息计算口径唯一权威 |
+| [NUMBERING_REGISTRY.md](NUMBERING_REGISTRY.md) | 编号注册表：全仓唯一分配器——命名空间总表、SD 清单、退役表、分配流水与各家族「下一号」 | **是**——编号分配与清单唯一权威（规则正文在 `OPERATIONS_GUIDE §9.6/§9.7`） |
+| [SSOT_REGISTRY.md](SSOT_REGISTRY.md) | SSOT 事实登记表：同一个事实值为什么可在多处出现、出现在哪些文件、由谁对账 | **是**——事实复述准入唯一权威（原则在 `OPERATIONS_GUIDE §1.5`） |
 | [工作模板/经验沉淀辅助提示词.md](工作模板/经验沉淀辅助提示词.md) | 经验沉淀的辅助提示词模板（把过程材料整理成可复用结论） | 指针——模板本身不是规范 |
 | `README.md` | 本层索引（回答什么问题、边界、维护规则） | 指针 → 上述正文与 DOC_MAP |
 
 ## 权威源与派生
 
-- **权威源**：`OPERATIONS_GUIDE.md`（规范条文）、`TERMINOLOGY.md`（术语定义）、`ARCHITECTURE.md`（架构与单一事实源）、`DOC_MAP.md`（导航）。
+- **权威源**：`OPERATIONS_GUIDE.md`（规范条文）、`TERMINOLOGY.md`（术语定义）、`ARCHITECTURE.md`（架构与单一事实源）、`DOC_MAP.md`（导航）、`NUMBERING_REGISTRY.md`（编号分配）、`SSOT_REGISTRY.md`（事实复述准入）。
 - **派生/索引**：本 README 与 `CASES_INDEX.md` 都是索引；`DOC_MAP §二` 的文件总览从各层正文派生，不反向定义正文。
 - **跨目录引用**：各层 `README.md` 与本目录 `DOC_MAP` 互指；判例编号与分职规则以 `OPERATIONS_GUIDE §32` 为准。
 

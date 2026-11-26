@@ -2,7 +2,7 @@
 title: ".ctx 上下文仓库：三层分职与准入规则"
 type: index
 role: "[工程师]+[AI]"
-last_updated: "2026-11-21"
+last_updated: "2026-11-26"
 status: active
 ---
 
@@ -19,7 +19,7 @@ status: active
 | **reference（温）** | `SNAPSHOT.md` ／ `ACTIVE_RULINGS.md` ／ `ENGINEERING_ASSESSMENT.md` ／ `REVIEW_QUEUE.md` ／ `TIMESTAMPS.md` | 系统形态、规则索引、评分证据、待评议、机器元数据 | 按批 / 按裁定 / 按文件 | 按需读，不默认全读 |
 | **provenance（冷）** | `logs/` ／ `evidence/` | 执行 / 决策 / 审计原文；被 active 台账引用的读数 | 追加 | 只追溯时读；不改写历史 |
 
-> **evidence 准入（`CLAUDE.md H26.3a`）**：只存被 active 台账引用或被守卫 / 脚本消费的读数（`.md` / 小型 `.json`）；不存截图、压缩包与原始日志；读数转写进 `DECISION_LOG` / `EA` / `ACTIVE_CONTEXT` 后原始件即删，需要时重跑再生（守卫 `evidence-hygiene-guard`）。
+> **evidence 准入（`CLAUDE.md H26.3a`）**：只存被 active 台账引用或被守卫 / 脚本消费的读数（`.md` / 小型 `.json`）；不存截图、压缩包与原始日志；读数转写进 `DECISION_LOG` / `EA` / `ACTIVE_CONTEXT` 后原始件即删，需要时重跑再生（守卫 `evidence-hygiene-guard`）。**按日分目录**（`evidence/YYYY-MM-DD/`），同日同类读数归同一子目录；台账引用写相对路径。
 
 > **判据**：只有「**当前状态 / 当前判断**」有资格进 active；「**规则 / 判例 / 方法**」进 `content/01–05`；「**原始证据**」进 `evidence/`；「**过程流水**」进 `logs/`；「**何时动过**」进 `TIMESTAMPS.md`。
 
