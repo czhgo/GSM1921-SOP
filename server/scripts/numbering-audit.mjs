@@ -3,10 +3,12 @@
 //   node server/scripts/numbering-audit.mjs [--check]   只检（默认；红即退出 1）
 //   node server/scripts/numbering-audit.mjs --json      机读输出
 //   node server/scripts/numbering-audit.mjs --write     重写注册表 §三「定义位置实测」生成段
+//   node server/scripts/numbering-audit.mjs --rebaseline D-939  重写语义指纹（R1 唯一改义通道），§七 追加流水
 //   node server/scripts/numbering-audit.mjs --root <dir> 指定仓库根（守卫反例自证用）
 // 判据与边界见 content/03_doc_system/NUMBERING_REGISTRY.md §四 / §六。
 import { readdirSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
-import { join, relative, extname, basename } from 'node:path';
+import { join, relative, extname } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const argv = process.argv.slice(2);
 const opt = (name) => {
@@ -17,6 +19,7 @@ const ROOT = opt('--root') ? join(opt('--root')) : join(import.meta.dirname, '..
 const REGISTRY = join(ROOT, 'content', '03_doc_system', 'NUMBERING_REGISTRY.md');
 const WRITE = argv.includes('--write');
 const JSON_OUT = argv.includes('--json');
+const REBASELINE = opt('--rebaseline');
 
 const EXCLUDE_DIRS = new Set(['.git', 'node_modules', 'archive', 'logs', 'evidence', '.trae']);
 const SKIP_FILES = new Set(['package-lock.json', 'numbering-audit.mjs', 'numbering-migrate-sd.mjs']);
@@ -84,7 +87,7 @@ function parseRegistry() {
   if (!existsSync(REGISTRY)) return null;
   const src = readFileSync(REGISTRY, 'utf8');
   const lines = src.split(/\r?\n/);
-  const out = { list: new Map(), range: null, next: null, families: new Map(), retired: new Set(), raw: src };
+  const out = { list: new Map(), range: null, next: null, families: new Map(), retired: new Set(), ledger: [], raw: src };
 
   for (const line of lines) {
     // §二 清单行：| SD-101 | 2 | 一句话 | — |
@@ -112,7 +115,38 @@ function parseRegistry() {
   if (ret) {
     for (const m of ret[1].matchAll(/SD-\d{1,3}/g)) out.retired.add(m[0]);
   }
+
+  // §六 退役表（优先于注释）＋ §七 分配流水
+  let sec = '';
+  for (const line of lines) {
+    const h = line.match(/^##\s+([一二三四五六七八九十]+)、/);
+    if (h) sec = h[1];
+    if (sec === '六') {
+      const m = line.match(/^\|\s*(SD-\d{3})\s*\|/);
+      if (m) out.retired.add(m[1]);
+    }
+    if (sec === '七') {
+      const m = line.match(/^\|\s*(\d{3})\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$/);
+      if (m) out.ledger.push({ batch: m[1], date: m[2], ids: m[3], action: m[4], d: m[5] });
+    }
+  }
   return out;
+}
+
+/** 分配流水的「号」列：支持 `SD-101…SD-115` 区间、单号与逗号 / 顿号并列 */
+function expandIds(text) {
+  const ids = new Set();
+  for (const part of String(text).split(/[，,、；;]/)) {
+    const p = part.trim();
+    if (!p) continue;
+    const r = p.match(/SD-(\d{3})\s*…\s*(?:SD-)?(\d{3})/);
+    if (r) {
+      for (let i = Number(r[1]); i <= Number(r[2]); i += 1) ids.add('SD-' + String(i).padStart(3, '0'));
+      continue;
+    }
+    for (const m of p.matchAll(/SD-\d{3}/g)) ids.add(m[0]);
+  }
+  return ids;
 }
 
 /** CASE / H / D 的实测最大号（D 只认 .ctx/logs/*DECISION_LOG.md 的 `## D-nnn` 条目标题） */
@@ -146,6 +180,47 @@ const problems = [];
 
 if (!reg) {
   problems.push({ cls: 'registryMissing', where: rel(REGISTRY), msg: '注册表不存在' });
+}
+
+// ── 语义指纹重基线（R1 的唯一合法改义通道）───────────────────────────────────
+const FP_PATH = join(ROOT, 'server', 'scripts', 'numbering-fingerprint.json');
+const fpOf = (id, row) => createHash('sha256').update(`${id}|${row.old}|${row.text}`.replace(/\s+/g, '')).digest('hex').slice(0, 12);
+
+if (REBASELINE && reg) {
+  const d = REBASELINE;
+  if (!/^D-\d{3}$/.test(d)) {
+    console.error('--rebaseline 需要 D 号（如 --rebaseline D-939）');
+    process.exit(2);
+  }
+  const dup = reg.ledger.find((r) => /建立基线|改义/.test(r.action) && r.d.includes(d));
+  if (dup) {
+    console.error(`同批只允许一次重基线：${d} 已用于「${dup.action.trim()}」`);
+    process.exit(2);
+  }
+  const first = !existsSync(FP_PATH);
+  const fp = {};
+  for (const [id, row] of reg.list) fp[id] = fpOf(id, row);
+  writeFileSync(FP_PATH, JSON.stringify(fp, null, 2) + '\n', 'utf8');
+
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const batch = process.env.BATCH_NO || '640';
+  const lines = readFileSync(REGISTRY, 'utf8').split(/\r?\n/);
+  let sec = '';
+  let lastRow = -1;
+  lines.forEach((l, i) => {
+    const h = l.match(/^##\s+([一二三四五六七八九十]+)、/);
+    if (h) sec = h[1];
+    if (sec === '七' && /^\|\s*\d{3}\s*\|/.test(l)) lastRow = i;
+  });
+  if (lastRow < 0) {
+    console.error('注册表 §七 未找到流水表，无法登记重基线');
+    process.exit(2);
+  }
+  lines.splice(lastRow + 1, 0, `| ${batch} | ${today} | 全部 ${reg.list.size} 条 | ${first ? '建立基线' : '改义重基线'} | ${d} |`);
+  writeFileSync(REGISTRY, lines.join('\n'), 'utf8');
+  console.log(`[numbering-audit] 语义指纹已${first ? '建立' : '重'}基线（${reg.list.size} 条）· §七 追加一行 · ${d}`);
+  process.exit(0);
 }
 
 // ── zeroPad ─────────────────────────────────────────────────────────────────
@@ -249,8 +324,41 @@ if (reg) {
   }
 }
 
+// ── semanticsDrift（R1 只增不改）──────────────────────────────────────────────
+if (reg && existsSync(FP_PATH)) {
+  const baseline = JSON.parse(readFileSync(FP_PATH, 'utf8'));
+  for (const [id, row] of reg.list) {
+    if (!baseline[id]) {
+      problems.push({ cls: 'semanticsDrift', where: '注册表 §二', msg: `${id} 未进语义指纹（新号须跑 --rebaseline <D号>）` });
+    } else if (baseline[id] !== fpOf(id, row)) {
+      problems.push({ cls: 'semanticsDrift', where: '注册表 §二', msg: `${id} 的「旧号｜一句话」被改动；改语义须裁定后跑 --rebaseline <D号>` });
+    }
+  }
+  for (const id of Object.keys(baseline)) {
+    if (!reg.list.has(id)) problems.push({ cls: 'semanticsDrift', where: '语义指纹', msg: `${id} 在指纹里但 §二 清单已无此号` });
+  }
+}
+
+// ── assignmentGap（R7 分配流水）──────────────────────────────────────────────
+if (reg && reg.ledger.length) {
+  const assigned = new Set();
+  for (const row of reg.ledger) {
+    if (/改义/.test(row.action)) continue;
+    for (const id of expandIds(row.ids)) {
+      if (assigned.has(id)) problems.push({ cls: 'assignmentGap', where: '注册表 §七', msg: `${id} 被重复分配（同号两条流水）` });
+      assigned.add(id);
+    }
+  }
+  for (const id of assigned) {
+    if (!reg.list.has(id)) problems.push({ cls: 'assignmentGap', where: '注册表 §七', msg: `${id} 出现在流水但 §二 无此号` });
+  }
+  for (const id of reg.list.keys()) {
+    if (!assigned.has(id)) problems.push({ cls: 'assignmentGap', where: '注册表 §七', msg: `${id} 在 §二 但流水没有分配记录` });
+  }
+}
+
 // ── 输出 ────────────────────────────────────────────────────────────────────
-const CLASSES = ['zeroPad', 'undefined', 'unregistered', 'duplicate', 'retiredReuse', 'rangeMismatch', 'nextFreeStale', 'registryMissing'];
+const CLASSES = ['zeroPad', 'undefined', 'unregistered', 'duplicate', 'retiredReuse', 'semanticsDrift', 'assignmentGap', 'rangeMismatch', 'nextFreeStale', 'registryMissing'];
 const summary = Object.fromEntries(CLASSES.map((c) => [c, problems.filter((p) => p.cls === c)]));
 
 if (WRITE && reg) {

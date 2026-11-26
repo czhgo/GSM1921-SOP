@@ -50,7 +50,7 @@ status: active
 | `style-ratchet-guard.test.mjs` | 组件 / CSS（零引用类） | 4 | 7 | 是 | `hex-hardcode-guard`、`ui-redundancy-guard` |
 | `demo-window-guard.test.mjs` | 数据（演示窗口 / 月份与状态覆盖） | 5 | 17 | — | `seed-contract-guard`、`mock-api-parity-structure`、`date-canon-guard` |
 | `style-ratchet-guard.test.mjs` | 组件 / token（密度间距） | 7 | 1 | 是 | `spacing-scale-guard`、`ui-control-system-guard` |
-| `doc-consistency.test.mjs` | 文档（跨面口径 S1–S22；S22＝编号唯一性，含六类反例） | 22 | 72 | 是 | `docs-governance-guard`、`ctx-hygiene-guard`、`test-tier-guard`、`server/scripts/numbering-audit.mjs` |
+| `doc-consistency.test.mjs` | 文档（跨面口径 S1–S23；S22＝编号唯一性，S23＝SSOT 登记 ≡ 实测，各含反例） | 23 | 76 | 是 | `docs-governance-guard`、`ctx-hygiene-guard`、`test-tier-guard`、`server/scripts/numbering-audit.mjs`、`server/scripts/ssot-audit.mjs` |
 | `doc-lifecycle-guard.test.mjs` | 文档（frontmatter / 备注列 / 行号引用 / README / AGENTS / 批次索引 / 判例 / 术语 Harness / 指针回潮） | 26 | 38 | — | `doc-consistency`、`ctx-hygiene-guard`、`link-integrity` |
 | `feedback-integrity.test.mjs` | 页面 / 数据（写反馈可信） | 12 | 8 | — | `pending-writes`、`write-path-guard` |
 | `component-ratchet-guard.test.mjs` | 组件（字段外壳 ＋ 裸输入棘轮 R1–R3 ＋ 建议输入去原生 datalist R4–R5） | 11 | 5 | 是 | `ui-control-system-guard`、`hover-state-guard` |
@@ -102,7 +102,7 @@ status: active
 | `ui-redundancy-guard.test.mjs` | 页面（冗余控件） | 2 | 7 | — | `dead-selector-guard`、`ux-guard` |
 | `component-ratchet-guard.test.mjs` | 组件（select 外观） | 6 | 3 | 是 | `ui-control-system-guard`、`field-shell-guard` |
 | `ux-guard.test.mjs` | 页面（交互底线） | 7 | 7 | — | `ui-redundancy-guard`、`page-title-guard` |
-| `workbench-audit-coverage.test.mjs` | 页面 / 审计（45 页签 catalog ≡ `TAB_BLOCK_BASELINE`；源码入口 / 读口 / 写口 gate / destructive reason） | 4 | 4 | 是 | `catalog-sync`、`ui-first-screen-order`、`audit-tabs` |
+| `workbench-audit-coverage.test.mjs` | 页面 / 审计（46 页签 catalog ≡ `TAB_BLOCK_BASELINE`；源码入口 / 读口 / 写口 gate / destructive reason） | 4 | 4 | 是 | `catalog-sync`、`ui-first-screen-order`、`audit-tabs` |
 | `workbench-revision-contract.test.mjs` | 页面 / 契约（工作台改版） | 32 | 45 | 是 | `workbench-audit-coverage`、`ui-first-screen-order` |
 | `write-path-guard.test.mjs` | 数据 / 写链 | 4 | 3 | — | `pending-writes`、`feedback-integrity`、`write-truth-guard` |
 | `write-truth-guard.test.mjs` | 数据（写成功可证 / 去 mock 回退） | 9 | 13 | — | `localstorage-key-guard`、`pending-writes`、`mock-api-parity` |
@@ -378,12 +378,12 @@ status: active
 
 ## 十五、批次 526 扩展记录（2026-11-02 · 页签审计资产与旧台账退役）
 
-> 本批**无新增 guard 文件**。`workbench-audit-coverage` 由旧 67 页签台账改为新 45 页签口径（W1–W5，4 条静态 `test()`）；审计脚本本身不进 `test:daily`，只以 catalog 守卫常驻。§一 的历史件数口径不回填，本节按实读登记。
+> 本批**无新增 guard 文件**。`workbench-audit-coverage` 由旧 67 页签台账改为页签口径（W1–W5，4 条静态 `test()`；当时 45、现 46）；审计脚本本身不进 `test:daily`，只以 catalog 守卫常驻。§一 的历史件数口径不回填，本节按实读登记。
 
 | 项 | 本批变更 | 断言数（现行） | 近 3 批是否命中 |
 |---|---|---:|---|
 | `workbench-audit-coverage` | **W1** catalog 45 项，键集合 ≡ `TAB_BLOCK_BASELINE`（`assertCatalogIntegrity`）；**W2** 每个页签有真实源码入口；**W3** 至少 1 个读口、写口有 `gate`、`destructive` 有 `reason`；**W4** 缺页签 / 空 `source` / 写口无 `gate` 的反例必须判红；**W5** 旧 67 台账只作归档存在（不再断言其内容） | 4 | 是 |
-| `server/scripts/audit-tabs.mjs` ＋ `server/scripts/audit/*` | **审计资产（非 guard 文件）**：`catalog.mjs`（45 页签 ＋ 源码入口）、`endpoint-map.mjs`（读口 / 写口 / gate / count / destructive reason）、`checks-front`（F1–F8）、`checks-data`（D1–D4）、`checks-crud`（C1–C4）、`checks-economy`（E1–E2、M1–M3）、`severity.mjs`、`report.mjs`、`perf-baseline.mjs`；命令 `node scripts/audit-tabs.mjs --all|--tab <role.tab>|--base <url>` | — | 是 |
+| `server/scripts/audit-tabs.mjs` ＋ `server/scripts/audit/*` | **审计资产（非 guard 文件）**：`catalog.mjs`（46 页签 ＋ 源码入口）、`endpoint-map.mjs`（读口 / 写口 / gate / count / destructive reason）、`checks-front`（F1–F8）、`checks-data`（D1–D4）、`checks-crud`（C1–C4）、`checks-economy`（E1–E2、M1–M3）、`severity.mjs`、`report.mjs`、`perf-baseline.mjs`；命令 `node scripts/audit-tabs.mjs --all|--tab <role.tab>|--base <url>` | — | 是 |
 
 > **口径**：F1 以 `TAB_BLOCK_BASELINE` 登记为准，DOM measured 仅复核；C1 的 `requireAuth` 通用写口记 `exception`（系统性风险，回链 `ENGINEERING_ASSESSMENT` 阻断风险 2）；C2 在 `:memory:` 临时库做 create → 回读 → PATCH → 校验 → DELETE，破坏性流程不真删并记 `exception` ＋ `reason`；E1 只在 p95 或 bytes 超预算比例时报 P2。全量 46 页签的口径为 **P0 = 0 / P1 = 0 / P2 全部登记 / exception 全部有理由**（当前读数见 `.ctx/evidence/2026-11-18/tab-audit-after/summary.md`，不在本文件写死条数）。
 > **指针**：使用手册 `content/05_ai_coding/TAB_AUDIT_PLAYBOOK.md`；规范映射 `DS_06_LAYOUT_AND_DENSITY.md` §五。

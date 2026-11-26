@@ -867,6 +867,55 @@ test('S14 可数事实对账：文档里的「枚举 / 计数」必须等于代�
   eq('真机台账非自动化条数', 'README.md「`machine:false` N 条非自动化」', cn(m(readmeSrc, /`machine:false` \*\*(\d+)\*\* 条非自动化/)), sitesManualReal);
   eq('真机台账真机流程数', 'README.md「N 条真机闭环」', cn(m(readmeSrc, /\*\*(\d+) 条真机闭环\*\*/)), flowsReal);
 
+  // ⑯ 注册页签数（权威＝`audit/catalog.mjs` 的 TAB_CATALOG 长度；2026-11-26 批次 640 · D-939 立）
+  const { TAB_CATALOG } = await import('../scripts/audit/catalog.mjs');
+  const tabReal = TAB_CATALOG.length;
+  const checkTabs = (label, file) => {
+    const nums = [];
+    for (const line of read(file).split(/\r?\n/)) {
+      if (/旧|归档|已退役|不再作为现行口径/.test(line)) continue;
+      // 只核「注册页签总数」；单台页签数（如「党委台 4 页签」）是另一条事实
+      if (/党委台|单台|该台/.test(line)) continue;
+      if (/^#{1,6}\s/.test(line)) continue; // 小节标题里的「12.3 页签分组」不是事实值
+      for (const mm of line.matchAll(/(?<![\d.-])(\d+)\s*(?:个)?页签/g)) nums.push(Number(mm[1]));
+    }
+    if (!nums.length) { problems.push(`【注册页签数】${label}：数**抽不出来**（锚点或写法变了）`); return; }
+    const bad = [...new Set(nums.filter((n) => n !== tabReal))];
+    if (bad.length) problems.push(`【注册页签数】${label} 有非 ${tabReal} 的写法：${bad.join(' / ')}`);
+  };
+  for (const [label, file] of [
+    ['DS_03 SD-509 行', join(ROOT, 'content', '04_web_design', 'design-system', 'DS_03_COMPONENTS.md')],
+    ['DS_06 §二', join(ROOT, 'content', '04_web_design', 'design-system', 'DS_06_LAYOUT_AND_DENSITY.md')],
+    ['AUDIT_CANON', join(ROOT, 'content', '05_ai_coding', 'AUDIT_CANON.md')],
+    ['GUARD_INVENTORY', join(ROOT, 'content', '05_ai_coding', 'GUARD_INVENTORY.md')],
+    ['TAB_AUDIT_PLAYBOOK', join(ROOT, 'content', '05_ai_coding', 'TAB_AUDIT_PLAYBOOK.md')],
+    ['05_ai_coding/README', join(ROOT, 'content', '05_ai_coding', 'README.md')],
+    ['ACTIVE_CONTEXT', join(ROOT, '.ctx', 'ACTIVE_CONTEXT.md')],
+    ['ENGINEERING_ASSESSMENT', join(ROOT, '.ctx', 'ENGINEERING_ASSESSMENT.md')],
+  ]) checkTabs(label, file);
+
+  // ⑰ 写口矩阵条数（权威＝`write-policy-matrix` 的 WRITE_POLICY_MATRIX 长度）
+  const { WRITE_POLICY_MATRIX } = await import('../security/write-policy-matrix.mjs');
+  const wpReal = WRITE_POLICY_MATRIX.length;
+  const checkWrite = (label, file) => {
+    const src = read(file);
+    const nums = [];
+    for (const mm of src.matchAll(/(\d{2,4})\s*条/g)) {
+      const before = src.slice(Math.max(0, mm.index - 30), mm.index);
+      if (!/(写口|矩阵|write-policy-matrix)/.test(before)) continue;
+      nums.push(Number(mm[1]));
+    }
+    if (!nums.length) { problems.push(`【写口矩阵条数】${label}：数**抽不出来**（锚点或写法变了）`); return; }
+    const bad = [...new Set(nums.filter((n) => n !== wpReal))];
+    if (bad.length) problems.push(`【写口矩阵条数】${label} 有非 ${wpReal} 的写法：${bad.join(' / ')}`);
+  };
+  for (const [label, file] of [
+    ['README-server', README_SERVER],
+    ['ACTIVE_CONTEXT', join(ROOT, '.ctx', 'ACTIVE_CONTEXT.md')],
+    ['ACTIVE_RULINGS', join(ROOT, '.ctx', 'ACTIVE_RULINGS.md')],
+    ['ENGINEERING_ASSESSMENT', join(ROOT, '.ctx', 'ENGINEERING_ASSESSMENT.md')],
+  ]) checkWrite(label, file);
+
   assert.deepEqual(problems, [],
     `文档里的「枚举 / 计数」与代码 / 数据实然值不符（口径：**以代码 / 数据实然值为准**）：\n  ${problems.join('\n  ')}`);
   // 非空转：实然值本身不得为 0 / NaN（否则公式写坏，断言会变成恒真）
@@ -879,6 +928,7 @@ test('S14 可数事实对账：文档里的「枚举 / 计数」必须等于代�
     ['页面数', rootsN + wsN], ['资源表数', dbTables], ['通知 kind 数', kindReal],
     ['路由数', routeExplicit + routeExpanded], ['设置分区数', secReal], ['队列未闭环命题节', qSections],
     ['真机台账校验点', vEntries.length], ['真机台账真机流程', flowsReal],
+    ['注册页签数', tabReal], ['写口矩阵条数', wpReal],
   ].forEach(([k, v, allowZero]) => assert.ok(Number.isFinite(v) && (allowZero ? v >= 0 : v > 0), `S14 的实然值「${k}」＝${v}：解析式写坏了，断言会变成恒真`));
 });
 
@@ -1221,5 +1271,63 @@ test('S22 编号唯一性：真实仓库六类判据全绿 ＋ 五类反例逐�
     }
   } catch (e) {
     throw e;
+  }
+});
+
+// ═════════════════════════════════════════════════════════════════════════════
+// S23 SSOT 登记 ≡ 实测（批次 640 · D-939）
+//   判据：content/03_doc_system/SSOT_REGISTRY.md §二 / §三 / §五
+//   实现：server/scripts/ssot-audit.mjs；反例在临时目录合成，不碰真实文档。
+// ═════════════════════════════════════════════════════════════════════════════
+const SSOT_AUDIT = join(ROOT, 'server', 'scripts', 'ssot-audit.mjs');
+
+function runSsot(root) {
+  const r = spawnSync(process.execPath, [SSOT_AUDIT, '--check', ...(root ? ['--root', root] : [])], { encoding: 'utf8' });
+  return { code: r.status, out: `${r.stdout || ''}${r.stderr || ''}` };
+}
+
+/** 合成最小仓库：一条「46 页签」事实 ＋ 唯一源 ＋ 对账守卫 */
+function makeSsotFixture() {
+  const dir = mkdtempSync(join(tmpdir(), 'ssot-audit-'));
+  const w = (p, s) => {
+    const abs = join(dir, p);
+    mkdirSync(dirname(abs), { recursive: true });
+    writeFileSync(abs, s, 'utf8');
+  };
+  w('content/03_doc_system/SSOT_REGISTRY.md', [
+    '# SSOT',
+    '',
+    '| 事实 | 匹配式 | 唯一源 | 允许出现处 | 对账守卫 | 状态 |',
+    '|---|---|---|---|---|---|',
+    '| 页签数 46 | `(?<!\\d)46\\s*(?:个)?页签` | `src/x.mjs::TAB_CATALOG` | `content/a.md` | `test/t.test.mjs::S14【页签数】` | active |',
+  ].join('\n'));
+  w('content/a.md', '共 46 页签。\n');
+  w('src/x.mjs', 'export const TAB_CATALOG = [];\n');
+  w('test/t.test.mjs', "test('S14【页签数】检查', () => {});\n");
+  return { dir, w };
+}
+
+test('S23 SSOT 登记 ≡ 实测：真实仓库全绿 ＋ 三类反例逐条必红', () => {
+  const real = runSsot(null);
+  assert.equal(real.code, 0, `ssot-audit --check 在真实仓库判红：\n${real.out}`);
+
+  const cases = [
+    ['ssotUnregisteredOccurrence', (f) => f.w('content/b.md', '又写了一遍 46 页签。\n')],
+    ['ssotStaleRegistration', (f) => rmSync(join(f.dir, 'content/a.md'))],
+    ['ssotGuardMissing', (f) => rmSync(join(f.dir, 'test/t.test.mjs'))],
+  ];
+
+  for (const [cls, mutate] of cases) {
+    const f = makeSsotFixture();
+    try {
+      const clean = runSsot(f.dir);
+      assert.equal(clean.code, 0, `反例基线（未注入）应全绿，实际判红：\n${clean.out}`);
+      mutate(f);
+      const bad = runSsot(f.dir);
+      assert.equal(bad.code, 1, `注入「${cls}」后应判红，实际仍绿：\n${bad.out}`);
+      assert.ok(bad.out.includes(cls), `判红信息里应出现 ${cls}，实际：\n${bad.out}`);
+    } finally {
+      rmSync(f.dir, { recursive: true, force: true });
+    }
   }
 });

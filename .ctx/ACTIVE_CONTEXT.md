@@ -5,7 +5,7 @@ role: "[AI]"
 layer: active
 last_updated: "2026-11-26"
 last_verified: "2026-11-26"
-latest_decision: "D-938"
+latest_decision: "D-939"
 budget: "≤300 行 / ≤30KB"
 source: [CLAUDE.md, .ctx/SNAPSHOT.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/ACTIVE_RULINGS.md, .ctx/logs/2026-11-DECISION_LOG.md]
 status: active
@@ -46,6 +46,8 @@ status: active
 10. **副支书同页同台、独立账号键**；四类主责动作操作权由 `role.deputySecretary` 三档决定，主责归支书。（`D-891`）→ `docs/src/core/domain/deputy-capability.js`。
 11. **前端三契约**：待办跳转 fail-closed、议程分类两端同源、表格 `renderDataTable` 单一出口。（`D-863`）→ `content/04_web_design/contracts/`。
 12. **表态按人存、只本人可撤**；出口只回计数与 `myReactions`，匿名反馈不回传表态人。（`D-906`）→ `server/routes/resources/index.js`。
+13. **编号规则只在 `OPERATIONS_GUIDE §9.6/§9.7` 写一次**；注册表只做清单 / 流水 / 机检投影；新号先改「下一号」再写条文。（`D-939`）→ `content/03_doc_system/NUMBERING_REGISTRY.md`。
+14. **SSOT 复述准则**：一处事实值要在多份文档出现，必须「有对账守卫 ∧ 已登记」；登记 ≡ 实测双向相等。（`D-939`）→ `content/03_doc_system/SSOT_REGISTRY.md`、`OPERATIONS_GUIDE §1.5`。
 
 ## §3 当前风险与下一步
 
@@ -73,7 +75,8 @@ status: active
 4. **发布前阻断**：本机门禁改为 `test:precommit`（`D-923`）；`S21` 已按 `D-924` 转绿；余外部门 `L-02` 的 systemd / nginx 真机段、M-01 真机点击与 `/signoff` 签收。
 5. **已撤销**：`C-5`（`D-914`）——`text-xs` 是 DS_02 允许的「说明句」档，不设「全部上迁 13px」任务；新增由 `style-ratchet-guard::Q6` 的只减不增基线守住。
 6. **脏乱繁专项 627–638 已落**：主色按场域（`D-925`）、括注准入（`D-926`）、按钮三层与党小组降密（`D-927`）、mock 时效（`D-928`）、死代码分两类（`D-929`）、判例-守卫覆盖审计（`D-930`）、死代码第一类删除与审计升级（`D-931`）、上报入口与块配置形态（`D-932`/`D-933`）、mock 派生窗口（`D-934`）、提交／推送纪律与批次粒度（`D-935`）、表单外壳收口（`D-936`）、活动详情与会议页结构（`D-937`）；遗留 `B-632-1`（27 条人工核判例）与零引用导出 334（只登记不删）。
-7. **编号体系已收口（批次 639 · `D-938`）**：SD 按域重排为六段（`SD-101…SD-605`），旧号→新号映射与全量清单在 `content/03_doc_system/NUMBERING_REGISTRY.md`；**新增任何 SD / CASE / H / D 编号前先读注册表 §一 的「下一号」**，机检 `server/scripts/numbering-audit.mjs` 并入 `doc-consistency::S22`。历史日志与 `archive/` 保留旧号（`H26.1`）。
+7. **编号体系已收口（批次 639 · `D-938`；批次 640 · `D-939` 补 harness）**：SD 按域重排为六段（`SD-101…SD-605`）；**规则正文在 `OPERATIONS_GUIDE §9.6/§9.7`**，注册表只做清单 / 分配流水 / 机检投影；新增任何 SD / CASE / H / D 编号前先读注册表 §一「下一号」并同批写 §七 流水。机检 `numbering-audit.mjs`（`doc-consistency::S22`，含语义指纹与分配流水）。历史日志与 `archive/` 保留旧号（`H26.1`）。
+8. **SSOT 复述准入（批次 640 · `D-939`）**：一条事实值要在多份文档出现，必须「有对账守卫 ∧ 已登记」；登记 ≡ 实测双向相等（多一处＝未登记，少一处＝登记过期）。机检 `ssot-audit.mjs`（`doc-consistency::S23`）；台账 `SSOT_REGISTRY.md`。
 
 ## §4 文件地图（读什么 / 不读什么）
 

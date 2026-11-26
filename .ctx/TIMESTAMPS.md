@@ -124,13 +124,14 @@ dynamic_role:
 
 | 文件路径 | last_updated | 移入归档日 | 角色 | 备注 |
 | --------- | ------------- | -------- | ------ | ------ |
-| content/03_doc_system/OPERATIONS_GUIDE.md | 2026-11-24 | — | [工程师]+[AI] | 运行与协作规范 |
+| content/03_doc_system/OPERATIONS_GUIDE.md | 2026-11-26 | — | [工程师]+[AI] | 运行与协作规范 |
 | content/03_doc_system/PROCESS_GUIDE.md | 2026-09-13 | — | [工程师]+[AI] | 🗑️ **已删除**：正文**整体并入** `content/03_doc_system/OPERATIONS_GUIDE.md`《运行与协作规范》的 **§ |
 | content/03_doc_system/USAGE_POLICY.md | 2026-09-15 | — | [工程师]+[AI] | 🗑️ 已删除（正文并入 `OPERATIONS_GUIDE.md`《运行与协作规范》**§19–§23**）。沿革见 `.ctx/logs/`。 |
 | content/03_doc_system/INFORMATION_COMPUTATION.md | 2026-11-08 | — | [工程师]+[AI] | 信息计算与呈现口径：通知可见性 / 铃铛 / 待办派生 / 概况 / 考勤五项；未统一项与待裁定分列。 |
 | content/03_doc_system/ARCHITECTURE.md | 2026-11-24 | — | [工程师]+[AI] | 核心架构与单一事实源（2026-09-25 三份合一） |
 | content/03_doc_system/DOC_MAP.md | 2026-11-26 | — | [工程师]+[AI] | 全局文档导航：五类载体索引 ＋ 目录作用表。 |
-| content/03_doc_system/NUMBERING_REGISTRY.md | 2026-11-26 | — | [工程师]+[AI] | 编号注册表（全仓唯一分配器）：SD 70 条清单 ＋ 旧号映射；机检 `numbering-audit`。 |
+| content/03_doc_system/NUMBERING_REGISTRY.md | 2026-11-26 | — | [工程师]+[AI] | 编号注册表（全仓唯一分配器）：SD 70 条清单 ＋ 分配流水；规则正文在 `OPERATIONS_GUIDE §9.6/§9.7`；机检 `numbering-audit`。 |
+| content/03_doc_system/SSOT_REGISTRY.md | 2026-11-26 | — | [工程师]+[AI] | SSOT 事实登记表：允许重复＝「有对账 ∧ 已登记」；4 条在册 ＋ 5 条不登记理由；机检 `ssot-audit`（S23）。 |
 | content/03_doc_system/TERMINOLOGY.md | 2026-11-24 | — | [工程师]+[AI] | 术语表（全仓唯一术语定义源）：20 条 × 9 字段；`OPERATIONS_GUIDE §19` 与 `sop/INDEX.md` 只留指针。 |
 | content/03_doc_system/SSOT_INDEX.md | 2026-09-15 | — | [工程师]+[AI] | 🗑️ **已删除**（**2026-09-25 批次 179（`P.16` 第三批）**：正文**整体并入** `content/03_doc_system/ |
 | content/03_doc_system/SERVICE_CATALOG.md | 2026-09-20 | — | [工程师]+[AI] | 🗑️ 已删除（正文并入 `ARCHITECTURE.md` **§十一 统一服务目录与角色-服务权限矩阵**）。沿革见 `.ctx/logs/`。 |
@@ -188,7 +189,7 @@ dynamic_role:
 | 文件路径 | last_updated | 移入归档日 | 角色 | 备注 |
 | --------- | ------------- | -------- | ------ | ------ |
 | content/05_ai_coding/KNOWN_PITFALLS.md | 2026-09-04 | — | [工程师]+[AI] | 🗑️ 已删除（拆为 05_ai_coding 六篇纪律件） |
-| content/05_ai_coding/README.md | 2026-11-03 | — | [工程师]+[AI] | 05_ai_coding 目录索引（含 `TAB_AUDIT_PLAYBOOK.md` 行）。 |
+| content/05_ai_coding/README.md | 2026-11-26 | — | [工程师]+[AI] | 05_ai_coding 目录索引（含 `TAB_AUDIT_PLAYBOOK.md` 行）。 |
 | content/05_ai_coding/AGENTS.md | 2026-11-01 | — | [工程师]+[AI] | 05 目录协作说明：Q 范围 Q-01…Q-22、分层裁决与验证命令。 |
 | content/05_ai_coding/PARALLEL_SKILL_AUDIT.md | 2026-11-26 | — | [工程师]+[AI] | 多代理独立审查操作手册（H21 详版）：问题集 Q-01…Q-22 → 分 lens → 汇总 → 裁定；§11 IA 审查；§14 SKILL 路由（批次 610 按当前能力重写）。 |
 | content/05_ai_coding/CASES.md | 2026-11-26 | — | [工程师]+[AI] | AI 协作判例库（11 条；批次 626 登记 CASE-AI-011；批次 632 随守卫审计复核）。 |
