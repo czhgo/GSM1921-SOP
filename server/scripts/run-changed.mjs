@@ -29,7 +29,7 @@ if (!changed.length) {
 const has = (prefix) => changed.some((f) => f.replace(/\\/g, '/').startsWith(prefix));
 
 const UI_GUARD = /^(ui-|hex-|theme-|motion-|type-scale-|spacing-|density-|copy-|filter-row|page-title|link-|hover-state|touch-target|status-color|container-width|lf-bar|card-summary|nested-interaction|row-markup|responsive-cards|activity-tone|field-shell|loading-experience|no-underline|no-about|ux-guard|committee-.*density|person-picker-density|party-workbench-layout|work-overview-layers)/;
-const DOC_GUARD = /^(doc-consistency|docs-governance|ctx-hygiene|claude-parallel-audit|about-freeze|data-lifecycle|demo-window|date-canon)/;
+const DOC_GUARD = /^(doc-consistency|doc-lifecycle-guard|claude-parallel-audit|about-freeze|data-lifecycle|demo-window|date-canon)/;
 
 const picked = new Set();
 if (has('server/')) dailyFiles.forEach((f) => picked.add(f));

@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-941`，共 115 条**；下一条自 **`D-942`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-942`，共 116 条**；下一条自 **`D-943`**。
 
 ## 本月目录（2026-11）
 
@@ -135,6 +135,20 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 编号规则母本收敛到 `OPERATIONS_GUIDE §9.6/§9.7`；SSOT 复述准则＝「有对账 ∧ 已登记」，建登记表＋S23 | `D-939` | 2026-11-26 | 已落（批次 640） |
 | 日期口径改 `fmtLocalDate`；向导 3 表「删死类 ＋ 棘轮记 3」；判例守卫改「AI 逐条核对」 | `D-940` | 2026-11-26 | 已落（批次 641） |
 | 判例复核更正 3 条＋机检只定位原则入库；测试预算按静态口径校准；根 README 改产品 README | `D-941` | 2026-11-26 | 已落（批次 642） |
+| 结构三 lens 审查定稿：目标树 ADR（S1–S4）＋ 人工核项对话内呈现规则（CASE-AI-013） | `D-942` | 2026-11-26 | 已落（批次 643） |
+
+## D-942 2026-11-26 — 结构深改定稿：目标树 ADR ＋ 人工核项对话内呈现（批次 643）
+
+> **评议 → 裁定 → 落点**：支书要求「系统审查文件管理结构，先调查后设计」「六维实事求是全部提分至 80+」「用好原则 / 规则 / 判例」，并选定**深度重划分层边界**、**先结构定稿再按维提分**、外部验证由 AI 做、支书只做签收；另口头追加「凡需人工核查的，直接呈现在对话里，减少我打开文件的成本」。
+> - **三 lens 独立审查**（`H21`：一 lens 一提示、互不读报告）：A 前端边界（16 条）· B 服务端分层（21 条）· C 文档治理（23 条，复核后确认 11 / 误判 2 / 部分 1 / 一致 1）。证据分别落 `.ctx/evidence/2026-11-26/structure-lens-a.md`、`.ctx/evidence/2026-11-26/structure-lens-b.md`、`.ctx/evidence/2026-11-26/structure-lens-c.md`。
+> - **结构结论**：分层总体成立；四类真问题——30 个前端文件 ≥800 行、`server/routes` 1.07 万行而 `services` 仅 6 件、`components/governance` 混放四类职责、`data/` 适配器与种子迁移平铺。目标态：≥800 行文件 **30 → ≤12**、`routes` **≤6k 行**、反向依赖边只减不增。
+> - **裁定**：目标树与迁移批次落 `content/03_doc_system/STRUCTURE_TARGET.md`（ADR）；S1a/S1b（前端归位）→ S2（服务端低风险抽取）→ S3（语义路由拆域 ＋ gates 归组）→ S4（超大文件拆分）逐批一条 commit、不 push；新守卫 E4（文件行数）/ E5（依赖方向）并入 `module-load`，不新起文件。
+> - **未选**：① 轻量「只调文档」——架构分涨不动；② 先提分后结构——搬迁会重跑测试且架构分难涨；③ 本轮拆 `styles.css` / `README-server` / `DATA_MODEL`——高风险低收益，延后单列。
+> - **人工核呈现**：`CLAUDE.md H20.3` 增第 7 条（看什么 / 判据 / 通过长什么样三列）；判例 `CASE-AI-013`（AI 协作域 013）；`CASES_INDEX` 64 → 65。
+> - **顺手修（lens C 发现）**：`server/scripts/run-changed.mjs` 的 DOC_GUARD 仍匹配已并入的 `docs-governance` / `ctx-hygiene`，改 `content/` 时不会选中 `doc-lifecycle-guard`——补正则；`GUARD_INVENTORY:399` 的陈旧读数改为无数字指针。
+> - **文档同步**：`ARCHITECTURE §五` 白名单 7 → **10**、补齐 `.ctx` 三件 / `docs` 六根页与四目录 / `03` 五件 / `02` 两件 / `04` 两件 / `insights` 一件 / `05` 八件；`DOC_MAP §五` 补三行并把 `docs/src` 改 8 子目录、`workspace` 改 8 页。
+> - **读数**：`numbering-audit` 五类 0；`ssot-audit` 5 条 0 红；`case-guard-coverage` 65 条 → 有机检 58 / 人工核 7；`doc-consistency` ＋ `doc-lifecycle` ＋ 其余四守卫全绿；daily / guards 见执行日志。
+> - **落点**：`content/03_doc_system/STRUCTURE_TARGET.md`、`ARCHITECTURE.md`、`DOC_MAP.md`、`03/README.md`、`CASES.md`（AI-013）、`CASES_INDEX.md`、`NUMBERING_REGISTRY.md`、`GUARD_INVENTORY.md`、`CLAUDE.md`、`server/scripts/run-changed.mjs`、`.ctx/evidence/2026-11-26/structure-lens-{a,b,c}.md`。
 
 ## D-941 2026-11-26 — 判例复核更正 / 机检只定位 / 预算校准 / README 产品化（批次 642）
 
@@ -1079,7 +1093,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-941`**（共 **115** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-942`**（共 **116** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 

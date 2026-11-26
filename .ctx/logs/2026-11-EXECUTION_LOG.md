@@ -10,6 +10,18 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 643（2026-11-26）· 结构三 lens 审查 ＋ 目标树 ADR ＋ 人工核对话内呈现（`D-942`）
+
+- **为什么**：支书要求系统审查文件结构（先调查后设计）、六维全部提分至 80+、用好原则 / 规则 / 判例；并追加「人工核直接呈现在对话里」。
+- **三 lens**（`H21`，互不读报告）：A 前端 16 条、B 服务端 21 条、C 文档 23 条；证据落 `.ctx/evidence/2026-11-26/structure-lens-{a,b,c}.md`。C 的 3 条经复核更正为误判（`numbering/ssot` 审计实由 S22/S23 覆盖；`ssot-audit` 已排除登记表自身；`GUARD_INVENTORY` 是历史快照＋指针句）。
+- **定稿**：`content/03_doc_system/STRUCTURE_TARGET.md`——五条设计原则、目标树、S1a/S1b/S2/S3/S4 批次与验收 / 回滚；明确延后 `styles.css` / `README-server` / `DATA_MODEL` 三项高风险拆分。
+- **规则**：`H20.3` 第 7 条「人工核三列呈现」；`CASE-AI-013`；`CASES_INDEX` 64 → 65。
+- **拿不准（1 处，已记 `D-942`）**：`server` 抽取会触及矩阵 evidence 的 `file:line`、21 个直接 import 路由符号的测试与 services→routes 反向环——因此 S2 只搬「不碰 req/res 的纯判定」，S3 才拆语义路由；每批以「矩阵 163 条不变 ＋ 全量回归」为门槛。
+- **顺手修**：`run-changed.mjs` 的 DOC_GUARD 补 `doc-lifecycle-guard`（原正则匹配的是已并入的旧文件名，改 `content/` 时文档守卫不会被选中）；`GUARD_INVENTORY:399` 的陈旧读数改为无数字指针。
+- **文档同步**：`ARCHITECTURE §五` 白名单 7 → 10，并补齐 `.ctx` 三件、`docs` 六根页与四目录、`03` 五件、`02` 两件、`04` 两件、`insights` 一件、`05` 八件、`workspace` 只读视图；`DOC_MAP §五` 补三行、`docs/src` 改 8 子目录、`workspace` 改 8 页。
+- **读数**：`numbering-audit` 五类 0；`ssot-audit` 5 条 0 红；`case-guard-coverage` 65 条 → 58 有机检 / 7 人工核；`doc-consistency` ＋ 其余五守卫 **83/83**；`test:daily` **266 全绿 125.4s**；`test:guards` **全绿 197.2s**；`run-changed` 的 DOC_GUARD 正则实测匹配 `doc-lifecycle-guard.test.mjs`。
+- **边界**：不 push；不动产品行为；S1 以后的结构批次等你确认目标树后再开。
+
 ## 批次 642（2026-11-26）· 判例复核更正 ＋ 机检只定位 ＋ 预算校准 ＋ README 产品化（`D-941`）
 
 - **为什么**：支书问「人工核 AI 能否直接核对」，并要求 `.ctx` / `content` / 根文件对齐最新工程状态、根 README 必须是产品 README。复核发现上一轮 3 条判例误判（只读「证据指针」、没读断言原文）。

@@ -2,7 +2,7 @@
 title: "架构与单一事实源"
 type: architecture
 role: "[工程师]+[AI]"
-last_updated: "2026-11-24"
+last_updated: "2026-11-26"
 version: "7.4"
 status: active
 related_files: [CLAUDE.md, content/03_doc_system/DOC_MAP.md, content/02_institution/SYSTEM_ROLE_PERMISSION.md, content/04_web_design/]
@@ -130,6 +130,13 @@ Layer 7: 审计参考层（审计与参考）
 │   ├── taskforce.html                 [用户]+[AI] 专班详情独立页（通知直达详情）
 │   ├── wizard.html                    [用户]+[AI] 换组织向导独立页（支书/副支书本支部、党委任意支部；5 步换壳）
 │   ├── settings.html                  [用户]+[AI] 设置中心（外观/我的工作台/支部治理·域参数，按登录角色分区）
+│   ├── activity-materials.html        [用户]+[AI] 活动材料页
+│   ├── branch-config.html             [用户]+[AI] 支部配置页
+│   ├── messages.html                  [用户]+[AI] 消息页
+│   ├── party-committee-meeting.html   [用户]+[AI] 支委会会议页（线上召开 / 表态 / 纪要）
+│   ├── person.html                    [用户]+[AI] 成员档案页
+│   ├── thought-report.html            [用户]+[AI] 思想汇报长文阅读页
+│   ├── assets/ · data/ · scripts/ · superpowers/   [工程师]+[AI] 静态资源 / 生成数据 / 维护脚本 / 本地工具
 │   ├── workspace/                     [用户]+[AI] 角色工作台页面（HTML，清单见下）
 │   │   ├── secretary.html             [用户]+[AI] 支书工作台（工作台+赋权+issue管理+通知发布+待办）
 │   │   ├── leader.html                [用户]+[AI] 党小组组长工作台（活动写入+考勤管理+考察管理+复盘提交+待办）
@@ -137,6 +144,7 @@ Layer 7: 审计参考层（审计与参考）
 │   │   ├── prop.html                  [用户]+[AI] 宣传委员工作台（宣传任务+项目看板+档案归档+待办）
 │   │   ├── disc.html                  [用户]+[AI] 纪检委员工作台（考勤管理（含补课分段）+复盘+考察管理+待办）
 │   │   ├── visitor.html               [用户]+[AI] 成员工作台（含待办）
+│   │   ├── branch-readonly.html       [用户]+[AI] 支部只读视图（党委查看单个支部）
 │   │   └── party-committee.html       [工程师]+[AI] 党委后台工作台（支部实例+支书任命+支部上报，P1-P3）
 │   └── src/                           [工程师]+[AI] ESM 模块化源码
 │       ├── entries/                   [工程师]+[AI] 页面入口（基础页 entry + ws-* 工作台入口 + tabs/ 角色 Tab，非全量）
@@ -168,11 +176,19 @@ Layer 7: 审计参考层（审计与参考）
 │   │   │   └── 党小组组长工作手册.md   [用户]+[AI] 党小组组长操作指南
 │   │   ├── COMMISSIONER_DUTY_FRAMEWORK.md [用户]+[AI] 支部组织与委员体系（含扁平化设计 §G）
 │   │   ├── SYSTEM_ROLE_PERMISSION.md [工程师]+[AI] 系统角色权限矩阵（角色键全表 + 权限矩阵，代码键级权威）
+│   │   ├── CASES.md                  [工程师]+[AI] 制度域判例库
+│   │   ├── QR_ATTENDANCE_POLICY_DRAFT.md [用户]+[AI] 二维码考勤制度草案
 │   │   └── README.md                 [用户]+[AI] 制度层目录索引
 │   ├── 03_doc_system/                [工程师]+[AI] 文档系统治理层（文档怎么治理、术语、运行标准）
 │   │   ├── ARCHITECTURE.md           [工程师]+[AI] 架构与单一事实源（本文件）
 │   │   ├── OPERATIONS_GUIDE.md       [工程师]+[AI] 运行与协作规范（§1–§14 文档规范 ＋ §15–§18 流程机制 ＋ §19–§23 使用规范 ＋ §24–§31 文件角色分类体系）
 │   │   ├── DOC_MAP.md                [工程师]+[AI] 文档导航中心
+│   │   ├── TERMINOLOGY.md            [工程师]+[AI] 术语表（9 字段定义，全仓唯一术语源）
+│   │   ├── INFORMATION_COMPUTATION.md [工程师]+[AI] 信息计算口径（计数 / 派生 / 统计以谁为准）
+│   │   ├── NUMBERING_REGISTRY.md     [工程师]+[AI] 编号注册表（唯一分配器：清单 ＋ 下一号 ＋ 旧号映射）
+│   │   ├── SSOT_REGISTRY.md          [工程师]+[AI] SSOT 事实登记表（允许重复的唯一条件）
+│   │   ├── CASES_INDEX.md            [工程师]+[AI] 判例库总索引
+│   │   ├── STRUCTURE_TARGET.md       [工程师]+[AI] 结构目标 ADR（目标树 / 迁移批次 / 验收判据）
 │   │   ├── 工作模板/                  [用户]+[AI] 经验沉淀辅助提示词
 │   │   └── README.md                 [工程师]+[AI] 文档系统治理层目录索引
 │   ├── 04_web_design/                [工程师]+[AI] 网站设计层（设计理念与思路档案）
@@ -183,6 +199,8 @@ Layer 7: 审计参考层（审计与参考）
 │   │   ├── contracts/                 [工程师]+[AI] 契约类载体（WORKFLOW_BLOCK_CONTRACT / PARTY_COMMITTEE_DESIGN；状态词与变更规则见 contracts/README.md）
 │   │   ├── evolution/                 [工程师]+[AI] 演进愿景（ARCHITECTURE_EVOLUTION；工程化评估见 .ctx/ENGINEERING_ASSESSMENT.md）
 │   │   │   └── archive/               [工程师]+[AI] 已落地设计档案（BRANCH_WORK_MAP / ROLE_PERMISSION_DESIGN / DESIGN_METHODOLOGY）
+│   │   ├── PRODUCT_IA.md              [工程师]+[AI] 派生索引：页签功能地图（不承担规范、禁止手改）
+│   │   ├── AGENTS.md                  [工程师]+[AI] 进入本层前读什么 / 改什么 / 禁什么
 │   │   └── README.md                 [工程师]+[AI] 网站设计层目录索引（逐文件一句话说明）
 │   ├── 05_ai_coding/                 [工程师]+[AI] AI 协作方法论层（唯一 AI 协作方法论层：README + 5 分篇 + DATA_CONSISTENCY_CHECKLIST）
 │   │   ├── README.md                         [工程师]+[AI] AI 协作方法论层目录索引（层索引表 + 分流来源声明）
@@ -192,18 +210,26 @@ Layer 7: 审计参考层（审计与参考）
 │   │   ├── CONTEXT_MANAGEMENT.md            [工程师]+[AI] 上下文管理与防失忆分篇（read_strategy: active）
 │   │   ├── REVIEW_AND_EXPRESSION.md         [工程师]+[AI] 评议与表达纪律分篇
 │   │   ├── PARALLEL_SKILL_AUDIT.md          [工程师]+[AI] 多代理独立审查操作手册（H21 详版；§12 全局性审查五问）
-│   │   └── DATA_CONSISTENCY_CHECKLIST.md    [工程师]+[AI] 数据同源一致性校验手册（工程质检纪律）
+│   │   ├── DATA_CONSISTENCY_CHECKLIST.md    [工程师]+[AI] 数据同源一致性校验手册（工程质检纪律）
+│   │   ├── CASES.md / GUARD_INVENTORY.md    [工程师]+[AI] AI 协作域判例 / 守卫清单与断言台账
+│   │   ├── AUDIT_CANON.md / TAB_AUDIT_PLAYBOOK.md / UI_REVIEW_CHECKLIST.md   [工程师]+[AI] 审计口径 / 页签审计方法 / UI 审查清单
+│   │   ├── REVIEW_QUESTION_SET.md / QUESTION_HIT_MATRIX.md   [工程师]+[AI] 审查问题集与命中矩阵
+│   │   └── AGENTS.md                        [工程师]+[AI] 进入本层前读什么 / 改什么 / 禁什么
 │   ├── insights/                     [用户]+[AI] 经验沉淀（党建实务保留）
 │   │   ├── README.md                 [用户]+[工程师] 经验沉淀层目录索引
+│   │   ├── 工程与AI协作的全栈实践.md  [用户]+[工程师] 跨层经验串讲
 │   │   └── 党支部管理与实务经验沉淀.md [用户]+[AI] 按 5 类知识类型组织的经验沉淀（党建实务）
 │   └── README.md                     [用户]+[AI] 内容中心索引
 │
-├── .ctx/                              [AI] 运行时上下文（审计底座；顶层只列白名单 7 项）
+├── .ctx/                              [AI] 运行时上下文（审计底座；顶层只列白名单 10 项）
 │   ├── TIMESTAMPS.md                  [工程师]+[AI] 文件时间戳注册表
 │   ├── SNAPSHOT.md                    [AI] 当前基线快照
 │   ├── REVIEW_QUEUE.md                [工程师]+[AI] 支书评议队列
 │   ├── ACTIVE_RULINGS.md              [工程师]+[AI] 现行有效裁定速查
 │   ├── ENGINEERING_ASSESSMENT.md     [工程师]+[AI] 工程化评估与改造行动线（评估职能归审计底座）
+│   ├── ACTIVE_CONTEXT.md              [AI] active 投影（当前状态 / 当前判断 / 下一步）
+│   ├── README.md                      [工程师]+[AI] 三层分职与准入规则
+│   ├── AGENTS.md                      [工程师]+[AI] 进入本目录前读什么、改什么、禁什么
 │   ├── evidence/                      [工程师]+[AI] 真机证据（按日期：YYYY-MM-DD/ 截图与读数）
 │   └── logs/                          [工程师]+[AI] 月度执行日志与决策日志
 │       ├── archive/                   [工程师]+[AI] 历史日志与审计原文归档（按月份：YYYY-MM/）
@@ -212,7 +238,7 @@ Layer 7: 审计参考层（审计与参考）
 │       └── YYYY-MM-DECISION_LOG.md    [工程师]+[AI] 月度决策日志
 ```
 
-> **归档规则**：`.ctx` 顶层只放 `logs/`、`evidence/`、`TIMESTAMPS.md`、`SNAPSHOT.md`、`REVIEW_QUEUE.md`、`ACTIVE_RULINGS.md`、`ENGINEERING_ASSESSMENT.md`。一次性审计报告与脚本生成产物在结论沉淀到原则 / 方法文档后，移入 `.ctx/logs/archive/YYYY-MM/`，不得在顶层新增；准入与三去向见 `CLAUDE.md H26.3`。
+> **归档规则**：`.ctx` 顶层只放 `logs/`、`evidence/`、`TIMESTAMPS.md`、`SNAPSHOT.md`、`REVIEW_QUEUE.md`、`ACTIVE_RULINGS.md`、`ENGINEERING_ASSESSMENT.md`、`ACTIVE_CONTEXT.md`、`README.md`、`AGENTS.md`（**10 项**，与 `CLAUDE.md H26.3` 同源）。一次性审计报告与脚本生成产物在结论沉淀到原则 / 方法文档后，移入 `.ctx/logs/archive/YYYY-MM/`，不得在顶层新增；准入与三去向见 `CLAUDE.md H26.3`。
 
 ---
 

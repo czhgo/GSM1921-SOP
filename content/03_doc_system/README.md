@@ -33,6 +33,7 @@ status: active
 | [INFORMATION_COMPUTATION.md](INFORMATION_COMPUTATION.md) | 信息计算口径：页面上的计数、派生值与统计口径以谁为准 | **是**——信息计算口径唯一权威 |
 | [NUMBERING_REGISTRY.md](NUMBERING_REGISTRY.md) | 编号注册表：全仓唯一分配器——命名空间总表、SD 清单、退役表、分配流水与各家族「下一号」 | **是**——编号分配与清单唯一权威（规则正文在 `OPERATIONS_GUIDE §9.6/§9.7`） |
 | [SSOT_REGISTRY.md](SSOT_REGISTRY.md) | SSOT 事实登记表：同一个事实值为什么可在多处出现、出现在哪些文件、由谁对账 | **是**——事实复述准入唯一权威（原则在 `OPERATIONS_GUIDE §1.5`） |
+| [STRUCTURE_TARGET.md](STRUCTURE_TARGET.md) | 结构目标 ADR：分层原则、目标目录树、迁移批次（S1–S4）与验收 / 回滚判据 | **是**——目录与文件位置的目标态唯一说明（规则正文在 `ARCHITECTURE` / `CLAUDE.md`） |
 | [工作模板/经验沉淀辅助提示词.md](工作模板/经验沉淀辅助提示词.md) | 经验沉淀的辅助提示词模板（把过程材料整理成可复用结论） | 指针——模板本身不是规范 |
 | `README.md` | 本层索引（回答什么问题、边界、维护规则） | 指针 → 上述正文与 DOC_MAP |
 

@@ -1,0 +1,126 @@
+---
+title: "结构目标（ADR）：分层边界、迁移批次与验收判据"
+type: architecture_record
+role: "[工程师]+[AI]"
+last_updated: "2026-11-26"
+status: active
+related_files: [ARCHITECTURE.md, DOC_MAP.md, .ctx/evidence/2026-11-26/structure-lens-a.md, .ctx/evidence/2026-11-26/structure-lens-b.md, .ctx/evidence/2026-11-26/structure-lens-c.md]
+---
+
+# 结构目标（ADR）
+
+> **本文件回答什么**：目标目录树是什么、每个搬迁项去哪个目录、按什么批次做、每批怎么验收与回滚。
+> **不回答什么**：为什么改（→ 三份 lens 证据 ＋ `D-942`）；规则条文（→ `ARCHITECTURE` / `CLAUDE.md`）；当前进度（→ `.ctx/ACTIVE_CONTEXT.md`）。
+> **谁什么时候读**：`[工程师]+[AI]`；**动任何目录 / 文件位置之前必读**；新会话接手结构工作时先读本文件 ＋ `.ctx/ACTIVE_CONTEXT.md`。
+
+## 一、结论
+
+- 现状结构**总体成立**：五层（core / data / services / components / entries）＋ 能力声明 ＋ 工作流引擎，与 `D-678`（批次 267）定下的分层一致。
+- 但有 **4 类真问题**：30 个前端文件 ≥800 行；`server/routes` 约 1.07 万行而 `services` 仅 6 件；`components/governance` 混放向导 / 选人 / 面板 / 视图；`docs/src/data` 把适配器、种子、迁移散件与 `mock/` 平铺。
+- 目标态（S1–S4 完成后）：≥800 行文件 **30 → ≤12**；`server/routes` **10.7k → ≤6k** 行；依赖反向边 **只减不增**（基线见 §五）；目录内不再混职责。
+
+## 二、设计原则（可布尔化，作为守卫判据）
+
+1. **依赖单向**：`entries/components → services → data → core`；`server: routes → services → db/security`。反向 import 即红（存量进只减不增基线）。
+2. **一个语义一个出口**：同域可多文件，但对外只暴露一个库文件（`ENGINEERING_ASSESSMENT §3.1`）。
+3. **文件上限 800 行**：既有超限文件进基线，只降不增；新文件超限即红；存量只在动到时拆。
+4. **目录准入**：一个目录只放同一职责层的东西；混职责即拆子域；目录必须有 README（七字段，`doc-lifecycle-guard`）。
+5. **入口三类不变**：`entries/{pages,workspace,tabs}`；**不为搬迁改 IA、不改路由路径、不改响应字段**。
+
+## 三、目标树
+
+### 3.1 `docs/src`
+
+```
+data/
+  data-adapter.js        ← 保持门面位置（81 个调用方路径不变）
+  adapters/              api-adapter · mock-adapter · data-loader · cache-registry · public-portal-client
+  seed/                  seed-manifest · seed-drift · workgroup-seed-sync · activity-workgroup-sync · legacy-person-ids
+  mock/                  不动
+components/governance/
+  wizard/                org-setup-wizard
+  pickers/               person-picker · person-edit-modal · person-profile-sections · pickers
+  panels/                member-change-panel · branch-roster-import-panel · signup-panel · vote-widget · vote-summary-panel
+                         · resolution-followup-manager · organizer-transfer · workgroup-member-editor · workgroup-permissions · workforce-duty-card
+  views/                 query-view · notice-view · overview-dispatch-bar · handoff-inbox · work-overview · activity-progress · branch-filter
+core/domain/             不动（constants 拆分见 §四 S4）
+entries/                 不动目录结构；超 800 行的 tab 拆 view/model（§四 S4）
+services/                不动 5 域；超 800 行的 todo / issues 拆 query/command（§四 S4）
+```
+
+- `data-adapter.js` 留在 `data/` 根：它是唯一门面，**81 个调用方不改路径**；内部改 import 指向 `adapters/`。
+- `mock-adapter.js` 属冻结件（`D-678` 禁改）——**只移动、不改内容**；它 import services 的 3 条反向边进基线（§五）。
+
+### 3.2 `server`
+
+```
+routes/
+  auth · health · iaaa · uploads · public-info · public-portal · setup · system-notices · report
+  routes/resources/
+    index.js              通用 CRUD 装配（拆见 S3）
+    store.js · branch-scope.js · publication-audit.js · todo-read-policy.mjs · snapshot-versions.js · deputy-policy.js
+    gates/                gates · approval-gates · write-validation · signup-write-guard
+    semantic/             semantic-routes 拆四片（S3）
+services/
+  core/                   logger · metrics · mailer · mailer-hooks · reporting · health-alerts（现有 6 件）
+  activity/               workgroup 判定（从 workgroup-routes 抽）· 活动与考勤口径
+  governance/             todo 域判定（从 todo-groups 抽）
+  member/ · committee/ · branch/   按 S3 增量抽取
+```
+
+### 3.3 `content`（只做一处）
+
+- `03_doc_system/STRUCTURE_TARGET.md`（本文件）＋ `ARCHITECTURE §五` / `DOC_MAP §五` 同步。
+- `04_web_design/data/DATA_MODEL.md`（1567 行）拆分：**延后**（§七）。
+
+## 四、迁移批次（每批一条 commit；不 push）
+
+| 批 | 范围（精确清单） | 文件 / 改签 | 验收 | 回滚 |
+|---|---|---|---|---|
+| **S1a** | `data/` 10 件移动：adapters 5 件、seed 5 件；`data-adapter` 内部 import 改向 | 约 12 文件 / 30–60 处 | `import-path` ＋ `module-load` ＋ daily ＋ guards；旧路径 grep 0 | revert 本批 |
+| **S1b** | `components/governance` 22 件分四子域（wizard 1 / pickers 4 / panels 10 / views 7） | 约 25 文件 / 40–80 处 | 同上 ＋ `component-ratchet` / `style-ratchet` 基线同批改准 | revert 本批 |
+| **S2** | 服务端低风险抽取：`workgroup-routes` 30+ 纯判定 → `services/activity/workgroup.js`；`todo-groups::inferDomain` 等 → `services/governance/todo-domain.js`；路由保留调用 | 约 8 文件 | `permission-gate` ＋ `r3-data-permission-regression` ＋ `write-policy-matrix` ＋ daily | revert 本批 |
+| **S3** | `semantic-routes`（1533）拆四片；`resources/index`（1952）拆 CRUD / 快照 / 配置；`resources/gates` 归组 4 件 | 约 14 文件 | 同上 ＋ `records-endpoints` ＋ 写口矩阵条数不变（以矩阵文件为准） | revert 本批 |
+| **S4** | 超大文件拆分，按域分批（每批 ≤3 文件）：前端 `constants` / `calendar-tab` / `taskforce-tab` / `todo.js` / `data-adapter` / `settings-entry` / `activity-entry` / `archive-tab`；服务端 `semantic` 余项 | 每批 ≤3 文件 | 行为零变化（daily ＋ 对应定向）＋ E4 基线下降 | 逐批 revert |
+
+**每批必做（文件移动协议，缺一视为未完成）**：
+
+1. import specifiers（含 `?v=` 戳）；2. 能力表 / 入口装配路径；3. 测试路径与 `readFileSync` 扫描路径；4. 守卫白名单 / 基线（`style-baseline`、`branch-resolve`、E4/E5）；5. `ARCHITECTURE §五` / `DOC_MAP §五` / 目录 README；6. `TIMESTAMPS`；7. `SSOT_REGISTRY`（若涉及事实复述）；8. `NUMBERING_REGISTRY` 流水（若新增编号）。
+
+## 五、新守卫（2 条，并入 `module-load.test.mjs`，不新起文件）
+
+- **E4 文件行数**：`docs/src` / `server` 的 `.js|.mjs` 文件 ≤800 行；存量超限进 `LARGE_FILE_BASELINE`（初始 30 / 18 条，记录路径与行数），**只降不增**；新文件超限即红。
+- **E5 依赖方向**：在 E3（services 不得 import components）之上补三类：`data` 不得 import `services`（当前 7 条反向边进基线）、`core` 除 `boot/bootstrap.js` 外不得 import 上层（1 文件豁免）、`server/routes` 不得被 `server/services` import（当前 6 处进基线）。基线只减不增。
+
+> 依据 `H25`（新增守卫并入归并件）与 `D-910`（不新起守卫文件）。两条进 daily，预算按 `S14 ⑱` 同批记实上调。
+
+## 六、明确不做 / 延后
+
+| 项 | 决定 | 理由 |
+|---|---|---|
+| `styles.css`（7002 行）拆分 | **延后**（单列 S5，待你裁定） | 28 个页面直接 link；拆 `@import` 会改加载链与守卫路径，风险大于收益 |
+| `README-server.md`（214KB）拆分 | **延后** | 它是后端对接主文档，拆分需重构对外叙事，另批 |
+| `04/data/DATA_MODEL.md` 拆域 | **延后** | 数据母本，拆分需同步契约与守卫 |
+| `mock-adapter.js` / `about.*` / `styles.css` 内容 | **不改**（只允许移动 mock-adapter） | 冻结件（`D-678`、About 冻结裁定） |
+| 改 IA / 页面 / 路由路径 / 响应字段 | **不做** | 结构改造不改产品行为（`H40.4`） |
+| 多支部同实例 | **不做** | `D-849` / `D-889` 仍关 |
+
+## 七、证据与覆盖
+
+| lens | 报告 | 主要结论 | 条数 |
+|---|---|---|---|
+| A 前端边界 | `.ctx/evidence/2026-11-26/structure-lens-a.md` | 四类反向边（data→services 7、core→上层、capabilities↔components、entries→entries 23）；两处入口错位；10 个超大文件混职责 | 16 |
+| B 服务端分层 | `.ctx/evidence/2026-11-26/structure-lens-b.md` | 路由五职混合；14 个可抽取纯函数；矩阵 evidence 按 file:line；21 个测试直接 import 路由符号 | 21 |
+| C 文档治理 | `.ctx/evidence/2026-11-26/structure-lens-c.md` | 白名单 7 vs 10；结构树多处「磁盘有文档无」；`run-changed` 选择器漏 `doc-lifecycle-guard`（真缺陷）；3 条误判已更正 | 23（确认 11） |
+
+**未覆盖**：运行期动态 import 边、`?v=` 实例分裂、宿主 HTML 内联脚本第二入口、`data/mock` 与 `server/seed.js` 字段对应。
+
+## 八、待支书裁定（3 项）
+
+1. 目标树是否按 §三 执行（前端四处归位 ＋ 服务端 S2/S3 抽取）。
+2. `styles.css` / `README-server` / `DATA_MODEL` 三项是否确认延后（建议延后）。
+3. 部署验证路线：只用 CI（建议）/ 装 WSL / 云服务器。
+
+## 九、维护触发器
+
+- 任一目录增删或职责变更；任一超大文件拆分；新增 / 修改 E4 / E5 基线；结构批次收尾时同步本文件与 `ARCHITECTURE §五`。

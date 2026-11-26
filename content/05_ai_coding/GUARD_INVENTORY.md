@@ -396,6 +396,6 @@ status: active
 | `roster-denominator-guard.test.mjs` | **新增**：党小组会缺小组语境时，分母必须回退支部在册、覆盖率不得恒 100% | 1 | 与 `getMeetingRosterIds` 同源断言 |
 | `date-canon-guard.test.mjs` | **扩展 D1b**：禁止 `toISOString().split('T')[0]`（测试夹具除外） | +1 | 扫描 ≥180 文件 |
 
-> **件数口径**：本表历史总表停在 66 件，已滞后；**现行件数与断言数以 `server/test-tier-registry.mjs` 为唯一事实源**（本批 `guardsFiles` ＝ 107 文件、`GUARDS_TEST_BUDGET` ＝ 848）。本批未逐行重算历史总表，避免制造第二份计数。
+> **件数口径**：本表历史总表停在 66 件，已滞后；**现行件数与断言数以 `server/test-tier-registry.mjs` 为唯一事实源**（本表不复写数字，避免制造第二份计数）。
 
 
