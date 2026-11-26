@@ -728,23 +728,23 @@ function _step2Html(S, branch, isStaff = false) {
     const m = wbById.get(id);
     const prov = PROV_LABEL[m.provenance] || m.provenance || '';
     return `<tr data-wz-row="wblock" data-id="${esc(id)}">
-      <td class="text-xs text-gray-800">${esc(m.name)}</td>
-      <td class="text-xs text-gray-500">${esc(prov)}</td>
+      <td class="text-gray-800">${esc(m.name)}</td>
+      <td class="text-gray-500">${esc(prov)}</td>
       <td>${toggleCell('wblock', id, !wbHidden.has(id))}</td>
       <td class="whitespace-nowrap">${moveBtn(id, m.name + ' · ' + prov, -1, i === 0)} ${moveBtn(id, m.name + ' · ' + prov, 1, i === wbEffective.length - 1)}</td>
     </tr>`;
   }).join('');
   const moduleRows = [
-    ...coreTabs.map(t => `<tr><td class="text-xs text-gray-800">${esc(t.label)}</td><td class="text-xs text-gray-500">核心固定</td><td class="text-xs text-gray-500">固定</td></tr>`),
+    ...coreTabs.map(t => `<tr><td class="text-gray-800">${esc(t.label)}</td><td class="text-gray-500">核心固定</td><td class="text-gray-500">固定</td></tr>`),
     ...businessTabs.map(t => `<tr data-wz-row="module" data-id="${esc(t.id)}">
-      <td class="text-xs text-gray-800">${esc(t.label)}</td>
-      <td class="text-xs text-gray-500">支书工作台 tab</td>
+      <td class="text-gray-800">${esc(t.label)}</td>
+      <td class="text-gray-500">支书工作台 tab</td>
       <td>${toggleCell('module', t.id, !hidden.has(t.id))}</td>
     </tr>`),
   ].join('');
   const outputRows = OUTPUT_BLOCK_DEFS.map(d => `<tr data-wz-row="block" data-id="${esc(d.id)}">
-    <td class="text-xs text-gray-800">${esc(d.label)}</td>
-    <td class="text-xs text-gray-500">活动详情「添加记录」</td>
+    <td class="text-gray-800">${esc(d.label)}</td>
+    <td class="text-gray-500">活动详情「添加记录」</td>
     <td>${toggleCell('block', d.id, !bHidden.has(d.id))}</td>
   </tr>`).join('');
   // 组合体检：`composePlan`（内核在**生产路径**上的第一个消费点）＋ 目录外 id 检测
@@ -786,21 +786,21 @@ function _step2Html(S, branch, isStaff = false) {
       </div>
       <div>
         <p class="text-xs font-bold text-gray-600 mb-1.5">业务模块 <span class="text-xs font-normal text-gray-500">（支书工作台 tab；核心组固定不可关）</span></p>
-        <table class="data-table w-full text-xs">
+        <table class="data-table w-full">
           <thead><tr><th class="text-left">业务模块</th><th class="text-left">归属</th><th class="text-left">启用</th></tr></thead>
           <tbody>${moduleRows}</tbody>
         </table>
       </div>
       <div>
         <p class="text-xs font-bold text-gray-600 mb-1.5">活动产出块 <span class="text-xs font-normal text-gray-500">（活动详情「添加记录」按钮集）</span></p>
-        <table class="data-table w-full text-xs">
+        <table class="data-table w-full">
           <thead><tr><th class="text-left">产出块</th><th class="text-left">归属</th><th class="text-left">启用</th></tr></thead>
           <tbody>${outputRows}</tbody>
         </table>
       </div>
       <div>
         <p class="text-xs font-bold text-gray-600 mb-1.5">工作流块 <span class="text-xs font-normal text-gray-500">（整条 SOP 入口，L3 愿景；目录源 workflow/blocks。 ▲▼ 调顺序＝流程组合）</span></p>
-        <table class="data-table w-full text-xs">
+        <table class="data-table w-full">
           <thead><tr><th class="text-left">工作流块</th><th class="text-left">制度来源</th><th class="text-left">启用</th><th class="text-left">顺序</th></tr></thead>
           <tbody>${wbRows}</tbody>
         </table>

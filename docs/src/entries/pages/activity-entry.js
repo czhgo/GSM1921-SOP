@@ -548,7 +548,7 @@ async function renderActivity(id) {
   if (!readOnly && (isCommittee || canProposeBrand(myRole))) {
     const proposerName = brandProposal && brandProposal.by ? (getPersonById(brandProposal.by)?.name || brandProposal.by) : '';
     const stateText = isBrandActive
-      ? `品牌认定（支委会）：本场已认定为品牌活动${act.brandDesignatedAt ? `（${String(act.brandDesignatedAt).slice(0, 10)}）` : ''}`
+      ? `品牌认定（支委会）：本场已认定为品牌活动${act.brandDesignatedAt ? `（${fmtLocalDate(act.brandDesignatedAt)}）` : ''}`
       : (brandProposal
         ? `品牌认定（支委会）：提案待审议（提案人 ${esc(proposerName || '—')}）`
         : '品牌认定（支委会）：本场尚未认定为品牌活动——须由支委 / 党小组组长提案，经支委会审议通过后认定');
@@ -575,7 +575,7 @@ async function renderActivity(id) {
   let reviewRequestCardHtml = '';
   if (!readOnly && reviewRequestEligible && (isCommittee || reviewRequest)) {
     const reqByName = reviewRequest && reviewRequest.by ? (getPersonById(reviewRequest.by)?.name || reviewRequest.by) : '';
-    const reqAt = reviewRequest && reviewRequest.at ? String(reviewRequest.at).slice(0, 10) : '';
+    const reqAt = reviewRequest && reviewRequest.at ? fmtLocalDate(reviewRequest.at) : '';
     const returned = isReviewReturned(actReview);
     const stateText = reviewRequest
       ? `追加复盘（支委会要求）：已要求组织者完成复盘（${reqAt || '—'} · 发起人 ${esc(reqByName || '—')}）· 交回状态：${returned ? '已交回' : '尚未交回'}`

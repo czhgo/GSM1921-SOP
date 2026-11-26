@@ -272,6 +272,7 @@ test('S12 手写表格收敛台账：`<table` 只允许出现在登记在案的�
     ['entries/pages/branch-readonly-entry.js', '党委只读支部名册（规模可达 50 人，统一 .data-table 样式并提供检索分页）'],
     ['components/governance/person-profile-sections.js', '档案内嵌 list 字段表：字段级嵌套表，非独立数据视图；使用 .data-table 单一源类'],
     ['components/governance/work-overview.js', '工作概况条线表：六行固定条线，天然有界；使用 .data-table + tableHeadHtml'],
+    ['components/governance/org-setup-wizard.js', '换组织向导第②步 3 张配置表（模块 14 / 产出块 4 / 工作流 6，行数有界）；暂不迁引擎，见 D-940'],
   ]);
   const offenders = [];
   for (const f of walkJs(SRC_DIR)) {

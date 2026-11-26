@@ -24,6 +24,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **结论**：页面内跳转链接统一走 `.link` / `.text-accent`（`--app-accent-soft-text`）；蓝色只保留给信息态（徽章、状态字、带 `bg-*` 的按钮型链接）。链接 hover 只加下划线、不改色——`soft-text` 已是浅底上可读的深字，再加深会掉对比度。
 - **边界**：带 `bg-*` 的信息态按钮型链接、徽章 / 状态色 map / 表单控件修饰不受本条约束；它们不是「跳转」语义。
 - **对应规范编号**：SD-404
+- **守卫**：link-color-guard（AI 核对：L2/L3 直接判本条）
 - **证据指针**：`DS_03_COMPONENTS.md §12.10`（链接表，本批迁出其 why 句）；`server/test/color-ratchet-guard.test.mjs`；`.ctx/logs/2026-10-EXECUTION_LOG.md` 批次 507。
 
 ## CASE-DESIGN-002 中性控件按下不得闪红
@@ -33,6 +34,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **结论**：中性控件按压用 `var(--neutral-200)`；主题色控件用 `--app-accent-active-bg`；党建红实底用 `--party-red-active`。三源分开，中性控件不得按出红色。
 - **边界**：党建红实底按钮（party-red）按出深红属其语义色本身，不算「中性控件闪红」。
 - **对应规范编号**：SD-108
+- **守卫**：style-ratchet-guard（AI 核对：`--surface-active` 断言直接判本条）
 - **证据指针**：`DS_03_COMPONENTS.md §12.8`「按压三源」；`server/test/style-ratchet-guard.test.mjs`；执行日志批次 507。
 
 ## CASE-DESIGN-003 按压反馈禁用位移
@@ -42,6 +44,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **结论**：按压唯一反馈是 `--press-shadow`（`inset 0 1px 2px`）＋ 180ms 过渡；按压路径上 `transform/scale/translate` 计数为 0。
 - **边界**：入场、折叠等**非按压**动效仍可用 `transform`（见 SD-406 白名单）；本条只管 `:active` 反馈。
 - **对应规范编号**：SD-405
+- **守卫**：style-ratchet-guard（AI 核对：H7 按压唯一源 / 无位移直接判本条）
 - **证据指针**：`DS_03_COMPONENTS.md §12.10`「按压」表；`server/test/style-ratchet-guard.test.mjs`；执行日志批次 507。
 
 ## CASE-DESIGN-004 选中态不得借用 hover / active 灰底
@@ -51,6 +54,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **结论**：选中态用主题 soft 底（`--app-accent-soft-bg`）＋ soft 字（`--app-accent-soft-text`）＋ 字重；侧边栏是唯一浅灰豁免。（2026-11-04 起「左条」一条由 CASE-DESIGN-033 取代，其余不变）
 - **边界**：侧边栏 `.module-tab.active` 保留浅灰是因为需要纵深，内容区不适用此豁免；列表行、日历格、子页签、下拉选项等一律主题 soft。
 - **对应规范编号**：SD-109
+- **守卫**：hover-state-guard（AI 核对：三态与 `data-selected` 规则断言直接判本条）
 - **证据指针**：`DS_03_COMPONENTS.md §12.11` 状态语言表；`server/test/style-ratchet-guard.test.mjs`（三态守卫）；执行日志批次 508。
 
 ## CASE-DESIGN-005 实底按钮 hover 不得落中性灰
@@ -60,6 +64,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **结论**：实底按钮 hover 用 `--app-accent-strong-hover`（同色相加深）；底色落中性灰的计数为 0。
 - **边界**：描边 / 中性按钮 hover 仍走 `--surface-hover`（它们不是实底主题色按钮）；本条不改变其口径。
 - **对应规范编号**：SD-110
+- **守卫**：color-ratchet-guard（覆盖 strong-hover token 注入；hover 落色人工核 · 复评触发＝下次改按钮 hover）
 - **证据指针**：`DS_03_COMPONENTS.md §12.11` 末条、§12.9 SD-110；`server/test/color-ratchet-guard.test.mjs`；`server/test/color-ratchet-guard.test.mjs`；执行日志批次 508。
 
 ## CASE-DESIGN-006 输入焦点不得「双答」
@@ -69,6 +74,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **结论**：活动态只把边框切成主题色 1px，`outline` 与 `box-shadow` 均为 `none`，鼠标点击与键盘聚焦表现一致；同一控件只答一次，禁止「金边 + 黑环」双答。2026-10-29 P1 改准：原「边框 ＋ 2px 实线环」的双信号写法作废，输入族不出环。
 - **边界**：纯键盘操作仍须有可见焦点；输入族由 `:focus` 承担（只变边框），按钮与链接族由 `:focus-visible` 承担（几何同源）；搜索类白名单控件与普通输入同一套外壳。
 - **对应规范编号**：SD-305
+- **守卫**：component-ratchet-guard（AI 核对：F2/F3 焦点断言直接判本条）
 - **证据指针**：`DS_03_COMPONENTS.md §12.12` 字段外壳表、`DS_04_INTERACTION_AND_RESPONSIVE.md §5.8`；`server/test/component-ratchet-guard.test.mjs`；`server/test/component-ratchet-guard.test.mjs`；执行日志批次 508。
 
 ## CASE-DESIGN-007 禁用与只读不得都用 opacity 压低
@@ -78,6 +84,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **结论**：禁用＝灰底灰字（真不可用）；只读＝透明边、浅底、正文色（可读可复制）；`opacity` 混作两态的计数为 0。
 - **边界**：整页级只读（如跨支部只读视图）按页面级说明处理，不套控件级两态样式。
 - **对应规范编号**：SD-306
+- **守卫**：component-ratchet-guard（AI 核对：F5 禁用/只读分态直接判本条）
 - **证据指针**：`DS_03_COMPONENTS.md §12.12` 表「禁用 / 只读」两行；`server/test/component-ratchet-guard.test.mjs`（F5 禁用 / 只读分态）。
 
 ## CASE-DESIGN-008 原生 select 不得出现第二套外观
@@ -87,6 +94,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **结论**：原生 `<select>` 一律经 `enhanceSelects` 增强（原生控件仍作值载体）；大选项集提供搜索、近期优先、分批渲染与空态。
 - **边界**：`person-picker`（选人）继续走自己的组件，不算第二套下拉；已登记的搜索类白名单控件同受外壳约束，但不受本条「必须 enhanceSelects」约束。
 - **对应规范编号**：SD-307
+- **守卫**：component-ratchet-guard（AI 核对：F6 select 统一直接判本条）
 - **证据指针**：`DS_03_COMPONENTS.md §12.12` 末两段；`server/test/component-ratchet-guard.test.mjs`（F6 select 统一）。
 
 ## CASE-DESIGN-009 过渡时长与属性散写
@@ -96,6 +104,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **结论**：时长只取 120 / 180 / 200 / 240ms（`--motion-*`）；属性只在 `opacity / transform / color / background-color / border-color / box-shadow` 六项内；布局属性与 `all` 计数为 0。
 - **边界**：`--motion-*` 令牌定义处本身的裸值、以及已逐条登记的存量（登录 / 浮层 / toast / help 目录 5 条 ＋ reduced-motion 的 0.01ms 2 条）属「待迁移」，不是可照抄的新写法。
 - **对应规范编号**：SD-406
+- **守卫**：style-ratchet-guard（AI 核对：M2/M3 时长与属性白名单直接判本条）
 - **证据指针**：`DS_03_COMPONENTS.md §12.13` 动效令；`server/test/style-ratchet-guard.test.mjs`；执行日志批次 508。
 
 ## CASE-DESIGN-010 活动类别色被状态色顶替
@@ -105,6 +114,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **结论**：类别 tone 只由 `constants.js::activityTypeTone` 产出（`party-red/gold/neutral`）；类别与状态路径的 `info` 计数为 0（白名单除外）；党建红固定 `#CE1126`。
 - **边界**：允许 `info` 蓝的白名单仍是通知「重要」、活动「已发布」、汇报路由态、建议 / 选修、配置项标注；新增白名单须逐条登记。
 - **对应规范编号**：SD-111
+- **守卫**：activity-tone-guard（AI 核对：A2/A3 直接判本条）
 - **证据指针**：`DS_03_COMPONENTS.md §12.14` 类别表与白名单；`server/test/activity-tone-guard.test.mjs`；执行日志批次 508。
 
 ## CASE-DESIGN-011 深链落点不消费参数
@@ -114,6 +124,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **结论**：目标页必须消费自己的参数；定位失败必须有可见提示；无承载面的入口不得渲染。
 - **边界**：参数指向的对象已删除或当前角色无权查看时，允许空态提示或跳回列表，但不得静默——必须给一句话说明。
 - **对应规范编号**：SD-407
+- **守卫**：navigation-guard（覆盖落点存在；参数消费与失败提示人工核 · 复评触发＝下次改深链）
 - **证据指针**：`DS_03_COMPONENTS.md §12.9` SD-407；`server/test/navigation-guard.test.mjs`；`server/test/tab-nav.test.mjs`；执行日志批次 508。
 
 ## CASE-DESIGN-012 通知点击落到工作台首页
@@ -123,6 +134,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **根因**：发布侧默认写 `targetModule:'workspace'`，消费侧 `resolveNoticeUrl` 以「业务页直达优先」把它兜底成角色工作台；各入口又各自判断 `direct` 分支，绕过了全貌页。
 - **当时的落点**：工作台首页（与具体消息无坐标关系）；归档页还保留第二个通知列表。
 - **对应规范编号**：SD-408
+- **守卫**：navigation-guard（覆盖落点存在；`targetType+targetId` 人工核 · 复评触发＝下次改通知入口）
 - **边界**：公告没有对象坐标时落 `notice.html?id=` 并只渲染正文 / 发布人 / 受众；对象已被删除或当前角色无权查看时，详情页给一句可见提示，而不是跳回列表。
 
 ## CASE-DESIGN-013 会议状态「待召开」双状态机
@@ -132,6 +144,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **根因**：页签自带 `meetingStatus()` 四态，只按日期判「待召开」，与统一派生函数并存；状态不是现算，而是页面各算一次。
 - **当时的落点**：页签本地状态机（第二套），与活动详情 / 日历的派生结果不一致。
 - **对应规范编号**：SD-602
+- **守卫**：state-enum-guard（AI 核对：G8 派生单源直接判本条）
 - **边界**：日期未到但已锁定表决的会议不算「待召开」；制度规定的冻结名单（应到 / 表决）作为只读事实快照存在，不参与状态判定。
 
 ## CASE-DESIGN-014 归档完成后才派生、无法销项的待办
@@ -141,6 +154,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **根因**：待办生成时点放在归档动作之后，且判据用「活动结束」代替「关闭条件已齐」，与归档面使用的判据不同源。
 - **当时的落点**：宣传委员待办列表（死条），归档页并不消费这些待办。
 - **对应规范编号**：SD-602
+- **守卫**：—（人工核 · 复评触发＝下次改归档或待办派生）
 - **边界**：关闭条件未齐时，归档面仍以只读列表展示该活动，只是不生成待办；归档动作负责销项，重复归档幂等。本判例不覆盖「归档后再派生待办」的写法，该写法已由 SD-602 排除。
 
 ## CASE-DESIGN-015 工作关系表 5 列、第 5 列全空
@@ -150,6 +164,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **根因**：用表格列同时承载「模块 / 责任人 / 角色 / 说明 / 操作」五种信息，没有内容的列也保留列位；把「可横向比较」误当作表格的唯一形态。
 - **当时的落点**：支书台责任关系表格（空列 + 卡内分页 + 表前读法）。
 - **对应规范编号**：SD-502
+- **守卫**：table-contract-guard（覆盖结构 / 列宽；空列不保留人工核 · 复评触发＝下次改表格）
 - **边界**：需要横向比较多行同字段时仍可用表格；本判例只针对「无内容列保留列位」的情形，不把表格形态整体否定。
 
 ## CASE-DESIGN-016 mock 种子写入派生结果字段
@@ -159,6 +174,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **根因**：种子存的是派生结果而不是事实，派生器与种子形成两套真相；页面读种子、逻辑算派生，改一条事实需要改多处。
 - **当时的落点**：`docs/src/data/mock/**` 种子行被页面直接读取，hydrate 只做搬运。
 - **对应规范编号**：SD-602
+- **守卫**：`mock-api-parity-structure`（覆盖契约一致性；种子不得存派生人工核 · 复评触发＝下次改种子）
 - **边界**：制度性冻结快照（应到名单、表决名单）与演示快照可保留，由既有白名单机制登记理由；本判例只覆盖「种子直接存派生结果」的情形，派生字段清单见 SD-602 与 `DATA_MODEL.md`。
 
 ## CASE-DESIGN-017 工作组 / 专班 / 其他组同排
@@ -381,6 +397,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **结论**：未登录首页渲染学院党委公共门厅，品牌为党徽 ＋「光华管理学院党建平台」；公开面只出现党委公开通知全文、党委公开活动摘要、公开资料列表 / 详情 / 下载与登录入口。具体支部名、成员姓名、统计卡、工作组、活动风采与通知角标不进入未登录面。登录后回到工作台，活动 / 通知 / 资料按党委与支部并集展示。
 - **边界**：支部名可在登录后的工作台、支部档案与党委选定支部后的只读视图出现；无会话的接口不返回支部名与成员字段；公开内容过期后匿名接口返回 404，呈现为「不存在」，不留「空列表」形状的空态；公开设置与审计的规范条文见 `SYSTEM_ROLE_PERMISSION.md §9a.1`，门厅的显示范围与验收判据见 `PUBLIC_ENTRANCE.md`。
 - **对应规范编号**：SD-604（未登录公开面只出现党委公开内容，不出现支部名与成员字段；正文见 `content/04_web_design/module/PUBLIC_ENTRANCE.md §二–§六`）；关联 SD-407（深链目标页必须消费参数）。
+- **守卫**：public-portal-leak-guard（AI 核对：②③ 直接判本条）
 - **证据指针**：`content/04_web_design/module/PUBLIC_ENTRANCE.md`（§二 至 §六）· `content/02_institution/SYSTEM_ROLE_PERMISSION.md` §9a.1 · `docs/index.html` · `docs/src/entries/pages/main-entry.js`。
 
 ---

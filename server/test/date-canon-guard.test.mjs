@@ -104,8 +104,6 @@ const SLICE10_BASELINE = Object.freeze({
   'docs/src/components/sections/references.js:530': '显示 updatedAt（参考卡副题）',
   'docs/src/core/domain/todo-derive.js:553': '日期键归一化（比较用）',
   'docs/src/data/mock-adapter.js:1122': 'targetDate 取 ISO 日（mock 适配回退分支）',
-  'docs/src/entries/pages/activity-entry.js:569': '显示 brandDesignatedAt（品牌认定说明）',
-  'docs/src/entries/pages/activity-entry.js:596': '显示 reviewRequest.at（审批说明）',
   'docs/src/entries/pages/activity-entry.js:1414': '显示 ddl（截止日文案）',
   'docs/src/entries/pages/branch-config-entry.js:104': '显示 from / to（任期区间）',
   'docs/src/entries/pages/branch-readonly-entry.js:113': '列表截断（branchActivities 取前 10；非日期）',

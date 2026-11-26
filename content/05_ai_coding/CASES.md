@@ -23,6 +23,7 @@ related_files: [README.md, content/03_doc_system/CASES_INDEX.md, content/03_doc_
 - **结论**：接续会话不得把前序总结当作事实；凡「已完成」必须 Grep / 实测复核后才可沿用。
 - **边界**：本条针对跨会话交接与子代理交付的结论；同一会话内直接可见的改动不必重复做全量复核，但仍须按 H25 跑运行验证。
 - **对应规范编号**：`CONTEXT_MANAGEMENT.md`「对话总结虚假完成陷阱」＋ `CLAUDE.md H20.2` 验收
+- **守卫**：—（人工核 · 复评触发＝下次按对话总结续做任务时）
 - **证据指针**：`content/05_ai_coding/CONTEXT_MANAGEMENT.md:59`。
 
 ## CASE-AI-002 「听起来合理」被当成制度依据
@@ -32,6 +33,7 @@ related_files: [README.md, content/03_doc_system/CASES_INDEX.md, content/03_doc_
 - **结论**：涉及制度安排的表述必须有母本溯源；「听起来合理」不构成制度依据，写法应回到母本原句。
 - **边界**：这类推断不依赖「上下文丢失」触发——正常工作同样会发生；找不到母本时应提问确认，不得用惯例补全。
 - **对应规范编号**：`CONTEXT_MANAGEMENT.md`「上下文丢失后制度推断陷阱」＋ `CLAUDE.md H30.1`
+- **守卫**：—（人工核 · 复评触发＝下次写制度性表述时）
 - **证据指针**：`content/05_ai_coding/CONTEXT_MANAGEMENT.md:33`（判例）、`:37`（教训）。
 
 ## CASE-AI-003 改名只改文件名，引用残留
@@ -41,6 +43,7 @@ related_files: [README.md, content/03_doc_system/CASES_INDEX.md, content/03_doc_
 - **结论**：改名后旧标识的引用须一次清零；做法与判据见 `DOCUMENT_GOVERNANCE.md`「一改具改执行陷阱」＋ `CLAUDE.md H30.1`。
 - **边界**：触发面是「会被别处引用的标识」（文件名、编号、术语）；纯正文措辞润色不触发全仓扫描。
 - **对应规范编号**：`DOCUMENT_GOVERNANCE.md`「一改具改执行」＋ `CLAUDE.md H30.1`
+- **守卫**：—（人工核 · 复评触发＝下次改名或迁移文件时；相邻机检 doc-lifecycle 的 R1/R2 只判引用可解析）
 - **证据指针**：`content/05_ai_coding/DOCUMENT_GOVERNANCE.md:23`。
 
 ## CASE-AI-004 批量脚本被沙箱重复执行，误覆盖源文件
@@ -50,6 +53,7 @@ related_files: [README.md, content/03_doc_system/CASES_INDEX.md, content/03_doc_
 - **结论**：写文件的破坏性脚本必须单次执行、执行前备份，并在脚本内加存在性守卫（找不到锚点即中止），不得默认「重复执行结果相同」。
 - **边界**：本条只管会写文件的脚本；只读的分析 / 统计脚本可重复执行。
 - **对应规范编号**：`FILE_OPERATION_RULES.md`「批量脚本沙箱重复执行」＋ `CLAUDE.md H20.2`
+- **守卫**：—（人工核 · 复评触发＝下次写批量改写脚本时）
 - **证据指针**：`content/05_ai_coding/FILE_OPERATION_RULES.md:125-127`（判例 T-282）。
 
 ## CASE-AI-005 e2e 绕过前端数据层写穿，被冲刷覆盖
@@ -59,6 +63,7 @@ related_files: [README.md, content/03_doc_system/CASES_INDEX.md, content/03_doc_
 - **结论**：e2e 必须走前端数据层（服务层写口）完成写入，再由页面读取验证，不得绕过前端直接打快照接口。
 - **边界**：只测服务端接口契约的测试可以直接打 API（它不经过页面生命周期）；一旦断言涉及「页面显示的最终数据」，就不得直打快照接口。
 - **对应规范编号**：`TEST_AND_VERIFICATION.md`「浏览器 e2e 写穿断言」＋ `CLAUDE.md H25`
+- **守卫**：—（人工核 · 复评触发＝下次新增 e2e 时）
 - **证据指针**：`content/05_ai_coding/TEST_AND_VERIFICATION.md:112-114`。
 
 ## CASE-AI-006 Tab 渲染竞态：冻结 ctx ＋ marker 不清 ＋ 持久绑定标记
