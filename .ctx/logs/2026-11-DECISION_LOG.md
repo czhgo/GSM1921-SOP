@@ -2,7 +2,7 @@
 title: "2026年11月决策日志"
 type: decision_log
 role: "[工程师]+[AI]"
-last_updated: "2026-11-26"
+last_updated: "2026-11-28"
 status: active
 related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-DECISION_LOG.md, content/04_web_design/design-system/DS_01_COLOR_AND_THEME.md, content/04_web_design/design-system/DS_03_COMPONENTS.md, content/04_web_design/design-system/DS_04_INTERACTION_AND_RESPONSIVE.md]
 ---
@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-942`，共 116 条**；下一条自 **`D-943`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-943`，共 117 条**；下一条自 **`D-944`**。
 
 ## 本月目录（2026-11）
 
@@ -136,6 +136,18 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 日期口径改 `fmtLocalDate`；向导 3 表「删死类 ＋ 棘轮记 3」；判例守卫改「AI 逐条核对」 | `D-940` | 2026-11-26 | 已落（批次 641） |
 | 判例复核更正 3 条＋机检只定位原则入库；测试预算按静态口径校准；根 README 改产品 README | `D-941` | 2026-11-26 | 已落（批次 642） |
 | 结构三 lens 审查定稿：目标树 ADR（S1–S4）＋ 人工核项对话内呈现规则（CASE-AI-013） | `D-942` | 2026-11-26 | 已落（批次 643） |
+| 三条在册人工核由 AI 逐条核完并闭环；口径定为「能核的 AI 核，核不了的直接问支书」 | `D-943` | 2026-11-28 | 已落（批次 644） |
+
+## D-943 2026-11-28 — 三条在册人工核 AI 核完并闭环（批次 644）
+
+> **评议 → 裁定 → 落点**：支书 2026-11-28 指出「如果需要我确认，直接在对话中 ask 我即可；三条在册人工核，请优先 AI 核，AI 核不了也是用 ask 的方式核对」。本批把 `B-632-1` / `B-637-1` / `B-640-1` 逐条核完并闭环。
+> - **B-632-1（判例覆盖余 7 条）**：INST-003 母本「活动后 7 天内闭环 / 支部党员大会与党课须补课」↔ `policy-defaults.js` 的 `makeup.deadlineDays: 7`、`branchAssembly/partyClass: true` 一致；INST-004 母本「1500 / 1200」↔ `thoughtReport.wordHint: 1500`、`wordSoftMin: 1200` 一致；AI-005 在 `server/test` 内 grep 无 `POST /api/v1/snapshot` 直连写；AI-004 抽样 `server/scripts/**` 未见写文件却缺存在性守卫的脚本；AI-001 / 002 / 013 判过程，保留过程纪律。**结论：无一条需要支书判断。**
+> - **B-637-1（批次粒度）**：`check-batch-commits --limit 12` → 违规 0；告警 3 条均为 634–636「body 缺指令行」，早于 `D-935` 生效，属历史登记；无「连续两批同域收口」。
+> - **B-640-1（SSOT 取舍）**：§三 五行排除理由 4 条成立；第 5 条（各文档断言数）措辞与批次 642 新增的「测试断言预算」行有张力，补一句「预算常量值已单列在册」即消除。
+> - **口径落定**：人工核先由 AI 逐条核（给命令与读数）；AI 核不了的**当场用 `AskUserQuestion` 问**，不再写进台账等支书自己翻（承 `H20.3-7` / `CASE-AI-013`）。
+> - **未选**：① 三条继续留在 `REVIEW_QUEUE` 等你逐条看——已核完，留着只是重复成本；② 为 AI-001/002/013 补断言——判过程，补了会变假绿（`H25`）。
+> - **读数**：`case-guard-coverage` 65 条 → 有机检 58 / 仅人工核 7（该 7 条为过程纪律，非待办）；`check-batch-commits --limit 12` 违规 0。
+> - **落点**：`.ctx/REVIEW_QUEUE.md`（删三行）、`content/03_doc_system/SSOT_REGISTRY.md §三`（措辞改准）、`.ctx/evidence/2026-11-28/case-human-review-closure.md`（核对证据）。
 
 ## D-942 2026-11-26 — 结构深改定稿：目标树 ADR ＋ 人工核项对话内呈现（批次 643）
 
@@ -1093,7 +1105,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-942`**（共 **116** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-943`**（共 **117** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 

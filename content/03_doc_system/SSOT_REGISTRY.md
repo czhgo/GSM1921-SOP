@@ -2,7 +2,7 @@
 title: "SSOT 事实登记表（允许重复的唯一条件）"
 type: index
 role: "[工程师]+[AI]"
-last_updated: "2026-11-26"
+last_updated: "2026-11-28"
 status: active
 related_files: [OPERATIONS_GUIDE.md, ARCHITECTURE.md, NUMBERING_REGISTRY.md, content/05_ai_coding/TEST_AND_VERIFICATION.md, server/test/doc-consistency.test.mjs]
 ---
@@ -47,7 +47,7 @@ related_files: [OPERATIONS_GUIDE.md, ARCHITECTURE.md, NUMBERING_REGISTRY.md, con
 | 资源表数 50 | 1 处（`.ctx/ACTIVE_CONTEXT.md`） | 同上 |
 | 六维分数 78/77/75/70/72/70 | `.ctx/ACTIVE_CONTEXT.md`、`EA §一`、`.ctx/ACTIVE_RULINGS.md` | 已有专属守卫 `ctx-hygiene-guard::⑫`（三处一致）＋ `evaluation-asset-guard::⑤`；再进本表＝同一事实两套守卫，违反 `H30` 先删后加 |
 | 决策日志条数 / 末条编号 | 3 处（`ACTIVE_CONTEXT` / `EA` / `DECISION_LOG.md`） | 已有 `S14` 四条 `eq` 对账；`11x 条` 的正则会把「113 条 file 字段」「134 条路由」等无关事实误并，故不设正则 |
-| 各文档断言数、基线数 | 分散 | 属「代码注释 / 测试断言」口径，本表边界（§二）已排除 |
+| 各文档断言数、基线数 | 分散 | 属「代码注释 / 测试断言」口径，本表边界（§二）已排除；**预算常量值已单列在册**（见上表「测试断言预算」行），此处指各文档里分散的断言计数 |
 
 ## 四、整改记录
 

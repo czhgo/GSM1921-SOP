@@ -2,13 +2,22 @@
 title: "2026年11月执行日志"
 type: execution_log
 role: "[工程师]+[AI]"
-last_updated: "2026-11-26"
+last_updated: "2026-11-28"
 status: active
 ---
 
 # 2026年11月执行日志
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
+
+## 批次 644（2026-11-28）· 三条在册人工核 AI 核完并闭环（`D-943`）
+
+- **为什么**：支书要求「人工核优先 AI 核，核不了的直接 ask」；三条在册项（`B-632-1` / `B-637-1` / `B-640-1`）挂着未处理。
+- **AI 核结论**：INST-003 / INST-004 的母本数字与 `policy-defaults.js` 逐值一致（7 天、1500/1200、须补课 true）；AI-005 在 `server/test` 内无直连 `POST /api/v1/snapshot` 写；AI-004 抽样脚本未见缺存在性守卫；AI-001/002/013 判过程，保留纪律。`check-batch-commits --limit 12` 违规 0（3 条告警早于 `D-935` 生效）。SSOT §三 第 5 条措辞与批次 642 新增行有张力，补一句即消除。
+- **拿不准（0 处）**：三条均可 AI 判，无需支书裁；过程中未出现「AI 核不了」的项。
+- **闭环**：`REVIEW_QUEUE` 删三行；证据 `.ctx/evidence/2026-11-28/case-human-review-closure.md`；`SSOT_REGISTRY §三` 措辞改准。
+- **读数**：`case-guard-coverage` 65 条 → 58 / 7（余 7 为过程纪律，非待办）；`check-batch-commits --limit 12` 违规 0 / 告警 3（历史）。
+- **边界**：不 push；不改判例判据；不为 AI-001/002/013 补断言。
 
 ## 批次 643（2026-11-26）· 结构三 lens 审查 ＋ 目标树 ADR ＋ 人工核对话内呈现（`D-942`）
 

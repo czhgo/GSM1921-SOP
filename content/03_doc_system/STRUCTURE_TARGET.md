@@ -2,7 +2,7 @@
 title: "结构目标（ADR）：分层边界、迁移批次与验收判据"
 type: architecture_record
 role: "[工程师]+[AI]"
-last_updated: "2026-11-26"
+last_updated: "2026-11-28"
 status: active
 related_files: [ARCHITECTURE.md, DOC_MAP.md, .ctx/evidence/2026-11-26/structure-lens-a.md, .ctx/evidence/2026-11-26/structure-lens-b.md, .ctx/evidence/2026-11-26/structure-lens-c.md]
 ---
