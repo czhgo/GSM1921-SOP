@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 657（2026-11-29）· S3 第 5 片：切出支书任命 / 支委身份配置（`semantic-branch-roles.js`，`semantic-routes` 收成 40 行装配）
+
+- **为什么**：S3 收口 `semantic-routes`。最后一块内聚语义（支书任命 ＋ 支委身份配置，169 行）切出后，本文件只剩注册调用；后续新增语义端点按域建模块、在装配点追加一行即可。
+- **做法**：机械逐行搬迁到 `semantic-branch-roles.js::registerBranchRoleRoutes(router, db)`（自带全部所需 import）；在**原注册点按原序**调用 ⇒ 路由集合与顺序不变（对 HEAD 路由集合比对，missing 0）。semantic-routes.js 217→**40**。
+- **矩阵 evidence**：任命 / 支委两行由 `semantic-routes.js::registerExtraSemanticRoutes` 改准为 `semantic-branch-roles.js::registerBranchRoleRoutes`（另带 `branchCommissionerWriteDeny` 单一源）。
+- **基线**：`branch-resolve` 把 semantic-routes 的最后 1 处回落移到新模块 —— 删 semantic-routes 条目、增 `semantic-branch-roles.js`: 1，总数守恒 9。
+- **读数**：`branch-appointment-atomic` / `write-policy-matrix` / `write-policy-evidence-guard` / `records-endpoints` / `roles-sync` / `branch-resolve` → **32/32**；`module-load` E6/E7 2/2；`test:daily` **270 全绿 180.3s**。
+- **边界**：不改路由路径 / 响应字段 / 业务语义；无新增写口；不 push（`D-935`）。
+
 ## 批次 656（2026-11-29）· S3 第 4 片：切出党委内容 / 党委多域写入（两个模块，`D-942`）
 
 - **为什么**：继续 S3。`semantic-routes.js` 尾部党委块 ~1009 行，整片切出会再造一个 >800 行文件（E6 只降不增）⇒ 按「活动内容 / 多域写入与查看」两片切，两新件均落 ≤800。

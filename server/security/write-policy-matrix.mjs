@@ -232,13 +232,13 @@ const NON_RESOURCE_ROWS = [
     method: 'POST', path: '/api/v1/branches/:id/appointments', resource: 'appointmentRecords',
     middleware: 'requireRole(PARTY_STAFF_ROLE)', roleGate: 'party-staff', ownership: 'party-staff',
     fieldLocks: ['appointedBy/from/id（服务端生成）'],
-    evidence: 'server/routes/resources/semantic-routes.js::registerExtraSemanticRoutes', status: 'enforced',
+    evidence: 'server/routes/resources/semantic-branch-roles.js::registerBranchRoleRoutes', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/branches/:id/branch-commissioners', resource: 'users',
     middleware: 'requireRole(SECRETARY_AND_DEPUTY_ROLE_SET)', roleGate: 'branchCommissionerWriteDeny（本支部支书/副支书）', ownership: 'branch',
     fieldLocks: ['role（仅支委白名单；secretary/deputy 归党委）'],
-    evidence: 'server/routes/resources/semantic-routes.js::registerExtraSemanticRoutes; docs/src/core/domain/constants.js::branchCommissionerWriteDeny', status: 'enforced',
+    evidence: 'server/routes/resources/semantic-branch-roles.js::registerBranchRoleRoutes; docs/src/core/domain/constants.js::branchCommissionerWriteDeny', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/handoffs', resource: 'handoffs',
