@@ -23,7 +23,7 @@ import { PersonPicker } from '../../components/governance/pickers.js?v=20261120a
 import { messageSearchBarHtml } from '../../components/notice/message-search-bar.js?v=20261120a';
 // S1（2026-09-12 通知详情页同款）：必须先完成数据 hydrate（loadDB / API init）再取数
 import { hydrateDataSource, notifyDataLoaded } from '../../data/data-adapter.js?v=20261120a';
-import { ApiAdapter } from '../../data/api-adapter.js?v=20261120a';
+import { ApiAdapter } from '../../data/adapters/api-adapter.js?v=20261120a';
 import { BranchService } from '../../services/core/runtime.js?v=20261120a';
 
 renderSidebar('messages');

@@ -9,7 +9,7 @@
 //   ⑤ 未标记活动 coordinate ⇒ 409；普通成员 coordinate ⇒ 403；
 //   ⑥ mock 适配器走同一链路，确认 API / mock 的错误文案与写入结构同口径。
 // 口径源：server/routes/resources/workgroup-routes.js（activityCreationDeny / validAssignments /
-//   POST /workgroups/:id/coordinate）与 docs/src/data/mock-adapter.js。
+//   POST /workgroups/:id/coordinate）与 docs/src/data/adapters/mock-adapter.js。
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -31,7 +31,7 @@ globalThis.localStorage = storage;
 import { createApp } from '../app.js';
 import { seedDatabase } from '../seed.js';
 import { mockDB } from '../../docs/src/core/domain/domain.js?v=20261120a';
-import { MockAdapter } from '../../docs/src/data/mock-adapter.js?v=20261120a';
+import { MockAdapter } from '../../docs/src/data/adapters/mock-adapter.js?v=20261120a';
 import { PEOPLE } from '../../docs/src/data/mock/people.js?v=20261120a';
 import { PARTY_GROUPS } from '../../docs/src/data/mock/party-groups.js?v=20261120a';
 

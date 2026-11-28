@@ -20,7 +20,7 @@ import { isBranchPendingUser } from '../domain/constants.js?v=20261120a';
 // 批次 505：注入改为 8 token × 亮/暗共 16 个原始变量（applyAccentThemeTokens），不再写 --app-accent 旧四件套。
 import { getAppliedAccentColors, resolveAppliedAccentRole, applyAccentThemeTokens } from './theme.js?v=20261120a';
 import { registerApiAdapter, init, renderDataSourceError, hydrateDataSource } from '../../data/data-adapter.js?v=20261120a';
-import { ApiAdapter } from '../../data/api-adapter.js?v=20261120a';
+import { ApiAdapter } from '../../data/adapters/api-adapter.js?v=20261120a';
 import { getCapabilities } from './registry.js?v=20261120a';
 // M4 数据源注册化：副作用导入触发 mock/api 数据源能力注册，bootstrap 经注册表选择数据源
 import '../../capabilities/data-source.js?v=20261120a';

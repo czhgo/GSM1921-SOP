@@ -7,13 +7,13 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { SEED_MANIFEST } from '../docs/src/data/seed-manifest.js';
+import { SEED_MANIFEST } from '../docs/src/data/seed/seed-manifest.js';
 import {
   normalizeSeedActivitySeedRows,
   ensureLegacySourceWorkgroups,
   ensureDemoWorkgroupGrants,
   ensureInspectionWorkgroupMembers,
-} from '../docs/src/data/workgroup-seed-sync.js';
+} from '../docs/src/data/seed/workgroup-seed-sync.js';
 import { MOCK_TASKFORCES } from '../docs/src/data/mock/taskforces.js';
 import { PEOPLE } from '../docs/src/data/mock/people.js';
 import { BRANCHES } from '../docs/src/data/mock/branches.js';

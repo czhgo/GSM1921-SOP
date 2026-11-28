@@ -9,10 +9,10 @@ import { mockDB } from '../../core/domain/domain.js?v=20261120a';
 import { generateId } from '../../core/base/id.js?v=20261120a';
 import { getDataSource, getAdapter, notifyDataLoaded, persist, refreshRemoteCollections } from '../../data/data-adapter.js?v=20261120a';
 import { bumpToken, resetAllTokens } from '../../core/base/version-token.js?v=20261120a'; // P0 域缓存失效（spec §二.3/§二.4）
-// Mock 持久化/种子引擎（saveDB/loadDB/seed 同步）收敛到 data/mock-adapter.js 唯一实现
+// Mock 持久化/种子引擎（saveDB/loadDB/seed 同步）收敛到 data/adapters/mock-adapter.js 唯一实现
 // （T-2026-09-007 Step1：services 版私有引擎曾与 mock-adapter 同 Key 双写并缺
 //   imageRecords/agendaVotes 等新域恢复 → 刷新即丢；现统一由 MockAdapter 承担全量持久化域 34 个，含 users）
-import { MockAdapter, mockDelayMs } from '../../data/mock-adapter.js?v=20261120a';
+import { MockAdapter, mockDelayMs } from '../../data/adapters/mock-adapter.js?v=20261120a';
 // C3 一键初始化档（?reset=init，2026-09-08）：mock-adapter 禁改 → reset/清库逻辑经本
 // 可改入口兜底；init 档与 demo/preview 档并存（demo/preview 仍在 MockAdapter.loadDB
 // 内既有 handleResetIfRequested 处理，本档先于其检测、互不冲突——见 init-reset.js）。
@@ -23,11 +23,11 @@ import { handleInitResetIfRequested, stripSeedRecordsIfInitState } from './init-
 // （当前人所属支部 config.policyOverrides merge 进 POLICY_DEFAULTS；无 overrides = 保持默认）
 import { applyEffectivePolicyDefaultsForPerson } from '../branch/branch.js?v=20261120a';
 // R9 Task 4.3：活动 ↔ 工作组字段同步单一投影（编辑 / 归档 / 删除三处同步）
-import { applyActivityWorkgroupSync, activityWorkgroupIdsForDelete } from '../../data/activity-workgroup-sync.js?v=20261120a';
+import { applyActivityWorkgroupSync, activityWorkgroupIdsForDelete } from '../../data/seed/activity-workgroup-sync.js?v=20261120a';
 // Task 2.2（2026-10-25）：归档单一事实——活动归档与 archiveRecords 同事务同步（纯函数，server 同源）
 import { upsertActivityArchiveRecord } from '../../data/mock/derive.js?v=20261120a';
 
-// 2026-10-26 Task 2.1：延迟不再写死 600ms，统一取 data/mock-adapter.js::mockDelayMs()
+// 2026-10-26 Task 2.1：延迟不再写死 600ms，统一取 data/adapters/mock-adapter.js::mockDelayMs()
 // （window.__MOCK_DELAY_MS / MOCK_DELAY_MS 环境变量可覆盖，默认 80ms）。
 
 // ── 持久化引擎 ──────────────────────────────────────────────────
@@ -35,7 +35,7 @@ import { upsertActivityArchiveRecord } from '../../data/mock/derive.js?v=2026112
 /**
  * 将当前 mockDB 状态序列化并写入 localStorage
  * 统一全量键架构：所有业务数据通过单一键持久化，消除双重存储
- * T-2026-09-007 Step1：实现收敛到 data/mock-adapter.js MockAdapter.saveDB（唯一全量持久化域 34 个实现，
+ * T-2026-09-007 Step1：实现收敛到 data/adapters/mock-adapter.js MockAdapter.saveDB（唯一全量持久化域 34 个实现，
  *   含持久化守卫）；Z1 扎口保留在此外层（BranchService 写后 API 模式触发快照写穿）——
  *   不能内置于 _saveToStorage（persist → saveDB 会递归）。
  */
@@ -54,7 +54,7 @@ export function saveDB() {
 /**
  * 从 localStorage 恢复数据库状态
  * 若数据不存在、解析失败或 _schema 版本不匹配，则拒绝加载脏数据
- * T-2026-09-007 Step1：恢复实现收敛到 data/mock-adapter.js MockAdapter.loadDB（唯一全量持久化域 34 个
+ * T-2026-09-007 Step1：恢复实现收敛到 data/adapters/mock-adapter.js MockAdapter.loadDB（唯一全量持久化域 34 个
  *   恢复 + seed 增量同步）；C1 读路径守卫保留在此外层（API 模式不得被本地旧备份冲掉）。
  */
 export function loadDB() {
@@ -143,7 +143,7 @@ export async function createActivity(data) {
   }
   // mock 形态：活动与活动工作组（`wg-activity-<id>`）＋成员关系**同一次写入**建立，
   // 与服务端 `POST /activities`（routes/resources/workgroup-routes.js::createActivityWorkgroup）同口径。
-  // 唯一实现复用 data/mock-adapter.js::MockAdapter.activities.create（勿在此另写第二套建组逻辑）——
+  // 唯一实现复用 data/adapters/mock-adapter.js::MockAdapter.activities.create（勿在此另写第二套建组逻辑）——
   // 此前本口只写 activities，工作组要等下次 loadDB 的 seed-sync 才补齐 ⇒ 本会话内活动详情按
   // `wg-activity-<id>` 读不到工作组、后续赋权（/workgroups/<id>/grants）因工作组不存在而失败。
   const newItem = await MockAdapter.activities.create(data);

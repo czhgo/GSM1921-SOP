@@ -22,7 +22,7 @@ const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 const CAPABILITY = 'docs/src/capabilities/party-committee-workspace.js';
 const TAB = 'docs/src/entries/tabs/party-committee/content-tab.js';
 const DISPATCH = 'docs/src/entries/tabs/party-committee/dispatch-tab.js';
-const ADAPTER = 'docs/src/data/api-adapter.js';
+const ADAPTER = 'docs/src/data/adapters/api-adapter.js';
 
 test('T1 页签注册：gov-content / 院级内容 / content-tab.js', () => {
   const src = read(CAPABILITY);

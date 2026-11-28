@@ -36,11 +36,11 @@ import {
 } from '../seed.js';
 import {
   SEED_MANIFEST, SEED_MANIFEST_BY_TABLE, SEED_LIFECYCLE_CLASSES, SEED_INIT_TIERS,
-} from '../../docs/src/data/seed-manifest.js?v=20261120a';
+} from '../../docs/src/data/seed/seed-manifest.js?v=20261120a';
 import {
   normalizeSeedActivitySeedRows, ensureLegacySourceWorkgroups, ensureDemoWorkgroupGrants,
   ensureInspectionWorkgroupMembers,
-} from '../../docs/src/data/workgroup-seed-sync.js?v=20261120a';
+} from '../../docs/src/data/seed/workgroup-seed-sync.js?v=20261120a';
 import { PEOPLE } from '../../docs/src/data/mock/people.js?v=20261120a';
 import { BRANCHES } from '../../docs/src/data/mock/branches.js?v=20261120a';
 import { ACTIVITIES } from '../../docs/src/data/mock/activities.js?v=20261120a';
@@ -570,8 +570,8 @@ test('S4 适配器接口面：两个适配器的资源组 / 方法集合双向�
   }
   if (!globalThis.sessionStorage) globalThis.sessionStorage = globalThis.localStorage;
 
-  const { ApiAdapter } = await import('../../docs/src/data/api-adapter.js?v=20261120a');
-  const { MockAdapter } = await import('../../docs/src/data/mock-adapter.js?v=20261120a');
+  const { ApiAdapter } = await import('../../docs/src/data/adapters/api-adapter.js?v=20261120a');
+  const { MockAdapter } = await import('../../docs/src/data/adapters/mock-adapter.js?v=20261120a');
 
   const surface = (obj) => Object.fromEntries(
     Object.entries(obj)

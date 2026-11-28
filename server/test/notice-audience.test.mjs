@@ -33,7 +33,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { mockDB } from '../../docs/src/core/domain/domain.js?v=20261120a';
-import { MockAdapter } from '../../docs/src/data/mock-adapter.js?v=20261120a';
+import { MockAdapter } from '../../docs/src/data/adapters/mock-adapter.js?v=20261120a';
 import { setDataSource, registerMockAdapter } from '../../docs/src/data/data-adapter.js?v=20261120a';
 import { MOCK_NOTICES } from '../../docs/src/data/mock/index.js?v=20261120a';
 import { NOTICE_AUDIENCE_OPTIONS } from '../../docs/src/core/domain/constants.js?v=20261120a';

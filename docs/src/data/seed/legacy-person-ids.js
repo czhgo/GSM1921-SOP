@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════
-//  docs/src/data/legacy-person-ids.js — 旧 p* 人员 id → 学号/工号
+//  docs/src/data/seed/legacy-person-ids.js — 旧 p* 人员 id → 学号/工号
 //  @deprecated 仅用于迁移历史 localStorage（迁移完成即可删除）。
 // ════════════════════════════════════════════════════════════════
 //  ⚠ 只允许 `data-adapter.js` / `mock-adapter.js` 的迁移路径引用；

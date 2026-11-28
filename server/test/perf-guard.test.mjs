@@ -207,7 +207,7 @@ await (async () => {
   const { test } = await import('node:test');
   const assert = (await import('node:assert/strict')).default;
   const { mockDB } = await import('../../docs/src/core/domain/domain.js?v=20261120a');
-  const { MockAdapter } = await import('../../docs/src/data/mock-adapter.js?v=20261120a');
+  const { MockAdapter } = await import('../../docs/src/data/adapters/mock-adapter.js?v=20261120a');
   const { setDataSource } = await import('../../docs/src/data/data-adapter.js?v=20261120a');
   const { TodoStore, TodoCategory, TodoStatus, WORK_DOMAIN } = await import('../../docs/src/services/governance/todo.js?v=20261120a');
 
@@ -393,7 +393,7 @@ await (async () => {
   const { test } = await import('node:test');
   const assert = (await import('node:assert/strict')).default;
   const { mockDB } = await import('../../docs/src/core/domain/domain.js?v=20261120a');
-  const { MockAdapter } = await import('../../docs/src/data/mock-adapter.js?v=20261120a');
+  const { MockAdapter } = await import('../../docs/src/data/adapters/mock-adapter.js?v=20261120a');
   const { setDataSource } = await import('../../docs/src/data/data-adapter.js?v=20261120a');
   const { bumpToken, tokenOf, resetAllTokens } = await import('../../docs/src/core/base/version-token.js?v=20261120a');
   const { saveAttendanceRecords, loadAttendanceRecords } = await import('../../docs/src/services/activity/attendance.js?v=20261120a');
@@ -578,7 +578,7 @@ await (async () => {
   const { test } = await import('node:test');
   const assert = (await import('node:assert/strict')).default;
   const { mockDB } = await import('../../docs/src/core/domain/domain.js?v=20261120a');
-  const { MockAdapter } = await import('../../docs/src/data/mock-adapter.js?v=20261120a');
+  const { MockAdapter } = await import('../../docs/src/data/adapters/mock-adapter.js?v=20261120a');
   const { setDataSource } = await import('../../docs/src/data/data-adapter.js?v=20261120a');
   const { buildCalendarDayIndex } = await import('../../docs/src/components/record/calendar.js?v=20261120a');
   const { SecretaryTodoDeriver } = await import('../../docs/src/services/governance/secretary-overview.js?v=20261120a');

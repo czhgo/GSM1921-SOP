@@ -28,7 +28,7 @@ import { flashHighlight, escHtml, showToast, smoothScroll } from '../../core/bas
 import { pageHref } from '../../core/base/page-url.js?v=20261120a';
 import { CrossPageState } from '../../core/session/cross-page-state.js?v=20261120a';
 import { getCapabilities } from '../../core/boot/registry.js?v=20261120a';
-import { loadWorkspaceData } from '../../data/data-loader.js?v=20261120a';
+import { loadWorkspaceData } from '../../data/adapters/data-loader.js?v=20261120a';
 // 待批活动的可见性单一源（2026-09-22 批次 151）：种子兜底路径同样按查看者角色收窄（与 data-loader 同判据）
 import { filterActivitiesForViewer } from '../../services/core/visibility.js?v=20261120a';
 
@@ -274,7 +274,7 @@ export async function createWorkspaceShell(opts) {
   // header 品牌标题经 getHeaderTitle 读 mockDB.branches；bootstrapPage 内 renderHeader 若先于
   // 分支数据加载，登录人 h1 会落在「数据未加载」兜底名（T-075① 记录的坑）。
   // 故先完成 BranchService.loadDB() 再进入 bootstrapPage。
-  // 2026-10-26 Task 2.2：data-loader Step1 的那次调用已由 `data/mock-adapter.js::loadDB` 的
+  // 2026-10-26 Task 2.2：data-loader Step1 的那次调用已由 `data/adapters/mock-adapter.js::loadDB` 的
   //   页面级幂等锁复用（只读一次 localStorage、只做一次种子修复 + applyDerivedFacts），不再双载。
   try {
     if (typeof BranchService.loadDB === 'function') BranchService.loadDB();

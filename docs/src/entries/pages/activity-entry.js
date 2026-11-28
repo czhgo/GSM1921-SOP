@@ -68,7 +68,7 @@ import {
   isSourceOutdated, adoptActivity, syncFromSource, sendEmphasisNotice, emphasisCooldownMs,
 } from '../../services/activity/committee-activity.js?v=20261120a';
 import { textField, textareaField } from '../../components/ui/forms.js?v=20261120a';
-import { ApiAdapter } from '../../data/api-adapter.js?v=20261120a';
+import { ApiAdapter } from '../../data/adapters/api-adapter.js?v=20261120a';
 // 批次 123：「关闭报名」后按批次 49「存好了才报成功」同一口径——先结算在途落库再刷新；
 // R11 P0-03：关闭报名用**动作作用域**结算，只等本动作自己的写
 import { beginWriteScope, endWriteScope } from '../../core/session/pending-writes.js?v=20261120a';

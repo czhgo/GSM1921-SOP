@@ -22,7 +22,7 @@
 import { renderSidebar } from '../../components/shell/sidebar.js?v=20261120a';
 import { renderHeader } from '../../components/shell/header.js?v=20261120a';
 import { hydrateDataSource, notifyDataLoaded, getAdapter, persist } from '../../data/data-adapter.js?v=20261120a';
-import { ApiAdapter } from '../../data/api-adapter.js?v=20261120a';
+import { ApiAdapter } from '../../data/adapters/api-adapter.js?v=20261120a';
 import { mockDB } from '../../core/domain/domain.js?v=20261120a';
 import { AuthStore } from '../../services/core/auth.js?v=20261120a';
 import { PersonStore, getPersonName } from '../../services/member/person.js?v=20261120a';

@@ -103,7 +103,7 @@ test('A1 六个读口/种子口：api 形态有显式闸门，且闸门在种子
 });
 
 test('A2 集合级单一源：SNAPSHOT_COVERED 与 _buildSnapshotPayload 逐键一致，local-only 标 temp', async () => {
-  const reg = await import('../../docs/src/data/cache-registry.js?v=20261120a');
+  const reg = await import('../../docs/src/data/adapters/cache-registry.js?v=20261120a');
   const adapterSrc = read('docs/src/data/data-adapter.js');
   const payload = fnBody(adapterSrc, 'function _buildSnapshotPayload(mockDB)');
   const payloadKeys = [...payload.matchAll(/^ {4}(\w+):/gm)].map((m) => m[1]);

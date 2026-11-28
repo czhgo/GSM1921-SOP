@@ -18,7 +18,7 @@ import Database from 'better-sqlite3';
 import { initDb } from '../db.js';
 import {
   classifyPersistKey, classifyTable,
-} from '../../docs/src/data/seed-manifest.js?v=20261120a';
+} from '../../docs/src/data/seed/seed-manifest.js?v=20261120a';
 import {
   INIT_BLOB_KEEP_KEYS, INIT_BLOB_CLEAR_DEFAULTS, trimInitBlob,
 } from '../../docs/src/services/core/init-reset.js?v=20261120a';
@@ -127,7 +127,7 @@ test('⑤ mockDB 不新增只写不读集合（允许清单 + 理由，P1-26）'
 });
 
 test('⑥ committeeBroadcasts 已停止写入（P1-26）', () => {
-  const adapter = readFileSync(join(SRC, 'data', 'mock-adapter.js'), 'utf8');
+  const adapter = readFileSync(join(SRC, 'data', 'adapters', 'mock-adapter.js'), 'utf8');
   const writes = [...adapter.matchAll(/mockDB\.committeeBroadcasts\s*=\s*\[\.\.\./g)];
   assert.equal(writes.length, 0, 'mock 形态不得再向 committeeBroadcasts 追加行（存量恢复/读取保留）');
   const serverRoute = readFileSync(join(ROOT, 'server', 'routes', 'member.js'), 'utf8');
@@ -193,7 +193,7 @@ test('⑦ 建表清单不新增只写不读集合（允许清单 + 理由，P1-2
 //  ⑭ 档案归档单删联动物理文件
 // ════════════════════════════════════════════════════════════════
 
-const adapterSource = readFileSync(join(SRC, 'data', 'mock-adapter.js'), 'utf8');
+const adapterSource = readFileSync(join(SRC, 'data', 'adapters', 'mock-adapter.js'), 'utf8');
 const persistedKeys = [...(/localStorage\.setItem\(STORAGE_KEY, JSON\.stringify\(\{([\s\S]*?)\}\)\)/.exec(adapterSource)?.[1] || '')
   .matchAll(/^ {6}([A-Za-z_$][\w$]*):/gm)].map((m) => m[1]);
 const domainSource = readFileSync(join(SRC, 'core', 'domain', 'domain.js'), 'utf8');

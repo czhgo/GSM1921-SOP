@@ -18,7 +18,7 @@ import { NOTICE_AUDIENCE_SENTINELS } from '../../core/domain/constants.js?v=2026
 // S1（2026-09-12）：通知详情页必须先完成数据 hydrate（loadDB/API init）再按 id 取数，
 // 否则 NoticeStore 只剩 MOCK_NOTICES 内存兜底 → 用户/服务端通知一律「不存在或已过期」。
 import { hydrateDataSource, notifyDataLoaded } from '../../data/data-adapter.js?v=20261120a';
-import { ApiAdapter } from '../../data/api-adapter.js?v=20261120a';
+import { ApiAdapter } from '../../data/adapters/api-adapter.js?v=20261120a';
 import { BranchService } from '../../services/core/runtime.js?v=20261120a';
 // SOP-B-5（D-293）：通知确认时填「能否线上参会」——线上参会落该场考勤为「请假 + 线上」、只免补课
 import { declareOnlineAttend, loadAttendanceRecords } from '../../services/activity/attendance.js?v=20261120a';

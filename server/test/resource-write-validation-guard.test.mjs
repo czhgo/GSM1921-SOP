@@ -23,7 +23,7 @@ import {
   LIST_PAGE_ROW_LIMIT, RESOURCE_WRITE_VALIDATION, RESOURCE_WRITE_VALIDATION_EXEMPTIONS,
   TITLE_MAX_LENGTH, validateResourceWrite,
 } from '../routes/resources/write-validation.js';
-import { normalizeListPayload } from '../../docs/src/data/api-adapter.js?v=20261120a';
+import { normalizeListPayload } from '../../docs/src/data/adapters/api-adapter.js?v=20261120a';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
@@ -129,7 +129,7 @@ test('G5 非空转：G1 覆盖判定对“漏声明”的假集合判红，对�
 });
 
 test('G6 列表响应形状归一（B-552-2）：分页对象在读口归一为数组，非列表端点不被误伤', () => {
-  const adapterSrc = read('docs/src/data/api-adapter.js');
+  const adapterSrc = read('docs/src/data/adapters/api-adapter.js');
   assert.match(adapterSrc, /_isResourceListPath\(path\) \? normalizeListPayload\(payload\) : payload/,
     'api-adapter 的 `_get` 未在读口应用列表形状归一');
   assert.match(adapterSrc, /Array\.isArray\(payload\.rows\)/,

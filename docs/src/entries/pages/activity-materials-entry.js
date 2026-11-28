@@ -29,7 +29,7 @@ import { emptyStateHtml } from '../../components/ui/empty-state.js?v=20261120a';
 import { openModal, closeModal } from '../../components/ui/modal.js?v=20261120a';
 import { bumpToken } from '../../core/base/version-token.js?v=20261120a';
 import { hydrateDataSource, notifyDataLoaded } from '../../data/data-adapter.js?v=20261120a';
-import { ApiAdapter } from '../../data/api-adapter.js?v=20261120a';
+import { ApiAdapter } from '../../data/adapters/api-adapter.js?v=20261120a';
 import { beginWriteScope, endWriteScope } from '../../core/session/pending-writes.js?v=20261120a';
 // Task 6：材料页回活动详情 → direct（跨页深链，无对象所属工作台上下文）。
 import { objectDetailHref } from '../../core/domain/object-route.js?v=20261120a';

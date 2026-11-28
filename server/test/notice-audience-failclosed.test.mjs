@@ -11,7 +11,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { mockDB } from '../../docs/src/core/domain/domain.js?v=20261120a';
-import { MockAdapter } from '../../docs/src/data/mock-adapter.js?v=20261120a';
+import { MockAdapter } from '../../docs/src/data/adapters/mock-adapter.js?v=20261120a';
 import { setDataSource, registerMockAdapter } from '../../docs/src/data/data-adapter.js?v=20261120a';
 import { NoticeStore, canReadNotice } from '../../docs/src/services/governance/notice.js?v=20261120a';
 import { buildSystemNotice } from '../../docs/src/core/domain/system-notice-templates.js?v=20261120a';

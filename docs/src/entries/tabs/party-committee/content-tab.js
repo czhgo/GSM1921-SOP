@@ -17,7 +17,7 @@
 import { ACTIVITY_SUBTYPES } from '../../../core/domain/constants.js?v=20261120a';
 import { getAdapter, getDataSource, getApiBaseUrl, getAuthToken } from '../../../data/data-adapter.js?v=20261120a';
 // 附件下载路径按党委已选支部拼 `branchId`（uploads.js 登录下载口同口径；与 archive-tab 同一实现）
-import { withSelectedBranchScope } from '../../../data/api-adapter.js?v=20261120a';
+import { withSelectedBranchScope } from '../../../data/adapters/api-adapter.js?v=20261120a';
 import { textField, textareaField, selectField, dateField, fileField } from '../../../components/ui/forms.js?v=20261120a';
 import { emptyStateHtml, skeletonHtml } from '../../../components/ui/empty-state.js?v=20261120a';
 import { badgeHtml } from '../../../components/ui/badges.js?v=20261120a';

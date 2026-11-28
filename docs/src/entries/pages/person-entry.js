@@ -42,7 +42,7 @@ import { badgeHtml } from '../../components/ui/badges.js?v=20261120a';
 // 此前本页只调 BranchService.loadDB()（API 模式直接 return）⇒ api 形态下档案读的是本地备份，
 // 且「编辑档案」按 mock 数据源落本机、服务端 users 表不更新。
 import { hydrateDataSource, notifyDataLoaded } from '../../data/data-adapter.js?v=20261120a';
-import { ApiAdapter } from '../../data/api-adapter.js?v=20261120a';
+import { ApiAdapter } from '../../data/adapters/api-adapter.js?v=20261120a';
 
 import { emptyStateHtml } from '../../components/ui/empty-state.js?v=20261120a';
 renderSidebar('dashboard');

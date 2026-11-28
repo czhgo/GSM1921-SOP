@@ -21,7 +21,7 @@ import { projectMemberListRow } from '../../../docs/src/core/domain/profile-acce
 import {
   TaskforceStatus, TASKFORCE_TERMINAL_STATUSES, isTaskforceStatus, workgroupStatusForTaskforce, isActivityClosed,
 } from '../../../docs/src/core/domain/domain.js';
-import { workgroupIdFor } from '../../../docs/src/data/activity-workgroup-sync.js';
+import { workgroupIdFor } from '../../../docs/src/data/seed/activity-workgroup-sync.js';
 // Task 2.2（2026-10-25）：归档单一事实——归档记录同步纯函数与 mock 同源
 import { upsertActivityArchiveRecord } from '../../../docs/src/data/mock/derive.js';
 import { validateAgendaStructure } from '../../../docs/src/services/activity/agenda-relations.js';

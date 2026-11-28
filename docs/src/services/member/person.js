@@ -156,7 +156,7 @@ export const PersonStore = {
     if (exists) return { ok: false, reason: '新学号已被占用' };
     if (getDataSource() === 'api') {
       try {
-        const { ApiAdapter } = await import('../../data/api-adapter.js?v=20261120a');
+        const { ApiAdapter } = await import('../../data/adapters/api-adapter.js?v=20261120a');
         await ApiAdapter.members.renameAccount(from, to);
         const member = _applyLocalRename(from, to, opts.by || null);
         return { ok: true, from, to, member };
@@ -704,13 +704,13 @@ function _mockReplaceBranchMembers(records, branchId) {
 // ── api 形态实现（server users 表；ApiAdapter 动态导入防 mock 侧加载面扩大）──
 
 async function _apiAdapterUsers() {
-  const { ApiAdapter } = await import('../../data/api-adapter.js?v=20261120a');
+  const { ApiAdapter } = await import('../../data/adapters/api-adapter.js?v=20261120a');
   return ApiAdapter.users;
 }
 
 /** 名册成员变更确认链写口（C-2 方案 B）：支书专属阶段语义端点（ApiAdapter.members.setDevelopStage） */
 async function _apiAdapterMembers() {
-  const { ApiAdapter } = await import('../../data/api-adapter.js?v=20261120a');
+  const { ApiAdapter } = await import('../../data/adapters/api-adapter.js?v=20261120a');
   return ApiAdapter.members;
 }
 
@@ -905,7 +905,7 @@ async function _apiRemoveMember(personId, opts = {}) {
 
 async function _apiReplaceBranchMembers(records, branchId) {
   try {
-    const { ApiAdapter } = await import('../../data/api-adapter.js?v=20261120a');
+    const { ApiAdapter } = await import('../../data/adapters/api-adapter.js?v=20261120a');
     const users = ApiAdapter.users;
     // 存在性（服务器权威）：branches 表须有该实例
     const branches = await ApiAdapter.branches.list();

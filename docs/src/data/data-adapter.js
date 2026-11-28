@@ -30,7 +30,7 @@ import { BRANCH_COMMISSION_ROLES, PARTY_STAFF_ROLE, DASHBOARD_LIMITS } from '../
 // D10：首页工作组预载必须与 components/dashboard/taskforce-list.js 完全同口径 → 用其 active/recruiting 判据
 import { isTaskforceActiveStatus } from '../core/domain/domain.js?v=20261120a';
 // @deprecated 旧 p* 人员 id 映射：仅迁移路径（本文件 + mock-adapter）可引用，业务代码禁止直接 import。
-import { isLegacyPersonId, mapPersonId } from './legacy-person-ids.js?v=20261120a';
+import { isLegacyPersonId, mapPersonId } from './seed/legacy-person-ids.js?v=20261120a';
 
 /**
  * 旧 p* 人员 id → 学号/工号（迁移期兼容；已是学号原样返回，未知旧 id 返回 null）。
@@ -160,7 +160,7 @@ export function getAdapter() {
     if (!_apiAdapter) {
       // 动态导入避免未使用时加载
       throw new Error(
-        '[DataAdapter] API 适配器尚未实现。请先实现 docs/src/data/api-adapter.js'
+        '[DataAdapter] API 适配器尚未实现。请先实现 docs/src/data/adapters/api-adapter.js'
       );
     }
     return _apiAdapter;
@@ -216,7 +216,7 @@ export async function init() {
   } else {
     // API 模式：拉取所有资源并填充 mockDB 缓存
     try {
-      const rowVersionApi = await import('./api-adapter.js?v=20261120a'); // 批次 564 Task 17：行版本回路（动态导入，避免与 api-adapter 形成静态循环依赖）
+      const rowVersionApi = await import('./adapters/api-adapter.js?v=20261120a'); // 批次 564 Task 17：行版本回路（动态导入，避免与 api-adapter 形成静态循环依赖）
       _recordRowVersions = rowVersionApi.recordRowVersions;
       rowVersionApi.onVersionConflict(async (name) => {
         const cache = _cachedMockDB;
@@ -333,7 +333,7 @@ export async function init() {
       } catch (e) {
         console.warn('[DataAdapter] init: niche/新域集合拉取失败，回退本地备份：', e);
         try {
-          const { restoreNicheCollections } = await import('./mock-adapter.js?v=20261120a');
+          const { restoreNicheCollections } = await import('./adapters/mock-adapter.js?v=20261120a');
           if (!restoreNicheCollections({ expectedVersions: _versions })) await _refreshCollections(NICHE_COLLECTION_NAMES, mockDB); // Task 2.3：缺版本/过期/版本不一致 ⇒ 改从服务端重拉
         } catch (e2) {
           console.warn('[DataAdapter] init: 本地 niche 备份恢复失败：', e2);
@@ -1719,7 +1719,7 @@ import {
   SNAPSHOT_COVERED_COLLECTIONS,
   SEMANTIC_SYNC_COLLECTIONS,
   LOCAL_ONLY_COLLECTIONS,
-} from './cache-registry.js?v=20261120a';
+} from './adapters/cache-registry.js?v=20261120a';
 
 // Wave 3（2026-11-02 批次 527）：失败 outbox 的重试钩子（置尾以保上文取证行号）。
 // 带 payload 的条目直接重发；旧条目（无 payload）仍走 flushSnapshot。

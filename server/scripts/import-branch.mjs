@@ -38,7 +38,7 @@ import { fileURLToPath } from 'node:url';
 import { initDb, bumpCollectionVersion } from '../db.js';
 import { DEFAULT_BRANCH_ID, ROLE_KEYS, ACTIVITY_SCOPES, isBranchLevelActivity, normalizeOrganizingScope } from '../../docs/src/core/domain/constants.js';
 import { AttendanceStatus } from '../../docs/src/core/domain/domain.js';
-import { workgroupIdFor } from '../../docs/src/data/activity-workgroup-sync.js';
+import { workgroupIdFor } from '../../docs/src/data/seed/activity-workgroup-sync.js';
 import { applyDerivedFacts } from '../../docs/src/data/mock/derive.js';
 import { createActivityWorkgroup } from '../routes/resources/workgroup-routes.js';
 

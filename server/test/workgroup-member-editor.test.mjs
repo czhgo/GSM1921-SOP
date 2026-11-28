@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderWorkgroupMemberEditor } from '../../docs/src/components/governance/workgroup-member-editor.js?v=20261120a';
-import { MockAdapter } from '../../docs/src/data/mock-adapter.js?v=20261120a';
-import { ensureLegacySourceWorkgroups } from '../../docs/src/data/workgroup-seed-sync.js?v=20261120a';
+import { MockAdapter } from '../../docs/src/data/adapters/mock-adapter.js?v=20261120a';
+import { ensureLegacySourceWorkgroups } from '../../docs/src/data/seed/workgroup-seed-sync.js?v=20261120a';
 import { mockDB } from '../../docs/src/core/domain/domain.js?v=20261120a';
 import { workgroupPermissionTemplates } from '../../docs/src/core/domain/workgroup-policy.js?v=20261120a';
 import { renderSignupSection, renderSignupList } from '../../docs/src/components/governance/signup-panel.js?v=20261120a';

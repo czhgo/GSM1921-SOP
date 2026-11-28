@@ -321,7 +321,7 @@ export const NOTICE_MANAGE_ROLES = [...BRANCH_COMMISSION_ROLES];
 
 // ── 表决计票方式 ballotMode（2026-09-12 支书裁定「正式表决无记名 + 匿名模式可选」）──
 // 单一源：server（routes/resources.js 写侧校验、routes/committee.js 落库）与前端（vote-config 转出）共用本文件，
-//   mock 形态（data/mock-adapter.js）同源——三形态口径由本文件锁定，勿各自手写。
+//   mock 形态（data/adapters/mock-adapter.js）同源——三形态口径由本文件锁定，勿各自手写。
 // 制度依据（只读引用，勿改 content/）：《中国共产党发展党员工作细则（2026年）》「与会党员…采取无记名投票方式表决」
 //   （content/02_institution/sop/sop/…细则.md:103）、DEVELOPMENT_PATH.md:196、组织委员工作流程指南.md:209。
 /** 计票方式取值：named 记名（逐人选项可见）/ anonymous 无记名（只留参与记录 + 汇总计数） */

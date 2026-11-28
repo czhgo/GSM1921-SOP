@@ -21,7 +21,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { mockDB } from '../../docs/src/core/domain/domain.js?v=20261120a';
-import { MockAdapter } from '../../docs/src/data/mock-adapter.js?v=20261120a';
+import { MockAdapter } from '../../docs/src/data/adapters/mock-adapter.js?v=20261120a';
 import { setDataSource, registerMockAdapter } from '../../docs/src/data/data-adapter.js?v=20261120a';
 import {
   POLICY_DEFAULTS, POLICY_OVERRIDABLE, POLICY_FIXED, POLICY_OVERRIDE_SECTIONS, activityApprovalMode,

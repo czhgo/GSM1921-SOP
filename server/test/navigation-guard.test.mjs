@@ -1237,7 +1237,7 @@ await (async () => {
   const LOGIN = join(ROOT, 'docs', 'login.html');
   const MAIN_ENTRY = join(ROOT, 'docs', 'src', 'entries', 'pages', 'main-entry.js');
   const BRANCH = join(ROOT, 'docs', 'src', 'services', 'branch', 'branch.js');
-  const CLIENT = join(ROOT, 'docs', 'src', 'data', 'public-portal-client.js');
+  const CLIENT = join(ROOT, 'docs', 'src', 'data', 'adapters', 'public-portal-client.js');
   const MOCK_BRANCHES = join(ROOT, 'docs', 'src', 'data', 'mock', 'branches.js');
   
   const read = (file) => readFileSync(file, 'utf8');
@@ -1382,7 +1382,7 @@ await (async () => {
   const { readFileSync, readdirSync, statSync, existsSync } = await import('node:fs');
   const { join } = await import('node:path');
   // Task 2.2（2026-10-26）：浏览器存储键的四类单一源（visual / auth / read-cache / temp）。
-  const { CACHE_KEYS, CACHE_KEY_PREFIXES, CACHE_CATEGORIES, classifyCacheKey, validateBackupPayload, BACKUP_META, NICHE_COLLECTION_NAMES, } = await import('../../docs/src/data/cache-registry.js?v=20261120a');
+  const { CACHE_KEYS, CACHE_KEY_PREFIXES, CACHE_CATEGORIES, classifyCacheKey, validateBackupPayload, BACKUP_META, NICHE_COLLECTION_NAMES, } = await import('../../docs/src/data/adapters/cache-registry.js?v=20261120a');
   const ROOT = join(import.meta.dirname, '..', '..');
   
   /** 扫描根（源码；**不含** `server/test`：测试里出现的键是「引用」而非「新键」） */
@@ -1620,7 +1620,7 @@ await (async () => {
   //  Task 2.2 / 2.5（2026-10-26）：缓存键四类清单 ＋ 缓存边界断言
   // ════════════════════════════════════════════════════════════════
   //  口径（spec「浏览器缓存边界」）：只允许纯展示偏好长期留在浏览器；业务读缓存必须带集合版本；
-  //  auth 键不得承载业务数据。四类单一源＝`docs/src/data/cache-registry.js`。
+  //  auth 键不得承载业务数据。四类单一源＝`docs/src/data/adapters/cache-registry.js`。
   
   const readSource = (rel) => readFileSync(join(ROOT, rel), 'utf8');
   
@@ -1631,7 +1631,7 @@ await (async () => {
     const unregistered = unregisteredOf(ALL_KEYS);
     assert.deepEqual(
       unregistered.map((k) => `${k}（出现处：${[...(callKeys.get(k) || []), ...(constKeys.get(k) || [])].join(' / ')}）`), [],
-      '发现**未登记到 cache-registry 的浏览器存储键**——请先在 `docs/src/data/cache-registry.js` 的 '
+      '发现**未登记到 cache-registry 的浏览器存储键**——请先在 `docs/src/data/adapters/cache-registry.js` 的 '
       + '`CACHE_KEYS` / `CACHE_KEY_PREFIXES` 登记类别与理由（visual / auth / read-cache / temp），'
       + '模板键（如 `gsm1921-pref-<id>-theme`）用前缀规则登记，不得用宽泛正则放过。',
     );
@@ -1669,7 +1669,7 @@ await (async () => {
   });
   
   test('L7 业务读缓存备份必须带 `_versions` + `savedAt`，缺版本 / 过期 / 版本不一致 ⇒ 不得当权威', () => {
-    const mockSrc = readSource('docs/src/data/mock-adapter.js');
+    const mockSrc = readSource('docs/src/data/adapters/mock-adapter.js');
     assert.equal(BACKUP_META.VERSIONS, '_versions', '备份版本字段名必须与服务端集合版本协议同名（`_versions`）');
     assert.equal(BACKUP_META.SAVED_AT, 'savedAt', '备份落盘时间字段名必须为 `savedAt`');
     assert.match(mockSrc, /\[BACKUP_META\.VERSIONS\]/, '`_saveToStorage` 必须写入 `_versions`（业务读缓存备份的版本）');
@@ -1744,7 +1744,7 @@ await (async () => {
       get length() { return store.size; },
     };
     try {
-      const { restoreNicheCollections } = await import('../../docs/src/data/mock-adapter.js?v=20261120a');
+      const { restoreNicheCollections } = await import('../../docs/src/data/adapters/mock-adapter.js?v=20261120a');
       store.set('workflowos_branch_db_v1', JSON.stringify({ activities: [{ id: 'stale' }] }));
       assert.equal(restoreNicheCollections({ expectedVersions: { activities: 1 } }), false,
         '缺 `_versions` 的本地备份不得被采用（否则旧备份会被当成服务端权威）');

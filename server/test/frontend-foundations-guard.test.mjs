@@ -34,7 +34,7 @@ const CALENDAR_TAB = read('docs/src/entries/tabs/secretary/calendar-tab.js');
 const MEMBER_FLOW = read('docs/src/entries/tabs/org/member-flow-tab.js');
 const ACTIVITY = read('docs/src/entries/pages/activity-entry.js');
 const PARTY_CONFIG = read('docs/src/entries/tabs/party-committee/party-config-tab.js');
-const API_ADAPTER = read('docs/src/data/api-adapter.js');
+const API_ADAPTER = read('docs/src/data/adapters/api-adapter.js');
 
 test('F1 label for/id：四个重点表单的 label 与控件 id 成对', () => {
   const forms = [
@@ -318,7 +318,7 @@ test('F10 日历默认月份由 now 派生：now=2026-10 / 2026-11 两个取值�
 
 // ════════════════════════════════════════════════════════════════
 //  F11 mock 延迟单一源且可配置（2026-10-29 · P6 例外补守卫）
-//  原例外：`docs/src/AGENTS.md` 写「`data/mock-adapter.js` 每次调用固定 600ms 延迟，
+//  原例外：`docs/src/AGENTS.md` 写「`data/adapters/mock-adapter.js` 每次调用固定 600ms 延迟，
 //        测试变慢不是回归；不要为此改断言」——只有文档、没有守卫，且文档本身已过期
 //        （2026-10-26 Task 2.1 起默认 80ms，600ms 只能显式配置）。
 //  判据：① 默认值恰为 80ms；② `window.__MOCK_DELAY_MS` 与 `process.env.MOCK_DELAY_MS`
@@ -352,9 +352,9 @@ function mockDelayProblems(source) {
 }
 
 test('F11 mock 延迟单一源：默认 80ms ＋ 两条覆盖入口 ＋ 上限 5000ms，业务代码不得写死 600ms', () => {
-  const adapter = read('docs/src/data/mock-adapter.js');
+  const adapter = read('docs/src/data/adapters/mock-adapter.js');
   assert.deepEqual(mockDelayProblems(adapter), [],
-    `docs/src/data/mock-adapter.js 的 mock 延迟口径被改坏：\n  ${mockDelayProblems(adapter).join('\n  ')}`);
+    `docs/src/data/adapters/mock-adapter.js 的 mock 延迟口径被改坏：\n  ${mockDelayProblems(adapter).join('\n  ')}`);
   assert.match(adapter, /function _withDelay\([^)]*delayMs\s*=\s*mockDelayMs\(\)/,
     'mock-adapter 的 _withDelay 默认延迟必须取 mockDelayMs()');
   assert.match(read('docs/src/services/core/mock.js'), /\},\s*mockDelayMs\(\)\);/,

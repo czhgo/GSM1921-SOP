@@ -18,7 +18,7 @@ import { getActivityTypeColors, DASHBOARD_LIMITS } from '../../core/domain/const
 import { icon } from '../../core/base/icons.js?v=20261120a';
 import { mockDB, isActivityClosed } from '../../core/domain/domain.js?v=20261120a';
 import { getAuthToken, getApiBaseUrl } from '../../data/data-adapter.js?v=20261120a';
-import { withSelectedBranchScope } from '../../data/api-adapter.js?v=20261120a';
+import { withSelectedBranchScope } from '../../data/adapters/api-adapter.js?v=20261120a';
 // 2026-09-29 批次 294（支书裁：收录权归宣传委员）：本页收录改**人工**——判据单一源 = 活动主源 `galleryFeatured`。
 import { isGalleryFeatured, isGalleryPinned } from '../../services/activity/activity.js?v=20261120a';
 import { badgeHtml } from '../ui/badges.js?v=20261120a';

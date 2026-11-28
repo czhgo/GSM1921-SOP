@@ -30,7 +30,7 @@ import {
 } from '../../docs/src/components/record/todo-tab-shell.js?v=20261120a';
 import { DERIVE_GROUP_DOMAIN } from '../../docs/src/core/domain/todo-derive.js?v=20261120a';
 import { mockDB } from '../../docs/src/core/domain/domain.js?v=20261120a';
-import { MockAdapter } from '../../docs/src/data/mock-adapter.js?v=20261120a';
+import { MockAdapter } from '../../docs/src/data/adapters/mock-adapter.js?v=20261120a';
 import { setDataSource } from '../../docs/src/data/data-adapter.js?v=20261120a';
 import { SecretaryTodoDeriver } from '../../docs/src/services/governance/secretary-overview.js?v=20261120a';
 

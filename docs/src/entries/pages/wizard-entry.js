@@ -7,7 +7,7 @@
 // 主体共用 components/governance/org-setup-wizard.js（party-config tab 同源）。
 import { BranchService } from '../../services/core/runtime.js?v=20261120a'; // 副作用注册适配器 + BranchService 绑定（loadDB）
 import { hydrateDataSource } from '../../data/data-adapter.js?v=20261120a';
-import { ApiAdapter } from '../../data/api-adapter.js?v=20261120a';
+import { ApiAdapter } from '../../data/adapters/api-adapter.js?v=20261120a';
 import { AuthStore } from '../../services/core/auth.js?v=20261120a';
 import { getBranchById, getBranchIdOfPerson } from '../../services/branch/branch.js?v=20261120a';
 import { mountOrgSetupWizard } from '../../components/governance/org-setup-wizard.js?v=20261120a';

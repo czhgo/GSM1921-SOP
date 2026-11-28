@@ -1,6 +1,6 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  docs/src/data/seed-manifest.js — 种子集合清单（B-499-4 / B-499-8）
+//  docs/src/data/seed/seed-manifest.js — 种子集合清单（B-499-4 / B-499-8）
 // ════════════════════════════════════════════════════════════════
 // 本文件是**无副作用纯数据模块**：不 import 任何模块、不读写存储、不依赖浏览器 / Node 特有 API，
 //   mock 形态（浏览器）与 server（Node）都可直接 import，作为「哪些集合有种子源、种子归谁管」
@@ -469,7 +469,7 @@ export const SEED_MANIFEST = [
   {
     collection: 'workgroups',
     table: 'workgroups',
-    seedModule: 'docs/src/data/workgroup-seed-sync.js',
+    seedModule: 'docs/src/data/seed/workgroup-seed-sync.js',
     seedExport: 'ensureLegacySourceWorkgroups',
     idPattern: '^wg-(?:activity|taskforce)-.+$',
     lifecycleClass: 'derived',
@@ -486,7 +486,7 @@ export const SEED_MANIFEST = [
   {
     collection: 'workgroupMembers',
     table: 'workgroup_members',
-    seedModule: 'docs/src/data/workgroup-seed-sync.js',
+    seedModule: 'docs/src/data/seed/workgroup-seed-sync.js',
     seedExport: 'ensureLegacySourceWorkgroups',
     idPattern: '^wgm-.+$',
     lifecycleClass: 'derived',
@@ -499,7 +499,7 @@ export const SEED_MANIFEST = [
   {
     collection: 'workgroupGrants',
     table: 'workgroup_grants',
-    seedModule: 'docs/src/data/workgroup-seed-sync.js',
+    seedModule: 'docs/src/data/seed/workgroup-seed-sync.js',
     seedExport: 'ensureDemoWorkgroupGrants',
     idPattern: '^wgg-seed-.+$',
     lifecycleClass: 'derived',

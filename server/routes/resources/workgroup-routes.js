@@ -17,7 +17,7 @@ import { deriveExpectedRosterIds } from '../../../docs/src/services/activity/att
 import { isWorkgroupMemberRole, WORKGROUP_MEMBER_ROLES, workgroupMembers } from '../../../docs/src/services/activity/workgroup-members.js';
 import { WORKGROUP_PERMISSION_TEMPLATES_BY_KIND } from '../../../docs/src/core/domain/workgroup-policy.js';
 // R9 Task 4.3：活动 ↔ 工作组字段映射单一源（纯函数；前端 mock 镜像同用此文件）
-import { syncActivityWorkgroup, workgroupIdFor } from '../../../docs/src/data/activity-workgroup-sync.js';
+import { syncActivityWorkgroup, workgroupIdFor } from '../../../docs/src/data/seed/activity-workgroup-sync.js';
 // 供 resources/index.js 复用同一投影（避免在那边新增 import 行导致 README 行号引用漂移）
 export { syncActivityWorkgroup };
 

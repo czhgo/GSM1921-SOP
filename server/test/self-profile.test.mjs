@@ -84,7 +84,7 @@ test('A3 净化不崩 ＋ 空值判定：非对象输入 → 空表单；全空 
 // ═════════════════ B mock 写链 ═════════════════
 
 import { mockDB } from '../../docs/src/core/domain/domain.js?v=20261120a';
-import { MockAdapter } from '../../docs/src/data/mock-adapter.js?v=20261120a';
+import { MockAdapter } from '../../docs/src/data/adapters/mock-adapter.js?v=20261120a';
 import { setDataSource } from '../../docs/src/data/data-adapter.js?v=20261120a';
 import { PersonStore } from '../../docs/src/services/member/person.js?v=20261120a';
 

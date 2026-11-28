@@ -35,7 +35,7 @@ const rel = (full) => path.relative(ROOT, full).replace(/\\/g, '/');
 test('G1 mock 种子 / server 种子 / 反馈 JSON 不得出现 p* 人员 id', () => {
   const files = [
     ...walkFiles(path.join(ROOT, 'docs/src/data/mock')),
-    path.join(ROOT, 'docs/src/data/workgroup-seed-sync.js'),
+    path.join(ROOT, 'docs/src/data/seed/workgroup-seed-sync.js'),
     path.join(ROOT, 'server/seed.js'),
     path.join(ROOT, 'server/seed-baseline.js'),
     path.join(ROOT, 'docs/data/issues.json'),
@@ -51,7 +51,7 @@ test('G1 mock 种子 / server 种子 / 反馈 JSON 不得出现 p* 人员 id', (
 test('G2 业务代码不得引用 LEGACY_PERSON_ID_MAP（仅迁移文件）', () => {
   const allowed = new Set([
     'server/migrations/legacy-person-ids.js',
-    'docs/src/data/legacy-person-ids.js',
+    'docs/src/data/seed/legacy-person-ids.js',
   ]);
   const files = [
     ...walkFiles(path.join(ROOT, 'docs/src')),
@@ -74,10 +74,10 @@ test('G2 业务代码不得引用 LEGACY_PERSON_ID_MAP（仅迁移文件）', ()
 
 test('G3 前端 legacy 映射只允许 data-adapter / mock-adapter 迁移路径引用', () => {
   const files = walkFiles(path.join(ROOT, 'docs/src'));
-  const allowed = new Set(['docs/src/data/data-adapter.js', 'docs/src/data/mock-adapter.js']);
+  const allowed = new Set(['docs/src/data/data-adapter.js', 'docs/src/data/adapters/mock-adapter.js']);
   const hits = files
     .filter((file) => !allowed.has(rel(file)))
-    .filter((file) => !rel(file).endsWith('docs/src/data/legacy-person-ids.js'))
+    .filter((file) => !rel(file).endsWith('docs/src/data/seed/legacy-person-ids.js'))
     .filter((file) => /from\s+['"][^'"]*legacy-person-ids\.js/.test(readFileSync(file, 'utf8')))
     .map(rel);
   assert.deepEqual(hits, [], `legacy 映射被迁移路径之外引用：\n${hits.join('\n')}`);

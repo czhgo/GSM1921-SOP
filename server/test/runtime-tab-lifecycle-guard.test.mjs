@@ -38,7 +38,7 @@ const OVERVIEW_TAB = read('docs/src/entries/tabs/secretary/overview-tab.js');
 const CALENDAR_ENGINE = read('docs/src/components/record/calendar.js');
 // Task 2（2026-10-26）关键性能：延迟可配 / 单次 loadDB / 首屏不阻塞 / hover 与观察器
 const MOCK_SERVICE = read('docs/src/services/core/mock.js');
-const MOCK_ADAPTER = read('docs/src/data/mock-adapter.js');
+const MOCK_ADAPTER = read('docs/src/data/adapters/mock-adapter.js');
 const BOOTSTRAP = read('docs/src/core/boot/bootstrap.js');
 const CROSS_PAGE = read('docs/src/core/session/cross-page-state.js');
 
@@ -253,7 +253,7 @@ test('P1 600ms 不再写死：默认 ≤120ms，可由 window.__MOCK_DELAY_MS / 
     '所有 mock 写口/读口的延迟必须走可配置源');
 
   // 行为：覆盖优先级 + 默认值（不依赖浏览器）
-  const { mockDelayMs } = await import('../../docs/src/data/mock-adapter.js?v=20261120a');
+  const { mockDelayMs } = await import('../../docs/src/data/adapters/mock-adapter.js?v=20261120a');
   const envKey = 'MOCK_DELAY_MS';
   const oldEnv = process.env[envKey];
   try {
@@ -279,7 +279,7 @@ test('P2 双 loadDB 收敛为一次：mock-adapter 页面级幂等锁（重复�
     'services/core/mock.js 必须跳过重复调用的收尾（版本戳重置 / 策略注入）');
   // 工作台壳与 data-loader 两处调用点保留（header 需要先有 branches），由锁合并为一次真实加载
   assert.match(SHELL, /BranchService\.loadDB\(\)/, '壳仍需在 bootstrapPage 前恢复 branches（header 标题）');
-  assert.match(read('docs/src/data/data-loader.js'),
+  assert.match(read('docs/src/data/adapters/data-loader.js'),
     /if \(typeof BranchService\.loadDB === 'function'\) BranchService\.loadDB\(\)/,
     'data-loader Step1 保持单一入口（由锁复用）');
 });

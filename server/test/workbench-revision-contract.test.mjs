@@ -107,7 +107,7 @@ test('党委支部筛选只纳入明确归属当前支部的记录，支部管�
 
 test('党委选中支部后整页数据请求都带同一支部范围，未选择时不出现“全部明细”入口', async () => {
   const filter = await read('../../docs/src/components/governance/branch-filter.js');
-  const adapter = await read('../../docs/src/data/api-adapter.js');
+  const adapter = await read('../../docs/src/data/adapters/api-adapter.js');
   assert.match(filter, /url\.searchParams\.set\('branchId',/);
   assert.match(filter, /window\.location\.assign\((?:pageHref\()?url\.toString\(\)/);
   assert.match(filter, /选择支部查看明细/);
@@ -134,7 +134,7 @@ test('党委未选支部时支部管理只显示目录与汇总，选中后才�
 });
 
 test('支部附件下载继承党委工作台所选支部，服务端下载不因缺少范围而误伤', async () => {
-  const adapter = await read('../../docs/src/data/api-adapter.js');
+  const adapter = await read('../../docs/src/data/adapters/api-adapter.js');
   const inspector = await read('../../docs/src/components/record/inspector.js');
   const archive = await read('../../docs/src/entries/tabs/prop/archive-tab.js');
   const references = await read('../../docs/src/components/sections/references.js');

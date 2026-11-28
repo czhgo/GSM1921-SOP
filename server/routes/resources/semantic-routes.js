@@ -1603,7 +1603,7 @@ import { COMMITTEE_OWNER_ID, ACTIVITY_COPY_LOCKED_FIELDS, PUBLISH_SCOPES } from 
 import { writePublicationAudit } from './publication-audit.js';
 // 下发 / 采用 / 同步的依赖（Task 3；同样置尾追加，避开 README-server.md 的既有行号靶点）
 import { bumpCollectionVersion, rebuildShadowTables } from '../../db.js';
-import { workgroupIdFor } from '../../../docs/src/data/activity-workgroup-sync.js';
+import { workgroupIdFor } from '../../../docs/src/data/seed/activity-workgroup-sync.js';
 // 强调通知限频窗口的依赖（Task 4；同样置尾追加）
 import { EMPHASIS_NOTICE_WINDOW_MS } from '../../../docs/src/core/domain/constants.js';
 // 党委公开通知写口的依赖（批次 537 波次 1 · G2；同样置尾追加）

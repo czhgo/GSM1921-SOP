@@ -21,7 +21,7 @@ import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { mockDB } from '../../docs/src/core/domain/domain.js?v=20261120a';
-import { MockAdapter } from '../../docs/src/data/mock-adapter.js?v=20261120a';
+import { MockAdapter } from '../../docs/src/data/adapters/mock-adapter.js?v=20261120a';
 import { registerMockAdapter, setDataSource } from '../../docs/src/data/data-adapter.js?v=20261120a';
 import {
   SOFT_VOID_RESOURCES, filterActive, listPending, listVoidPending, parseRecordVoidId,
@@ -156,7 +156,7 @@ test('V6 注册表扩容：周期归档使用同一套软作废语义（申请 �
 //   **而当时一件静态守卫都没拦住**。本判据＝对每张登记表逐面核「两个适配器都有 `update`」＋「mockDB 有该域」
 //   ＋「注册项四要素齐」——新增登记表忘了补适配器时**立刻红**。
 test('V7 登记表 × 适配器完备性：每张登记表在两个适配器上都必须可写（防同型缺口复发）', async () => {
-  const { ApiAdapter } = await import('../../docs/src/data/api-adapter.js?v=20261120a');
+  const { ApiAdapter } = await import('../../docs/src/data/adapters/api-adapter.js?v=20261120a');
   const problems = [];
   const res = Object.keys(SOFT_VOID_RESOURCES);
   assert.ok(res.length >= 6, `登记表只剩 ${res.length} 张（基线 6）：登记面被掏空`);

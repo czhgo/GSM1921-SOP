@@ -21,7 +21,7 @@ import { AuthStore } from '../../services/core/auth.js?v=20261120a';
 // 此前本页只调 BranchService.loadDB()，而该函数在 API 模式直接 return（数据由 data-adapter.init()
 // 从服务器填充）⇒ 本页从未切数据源 / init ⇒ api 形态下退回本地 mock 读（种子打得开、新提交报「不存在」）。
 import { hydrateDataSource, notifyDataLoaded } from '../../data/data-adapter.js?v=20261120a';
-import { ApiAdapter } from '../../data/api-adapter.js?v=20261120a';
+import { ApiAdapter } from '../../data/adapters/api-adapter.js?v=20261120a';
 import { getPersonName } from '../../services/member/person.js?v=20261120a';
 import { getBasePath, showToast, escHtml as esc, fmtDt } from '../../core/base/utils.js?v=20261120a';
 import { pageHref } from '../../core/base/page-url.js?v=20261120a';

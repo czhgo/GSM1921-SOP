@@ -78,7 +78,7 @@ export async function seedDatabase(db) {
     import('../docs/src/data/mock/seed.js'),
     import('../docs/src/data/mock/branches.js'),
     import('../docs/src/data/mock/party-groups.js'),
-    import('../docs/src/data/workgroup-seed-sync.js'),
+    import('../docs/src/data/seed/workgroup-seed-sync.js'),
   ]);
 
   // 2026-10-18：活动/专班 → 工作组/成员的既有映射，在播种阶段一并落库。

@@ -9,7 +9,7 @@ import { BranchService } from '../../services/core/runtime.js?v=20261120a';
 // issues.json / localStorage（种子能开、服务端新数据打不开）。本批与评论写链（issue-detail.js 改走
 // 服务层）一并处置——只补 hydrate 而写链没接，会把「评论落本机、自见」变成「评论静默丢失」。
 import { hydrateDataSource, notifyDataLoaded } from '../../data/data-adapter.js?v=20261120a';
-import { ApiAdapter } from '../../data/api-adapter.js?v=20261120a';
+import { ApiAdapter } from '../../data/adapters/api-adapter.js?v=20261120a';
 import { IssueStore } from '../../services/governance/issues.js?v=20261120a';
 import { MilestoneStore } from '../../services/governance/milestones.js?v=20261120a';
 import { showToast, getBasePath } from '../../core/base/utils.js?v=20261120a';

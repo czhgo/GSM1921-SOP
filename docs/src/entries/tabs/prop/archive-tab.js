@@ -12,7 +12,7 @@ import { showToast, downloadCSV, downloadBlob, downloadUrl, _fmtDate, escHtml, t
 //   不再自建 overlay（统一 dialog 语义、sticky footer 与取消语义）。
 import { openModal, closeModal, confirmDanger } from '../../../components/ui/modal.js?v=20261120a';
 import { persist, getAuthToken, getApiBaseUrl, getAdapter } from '../../../data/data-adapter.js?v=20261120a';
-import { withSelectedBranchScope } from '../../../data/api-adapter.js?v=20261120a';
+import { withSelectedBranchScope } from '../../../data/adapters/api-adapter.js?v=20261120a';
 import { mockDB } from '../../../core/domain/domain.js?v=20261120a';
 import { bumpToken } from '../../../core/base/version-token.js?v=20261120a'; // P0 域缓存失效（spec §二.3）
 import { loadActivities, listPublicityDrafts, setPublicityDraftStatus, PUBLICITY_DRAFT_STATUS, listGalleryCandidates, setGalleryFeatured, setGalleryPinned, isGalleryFeatured, isGalleryPinned } from '../../../services/activity/activity.js?v=20261120a';

@@ -30,7 +30,7 @@ globalThis.localStorage = {
 globalThis.sessionStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
 
 const { mockDB } = await import(`../../docs/src/core/domain/domain.js${V}`);
-const { MockAdapter } = await import(`../../docs/src/data/mock-adapter.js${V}`);
+const { MockAdapter } = await import(`../../docs/src/data/adapters/mock-adapter.js${V}`);
 const { PersonStore, MEMBER_OVERLAY_KEY } = await import(`../../docs/src/services/member/person.js${V}`);
 const { setDataSource, registerMockAdapter } = await import(`../../docs/src/data/data-adapter.js${V}`);
 const { MEMBER_FLOW_ROLES } = await import(`../../docs/src/core/domain/constants.js${V}`);
@@ -128,7 +128,7 @@ test('S4 撤销流出须清 server 软标记（Q-23-5；三处接线齐备）', 
   assert.match(member, /undo-transfer-out'[\s\S]{0,200}?TRANSFER_OUT_ROLES/, '撤销端点须用与移出同源的角色集');
   assert.match(member, /delete merged\.transferOut/, '撤销端点须清除 transferOut 软标记');
 
-  const adapter = read(join(SRC_DIR, 'data', 'api-adapter.js'));
+  const adapter = read(join(SRC_DIR, 'data', 'adapters', 'api-adapter.js'));
   assert.match(adapter, /undoTransferOut\(id\)/, 'api-adapter.members 须暴露 undoTransferOut');
 
   const svc = read(join(SRC_DIR, 'services', 'member', 'member-flow.js'));

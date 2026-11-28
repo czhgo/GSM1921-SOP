@@ -8,8 +8,8 @@
 //   · **不调用 replaceCollection**：不插入缺失种子、不删除 orphan、不动用户自建行；
 //   · 运行时字段（manifest.runtimeFields）与未登记字段原样保留。
 // ════════════════════════════════════════════════════════════════
-import { SEED_MANIFEST } from '../docs/src/data/seed-manifest.js';
-import { detectSeedDrift, planSeedRepair } from '../docs/src/data/seed-drift.js';
+import { SEED_MANIFEST } from '../docs/src/data/seed/seed-manifest.js';
+import { detectSeedDrift, planSeedRepair } from '../docs/src/data/seed/seed-drift.js';
 import { loadSeedRowsByTable } from './seed-rows.js';
 import { isProductionEnv } from './env.js';
 

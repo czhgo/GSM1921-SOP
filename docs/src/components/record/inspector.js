@@ -25,7 +25,7 @@ import { isVoterOf } from '../../services/activity/vote-config.js?v=20261120a';
 // 作废确认弹窗（单一源）
 import { openVoidModal } from '../ui/void-record.js?v=20261120a';
 import { persist, getAuthToken, getApiBaseUrl, getAdapter } from '../../data/data-adapter.js?v=20261120a';
-import { withSelectedBranchScope } from '../../data/api-adapter.js?v=20261120a';
+import { withSelectedBranchScope } from '../../data/adapters/api-adapter.js?v=20261120a';
 import { recordAgendaResultForActivity } from '../../services/activity/agenda-follow-up.js?v=20261120a';
 // 制度链（2026-09-21 批次 129）：制度草案议程项在「记录结果」旁给一个「报送党员大会表决」勾选位——
 // 判据单一源在 branch-doc.js（勿在界面另写一份 purpose/status 判断）。

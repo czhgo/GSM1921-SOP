@@ -19,7 +19,7 @@ import { objectDetailHref } from '../../core/domain/object-route.js?v=20261120a'
 import { bootstrapPage } from '../../core/boot/bootstrap.js?v=20261120a';
 import { AuthStore } from '../../services/core/auth.js?v=20261120a';
 import { getHeaderTitle } from '../../services/branch/branch.js?v=20261120a';
-import { loadWorkspaceData } from '../../data/data-loader.js?v=20261120a';
+import { loadWorkspaceData } from '../../data/adapters/data-loader.js?v=20261120a';
 import { DATA_CHANGED_EVENT, probeRemoteChanges } from '../../data/data-adapter.js?v=20261120a';
 import '../../capabilities/activity-calendar.js?v=20261120a'; // 副作用导入：注册首页活动日历能力
 // ── 方案 B 入口拆分：dashboard 区块渲染模块 ──
@@ -30,7 +30,7 @@ import { renderGallery } from '../../components/dashboard/gallery.js?v=20261120a
 // ── 未登录公共门厅（2026-11-08 批次 536 · Task 7）──
 // 门厅只读匿名接口，不经 data-adapter / 不读 token；空态与骨架沿用共享单一源。
 import { emptyStateHtml, skeletonHtml } from '../../components/ui/empty-state.js?v=20261120a';
-import { loadPublicPortal, publicDocumentDownloadUrl } from '../../data/public-portal-client.js?v=20261120a';
+import { loadPublicPortal, publicDocumentDownloadUrl } from '../../data/adapters/public-portal-client.js?v=20261120a';
 
 // ── 时序修复（2026-09-10「归属显示不一致」；正确先例 settings-entry.js:1236-1244）──
 // header 品牌标题经 getHeaderTitle 读 mockDB.branches，必须先完成 BranchService.loadDB()

@@ -5,7 +5,7 @@ import { renderSidebar } from '../../components/shell/sidebar.js?v=20261120a';
 import { renderHeader } from '../../components/shell/header.js?v=20261120a';
 import { BranchService } from '../../services/core/runtime.js?v=20261120a'; // 注册 mock/api 适配器 + BranchService 绑定（loadDB）
 import { hydrateDataSource } from '../../data/data-adapter.js?v=20261120a';
-import { ApiAdapter } from '../../data/api-adapter.js?v=20261120a';
+import { ApiAdapter } from '../../data/adapters/api-adapter.js?v=20261120a';
 
 renderSidebar('search');
 renderHeader('search');

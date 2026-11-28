@@ -4,7 +4,7 @@
 import { icon } from '../../core/base/icons.js?v=20261120a';
 import { getBasePath, showToast, fmtLocalDateTime } from '../../core/base/utils.js?v=20261120a';
 import { getAdapter, getDataSource, getAuthToken, getApiBaseUrl } from '../../data/data-adapter.js?v=20261120a';
-import { withSelectedBranchScope } from '../../data/api-adapter.js?v=20261120a';
+import { withSelectedBranchScope } from '../../data/adapters/api-adapter.js?v=20261120a';
 import { AuthStore } from '../../services/core/auth.js?v=20261120a';
 import { loadActivities } from '../../services/activity/activity.js?v=20261120a';
 import { PEOPLE } from '../../data/mock/people.js?v=20261120a';
@@ -24,7 +24,7 @@ import {
 } from '../../core/domain/work-map.js?v=20261120a';
 import { ROLE_LABELS, COMMITTEE_OWNER_ID } from '../../core/domain/constants.js?v=20261120a';
 // 未登录公共门厅读口（匿名 `/api/public/*`，只返回党委公开、未过期内容）——批次 539 R2
-import { loadPublicPortal, publicDocumentDownloadUrl } from '../../data/public-portal-client.js?v=20261120a';
+import { loadPublicPortal, publicDocumentDownloadUrl } from '../../data/adapters/public-portal-client.js?v=20261120a';
 
 import { emptyStateHtml, skeletonHtml } from '../ui/empty-state.js?v=20261120a';
 /** 院级资料（党委自有内容）：登录后按 D-858 与本支部文件并集展示；写口仍只归党委。 */

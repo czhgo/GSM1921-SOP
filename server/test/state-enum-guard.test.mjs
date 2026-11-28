@@ -30,7 +30,7 @@ import {
 } from '../../docs/src/core/domain/domain.js?v=20261120a';
 import { MOCK_TASKFORCES } from '../../docs/src/data/mock/taskforces.js?v=20261120a';
 import { applyDerivedFacts } from '../../docs/src/data/mock/derive.js?v=20261120a';
-import { ensureLegacySourceWorkgroups } from '../../docs/src/data/workgroup-seed-sync.js?v=20261120a';
+import { ensureLegacySourceWorkgroups } from '../../docs/src/data/seed/workgroup-seed-sync.js?v=20261120a';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const SELF = join(import.meta.dirname, 'state-enum-guard.test.mjs');
@@ -42,8 +42,8 @@ const EXPECTED = Object.freeze([
 const SINGLE_SOURCE_FILES = [
   'docs/src/services/activity/taskforce.js',
   'docs/src/services/core/auth.js',
-  'docs/src/data/workgroup-seed-sync.js',
-  'docs/src/data/mock-adapter.js',
+  'docs/src/data/seed/workgroup-seed-sync.js',
+  'docs/src/data/adapters/mock-adapter.js',
   'docs/src/entries/pages/activity-entry.js',
   'docs/src/entries/tabs/visitor/projects-tab.js',
   'docs/src/entries/tabs/org/taskforce-tab.js',

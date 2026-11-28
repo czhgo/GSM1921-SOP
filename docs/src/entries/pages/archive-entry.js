@@ -29,7 +29,7 @@ import { openModal } from '../../components/ui/modal.js?v=20261120a';
 // 此前本页只调 BranchService.loadDB()（API 模式直接 return）⇒ api 形态下归档库读的是本地备份，
 // 服务端已归档的活动 / 专班 / 通知看不到。
 import { hydrateDataSource, notifyDataLoaded } from '../../data/data-adapter.js?v=20261120a';
-import { ApiAdapter } from '../../data/api-adapter.js?v=20261120a';
+import { ApiAdapter } from '../../data/adapters/api-adapter.js?v=20261120a';
 
 import { emptyStateHtml } from '../../components/ui/empty-state.js?v=20261120a';
 renderSidebar('archive');

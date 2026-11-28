@@ -12,7 +12,7 @@
 //    · ?reset=preview= 仅清运行时 overlay/预览键（向导草稿 wizard-draft-*、成员基础数据预览），不动业务本体
 //    · ?reset=init   = 本文件：初始化档（从当前态清业务过程 → 可用新支部空业务态，白名单保留）
 //
-//  可改入口说明（mock-adapter.js 禁改）：data/mock-adapter.js 的 resolveResetTier 只认
+//  可改入口说明（mock-adapter.js 禁改）：data/adapters/mock-adapter.js 的 resolveResetTier 只认
 //  demo/preview 两档（未知值返回 null 不动作）——init 档无法并入该禁改文件，故本文件
 //  在「可改 reset 触发链」落地：services/core/mock.js loadDB() 在委派 MockAdapter.loadDB()
 //  之前先执行 handleInitResetIfRequested()（?reset=init 命中即清库并整页导航，未命中
@@ -25,7 +25,7 @@
 //  自动重种，或 DISABLE_SEED=1 空库起步）或走管理端，见 README 快速开始 reset 说明。
 // ════════════════════════════════════════════════════════════════
 
-/** 主库存储键（与 data/mock-adapter.js STORAGE_KEY 同值；mock-adapter 禁改 → 此处显式声明） */
+/** 主库存储键（与 data/adapters/mock-adapter.js STORAGE_KEY 同值；mock-adapter 禁改 → 此处显式声明） */
 export const INIT_BLOB_KEY = 'workflowos_branch_db_v1';
 
 // 种子数据版本（domain.js::SEED_DATA_VERSION）：init 裁剪后写回主库时**盖当前版本戳**——
@@ -34,7 +34,7 @@ export const INIT_BLOB_KEY = 'workflowos_branch_db_v1';
 // 判据误判为旧版本演示库 → 整库丢弃回种子 → 连 init 有意保留的支部 config（分工/header）也会丢。
 import { SEED_DATA_VERSION } from '../../core/domain/domain.js?v=20261120a';
 // B-499-8：init 态的种子剔除与持久化键分类都从 manifest 单一源派生（勿在此另抄正则/键表）。
-import { SEED_MANIFEST } from '../../data/seed-manifest.js?v=20261120a';
+import { SEED_MANIFEST } from '../../data/seed/seed-manifest.js?v=20261120a';
 
 /**
  * init 档保留的主库字段（白名单 = 组织骨架；键名与 mock-adapter _saveToStorage 一致）：
@@ -135,7 +135,7 @@ export const INIT_WHITELIST_STANDALONE_KEYS = [
 
 // ════════════════════════════════════════════════════════════════
 //  init 态哨兵与演示种子过滤（2026-09-08 C2 修复：?reset=init 浏览器形态稳态）
-//  背景：data/mock-adapter.js（禁改）_loadFromStorage 的 T174 判空保护把 init 后的
+//  背景：data/adapters/mock-adapter.js（禁改）_loadFromStorage 的 T174 判空保护把 init 后的
 //  「业务空态」误判为「首次/脏」→ 自动 _seedInitialData() + _mergeNewSeedRecords()
 //  把演示种子（activities/tasks/assignments/attendances/notices/archiveRecords/
 //  signups 七域）整体回填，且 services/notice|taskforce|signup 的 store 兜底与

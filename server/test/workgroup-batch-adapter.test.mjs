@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ApiAdapter } from '../../docs/src/data/api-adapter.js?v=20261120a';
+import { ApiAdapter } from '../../docs/src/data/adapters/api-adapter.js?v=20261120a';
 import { setDataSource } from '../../docs/src/data/data-adapter.js?v=20261120a';
 
 test('ApiAdapter exposes the transactional workgroup member save-all request', async () => {

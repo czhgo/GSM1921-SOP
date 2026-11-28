@@ -25,7 +25,7 @@ import { isProductionEnv } from './env.js';
 export const DEMO_ACTIVITY_ID_RE = /^act-\d{1,4}$/;
 /** 旧版演示人员 id 形态（v7 迁移前）；生产残留判据只认这一种「包无关」形态 */
 export const LEGACY_DEMO_USER_ID_RE = /^p\d{1,3}$/;
-/** 演示单据种子 id 形态（批次 539；单一源＝`docs/src/data/seed-manifest.js` 的同名 idPattern） */
+/** 演示单据种子 id 形态（批次 539；单一源＝`docs/src/data/seed/seed-manifest.js` 的同名 idPattern） */
 export const DEMO_SEED_ROW_RES = {
   todos: /^todo_seed_\d+$/,
   memberConfirmations: /^mc-seed-\d+$/,

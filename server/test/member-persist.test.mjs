@@ -23,7 +23,7 @@ import { PEOPLE } from '../../docs/src/data/mock/people.js?v=20261120a';
 import { mockDB } from '../../docs/src/core/domain/domain.js?v=20261120a';
 import {
   MockAdapter, collectResetKeys, handleResetIfRequested,
-} from '../../docs/src/data/mock-adapter.js?v=20261120a';
+} from '../../docs/src/data/adapters/mock-adapter.js?v=20261120a';
 import {
   PersonStore, MEMBER_OVERLAY_KEY, getBaseMemberRecords, findMemberRefs,
 } from '../../docs/src/services/member/person.js?v=20261120a';

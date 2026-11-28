@@ -26,7 +26,7 @@ globalThis.localStorage = makeStorage();
 globalThis.sessionStorage = makeStorage();
 
 import { mockDB } from '../../docs/src/core/domain/domain.js?v=20261120a';
-import { MockAdapter } from '../../docs/src/data/mock-adapter.js?v=20261120a';
+import { MockAdapter } from '../../docs/src/data/adapters/mock-adapter.js?v=20261120a';
 import { registerMockAdapter, setDataSource } from '../../docs/src/data/data-adapter.js?v=20261120a';
 import { TaskForceRecordStore } from '../../docs/src/services/activity/taskforce.js?v=20261120a';
 import { SignupStore } from '../../docs/src/services/activity/signup.js?v=20261120a';

@@ -16,7 +16,7 @@
 //    · `IAAA_MOCK=1`                 统一身份认证走 mock（`server/routes/iaaa.js`）
 //    · `DISABLE_PASSWORD_CHECK=1`    测试跳过口令（`server/routes/auth.js`，仅测试进程）
 //    · `ALLOW_DEMO_DATA=1`           允许演示数据入库（`server/demo-data-guard.js`）
-//    · `SANDBOX_MODE`                前端沙箱写入（`docs/src/data/mock-adapter.js`，恒 false）
+//    · `SANDBOX_MODE`                前端沙箱写入（`docs/src/data/adapters/mock-adapter.js`，恒 false）
 //    · `?dev=1`                      登录页开发身份卡（`docs/src/entries/pages/login-entry.js`，仅本机主机名生效）
 // ════════════════════════════════════════════════════════════════
 import { isProductionEnv } from './env.js';

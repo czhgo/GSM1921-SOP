@@ -67,7 +67,7 @@ import {
   SEED_IMAGE_RECORDS, SEED_MEMBER_CHANGE_REQUESTS,
   SEED_WORKGROUP_TASKS, SEED_WORKGROUP_OUTPUTS,
 } from '../../docs/src/data/mock/auxiliary.js?v=20261120a';
-import { normalizeSeedActivitySeedRows, ensureLegacySourceWorkgroups, ensureDemoWorkgroupGrants } from '../../docs/src/data/workgroup-seed-sync.js?v=20261120a';
+import { normalizeSeedActivitySeedRows, ensureLegacySourceWorkgroups, ensureDemoWorkgroupGrants } from '../../docs/src/data/seed/workgroup-seed-sync.js?v=20261120a';
 import { ACTIVITIES } from '../../docs/src/data/mock/activities.js?v=20261120a';
 import { PEOPLE } from '../../docs/src/data/mock/people.js?v=20261120a';
 import { applyDerivedFacts } from '../../docs/src/data/mock/derive.js?v=20261120a';
