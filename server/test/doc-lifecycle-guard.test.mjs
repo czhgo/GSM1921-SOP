@@ -819,7 +819,8 @@ await (async () => {
     const DOC_DEPUTY_LEADER_HITS = [
       'docs/help.html',                                        // 帮助：党小组行 + 常设赋权卡（2026-10-04 批次 373 副组长赋权落地）
       'docs/src/capabilities/secretary-workspace.js',           // 支书台 tab 注册（组长 / 副组长行内管理）
-      'docs/src/core/domain/constants.js',        // 身份键 / 标签 / 页面映射 / 颜色三处（文件末集中挂载）
+      'docs/src/core/domain/accent.js',          // S4 批次 665：身份配色别名（deputy-leader）随主题色板切出
+      'docs/src/core/domain/constants.js',        // 身份键 / 标签 / 页面映射（文件末集中挂载）
       'docs/src/core/domain/function-catalog.js',               // 工作台目录（组长 / 副组长；2026-10-04 批次 373）
       // 2026-10-23 批次 504（R10-B10）：域参数管理权由 POLICY_OVERRIDABLE 派生，`deputy-leader` 作为身份键在此登记。
       'docs/src/core/domain/policy-defaults.js',

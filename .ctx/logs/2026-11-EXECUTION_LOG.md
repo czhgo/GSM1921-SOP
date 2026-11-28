@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 665（2026-11-29）· S4 第 1 批：`constants.js` 按域拆分（`theme.js` / `accent.js` / `misc.js`）
+
+- **为什么**：`core/domain/constants.js` 1203 行是 S4 清单里最先动的一个——它被全站 import 且要求双端可载，拆成「零依赖叶子 ＋ barrel」既不改任何调用点，也把主题色板 / 语义色表 / 小口径常量三块职责分开。
+- **做法**：`theme.js`（`_C` 语义色表 / `ROLE_COLORS` / 活动类别色 / 主题色应用，155 行，**零 import**）、`accent.js`（`ACCENT_COLORS` 主题色板 ＋ `accentButtonColors` 等，232 行）、`misc.js`（独立小口径常量，77 行）；`constants.js` 1203→**773**，顶部三条 `export *` ＋ 一条 `import { _C, _applyDark, ROLE_COLORS }`（本文件仍有地方直接用）。导出面 parity：HEAD 100 → 现 102（新增 `_C` / `_applyDark` 两个本已内部使用的符号），missing 0。
+- **拿不准（3 处，当场修复）**：① splice 必须先删大索引——首轮自上而下删 `misc` 再删 `accent`，行号漂移删错内容（出现重复 `ACCENT_COLORS`）⇒ 回滚改自下而上；② `constants.js` 里仍用 `ROLE_COLORS`（扩展 `deputy-leader`），漏导会让模块加载失败 ⇒ 补 import；③ 静态守卫有 4 处读点写死 `constants.js`（`color-ratchet` H6 色板文件 / G2·C3 `accentButtonColors` 文本、`date-canon` D2「只许 1 条 import」、`doc-lifecycle` R4 副组长命中名单）⇒ **只改读点、不改判据语义**：色板改读 `accent.js`；D2 允许 date＋theme 两条并新增「三个新叶子零 import」断言；R4 名单同批补 `accent.js`（实测命中集多出这一件）。
+- **基线**：`style-baseline` 的 `constants.js` 条目按实况重设为 5 处 / 3 值，新增 `accent.js`（147/139）、`theme.js`（61/45）；文件条目 41→**43**、处数 / 值数不变，逐值搬移登记进 `HEX_MOVE_LEDGER`（H5 逐值对照）。`module-load` E6 删 `constants.js` 基线条目（1203→773）。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿**；`module-load` E1 239/239 ＋ E6/E7 7/7；`test:daily` **270 全绿**；`node --input-type=module` 实导 102 exports 关键符号齐全。
+- **边界**：所有导出名 / 取值 / 调用点一字不变（纯搬移）；不改任何页面可见形态；不 push（`D-935`）。
+
 ## 批次 664（2026-11-29）· S3 收口：`index.js` 切出通用写口 ＋ 活动删除级联（`resource-write-routes.js` / `activity-delete-cascade.js` / `activity-capability-guard.js`）
 
 - **为什么**：`index.js` 写侧（`POST/PATCH/DELETE /<资源名>` 三条循环 ＋ 公开面 / 表决名单 / 物理删除级联）是最后一块；切出后 index.js 只剩装配与三个支部语义口，S3「拆 CRUD / 快照 / 配置」全部落地。

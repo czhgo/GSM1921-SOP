@@ -473,7 +473,10 @@ dynamic_role:
 | server/routes/health.js | 2026-11-15 | — | [工程师]+[AI] | `GET /api/v1/health/deep` 深健康检 |
 | docs/src/core/boot/bootstrap.js | 2026-09-29 | — | [工程师]+[AI] | 引导启动（主题色 resolveAccentRole；hea |
 | docs/src/core/boot/registry.js | 2026-09-29 | — | [工程师]+[AI] | 能力注册表三原语（`registerCapability` |
-| docs/src/core/domain/constants.js | 2026-10-22 | — | [工程师]+[AI] | 静态常量；新增正式会议名单单一判据 `usesFormalM |
+| docs/src/core/domain/constants.js | 2026-11-29 | — | [工程师]+[AI] | 静态常量；批次 665（S4）按域拆分：主题色板 / 语义色表 / 小口径常量切到 `theme.js` / `accent.js` / `misc.js`，本件保留角色标签与 `export *` 兜底（1203→773） |
+| docs/src/core/domain/theme.js | 2026-11-29 | — | [工程师]+[AI] | 批次 665（S4）自 `constants.js` 切出：`_C` 语义色表 / `ROLE_COLORS` / 活动类别色 / 主题色应用（零 import 叶子）。 |
+| docs/src/core/domain/accent.js | 2026-11-29 | — | [工程师]+[AI] | 批次 665（S4）自 `constants.js` 切出：`ACCENT_COLORS` 主题色板 ＋ `accentButtonColors` 等查表函数（零 import 叶子）。 |
+| docs/src/core/domain/misc.js | 2026-11-29 | — | [工程师]+[AI] | 批次 665（S4）自 `constants.js` 切出：独立小口径常量（零 import 叶子）。 |
 | docs/src/core/session/cross-page-state.js | 2026-09-29 | — | [工程师]+[AI] | 跨页状态（版本化 `CODE_VERSION`；`docs/ |
 | docs/src/data/adapters/data-loader.js | 2026-09-29 | — | [工程师]+[AI] | 数据加载 |
 | docs/src/data/data-adapter.js | 2026-11-17 | — | [工程师]+[AI] | **（现状）** 数据源切换与装配（mock / api 双 |

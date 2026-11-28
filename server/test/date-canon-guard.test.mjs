@@ -199,9 +199,14 @@ test('D2 非空转：本地口径单一源在位（前端零依赖叶子 ＋ 服
 
   const cst = readFileSync(join(ROOT, 'docs', 'src', 'core', 'domain', 'constants.js'), 'utf8');
   const imps = (cst.match(/^import[\s{]/gm) || []).length;
-  assert.equal(imps, 1, `constants.js 只许 1 条 import（零依赖叶子）——实为 ${imps} 条；`
+  // S4 批次 665：配色 / 主题常量已切到同目录 theme.js（零依赖叶子），constants.js 允许 date ＋ theme 两条 import。
+  assert.ok(imps <= 2, `constants.js 只许 date ＋ theme 两条 import（零依赖叶子）——实为 ${imps} 条；`
     + '它被全站 import 且要求双端可载，加依赖须先想清楚（见本文件头注）');
-  assert.match(cst, /from '\.\.\/base\/date\.js/, 'constants.js 的唯一条 import 应指向零依赖叶子 `../base/date.js`');
+  assert.match(cst, /from '\.\.\/base\/date\.js/, 'constants.js 的 import 应含零依赖叶子 `../base/date.js`');
+  for (const leaf of ['theme.js', 'accent.js', 'misc.js']) {
+    const src = readFileSync(join(ROOT, 'docs', 'src', 'core', 'domain', leaf), 'utf8');
+    assert.ok(!/^import[\s{]/m.test(src), `域常量叶子 \`${leaf}\` 必须零 import（否则 constants 不能引它）`);
+  }
 
   // 前端 `utils.js` 对本件做**转出**（既有 `from '…/utils.js'` 调用点不变）
   const utils = readFileSync(join(ROOT, 'docs', 'src', 'core', 'base', 'utils.js'), 'utf8');

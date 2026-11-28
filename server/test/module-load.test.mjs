@@ -428,7 +428,6 @@ const LARGE_FILE_BASELINE = Object.freeze({
   'docs/src/entries/tabs/leader/write-tab.js': 1257,
   'docs/src/entries/tabs/secretary/todo-tab.js': 1247,
   'docs/src/components/record/todo-tab-shell.js': 1214,
-  'docs/src/core/domain/constants.js': 1203,
   'docs/src/components/record/calendar.js': 1189,
   'docs/src/services/branch/branch.js': 1163,
   'docs/src/components/governance/views/work-overview.js': 1158,

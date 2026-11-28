@@ -335,9 +335,9 @@ await (async () => {
   //   ① 色板值必须全部能在 `constants.js` 的 `ACCENT_COLORS` 表里找到（可追溯）；
   //   ② 除 `#FFFFFF`（与中性白同值，全站共用）外，任何色板值只允许出现在
   //      `docs/src/core/domain/constants.js` 与 `docs/src/styles.css` 两个「色板定义文件」。
-  test('H6 主题色板例外：除 #FFFFFF 外，色板值只允许出现在 constants.js / styles.css', () => {
+  test('H6 主题色板例外：除 #FFFFFF 外，色板值只允许出现在 accent.js / styles.css', () => {
     const PALETTE_FILES = new Set([
-      'docs/src/core/domain/constants.js',
+      'docs/src/core/domain/accent.js',
       'docs/src/styles.css',
     ]);
     const values = new Set();
@@ -348,9 +348,9 @@ await (async () => {
     }
     assert.ok(values.size >= 100, `色板值只收集到 ${values.size} 个（7×2×8 应 ≥100）：非空转`);
   
-    const constantsSrc = readFileSync(join(ROOT, 'docs/src/core/domain/constants.js'), 'utf8').toLowerCase();
+    const constantsSrc = readFileSync(join(ROOT, 'docs/src/core/domain/accent.js'), 'utf8').toLowerCase();
     const missingInTable = [...values].filter((v) => !constantsSrc.includes(v));
-    assert.deepEqual(missingInTable, [], `以下色板值未出现在 constants.js（主题色必须在表内定义）：${missingInTable.join(' ')}`);
+    assert.deepEqual(missingInTable, [], `以下色板值未出现在 accent.js（主题色必须在表内定义）：${missingInTable.join(' ')}`);
   
     const leaks = [];
     // 场域固定色 party-red 的 base＝党建红 #CE1126 是既有品牌 token（help / about / 换组织向导早有直写），
@@ -438,7 +438,7 @@ await (async () => {
   const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
   
   const STYLES = read('docs/src/styles.css');
-  const CONSTANTS = read('docs/src/core/domain/constants.js');
+  const CONSTANTS = read('docs/src/core/domain/accent.js');
   
   /** 取某选择器的规则体（逗号分隔后精确匹配；先剥注释） */
   function ruleBody(css, selector) {
@@ -1052,7 +1052,7 @@ await (async () => {
     assert.doesNotMatch(STYLES, /--party-gold:\s*var\(--app-accent/, '党徽金不得指向主题色');
   });
   
-  test('G2 constants.js：gold 主题 8 token 为手选 hex；accentButtonColors 查表', () => {
+  test('G2 accent.js：gold 主题 8 token 为手选 hex；accentButtonColors 查表', () => {
     const g = ACCENT_COLORS.gold;
     assert.equal(g.light.base, '#A97A12', 'docs/src/core/domain/constants.js：gold.light.base 应为沉稳琥珀金 #A97A12');
     assert.equal(g.light.softBg, '#FBF3DC', 'docs/src/core/domain/constants.js：gold.light.softBg 应为 #FBF3DC');
@@ -2911,7 +2911,7 @@ await (async () => {
   const HERE = dirname(fileURLToPath(import.meta.url));
   const ROOT = join(HERE, '..', '..');
   const CSS = readFileSync(join(ROOT, 'docs', 'src', 'styles.css'), 'utf8');
-  const CONSTANTS = readFileSync(join(ROOT, 'docs', 'src', 'core', 'domain', 'constants.js'), 'utf8');
+  const CONSTANTS = readFileSync(join(ROOT, 'docs', 'src', 'core', 'domain', 'accent.js'), 'utf8');
   
   /** 取 `.btn-accent { … }` 规则体（排除 :hover / :disabled） */
   function btnAccentBody() {
