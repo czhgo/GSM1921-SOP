@@ -158,14 +158,14 @@ export const WIDE_TABLE_EXCEPTIONS = [
 
 /** 手写 data-table 存量（2026-11-10 批次 540 实测；党小组活动台账已迁组件后归零） */
 export const HANDWRITTEN_TABLE_BASELINE = {
-  'docs/src/components/governance/person-profile-sections.js': 1,
-  'docs/src/components/governance/work-overview.js': 1,
+  'docs/src/components/governance/pickers/person-profile-sections.js': 1,
+  'docs/src/components/governance/views/work-overview.js': 1,
   'docs/src/components/ui/relation-matrix.js': 1,
   'docs/src/entries/pages/branch-readonly-entry.js': 1,
   'docs/src/entries/tabs/party-committee/branches-tab.js': 2,
   'docs/src/entries/tabs/disc/attendance-tab.js': 1,
   // 换组织向导第②步 3 张配置表（模块 14 / 产出块 4 / 工作流 6，行数有界）；暂不迁引擎，见 D-940
-  'docs/src/components/governance/org-setup-wizard.js': 3,
+  'docs/src/components/governance/wizard/org-setup-wizard.js': 3,
 };
 
 // ════════════════════════════════════════════════════════════════

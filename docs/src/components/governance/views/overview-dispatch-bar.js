@@ -1,7 +1,7 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  components/governance/overview-dispatch-bar.js — 工作概况外壳辅助（IA-C2 直达条 + U3 骨架占位，2026-09-07）
-//  背景：spec 五——components/governance/work-overview.js 为受保护/长期定稿组件，其内汇报区摘要化需支书特批；
+//  components/governance/views/overview-dispatch-bar.js — 工作概况外壳辅助（IA-C2 直达条 + U3 骨架占位，2026-09-07）
+//  背景：spec 五——components/governance/views/work-overview.js 为受保护/长期定稿组件，其内汇报区摘要化需支书特批；
 //  未批则按「绕行方案」：不删内容、仅在各 overview-tab 外壳顶部加一条直达处理位的总览条。
 //  行为：由各 overview-tab 外壳调用——count>0 且处理位 tab 存在时，在内容顶部渲染
 //  「待答复 n · 去处理」条，点击切换本工作台处理位 tab（我的处置 / 组长=组员进展）。
@@ -19,7 +19,7 @@
 //  本组件仅处理展示与跳转；计数语义由调用方（外壳）按角色注入。
 // ════════════════════════════════════════════════════════════════
 
-import { IssueStore } from '../../services/governance/issues.js?v=20261120a'; // 计数依赖（U3 前置计数须显式引用；勿裸依赖全局）
+import { IssueStore } from '../../../services/governance/issues.js?v=20261120a'; // 计数依赖（U3 前置计数须显式引用；勿裸依赖全局）
 
 /** 等高骨架卡（内容容器为空/仍为壳骨架时的兜底占位；min-height 防 0 高弹跳） */
 export function overviewSkeletonHtml(text = '工作概况加载中…') {

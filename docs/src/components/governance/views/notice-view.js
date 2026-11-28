@@ -1,6 +1,6 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  components/governance/notice-view.js —— **通知视图层**
+//  components/governance/views/notice-view.js —— **通知视图层**
 //
 //  分层纪律（G1 第③项，2026-09-28）：**服务层不产 UI**。「通知列表卡片 / 铃铛下拉浮窗 /
 //  发布本组通知浮窗」原与 NoticeStore 同住 services/governance/notice.js，服务层因此 import
@@ -10,19 +10,19 @@
 //  依赖方向正确：组件 → 服务（不是服务 → 组件）。守卫见 notice-audience / doc-consistency。
 // ════════════════════════════════════════════════════════════════
 
-import { badgeHtml } from '../ui/badges.js?v=20261120a';
-import { openFormModal } from '../ui/modal.js?v=20261120a';
-import { showToast, getBasePath, todayLocal, escHtml } from '../../core/base/utils.js?v=20261120a';
-import { pageHref } from '../../core/base/page-url.js?v=20261120a';
-import { ROLE_LABELS } from '../../core/domain/constants.js?v=20261120a';
-import { AuthStore } from '../../services/core/auth.js?v=20261120a';
-import { getPersonById, liveMembers } from '../../services/member/person.js?v=20261120a';
-import { isActivityOrganizer } from '../../services/activity/activity.js?v=20261120a';
-import { NoticeStore, NoticePermission } from '../../services/governance/notice.js?v=20261120a';
+import { badgeHtml } from '../../ui/badges.js?v=20261120a';
+import { openFormModal } from '../../ui/modal.js?v=20261120a';
+import { showToast, getBasePath, todayLocal, escHtml } from '../../../core/base/utils.js?v=20261120a';
+import { pageHref } from '../../../core/base/page-url.js?v=20261120a';
+import { ROLE_LABELS } from '../../../core/domain/constants.js?v=20261120a';
+import { AuthStore } from '../../../services/core/auth.js?v=20261120a';
+import { getPersonById, liveMembers } from '../../../services/member/person.js?v=20261120a';
+import { isActivityOrganizer } from '../../../services/activity/activity.js?v=20261120a';
+import { NoticeStore, NoticePermission } from '../../../services/governance/notice.js?v=20261120a';
 // Task 6：通知 targetUrl 属 direct 深链（通知不在活动工作台内）；缺 id 不写空 URL。
-import { objectDetailHref } from '../../core/domain/object-route.js?v=20261120a';
+import { objectDetailHref } from '../../../core/domain/object-route.js?v=20261120a';
 
-import { emptyStateHtml } from '../ui/empty-state.js?v=20261120a';
+import { emptyStateHtml } from '../../ui/empty-state.js?v=20261120a';
 function committeeSourceChip() {
   return '<span style="display:inline-flex;align-items:center;padding:0 6px;border-radius:9999px;background:var(--party-red);color:#fff;font-size:11px;line-height:16px;flex-shrink:0;">党委下发</span>';
 }

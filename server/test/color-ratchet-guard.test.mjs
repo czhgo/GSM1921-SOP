@@ -1077,7 +1077,7 @@ await (async () => {
       'docs/src/core/boot/theme.js',
       'docs/src/core/boot/bootstrap.js',
       'docs/src/entries/pages/settings-entry.js',
-      'docs/src/components/governance/org-setup-wizard.js',
+      'docs/src/components/governance/wizard/org-setup-wizard.js',
     ];
     for (const rel of sites) {
       const src = read(rel);
@@ -1611,10 +1611,10 @@ await (async () => {
   /** 存量基线（2026-11-21 批次 590 实测 291 处 / 56 文件；只减不增）。 */
   const PALETTE_TEXT_BASELINE = Object.freeze({
     'docs/src/components/feedback/issue-detail.js': 1,
-    'docs/src/components/governance/org-setup-wizard.js': 11,
-    'docs/src/components/governance/person-edit-modal.js': 2,
-    'docs/src/components/governance/resolution-followup-manager.js': 1,
-    'docs/src/components/governance/workgroup-member-editor.js': 4,
+    'docs/src/components/governance/wizard/org-setup-wizard.js': 11,
+    'docs/src/components/governance/pickers/person-edit-modal.js': 2,
+    'docs/src/components/governance/panels/resolution-followup-manager.js': 1,
+    'docs/src/components/governance/panels/workgroup-member-editor.js': 4,
     'docs/src/components/record/calendar.js': 3,
     'docs/src/components/record/inspector.js': 9,
     'docs/src/components/record/report-inbox.js': 1,
@@ -2153,13 +2153,13 @@ await (async () => {
   
   /** 关键页面（后续页面任务负责修；本守卫只做结构断言，不判视觉） */
   const PAGES = [
-    'docs/src/components/governance/work-overview.js',
+    'docs/src/components/governance/views/work-overview.js',
     'docs/src/components/record/todo-list.js',
     'docs/src/components/record/todo-tab-shell.js',
     'docs/src/components/record/report-inbox.js',
     'docs/src/entries/tabs/secretary/committee-meeting-tab.js',
     'docs/src/components/dashboard/taskforce-list.js',
-    'docs/src/components/governance/notice-view.js',
+    'docs/src/components/governance/views/notice-view.js',
   ];
   
   const ERROR_TOKENS = ['--functional-error', '--status-error'];
@@ -2237,8 +2237,8 @@ await (async () => {
   // 病灶：「全局概览几乎全是主题色，功能色没起注意力引导作用」。裁定：指标与状态用功能色；
   //   动作 / 导航 / 选中态继续主题色。工作台结论带 6 处「待…」指标与「组员汇报」原本都是
   //   `--app-accent-soft-text`，逾期是唯一的 warning ⇒ 主题色即「正常」，功能色反而不显眼。
-  const WORK_OVERVIEW = join(ROOT, 'docs', 'src', 'components', 'governance', 'work-overview.js');
-  const DISPATCH_BAR = join(ROOT, 'docs', 'src', 'components', 'governance', 'overview-dispatch-bar.js');
+  const WORK_OVERVIEW = join(ROOT, 'docs', 'src', 'components', 'governance', 'views', 'work-overview.js');
+  const DISPATCH_BAR = join(ROOT, 'docs', 'src', 'components', 'governance', 'views', 'overview-dispatch-bar.js');
   
   /** 指标声明抽取：同一行内 `label: '…'` 之后跟随 `color:`（字面 token 或 METRIC_TONE.x 引用） */
   const METRIC_LINE_RE = /label:\s*'([^'\n]+)'[^}\n]*?color:\s*(?:'([^'\n]+)'|([A-Za-z_$][\w.$]*))/g;

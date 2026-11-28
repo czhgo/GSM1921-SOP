@@ -633,9 +633,9 @@ test('S1 普查非空转：确实覆盖到「本该分页的列表 / 矩阵人�
 test('S22 组织台概况缺口有真实落点，履职卡不再指向已摘除的 development', () => {
   const orgOverview = readFileSync(join(import.meta.dirname, '..', '..', 'docs', 'src', 'entries', 'tabs', 'org', 'overview-tab.js'), 'utf8');
   assert.doesNotMatch(orgOverview, /data-org-gap-tab|\.wfd-duty\[data-tab="development"\]/, '不得再按 DOM 文案补按钮 / 原地改 data-tab');
-  const duty = readFileSync(join(import.meta.dirname, '..', '..', 'docs', 'src', 'components', 'governance', 'workforce-duty-card.js'), 'utf8');
+  const duty = readFileSync(join(import.meta.dirname, '..', '..', 'docs', 'src', 'components', 'governance', 'panels', 'workforce-duty-card.js'), 'utf8');
   assert.match(duty, /'develop-party-member': 'talent'/, '发展党员须直接映射人才库');
-  const overview = readFileSync(join(import.meta.dirname, '..', '..', 'docs', 'src', 'components', 'governance', 'work-overview.js'), 'utf8');
+  const overview = readFileSync(join(import.meta.dirname, '..', '..', 'docs', 'src', 'components', 'governance', 'views', 'work-overview.js'), 'utf8');
   for (const tab of ['taskforce', 'calendar', 'member-flow']) {
     assert.ok(overview.includes(`gapTab: '${tab}'`), `条线缺口缺少结构化落点：${tab}`);
   }

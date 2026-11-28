@@ -38,7 +38,7 @@ import { renderTabHeader } from '../shell/page-frame.js?v=20261120a'; // 页题�
 // 批次 540 波次 1：PendingTarget 消费下沉到本壳（report / member / group / inspection / attendance 统一），
 //   清理时机与「?highlight=」深链一致——渲染完成即一次性消费，重渲染不再残留。
 import { PendingTarget } from '../../core/session/pending-target.js?v=20261120a';
-// 模块周期提醒（`R-29⑤` · `D-804`）：分工快照取法与 `components/governance/workforce-duty-card.js` 同口径
+// 模块周期提醒（`R-29⑤` · `D-804`）：分工快照取法与 `components/governance/panels/workforce-duty-card.js` 同口径
 import { getBranchIdOfPerson, getBranchWorkforce } from '../../services/branch/branch.js?v=20261120a';
 // 待办「实时派生组」服务端只读端点（批次 532 · B-500-7 最小 Plan B）：
 //   批次 534（B-500-7b-1 Task 9）起**服务端为默认来源**——api 形态取服务端派生组，客户端只做展示派生
@@ -108,7 +108,7 @@ function _comboKeyOf(role, retrySeq = 0) {
  * 口径：本台主体（登录角色键 ＋ 本人 personId）名下、**有制度固定周期**的支部分工模块
  *   （`core/domain/work-map.js::WORK_MAP_MODULES[].cycle`），**本期未见对应活动** ⇒ 出一张组卡。
  * **纯读**：不落库、不改数据、不派任务（体例同组织台「半年考察提醒」）。
- * 分工快照取法照 `components/governance/workforce-duty-card.js`（同一口径，勿另写）；
+ * 分工快照取法照 `components/governance/panels/workforce-duty-card.js`（同一口径，勿另写）；
  * 无登录人 / 无相关模块 ⇒ 空数组（**不产生空组卡**）。
  * @param {string} role 本壳角色键（`createTodoTab` 的 `role`）
  * @returns {Array<Object>} 实时组数组（0 或 1 个）

@@ -139,22 +139,22 @@ export const HEX_BASELINE = {
   'docs/src/components/dashboard/gallery.js': { c: 1, v: [
       '#6b7280',
   ] },
-  'docs/src/components/governance/member-change-panel.js': { c: 1, v: [
+  'docs/src/components/governance/panels/member-change-panel.js': { c: 1, v: [
       '#b91c1c',
   ] },
-  'docs/src/components/governance/notice-view.js': { c: 2, v: [
+  'docs/src/components/governance/views/notice-view.js': { c: 2, v: [
       '#3b82f6', '#fff',
   ] },
-  'docs/src/components/governance/org-setup-wizard.js': { c: 7, v: [
+  'docs/src/components/governance/wizard/org-setup-wizard.js': { c: 7, v: [
       '#16a34a', '#ce1126', '#ef4444', '#ffd700',
   ] },
-  'docs/src/components/governance/person-picker.js': { c: 2, v: [
+  'docs/src/components/governance/pickers/person-picker.js': { c: 2, v: [
       '#ce1126',
   ] },
-  'docs/src/components/governance/query-view.js': { c: 2, v: [
+  'docs/src/components/governance/views/query-view.js': { c: 2, v: [
       '#3b82f6',
   ] },
-  'docs/src/components/governance/work-overview.js': { c: 1, v: [
+  'docs/src/components/governance/views/work-overview.js': { c: 1, v: [
       '#b91c1c',
   ] },
   'docs/src/components/person-picker.css': { c: 2, v: [
@@ -453,11 +453,11 @@ export const HEX_MOVE_LEDGER = [
   {
     id: 'notice.js → notice-view.js（G1 第③项：服务层不产 UI，通知视图层整块搬出）',
     from: 'docs/src/services/governance/notice.js',
-    to: ['docs/src/components/governance/notice-view.js'],
+    to: ['docs/src/components/governance/views/notice-view.js'],
     values: ['#fff', '#3b82f6'],
     fromValues: ['#3b82f6', '#fff'],
     reason: '2026-09-28 · G1 第③项「服务层不产 UI」：通知列表卡片 / 铃铛下拉浮窗 / 发布本组通知浮窗（含 2 处'
-      + '硬编码色值）**逐字整块**由 services/governance/notice.js 搬到 components/governance/notice-view.js，'
+      + '硬编码色值）**逐字整块**由 services/governance/notice.js 搬到 components/governance/views/notice-view.js，'
       + '零行为变化、仅落点变化 ⇒ 按支书 2026-09-25 裁定的搬移例外重设基线（值集一字不变）。'
       + '同批 `services/governance/issues.js` 的「我的处置」视图段搬往 components/feedback/issue-dispatch-view.js，'
       + '该段本无硬编码色值 ⇒ 不生成台账条目。',
@@ -540,7 +540,7 @@ export const TEXT_XS_BASELINE = { total: 1755, files: 116 };
  *    ⇒ 按收基线纪律删条目（总/文件数 84→83 · 28→27）。
  *  ⚠ 收基线＝删条目 / 减 c；不得为变绿补条目。 */
 export const P_TEXT_TIER_BASELINE = {
-  'docs/src/components/governance/person-edit-modal.js': { c: 2, v: [11] },
+  'docs/src/components/governance/pickers/person-edit-modal.js': { c: 2, v: [11] },
   'docs/src/entries/tabs/org/taskforce-tab.js': { c: 4, v: [11] },
 };
 
@@ -686,8 +686,8 @@ export const TYPE_TIER_ALLOWED = [11, 12, 13, 14, 15, 16, 18, 20, 22, 24];
  *   · 8 / 9.6 / 10 / 10.4 / 11.2 / 11.52 / 12.48 / 12.8 / 13.6：rem 派生的小字/微间距旧值，逐批收敛。 */
 export const TYPE_TIER_BASELINE = {
   'docs/src/about.css': { 32: 2 },
-  'docs/src/components/governance/notice-view.js': { 10: 1 },
-  'docs/src/components/governance/organizer-transfer.js': { 11.52: 1, 12.8: 1 },
+  'docs/src/components/governance/views/notice-view.js': { 10: 1 },
+  'docs/src/components/governance/panels/organizer-transfer.js': { 11.52: 1, 12.8: 1 },
   'docs/src/components/person-picker.css': { 10: 2 },
   'docs/src/components/sections/references.js': { 11.2: 5, 11.52: 1 },
   'docs/src/components/shell/header.js': { 10: 1 },
@@ -723,7 +723,7 @@ export const SPACING_INLINE_ATTR_BASELINE = 560;
    （R1 的僵尸检查会判红），并同步下调 `RAW_INPUT_TOTAL_BASELINE` / `RAW_INPUT_FILE_BASELINE`。
    2026-11-01 首批迁移（同口径实测 251 → 192，文件 58 → 57）：
      `org/taskforce-tab.js` 25→9 · `secretary/calendar-tab.js` 25→2 · `prop/archive-tab.js` 12→0
-     （清零 ⇒ 不登记）· `disc/attendance-tab.js` 11→2 · `governance/person-edit-modal.js` 10→2；
+     （清零 ⇒ 不登记）· `disc/attendance-tab.js` 11→2 · `governance/pickers/person-edit-modal.js` 10→2；
      未迁部分＝textarea（无布局中立 helper）与选项由变量拼好的 select。
    ════════════════════════════════════════════════════════════════ */
 export const RAW_INPUT_BASELINE = {
@@ -731,13 +731,13 @@ export const RAW_INPUT_BASELINE = {
   'docs/src/components/feedback/issue-dispatch-view.js': 4,
   'docs/src/components/feedback/issue-form.js': 4,
   'docs/src/components/feedback/issue-list.js': 4,
-  'docs/src/components/governance/branch-filter.js': 1,
-  'docs/src/components/governance/org-setup-wizard.js': 10,
-  'docs/src/components/governance/person-edit-modal.js': 2,
-  'docs/src/components/governance/query-view.js': 6,
-  'docs/src/components/governance/resolution-followup-manager.js': 3,
-  'docs/src/components/governance/signup-panel.js': 2,
-  'docs/src/components/governance/workgroup-member-editor.js': 2,
+  'docs/src/components/governance/views/branch-filter.js': 1,
+  'docs/src/components/governance/wizard/org-setup-wizard.js': 10,
+  'docs/src/components/governance/pickers/person-edit-modal.js': 2,
+  'docs/src/components/governance/views/query-view.js': 6,
+  'docs/src/components/governance/panels/resolution-followup-manager.js': 3,
+  'docs/src/components/governance/panels/signup-panel.js': 2,
+  'docs/src/components/governance/panels/workgroup-member-editor.js': 2,
   'docs/src/components/notice/message-search-bar.js': 1,
   'docs/src/components/record/activity-view.js': 1,
   'docs/src/components/record/inspector.js': 9,

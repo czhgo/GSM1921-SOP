@@ -87,6 +87,6 @@ test('人员引用守卫：todos 行必须登记 personId，不得登记 assigne
 });
 
 test('成员变更确认：时间读取兼容 createdAt / at 双字段', () => {
-  const source = readFileSync(join(SRC_DIR, 'components', 'governance', 'member-change-panel.js'), 'utf8');
+  const source = readFileSync(join(SRC_DIR, 'components', 'governance', 'panels', 'member-change-panel.js'), 'utf8');
   assert.ok(/createdAt\s*\?\?\s*r?\.?at/.test(source), '读时间必须 `createdAt ?? at`，兼容历史行');
 });

@@ -10,7 +10,7 @@ import { loadActivities, getOrganizedActivities } from '../../../services/activi
 import { filterActivitiesForViewer } from '../../../services/core/visibility.js?v=20261120a';
 import { TaskForceRecordStore, isTaskforceOrganizer } from '../../../services/activity/taskforce.js?v=20261120a';
 import { AuthStore } from '../../../services/core/auth.js?v=20261120a';
-import { PersonPicker } from '../../../components/governance/pickers.js?v=20261120a';
+import { PersonPicker } from '../../../components/governance/pickers/pickers.js?v=20261120a';
 // 「本位」nudge 确认弹窗（2026-09-23 支书裁定 · 单一源 = components/ui/modal.js::confirmNudge）
 import { confirmNudge } from '../../../components/ui/modal.js?v=20261120a';
 import { inspectionToLong } from '../../../services/activity/inspection.js?v=20261120a';

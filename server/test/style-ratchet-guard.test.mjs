@@ -1614,7 +1614,7 @@ await (async () => {
   const ATT = read('docs/src/entries/tabs/disc/attendance-tab.js');
   const FLOW = read('docs/src/entries/tabs/org/member-flow-tab.js');
   const GROUP = read('docs/src/entries/tabs/secretary/group-progress-tab.js');
-  const OVERVIEW = read('docs/src/components/governance/work-overview.js');
+  const OVERVIEW = read('docs/src/components/governance/views/work-overview.js');
   const COMMITTEE = read('docs/src/entries/tabs/secretary/committee-meeting-tab.js');
   const ENGINE = read('docs/src/components/ui/list-filter.js');
   const CAL_CARD = read('docs/src/entries/tabs/shared/activity-calendar-tab.js');
@@ -2038,7 +2038,7 @@ await (async () => {
   /** 七个复用模块（Task 2；person-picker 属 governance 目录，不重写但须在位） */
   const MODULES = ['list-row.js', 'filter-bar.js', 'data-table.js', 'pager.js', 'empty-state.js', 'relation-matrix.js']
     .map((n) => join(UI, n))
-    .concat(join(SRC, 'components', 'governance', 'person-picker.js'));
+    .concat(join(SRC, 'components', 'governance', 'pickers', 'person-picker.js'));
   
   function walk(dir, out = []) {
     for (const e of readdirSync(dir, { withFileTypes: true })) {

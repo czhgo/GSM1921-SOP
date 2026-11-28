@@ -16,7 +16,7 @@ import { getAdapter, getDataSource } from '../../../data/data-adapter.js?v=20261
 // A05（2026-10-20 IA 修复批次）：「支部动态」撤页后，其「待批复数量列 + 支部筛选」并入本页。
 //   数据与筛选件一律复用既有单一源（review-request 服务 + branch-filter 共用件），不另写一份。
 import { listReviewRequests } from '../../../services/governance/review-request.js?v=20261120a';
-import { renderBranchFilter, getBranchFilter } from '../../../components/governance/branch-filter.js?v=20261120a';
+import { renderBranchFilter, getBranchFilter } from '../../../components/governance/views/branch-filter.js?v=20261120a';
 
 import { emptyStateHtml } from '../../../components/ui/empty-state.js?v=20261120a';
 const BRANCH_FILTER_STATE = 'pc-branches';

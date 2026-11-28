@@ -1,6 +1,6 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  components/governance/org-setup-wizard.js — 换组织向导共享渲染器（阶段一，2026-09-06 支书 R1–R4）
+//  components/governance/wizard/org-setup-wizard.js — 换组织向导共享渲染器（阶段一，2026-09-06 支书 R1–R4）
 // ════════════════════════════════════════════════════════════════
 // 定位：5 步引导式「支部配置」升级版——吸收合并原党委台 party-config（裸开关清单）：
 //   ① 组织信息（支部名/页眉名/自述/主题预设）  ② 模块/块组合（原 party-config 主体原样搬入）
@@ -16,41 +16,41 @@
 // 草稿：localStorage `wizard-draft-<branchId>`（当前步 + 每步完成标记 + 完成态），中断可续走。
 // ════════════════════════════════════════════════════════════════
 
-import { mockDB } from '../../core/domain/domain.js?v=20261120a';
-import { getCapabilities } from '../../core/boot/registry.js?v=20261120a';
-import { OUTPUT_BLOCK_DEFS, BRANCH_COMMISSION_ROLES, ROLE_LABELS, getAccentColors, ACCENT_PALETTE, normalizeAccentKey } from '../../core/domain/constants.js?v=20261120a';
-import { applyAccentThemeTokens } from '../../core/boot/theme.js?v=20261120a';
-import { CAPABILITY_PACKAGES } from '../../core/domain/capability-packages.js?v=20261120a';
-import { badgeHtml } from '../ui/badges.js?v=20261120a';
-import { ORG_SUBJECT_LABELS, isBranchOrgSubject, ownerSubjectType } from '../../core/domain/work-map.js?v=20261120a';
+import { mockDB } from '../../../core/domain/domain.js?v=20261120a';
+import { getCapabilities } from '../../../core/boot/registry.js?v=20261120a';
+import { OUTPUT_BLOCK_DEFS, BRANCH_COMMISSION_ROLES, ROLE_LABELS, getAccentColors, ACCENT_PALETTE, normalizeAccentKey } from '../../../core/domain/constants.js?v=20261120a';
+import { applyAccentThemeTokens } from '../../../core/boot/theme.js?v=20261120a';
+import { CAPABILITY_PACKAGES } from '../../../core/domain/capability-packages.js?v=20261120a';
+import { badgeHtml } from '../../ui/badges.js?v=20261120a';
+import { ORG_SUBJECT_LABELS, isBranchOrgSubject, ownerSubjectType } from '../../../core/domain/work-map.js?v=20261120a';
 // 副作用：注册支委层工作台能力（配置目录=其 tab 清单，单一源）
-import '../../capabilities/secretary-workspace.js?v=20261120a';
-import { BLOCK_MANIFESTS } from '../../workflow/blocks/manifests.js?v=20261120a';
+import '../../../capabilities/secretary-workspace.js?v=20261120a';
+import { BLOCK_MANIFESTS } from '../../../workflow/blocks/manifests.js?v=20261120a';
 // L3 流程组合（2026-09-28 批次 246）：把编排内核接进**生产路径**——配置面用它做「组合体检」
-import { composePlan } from '../../workflow/blocks/orchestration.js?v=20261120a';
-import { escHtml as esc, showToast, downloadBlob } from '../../core/base/utils.js?v=20261120a';
-import { icon } from '../../core/base/icons.js?v=20261120a';
-import { confirmDanger } from '../ui/modal.js?v=20261120a';
-import { readLoginSnapshot } from '../../core/session/login-snapshot.js?v=20261120a';
-import { WORK_MAP_MODULES } from '../../core/domain/work-map.js?v=20261120a';
+import { composePlan } from '../../../workflow/blocks/orchestration.js?v=20261120a';
+import { escHtml as esc, showToast, downloadBlob } from '../../../core/base/utils.js?v=20261120a';
+import { icon } from '../../../core/base/icons.js?v=20261120a';
+import { confirmDanger } from '../../ui/modal.js?v=20261120a';
+import { readLoginSnapshot } from '../../../core/session/login-snapshot.js?v=20261120a';
+import { WORK_MAP_MODULES } from '../../../core/domain/work-map.js?v=20261120a';
 import {
   getBranchById, getBranchOrg, getBranchTabPolicy, getCoreTabIds,
   getBranchOutputBlocks, getBranchCapabilityPackageState, getOutputBlockPolicy, getWorkflowBlockPolicy, orderByIds,
   updateBranchModules, updateBranchCapabilityPackages, getBranchWorkforce, updateBranchWorkforce, updateBranchOrg,
   applyConfigCopy, createBranch, getBranchIdOfPerson, ensureBranchConfigLoaded,
-} from '../../services/branch/branch.js?v=20261120a';
-import { buildConfigPackage, applyConfigPackage } from '../../services/branch/org-config-package.js?v=20261120a';
+} from '../../../services/branch/branch.js?v=20261120a';
+import { buildConfigPackage, applyConfigPackage } from '../../../services/branch/org-config-package.js?v=20261120a';
 import {
   buildPreviewTemplate, sanitizePreview, applyPreview, clearPreview, getPreviewState,
   PREVIEW_KIND, PREVIEW_VERSION,
-} from '../../services/branch/org-base-data-preview.js?v=20261120a';
-import { getRosterStats, isDetained } from '../../services/member/roster.js?v=20261120a';
-import { buildOrgWizardReport } from '../../services/branch/org-wizard-report.js?v=20261120a';
-import { PersonStore, getPersonName } from '../../services/member/person.js?v=20261120a';
+} from '../../../services/branch/org-base-data-preview.js?v=20261120a';
+import { getRosterStats, isDetained } from '../../../services/member/roster.js?v=20261120a';
+import { buildOrgWizardReport } from '../../../services/branch/org-wizard-report.js?v=20261120a';
+import { PersonStore, getPersonName } from '../../../services/member/person.js?v=20261120a';
 // R5-1（2026-09-06）：建空支部「就地任命首任骨干」——任命编排在 appointment.js 收口（含数据边界登记）
-import { appointInauguralOfficers } from '../../services/branch/appointment.js?v=20261120a';
+import { appointInauguralOfficers } from '../../../services/branch/appointment.js?v=20261120a';
 
-import { emptyStateHtml } from '../ui/empty-state.js?v=20261120a';
+import { emptyStateHtml } from '../../ui/empty-state.js?v=20261120a';
 // ── 步骤元信息（支书已批口径）────────────────────────────────────
 export const WIZARD_STEPS = [
   { id: 1, label: '组织信息' },

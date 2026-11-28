@@ -1,6 +1,6 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  components/governance/work-overview.js — 六个支部工作台「工作概况」唯一渲染源
+//  components/governance/views/work-overview.js — 六个支部工作台「工作概况」唯一渲染源
 //  2026-10-18 支书拍定（工作台密度与组件重组 Task 7）：六台统一三层，不再有独立「汇报」卡。
 //    ① 结论带 data-wo-layer="summary"：四张数字卡（在办 / 逾期 / 待我处理 / 待答复或职责指标）；
 //       四项是可聚焦按钮，逾期/待我处理可筛选下方列表，在办/第四项滚到条线表
@@ -24,39 +24,39 @@
 //      对象详情路由，不在本页另拼 URL。
 // ════════════════════════════════════════════════════════════════
 
-import { showToast, flashHighlight, todayLocal, docAnchorHref, escHtml as esc, smoothScroll } from '../../core/base/utils.js?v=20261120a';
-import { icon } from '../../core/base/icons.js?v=20261120a';
+import { showToast, flashHighlight, todayLocal, docAnchorHref, escHtml as esc, smoothScroll } from '../../../core/base/utils.js?v=20261120a';
+import { icon } from '../../../core/base/icons.js?v=20261120a';
 // 批次 540 波次 5：切页签 / 缺项提示的唯一出口（契约 §二「不得只 toast、不得静默」）。
-import { goToWorkspaceTab, showMissingItemNotice } from '../../core/session/workspace-nav.js?v=20261120a';
+import { goToWorkspaceTab, showMissingItemNotice } from '../../../core/session/workspace-nav.js?v=20261120a';
 // 批次 540 波次 5：「待赋权」direct 落点＝活动详情页（对象详情路由单一源）。
-import { objectDetailHref } from '../../core/domain/object-route.js?v=20261120a';
-import { resolveDocumentUrl } from '../../core/base/page-url.js?v=20261120a';
-import { listRowHtml, listGroupHtml } from '../ui/list-row.js?v=20261120a';
-import { tableHeadHtml } from '../ui/data-table.js?v=20261120a';
-import { emptyStateHtml, renderSkeleton } from '../ui/empty-state.js?v=20261120a';
-import { badgeHtml } from '../ui/badges.js?v=20261120a';
-import { renderTabHeader, renderCardHeader } from '../shell/page-frame.js?v=20261120a';
+import { objectDetailHref } from '../../../core/domain/object-route.js?v=20261120a';
+import { resolveDocumentUrl } from '../../../core/base/page-url.js?v=20261120a';
+import { listRowHtml, listGroupHtml } from '../../ui/list-row.js?v=20261120a';
+import { tableHeadHtml } from '../../ui/data-table.js?v=20261120a';
+import { emptyStateHtml, renderSkeleton } from '../../ui/empty-state.js?v=20261120a';
+import { badgeHtml } from '../../ui/badges.js?v=20261120a';
+import { renderTabHeader, renderCardHeader } from '../../shell/page-frame.js?v=20261120a';
 import {
   TodoStore, seedTodos, isTodoExpired, WORK_DOMAIN, WORK_DOMAIN_LABELS, TodoStatus,
-} from '../../services/governance/todo.js?v=20261120a';
-import { IssueStore } from '../../services/governance/issues.js?v=20261120a';
+} from '../../../services/governance/todo.js?v=20261120a';
+import { IssueStore } from '../../../services/governance/issues.js?v=20261120a';
 import {
   isActivityEnded, isActivityArchived, isActivityInProgress, ROLE_LABELS, PARTY_GROUP_LEADER_ROLES,
   SECRETARY_AND_DEPUTY_ROLES, DASHBOARD_LIMITS,
-} from '../../core/domain/constants.js?v=20261120a';
-import { loadActivities } from '../../services/activity/activity.js?v=20261120a';
-import { filterActivitiesForViewer, resolveVisibleTargets } from '../../services/core/visibility.js?v=20261120a';
-import { loadActiveAttendanceRecords } from '../../services/activity/attendance.js?v=20261120a';
-import { loadInspectionRecords, getOverdueRecords } from '../../services/activity/inspection.js?v=20261120a';
-import { loadMakeupTasks } from '../../services/activity/makeup.js?v=20261120a';
-import { loadActiveActivityReviews, loadTaskforceReviews } from '../../services/governance/review.js?v=20261120a';
-import { TaskForceRecordStore } from '../../services/activity/taskforce.js?v=20261120a';
-import { listPendingByReceiver, confirmExternalDispatch } from '../../services/activity/external-dispatch.js?v=20261120a';
-import { getPersonName } from '../../services/member/person.js?v=20261120a';
-import { loadMemberProgress, REPORT_KIND } from '../../services/member/member-progress.js?v=20261120a';
-import { AttendanceStatus, ReviewStatus, mockDB, isTaskforceActiveStatus } from '../../core/domain/domain.js?v=20261120a';
-import { PROP_TASKS_SEED } from '../../data/mock/prop.js?v=20261120a';
-import { getBranchIdOfPerson, getBranchWorkforce } from '../../services/branch/branch.js?v=20261120a';
+} from '../../../core/domain/constants.js?v=20261120a';
+import { loadActivities } from '../../../services/activity/activity.js?v=20261120a';
+import { filterActivitiesForViewer, resolveVisibleTargets } from '../../../services/core/visibility.js?v=20261120a';
+import { loadActiveAttendanceRecords } from '../../../services/activity/attendance.js?v=20261120a';
+import { loadInspectionRecords, getOverdueRecords } from '../../../services/activity/inspection.js?v=20261120a';
+import { loadMakeupTasks } from '../../../services/activity/makeup.js?v=20261120a';
+import { loadActiveActivityReviews, loadTaskforceReviews } from '../../../services/governance/review.js?v=20261120a';
+import { TaskForceRecordStore } from '../../../services/activity/taskforce.js?v=20261120a';
+import { listPendingByReceiver, confirmExternalDispatch } from '../../../services/activity/external-dispatch.js?v=20261120a';
+import { getPersonName } from '../../../services/member/person.js?v=20261120a';
+import { loadMemberProgress, REPORT_KIND } from '../../../services/member/member-progress.js?v=20261120a';
+import { AttendanceStatus, ReviewStatus, mockDB, isTaskforceActiveStatus } from '../../../core/domain/domain.js?v=20261120a';
+import { PROP_TASKS_SEED } from '../../../data/mock/prop.js?v=20261120a';
+import { getBranchIdOfPerson, getBranchWorkforce } from '../../../services/branch/branch.js?v=20261120a';
 
 // 在办下钻详情目标（支书 2026-08-10 裁定：概况「在办」可下钻到活动/专班只读详情）
 let _woDetail = null; // { kind: 'activity' | 'taskforce', id } | null
@@ -670,7 +670,7 @@ async function _buildContext(role, personId, today, config) {
 
   // 支书：概况维度 + 实时派生组（与待办页同源）
   if (SECRETARY_AND_DEPUTY_ROLES.includes(role)) {
-    const secretary = await import('../../services/governance/secretary-overview.js?v=20261120a');
+    const secretary = await import('../../../services/governance/secretary-overview.js?v=20261120a');
     const realtime = secretary.SecretaryTodoDeriver.computeAggregates();
     const seen = new Set(ctx.todoGroups.map((group) => group.groupKey));
     ctx.todoGroups = [...ctx.todoGroups, ...realtime.filter((group) => !seen.has(group.groupKey))];
@@ -1117,7 +1117,7 @@ function _bindWorkOverviewEvents(container, role, personId, rerender) {
       const tab = btn.dataset.woGotoTab;
       if (btn.dataset.woSegment === 'makeup') {
         try {
-          const module = await import('../../entries/tabs/disc/attendance-tab.js?v=20261120a');
+          const module = await import('../../../entries/tabs/disc/attendance-tab.js?v=20261120a');
           module.focusSegment?.('makeup');
         } catch (_) { /* 分段记忆失败时仍进考勤页 */ }
       }
@@ -1148,10 +1148,10 @@ async function _renderOverviewDetail(container, detail, accent, onBack) {
   const host = container.querySelector('#wo-detail-host');
   if (!host) return;
   if (detail.kind === 'activity') {
-    const { renderActivityView } = await import('../record/activity-view.js?v=20261120a');
+    const { renderActivityView } = await import('../../record/activity-view.js?v=20261120a');
     renderActivityView(host, { highlightId: detail.id, accent });
   } else {
-    const { renderTaskforceView } = await import('../record/taskforce-view.js?v=20261120a');
+    const { renderTaskforceView } = await import('../../record/taskforce-view.js?v=20261120a');
     renderTaskforceView(host, { highlightId: detail.id });
   }
 }

@@ -16,7 +16,7 @@ import { AuthStore } from '../../services/core/auth.js?v=20261120a';
 import { readonlyMeta } from '../../core/domain/view-capability.js?v=20261120a';
 import { fetchVotes } from '../../services/activity/committee-vote.js?v=20261120a';
 // 表决组件（AV4.5 公共端：复用 activity.html 同款 renderVoteWidget，授权按 voterIds 判定）
-import { renderVoteWidget } from '../governance/vote-widget.js?v=20261120a';
+import { renderVoteWidget } from '../governance/panels/vote-widget.js?v=20261120a';
 // Task 6：本组件常驻「工作概况」页内预览 ⇒ locate：保留预览 + 「打开完整页」。
 import { objectDetailHref } from '../../core/domain/object-route.js?v=20261120a';
 

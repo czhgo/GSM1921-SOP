@@ -14,8 +14,8 @@ import { AuthStore, currentUserId } from '../../../services/core/auth.js?v=20261
 import { TodoStore, TodoSourceType } from '../../../services/governance/todo.js?v=20261120a';
 import { mockDB, OutputType, deriveOutputRoute } from '../../../core/domain/domain.js?v=20261120a';
 import { persist } from '../../../data/data-adapter.js?v=20261120a';
-import { PersonPicker } from '../../../components/governance/pickers.js?v=20261120a';
-import { renderWorkgroupPermissionEditor, readWorkgroupPermissionEditor } from '../../../components/governance/workgroup-permissions.js?v=20261120a';
+import { PersonPicker } from '../../../components/governance/pickers/pickers.js?v=20261120a';
+import { renderWorkgroupPermissionEditor, readWorkgroupPermissionEditor } from '../../../components/governance/panels/workgroup-permissions.js?v=20261120a';
 import { recordFormShell } from '../../../components/ui/forms.js?v=20261120a';
 import { getBranchIdOfPerson, getBranchOutputBlocks, applyOutputBlockPolicy } from '../../../services/branch/branch.js?v=20261120a';
 import { badgeHtml } from '../../../components/ui/badges.js?v=20261120a';
@@ -28,7 +28,7 @@ import { showToast, escHtml, todayLocal, getBasePath } from '../../../core/base/
 import { isActivityOrganizer, findActivityById, OUTDOOR_CHECKLIST, isOutdoorActivity, PUBLICITY_DRAFT_STATUS, PUBLICITY_DRAFT_LABELS, publicityDraftStatusOf, setPublicityDraftStatus, DEEP_WORK_MODE } from '../../../services/activity/activity.js?v=20261120a';
 import { openModal, closeModal } from '../../../components/ui/modal.js?v=20261120a';
 import { renderDisclosure } from '../../../components/ui/disclosure.js?v=20261120a';
-import { openGroupNoticeComposer } from '../../../components/governance/notice-view.js?v=20261120a';
+import { openGroupNoticeComposer } from '../../../components/governance/views/notice-view.js?v=20261120a';
 import { DEFAULT_BRANCH_ID, solidAccentStyle, accDarkParts, OUTPUT_BLOCK_DEFS, isActivityEnded, ACTIVITY_SUBTYPES, normalizeActivityType, ACTIVITY_SCOPES, RECRUITMENT_SCOPES } from '../../../core/domain/constants.js?v=20261120a';
 import { filterByRole, getCurrentLeaderId, currentLeaderGroup } from './_shared.js?v=20261120a';
 import { anchorDetailToTrigger } from '../../../components/ui/detail-anchor.js?v=20261120a';
@@ -539,7 +539,7 @@ export function renderContent(ctx) {
   const actListHost = container.querySelector('#leader-activity-lists');
   actListHost?.addEventListener('click', (e) => {
     // 组织者的发布口（2026-09-19 批次 91 · SOP-B-17）：该行按钮优先于「展开详情」，
-    // 点它开「发布本组通知」浮窗（发布权 = 本人是该场组织者，见 components/governance/notice-view.js::openGroupNoticeComposer）
+    // 点它开「发布本组通知」浮窗（发布权 = 本人是该场组织者，见 components/governance/views/notice-view.js::openGroupNoticeComposer）
     const noticeBtn = e.target.closest('.leader-group-notice-btn');
     if (noticeBtn) {
       e.preventDefault();

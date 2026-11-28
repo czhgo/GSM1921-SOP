@@ -85,7 +85,7 @@ test('R4 U-23 活动材料闭环：页面 / 入口 / 三步 / 复用既有写口
   // 2026-10-20 第三轮 IA 判例④：活动工作组迁到组织台「活动日历」页，材料闭环入口随迁（承接组件＝activity-progress.js）。
   const orgCalendar = read('docs/src/entries/tabs/org/activity-calendar-tab.js');
   assert.match(orgCalendar, /renderActivityProgress\(/, '组织台活动日历页未挂载「活动进展」分段');
-  const orgProgress = read('docs/src/components/governance/activity-progress.js');
+  const orgProgress = read('docs/src/components/governance/views/activity-progress.js');
   assert.match(orgProgress, /activity-materials\.html\?id=/, '组织台活动区缺少材料闭环入口');
   assert.doesNotMatch(orgProgress, /archiveActivity\(/, '组织台活动区不得另造归档写口（归档仍走材料闭环页单一写口）');
   // 台账：页面清单与快照

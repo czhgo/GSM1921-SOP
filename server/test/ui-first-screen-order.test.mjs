@@ -33,7 +33,7 @@ const DESIGN_CASES = join(ROOT, 'content', '04_web_design', 'design-system', 'CA
 const KEY_PAGES = [
   { label: '支书 · 党小组', file: join(ROOT, 'docs', 'src', 'entries', 'tabs', 'secretary', 'group-progress-tab.js') },
   { label: '支书 · 支委会', file: join(ROOT, 'docs', 'src', 'entries', 'tabs', 'secretary', 'committee-meeting-tab.js') },
-  { label: '支书 · 全局概况', file: join(ROOT, 'docs', 'src', 'components', 'governance', 'work-overview.js') },
+  { label: '支书 · 全局概况', file: join(ROOT, 'docs', 'src', 'components', 'governance', 'views', 'work-overview.js') },
   { label: '支书 · 待办', file: join(ROOT, 'docs', 'src', 'entries', 'tabs', 'secretary', 'todo-tab.js') },
 ];
 

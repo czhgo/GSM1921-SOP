@@ -4,13 +4,13 @@
 //   · 现任支书（role=secretary 且为目标支部 secretaryId）→ 限本支部（?branch=br-b1 直达；不新增支书台常驻 tab）
 //   · 党委（party-staff）→ 任意支部可选（canSwitchBranch）
 //   · 未登录 / 其它角色 / 非现任支书 → 提示卡（无权限不渲染向导）
-// 主体共用 components/governance/org-setup-wizard.js（party-config tab 同源）。
+// 主体共用 components/governance/wizard/org-setup-wizard.js（party-config tab 同源）。
 import { BranchService } from '../../services/core/runtime.js?v=20261120a'; // 副作用注册适配器 + BranchService 绑定（loadDB）
 import { hydrateDataSource } from '../../data/data-adapter.js?v=20261120a';
 import { ApiAdapter } from '../../data/adapters/api-adapter.js?v=20261120a';
 import { AuthStore } from '../../services/core/auth.js?v=20261120a';
 import { getBranchById, getBranchIdOfPerson } from '../../services/branch/branch.js?v=20261120a';
-import { mountOrgSetupWizard } from '../../components/governance/org-setup-wizard.js?v=20261120a';
+import { mountOrgSetupWizard } from '../../components/governance/wizard/org-setup-wizard.js?v=20261120a';
 import { renderSidebar } from '../../components/shell/sidebar.js?v=20261120a';
 import { pageHref } from '../../core/base/page-url.js?v=20261120a';
 import { renderHeader } from '../../components/shell/header.js?v=20261120a';

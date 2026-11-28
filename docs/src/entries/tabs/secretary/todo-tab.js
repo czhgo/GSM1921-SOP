@@ -49,7 +49,7 @@ import { renderReportInboxHtml, bindReportInbox } from '../../../components/reco
 import { objectDetailHref } from '../../../core/domain/object-route.js?v=20261120a';
 // 2026-09-08 裁决批一（D1/D3）：成员变更=域内确认+批量去顶卡——顶卡面板移除，
 // 确认位唯一化 = 「成员发展」域实时组内批量块（buildMcBulkRows/renderMcBulkRowsHtml/bindMcBulk）。
-import { preloadMemberChangeRequests, getCachedMemberChangeRequests, buildMcBulkRows, renderMcBulkRowsHtml, bindMcBulk } from '../../../components/governance/member-change-panel.js?v=20261120a';
+import { preloadMemberChangeRequests, getCachedMemberChangeRequests, buildMcBulkRows, renderMcBulkRowsHtml, bindMcBulk } from '../../../components/governance/panels/member-change-panel.js?v=20261120a';
 import { tryDirectJump } from '../../../components/record/todo-jump.js?v=20261120a';
 import { resolveDocumentUrl } from '../../../core/base/page-url.js?v=20261120a';
 import { buildOverdueRemindGroupNow } from '../../../services/governance/resolution-followup.js?v=20261120a';

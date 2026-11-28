@@ -43,7 +43,7 @@ import { agendaDecisionSource, validateAgendaStructure } from '../../services/ac
 import { NoticeStore } from '../../services/governance/notice.js?v=20261120a';
 import { fetchVotes, submitVote } from '../../services/activity/committee-vote.js?v=20261120a';
 import { optionSetOf, resolveVoterIds, OPTION_SETS, isAnonymousActivity } from '../../services/activity/vote-config.js?v=20261120a';
-import { renderVoteSummary } from '../governance/vote-summary-panel.js?v=20261120a';
+import { renderVoteSummary } from '../governance/panels/vote-summary-panel.js?v=20261120a';
 import { loadAttendanceRecords, canUploadAttendance, isAttendanceConfirmed } from '../../services/activity/attendance.js?v=20261120a';
 import { loadInspectionRecords } from '../../services/activity/inspection.js?v=20261120a';
 import { loadActivityReviews } from '../../services/governance/review.js?v=20261120a';
@@ -687,7 +687,7 @@ function renderInspectorDetail(activity, tasks, managementRole) {
     html += `<span class=" text-xs text-gray-500">${activity.date}</span>`;
   }
   // 2026-10-01 批次 330（支书裁「加一枚跳转到活动详情页（推荐）」）：本面板**不写第二份「转交组织者」实现**，
-  //   只给**支书台**一枚跳转——转交入口在活动详情页（`components/governance/organizer-transfer.js` 的宿主）。
+  //   只给**支书台**一枚跳转——转交入口在活动详情页（`components/governance/panels/organizer-transfer.js` 的宿主）。
   //   `<base href="../">`（`docs/workspace/*.html` 第 5 行）⇒ 渲染型路径须写 './activity.html'（L1 约定）。
   const detailHref = objectDetailHref('activity', activity.id, { entry: 'owner-workspace' });
   if (isSecretary && detailHref) {

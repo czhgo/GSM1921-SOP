@@ -99,7 +99,7 @@ export function resolveParticipantIds(voterScope, policy, assignedIds) {
  * 依据（支书 2026-09-30 原话）：「**即使是支部书记 / 其他支委 投票，在投票的时候也就是普通党员**」
  *   ⇒ **表态权与角色无关**，只看本场活动**创建时固化的应到名单** `voteConfig.voterIds`（快照，不回改）。
  * 为什么必须单一源：此前该判据在仓库里**有三份各写一遍**——`entries/pages/activity-entry.js` 内联一份、
- *   `components/governance/vote-widget.js` 靠调用方传 `canVote`（自身不判）、而
+ *   `components/governance/panels/vote-widget.js` 靠调用方传 `canVote`（自身不判）、而
  *   `components/record/inspector.js` 的表态位**多挂了一道 `isCommittee` 角色门** ⇒ 同一件事两种口径
  *   （**应到名单内的普通党员在支书台看不到表态位**，而活动详情页看得到）。本函数把口径收回一处，
  *   两个调用点同批改成消费它。

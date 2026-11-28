@@ -8,7 +8,7 @@ import { resolveInitialTab, resolveTargetTab } from '../../docs/src/core/boot/ta
 import { TODO_ACTIONS, resolveTodoAction } from '../../docs/src/core/domain/todo-actions.js?v=20261120a';
 
 const shellSrc = readFileSync(new URL('../../docs/src/components/shell/workspace-shell.js', import.meta.url), 'utf8');
-const branchFilterSrc = readFileSync(new URL('../../docs/src/components/governance/branch-filter.js', import.meta.url), 'utf8');
+const branchFilterSrc = readFileSync(new URL('../../docs/src/components/governance/views/branch-filter.js', import.meta.url), 'utf8');
 const materialsEntrySrc = readFileSync(new URL('../../docs/src/entries/pages/activity-materials-entry.js', import.meta.url), 'utf8');
 
 const TABS = [{ id: 'todo' }, { id: 'calendar' }, { id: 'feedback' }];

@@ -17,7 +17,7 @@
 //     旧「有历史 → 报支书确认（转「已转出」）」分支随流出登记即生效一并移除。
 //
 //  2026-09-13（支书 grill-me 面谈定案「模态内分流」）：
-//   行内不再就地编辑；行内「编辑」统一打开成员档案编辑模态 components/governance/person-edit-modal.js——
+//   行内不再就地编辑；行内「编辑」统一打开成员档案编辑模态 components/governance/pickers/person-edit-modal.js——
 //   模态内按写路径分组：姓名/学号/党小组（档案属性）直改即时生效；发展阶段/在册状态/在册备注
 //   （制度变更）报支书确认后生效，逐行小标区分「立即生效」/「报支书确认」。本 Tab 仅保留入口
 //   与「待确认」可见性（listPendingConfirmations）。
@@ -56,7 +56,7 @@ import { showToast, escHtml as esc, getBasePath, smoothScroll, flashHighlight } 
 import { PendingTarget } from '../../../core/session/pending-target.js?v=20261120a';
 import { openModal, closeModal, openFormModal } from '../../../components/ui/modal.js?v=20261120a';
 // 统一成员档案编辑模态（成员名册行内「编辑」入口；模态内按字段分流：档案属性立即生效 / 制度变更报支书确认）
-import { openPersonEditModal } from '../../../components/governance/pickers.js?v=20261120a';
+import { openPersonEditModal } from '../../../components/governance/pickers/pickers.js?v=20261120a';
 // 纯逻辑（可单测）：新增表单校验
 import { validateMemberForm } from '../../../services/member/roster-ui-logic.js?v=20261120a';
 // `D-788` / `V-10b` 第三批（2026-10-05 · 支书圈「甲：粘贴/CSV ＋ 预览」）：自我描述批量导入服务

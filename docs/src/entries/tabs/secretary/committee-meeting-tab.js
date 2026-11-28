@@ -11,7 +11,7 @@
 //     会议状态 = `data/mock/derive.js::deriveMeetingStatus`（全站唯一判据，本页不得再写本地状态机）。
 //     应到 = `attendanceRosters` 冻结名单优先，无冻结时回落 `services/activity/vote-config.js::resolveVoterIds('committee')`
 //     并标注「实时」；两种口径不混算。
-//   · 表格 = components/ui/data-table.js（.data-table 单一源）；行内选人 = components/governance/pickers.js::PersonPicker。
+//   · 表格 = components/ui/data-table.js（.data-table 单一源）；行内选人 = components/governance/pickers/pickers.js::PersonPicker。
 import { mockDB } from '../../../core/domain/domain.js?v=20261120a';
 import { AuthStore } from '../../../services/core/auth.js?v=20261120a';
 import { PersonStore, getPersonById } from '../../../services/member/person.js?v=20261120a';
@@ -27,7 +27,7 @@ import { deriveMeetingStatus } from '../../../data/mock/derive.js?v=20261120a';
 import { renderDataTable, tableHeadHtml } from '../../../components/ui/data-table.js?v=20261120a';
 import { badgeHtml } from '../../../components/ui/badges.js?v=20261120a';
 import { renderTabHeader } from '../../../components/shell/page-frame.js?v=20261120a';
-import { PersonPicker } from '../../../components/governance/pickers.js?v=20261120a';
+import { PersonPicker } from '../../../components/governance/pickers/pickers.js?v=20261120a';
 import { getAppliedAccentColors } from '../../../core/boot/theme.js?v=20261120a';
 import { showToast, escHtml as esc } from '../../../core/base/utils.js?v=20261120a';
 // 待议池（2026-11-10 批次 540 波次 2）：类型 / 文案 / 去重键 / 应到范围由服务端算（API 形态），

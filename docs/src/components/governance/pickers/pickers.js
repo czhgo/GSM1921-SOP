@@ -1,6 +1,6 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  components/governance/pickers.js —— **选人域唯一出口**（§3.1「统一扎口」纪律）
+//  components/governance/pickers/pickers.js —— **选人域唯一出口**（§3.1「统一扎口」纪律）
 //
 //  样板：`components/ui/forms.js`（表单域）· `components/ui/badges.js`（徽章域）·
 //        `components/record/reporting.js`（汇报域）。同域可以有若干实现文件，

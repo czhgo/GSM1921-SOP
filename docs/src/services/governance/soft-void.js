@@ -72,7 +72,7 @@ export const SOFT_VOID_RESOURCES = {
   // ── 批次 358（`D-751` · C 档 2 张）──
   //   支书 2026-10-03 取「**补「作废（软）」**」⇒ 两张各补一条，**口径完全沿用本表既有机制**。
   //   落点＝**记录产生地 / 管理面**：
-  //     · `signups` ⇒ 活动详情页与专班详情页**共用组件** `components/governance/signup-panel.js`
+  //     · `signups` ⇒ 活动详情页与专班详情页**共用组件** `components/governance/panels/signup-panel.js`
   //       的「**已通过名单**」行内（待审核行已有「通过 / 拒绝」，语义已覆盖 ⇒ 不另加键；
   //       读侧出列点＝`services/activity/signup.js::SignupStore.getAll()` 与 `today-summary.js`）。
   //     · `propTasks` ⇒ 宣传台「宣传任务」卡行内（读侧出列点＝该 tab 的 `_activePropTasks()`）。

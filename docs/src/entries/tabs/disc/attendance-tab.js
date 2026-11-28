@@ -55,7 +55,7 @@ import { textInput, selectInput } from '../../../components/ui/forms.js?v=202611
 import { requireDiscCommissionerId } from './_shared.js?v=20261120a';
 import { HandoffStore } from '../../../services/governance/handoff.js?v=20261120a';
 import { currentUserId } from '../../../services/core/auth.js?v=20261120a';
-import { PersonPicker } from '../../../components/governance/pickers.js?v=20261120a';
+import { PersonPicker } from '../../../components/governance/pickers/pickers.js?v=20261120a';
 // 通用浮窗 + 「本位」nudge 确认弹窗（2026-09-23 支书裁定 · 单一源 = components/ui/modal.js）
 // U-04：申诉打回原用 `window.prompt`（无对话框语义、无焦点接管、移动端样式原生）→ 换本组件 openModal。
 import { confirmNudge, openModal, closeModal } from '../../../components/ui/modal.js?v=20261120a';

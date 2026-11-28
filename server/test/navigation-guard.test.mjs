@@ -270,7 +270,7 @@ await (async () => {
   /** 由共享件承担 H2 的渲染模块（登记例外，不是豁免：共享件自身由 P0 校验）。 */
   const SHARED_H2_PROVIDERS = [
     { marker: 'todo-tab-shell', where: 'components/record/todo-tab-shell.js' },
-    { marker: 'work-overview', where: 'components/governance/work-overview.js' },
+    { marker: 'work-overview', where: 'components/governance/views/work-overview.js' },
     { marker: 'issue-dispatch-view', where: 'components/feedback/issue-dispatch-view.js' },
     { marker: 'insight-view', where: 'components/record/insight-view.js' },
     { marker: 'today-tab', where: 'entries/tabs/today/today-tab.js' },
@@ -599,13 +599,13 @@ await (async () => {
   const REVIEW_TAB = read('docs/src/entries/tabs/party-committee/review-tab.js');
   const TODO_SHELL = read('docs/src/components/record/todo-tab-shell.js');
   const NOTICE_SVC = read('docs/src/services/governance/notice.js');
-  const NOTICE_VIEW = read('docs/src/components/governance/notice-view.js');
+  const NOTICE_VIEW = read('docs/src/components/governance/views/notice-view.js');
   const NOTICE_ENTRY = read('docs/src/entries/pages/notice-entry.js');
   const HEADER = read('docs/src/components/shell/header.js');
   const ARCHIVE_ENTRY = read('docs/src/entries/pages/archive-entry.js');
   const TODO_JUMP = read('docs/src/components/record/todo-jump.js');
   const TODAY_TAB = read('docs/src/entries/tabs/today/today-tab.js');
-  const MEMBER_PANEL = read('docs/src/components/governance/member-change-panel.js');
+  const MEMBER_PANEL = read('docs/src/components/governance/panels/member-change-panel.js');
   const AUTH = read('docs/src/services/core/auth.js');
   
   /** 去掉整行注释后的模板源码（F12 的角色页清单只看真实落点，不看注释里的历史值） */
@@ -1464,7 +1464,7 @@ await (async () => {
     'gsm1921-issue-unread-': '逐人未读标记；服务端表 issue_unread（2026-09-24 批次 169；services/governance/issues.js）',
   };
   const LOCAL_ONLY_PREFIXES = {
-    'wizard-draft-': '本机临时·草稿：换组织向导未走完的草稿，按支部一份（components/governance/org-setup-wizard.js）',
+    'wizard-draft-': '本机临时·草稿：换组织向导未走完的草稿，按支部一份（components/governance/wizard/org-setup-wizard.js）',
     // 2026-11-01 批次 523：页签模块失败「同会话自愈一次」标记（键含 tab.id；成功渲染即删）。
     //   只表达「本会话试过一次重载」，不属于任何业务事实 ⇒ 不上服务端。
     'gsm1921-tab-selfheal-': '本机临时·页签失败自愈一次性标记（sessionStorage；成功后清除；components/shell/tab-bar.js）',

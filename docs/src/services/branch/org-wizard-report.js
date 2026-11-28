@@ -7,7 +7,7 @@
 //      只能出「工作单」指引人工替换——本文件把已完成配置摘要 + 待手动替换文件清单 + 验证点
 //      汇成一份 Markdown，页面 Blob 下载（utils.downloadBlob）。
 // 纯 ESM、零依赖（不 import 任何 ?v= 模块）：浏览器 / Node 双端可加载、可单测。
-// 输入参数由向导侧（components/governance/org-setup-wizard.js）组装现读数：
+// 输入参数由向导侧（components/governance/wizard/org-setup-wizard.js）组装现读数：
 //   branchInfo   { id, name, headerTitle, desc, type, secretaryName }
 //   theme        { presetId, name, accentHex }（可调令牌预设；固定红/金说明内建，见 DESIGN_SYSTEM.md §2.1/§2.8）
 //   modulesSummary { total, visibleCount, hiddenLabels[], orderChanged }

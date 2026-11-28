@@ -6,7 +6,7 @@
 //
 // 单一源关系：
 //   · 行结构 / 字号 / 选中态 ＝ docs/src/components/person-picker.css；
-//   · 行标记 ＝ docs/src/components/governance/person-picker.js；
+//   · 行标记 ＝ docs/src/components/governance/pickers/person-picker.js；
 //   · 行高与间距令牌 ＝ docs/src/styles.css 的 --row-standard / --space-*。
 //
 // 判据：
@@ -22,7 +22,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const JS = join(ROOT, 'docs', 'src', 'components', 'governance', 'person-picker.js');
+const JS = join(ROOT, 'docs', 'src', 'components', 'governance', 'pickers', 'person-picker.js');
 const CSS = join(ROOT, 'docs', 'src', 'components', 'person-picker.css');
 
 const jsSrc = readFileSync(JS, 'utf8');

@@ -1,6 +1,6 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  components/governance/resolution-followup-manager.js — 决议「待落实」跟进管理器（附录⑩ S2 R2-2，2026-09-06）
+//  components/governance/panels/resolution-followup-manager.js — 决议「待落实」跟进管理器（附录⑩ S2 R2-2，2026-09-06）
 //  展示位：支书/副支书在活动详情（inspector）「表决汇总」卡片下方（记录决议视图）——
 //  每条已记录「通过」的议程（决议）下：勾选/录入待落实项（事项/责任人/时限）→ 保存后
 //  services/governance/resolution-followup.js 落库并派生责任人跟进待办（到期催办）；逾期进支书台待办。
@@ -8,14 +8,14 @@
 //  责任人候选 = 支委角色 + 具体成员（与 workforce-panel 发起分工的负责人下拉同口径）。
 // ════════════════════════════════════════════════════════════════
 
-import { escHtml as esc, showToast } from '../../core/base/utils.js?v=20261120a';
-import { BRANCH_COMMISSION_ROLES, ROLE_LABELS } from '../../core/domain/constants.js?v=20261120a';
-import { PersonStore } from '../../services/member/person.js?v=20261120a';
-import { AuthStore } from '../../services/core/auth.js?v=20261120a';
+import { escHtml as esc, showToast } from '../../../core/base/utils.js?v=20261120a';
+import { BRANCH_COMMISSION_ROLES, ROLE_LABELS } from '../../../core/domain/constants.js?v=20261120a';
+import { PersonStore } from '../../../services/member/person.js?v=20261120a';
+import { AuthStore } from '../../../services/core/auth.js?v=20261120a';
 import {
   saveFollowups, completeFollowup, reopenFollowup,
   FOLLOWUP_STATUS, ownerLabelOf,
-} from '../../services/governance/resolution-followup.js?v=20261120a';
+} from '../../../services/governance/resolution-followup.js?v=20261120a';
 
 /** 责任人下拉选项（value 编码 type:id，与 workforce-panel 同口径） */
 function _ownerOptionsHtml() {

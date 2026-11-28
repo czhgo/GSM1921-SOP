@@ -6,7 +6,7 @@ import { dirname, resolve } from 'node:path';
 import { SELF_PROFILE_FIELDS } from '../../docs/src/core/domain/self-profile.js?v=20261120a';
 
 const testDir = dirname(fileURLToPath(import.meta.url));
-const presentationPath = resolve(testDir, '../../docs/src/components/governance/person-profile-sections.js');
+const presentationPath = resolve(testDir, '../../docs/src/components/governance/pickers/person-profile-sections.js');
 const entryPath = resolve(testDir, '../../docs/src/entries/pages/person-entry.js');
 const stylesPath = resolve(testDir, '../../docs/src/styles.css');
 

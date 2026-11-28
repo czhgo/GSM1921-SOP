@@ -84,7 +84,7 @@ test('S2 enrollYear 字段两侧白名单齐备（前端字段白名单 + server
   assert.match(member, /CREATE_FIELDS\s*=\s*\[[^\]]*'enrollYear'/, 'CREATE_FIELDS 须含 enrollYear');
   const roster = read(join(SRC_DIR, 'services', 'member', 'roster-ui-logic.js'));
   assert.match(roster, /enrollYear/, '新增成员校验须采集/校验 enrollYear');
-  const modal = read(join(SRC_DIR, 'components', 'governance', 'person-edit-modal.js'));
+  const modal = read(join(SRC_DIR, 'components', 'governance', 'pickers', 'person-edit-modal.js'));
   assert.match(modal, /enrollYear/, '完整档案展示须含 enrollYear（只读）');
   // 2026-10-18 繁专项 Task 14：届别补进「立即生效」可改组（服务端白名单已含 enrollYear）
   assert.match(modal, /data-field="enrollYear"/, '编辑模态须提供届别输入');

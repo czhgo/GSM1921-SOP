@@ -1,7 +1,7 @@
 // role: [工程师]+[AI]
 // entries/tabs/secretary/overview-tab.js — 支书工作台·全局概况 tab（懒加载模块）
 // 2026-10-18 工作台密度与组件重组 Task 7：支书概况并入六台统一三层骨架
-//（结论带 / 条线表 / 待我处理），渲染唯一源 = components/governance/work-overview.js。
+//（结论带 / 条线表 / 待我处理），渲染唯一源 = components/governance/views/work-overview.js。
 // 原「汇报 / 卡点 / 进度」三卡与按人视图、书记工作队列随本次统一骨架下线；
 // 待办定位、活动/专班只读详情、文件外发确认、「去我的处置」等既有下钻由共享渲染保留。
 // U-01（2026-10-19）：补「周期归档待审核」卡与通知深链 ?highlight=<periodicArchiveId> 定位——
@@ -12,7 +12,7 @@
 import { currentUserId, AuthStore } from '../../../services/core/auth.js?v=20261120a';
 // 批次 524（C/D）：卡头权限约束由角色现算（insight 不在写角色表 ⇒ 恒只读）
 import { readonlyMeta } from '../../../core/domain/view-capability.js?v=20261120a';
-import { renderWorkOverview } from '../../../components/governance/work-overview.js?v=20261120a';
+import { renderWorkOverview } from '../../../components/governance/views/work-overview.js?v=20261120a';
 import {
   listPeriodicArchivesPendingReview, reviewPeriodicArchive,
 } from '../../../services/governance/secretary-overview.js?v=20261120a';

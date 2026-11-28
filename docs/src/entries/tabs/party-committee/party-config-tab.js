@@ -5,13 +5,13 @@
 //   **宿主 id `#pc-wizard-host` / `#pc-deploy-panel` 一字未改** ⇒ e2e / 台账选择器零改签（只换落点 tab）。
 // 支书 2026-09-03 裁定：原「工作台配置」定位不对 + UI 过重 → 已移出支书日常台收拢党委台；本次再升级为
 // 5 步引导式「换组织向导」（组织信息/模块块组合/角色分工/术语制度+工作单/验证与重置），
-// 裸开关清单收进步骤②；主体渲染下沉共享组件 components/governance/org-setup-wizard.js
+// 裸开关清单收进步骤②；主体渲染下沉共享组件 components/governance/wizard/org-setup-wizard.js
 // （party-config 内容区 与 wizard.html 独立页 同源，防止两处未同步的情况）。
 // 权限：党委台仅 party-staff 进入（canSwitchBranch 任意支部）；现任支书走独立页 wizard.html?branch=
 // 写口：branch 服务既有校验语义（config 写口 = party-staff / 本支部现任支书）+ 即时生效留痕。
 
 import { AuthStore } from '../../../services/core/auth.js?v=20261120a';
-import { mountOrgSetupWizard } from '../../../components/governance/org-setup-wizard.js?v=20261120a';
+import { mountOrgSetupWizard } from '../../../components/governance/wizard/org-setup-wizard.js?v=20261120a';
 import { getAuthToken, getApiBaseUrl, getDataSource } from '../../../data/data-adapter.js?v=20261120a';
 import { describeWriteError, escHtml } from '../../../core/base/utils.js?v=20261120a';
 

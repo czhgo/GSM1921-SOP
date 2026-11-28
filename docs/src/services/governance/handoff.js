@@ -26,7 +26,7 @@ import { trackWrite } from '../../core/session/pending-writes.js?v=20261120a';
 //     **同发语义端点**（`POST /api/v1/handoffs`、`POST /api/v1/handoffs/:id/confirm`）落服务端。
 // ⚠ 为什么写口保持**同步签名**（`create` 返回 handoff、`confirm` 返回 boolean）而不改成 async：
 //   调用方全是同步用法（`if (HandoffStore.confirm(...)) n += 1`：`entries/tabs/org/todo-tab.js:44`、
-//   `components/governance/handoff-inbox.js:81`），改 async 会让判据变成「Promise 恒真」= 假绿。
+//   `components/governance/views/handoff-inbox.js:81`），改 async 会让判据变成「Promise 恒真」= 假绿。
 //   ⇒ 采用「本地乐观写 + 服务端同步（失败仅告警）」：服务端在**下一次 init** 成为权威
 //   （写失败不静默——走 console.warn + `persist()` 的待办/快照通道）。
 function _isApi() {

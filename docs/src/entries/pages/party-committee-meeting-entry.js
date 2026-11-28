@@ -8,7 +8,7 @@
 // 复用（不另造第二事实源、不新增表）：
 //   · 会议实体 = 既有「活动」（type='支委会' / scenarioId='branch-committee'，voteConfig 表决配置）
 //   · 表态 = `services/activity/committee-vote.js` + `mockDB.agendaVotes`（既有异步表决机制，本页只挂既有组件）
-//   · 汇总/截止 = `components/governance/vote-summary-panel.js`（既有支书端汇总矩阵 + 截止）
+//   · 汇总/截止 = `components/governance/panels/vote-summary-panel.js`（既有支书端汇总矩阵 + 截止）
 //   · 讨论结果留存 = 议程项 result（`services/activity/agenda-follow-up.js::recordAgendaResult`，与
 //     inspector「记录会议结果」同一函数）；锁定态 = 活动 `votesLocked`（既有）
 //
@@ -32,8 +32,8 @@ import { IssueStore } from '../../services/governance/issues.js?v=20261120a';
 import { resolveVoterIds, defaultVoteConfig, optionSetOf, isAnonymousActivity } from '../../services/activity/vote-config.js?v=20261120a';
 import { fetchVotes, tallyForItem } from '../../services/activity/committee-vote.js?v=20261120a';
 import { agendaDecisionSource } from '../../services/activity/agenda-relations.js?v=20261120a';
-import { renderVoteWidget } from '../../components/governance/vote-widget.js?v=20261120a';
-import { renderVoteSummary } from '../../components/governance/vote-summary-panel.js?v=20261120a';
+import { renderVoteWidget } from '../../components/governance/panels/vote-widget.js?v=20261120a';
+import { renderVoteSummary } from '../../components/governance/panels/vote-summary-panel.js?v=20261120a';
 import { recordAgendaResultForActivity } from '../../services/activity/agenda-follow-up.js?v=20261120a';
 // 「拟上会」清单单一源（2026-09-21 批次 127 · `SOP-B-33` 取（乙）档）：本页的「提取议程」
 // 与写入活动的议程区块共用**同一张清单**（agenda-form.js::buildAgendaCandidates）——

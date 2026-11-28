@@ -18,9 +18,9 @@ import { settleWrites } from '../../../core/session/pending-writes.js?v=20261120
 import { showToast, escHtml as esc, getBasePath, todayLocal, flashHighlight, smoothScroll, describeWriteError } from '../../../core/base/utils.js?v=20261120a';
 import { generateId } from '../../../core/base/id.js?v=20261120a';
 import { solidAccentStyle } from '../../../core/domain/constants.js?v=20261120a';
-import { PersonPicker } from '../../../components/governance/pickers.js?v=20261120a';
-import { renderWorkgroupPermissionEditor, readWorkgroupPermissionEditor } from '../../../components/governance/workgroup-permissions.js?v=20261120a';
-import { renderWorkgroupMemberEditor, bindWorkgroupMemberEditor } from '../../../components/governance/workgroup-member-editor.js?v=20261120a';
+import { PersonPicker } from '../../../components/governance/pickers/pickers.js?v=20261120a';
+import { renderWorkgroupPermissionEditor, readWorkgroupPermissionEditor } from '../../../components/governance/panels/workgroup-permissions.js?v=20261120a';
+import { renderWorkgroupMemberEditor, bindWorkgroupMemberEditor } from '../../../components/governance/panels/workgroup-member-editor.js?v=20261120a';
 import { getAdapter } from '../../../data/data-adapter.js?v=20261120a';
 // 批次 524（F · 输入单一源）：recordFormShell ＋ 布局中立的控件积木（只出控件本体，不套 label / 外边距）
 import { recordFormShell, textInput, selectInput } from '../../../components/ui/forms.js?v=20261120a';
@@ -29,8 +29,8 @@ import { listActiveGroups } from '../../../services/member/party-group.js?v=2026
 // U-05：招募浮窗原为手写 overlay/panel（无 dialog 语义 / 无焦点接管）→ 改走同一组件的 openModal。
 import { confirmNudge, confirmWriteWithoutGrant, openModal, closeModal, setModalBusy, confirmDanger } from '../../../components/ui/modal.js?v=20261120a';
 // 转交组织者（SOP-G-2-② · 2026-10-01 批次 327 · 支书裁「乙：直接转交 ＋ 留痕」）：判据 / 写口 /
-//   弹窗单一源＝`components/governance/organizer-transfer.js`（本台只挂入口，不复制一份实现）。
-import { canTransferOrganizer, openOrganizerTransfer, organizerOf } from '../../../components/governance/organizer-transfer.js?v=20261120a';
+//   弹窗单一源＝`components/governance/panels/organizer-transfer.js`（本台只挂入口，不复制一份实现）。
+import { canTransferOrganizer, openOrganizerTransfer, organizerOf } from '../../../components/governance/panels/organizer-transfer.js?v=20261120a';
 import { badgeHtml } from '../../../components/ui/badges.js?v=20261120a';
 // 人×项目矩阵单一源（支书 2026-09-14 裁定：把宽表推广到其它二元关系域 → 本批「专班报名」域）
 import { renderRelationMatrix } from '../../../components/ui/relation-matrix.js?v=20261120a';
@@ -1938,5 +1938,5 @@ async function _submitRecruitForm(ctx) {
 // 原 `_renderActivityProgress` 在此渲染全部活动查询 + 材料出口 + 确认完成；
 // 它属于「活动」对象而非「专班」，与组织台「活动日历」重复，且「确认完成」是绕过归档闸门的假归档。
 // 现承载面＝`entries/tabs/org/activity-calendar-tab.js` 的「活动进展」分段
-// （组件单一源 `components/governance/activity-progress.js`，文案改为「标记完成」）。
+// （组件单一源 `components/governance/views/activity-progress.js`，文案改为「标记完成」）。
 // ⚠ 不得在本文件重新长出活动查询 / 活动收尾按钮。

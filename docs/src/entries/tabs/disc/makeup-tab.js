@@ -12,7 +12,7 @@ import { AttendanceStatus } from '../../../core/domain/domain.js?v=20261120a';
 import { getPersonById, getPersonName } from '../../../services/member/person.js?v=20261120a';
 import { badgeHtml } from '../../../components/ui/badges.js?v=20261120a';
 import { showToast, getBasePath, escHtml as esc } from '../../../core/base/utils.js?v=20261120a';
-import { renderHandoffInboxHtml, bindHandoffInbox } from '../../../components/governance/handoff-inbox.js?v=20261120a';
+import { renderHandoffInboxHtml, bindHandoffInbox } from '../../../components/governance/views/handoff-inbox.js?v=20261120a';
 // R1-A 点⑤（2026-09-09）：强调色渲染统一 person-aware 动态解析（替代 resolveAccentRole 只读全局键快照）
 import { getAppliedAccentColors } from '../../../core/boot/theme.js?v=20261120a';
 // 统一检索引擎（支书 2026-09-13 裁定）：第一列是人的表格一律接入（关键词 + 分面；≤8 行自动不渲染检索条）

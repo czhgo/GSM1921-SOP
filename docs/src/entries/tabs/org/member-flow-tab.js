@@ -33,7 +33,7 @@ import {
   registerOutflow, revokeFlow, canRegisterFlow,
 } from '../../../services/member/member-flow.js?v=20261120a';
 // 选人规范：凡选择具体人一律 PersonPicker（禁 select 罗列人名）——登记流出选人
-import { PersonPicker } from '../../../components/governance/pickers.js?v=20261120a';
+import { PersonPicker } from '../../../components/governance/pickers/pickers.js?v=20261120a';
 // 自定义圆角下拉增强（select.input-flat.text-xs → cs-trigger；与全局 observer 幂等）
 import { enhanceSelects } from '../../../components/ui/custom-select.js?v=20261120a';
 

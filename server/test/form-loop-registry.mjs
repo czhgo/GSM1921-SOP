@@ -100,9 +100,9 @@ export const VALIDATION_SITES = [
   //   入口在成员台「活动动态」/ 组长台「活动管理」的活动行上，只对该场组织者本人出现）。
   //   `machine:false` 的原因是**前置数据随赋权而变**：要跑到这处校验，须先在同一演示库里造出
   //   「该演示账号恰是某场活动组织者」的稳定前置（7 个演示账号的组织者身份随库内容变化），
-  //   故本批只登记、不造数据（同 `components/governance/resolution-followup-manager.js` 由「造出真机可达且自洽的前置」解锁的前例）。
-  { file: SRC + 'components/governance/notice-view.js', line: 208, field: '通知标题（本组通知）', flow: 'service/本组通知发布', machine: false, msg: '请填写通知标题', reason: '【批次 91 新增 · 待解锁】入口是「发布本组通知」浮窗，只对**本人为该场活动组织者**的活动行出现（`services/activity/activity.js::isActivityOrganizer` 实时判）；演示库里该条件随赋权数据变化，7 个演示账号不保证命中 ⇒ 造不出稳定前置。**这不是「结构性不可达」**（只要有一条该账号为组织者的活动即达），属「缺稳定数据」，与 `machine:false` 白名单里「需先造复杂前置数据」同类。' },
-  { file: SRC + 'components/governance/notice-view.js', line: 209, field: '通知内容（本组通知）', flow: 'service/本组通知发布', machine: false, msg: '请填写通知内容', reason: '同上：与本条同属一个浮窗（标题通过后才会走到内容这一格），入口条件相同（本人为该场组织者），本批只登记、不造数据。' },
+  //   故本批只登记、不造数据（同 `components/governance/panels/resolution-followup-manager.js` 由「造出真机可达且自洽的前置」解锁的前例）。
+  { file: SRC + 'components/governance/views/notice-view.js', line: 208, field: '通知标题（本组通知）', flow: 'service/本组通知发布', machine: false, msg: '请填写通知标题', reason: '【批次 91 新增 · 待解锁】入口是「发布本组通知」浮窗，只对**本人为该场活动组织者**的活动行出现（`services/activity/activity.js::isActivityOrganizer` 实时判）；演示库里该条件随赋权数据变化，7 个演示账号不保证命中 ⇒ 造不出稳定前置。**这不是「结构性不可达」**（只要有一条该账号为组织者的活动即达），属「缺稳定数据」，与 `machine:false` 白名单里「需先造复杂前置数据」同类。' },
+  { file: SRC + 'components/governance/views/notice-view.js', line: 209, field: '通知内容（本组通知）', flow: 'service/本组通知发布', machine: false, msg: '请填写通知内容', reason: '同上：与本条同属一个浮窗（标题通过后才会走到内容这一格），入口条件相同（本人为该场组织者），本批只登记、不造数据。' },
   { file: SRC + 'entries/tabs/secretary/calendar-tab.js', line: 1590, field: '活动名称', flow: 'secretary/写入活动', machine: true, msg: '请填写活动名称' },
   { file: SRC + 'entries/tabs/secretary/calendar-tab.js', line: 1591, field: '日期', flow: 'secretary/写入活动', machine: true, msg: '请选择日期' },
   { file: SRC + 'entries/tabs/secretary/calendar-tab.js', line: 1592, field: '活动地点', flow: 'secretary/写入活动', machine: true, msg: '请填写活动地点' },
@@ -319,7 +319,7 @@ export const VALIDATION_SITES = [
   //   独立页活动详情的**专用「转交组织者」浮窗**内未选接手人即点「转交」。
   //   ⚠ 与批次 323 登记的「成员角色内联编辑 → `请选择被赋权人`」**是两处不同调用点**（那条在表单内联编辑、
   //     这条在专用转交浮窗）⇒ 分别登记、各配一条真机流程（不为「同义」而合并）。
-  { file: SRC + 'components/governance/organizer-transfer.js', line: 165, field: '接手人', flow: 'secretary/活动详情·转交组织者', machine: true, msg: '请选择接手人' },
+  { file: SRC + 'components/governance/panels/organizer-transfer.js', line: 165, field: '接手人', flow: 'secretary/活动详情·转交组织者', machine: true, msg: '请选择接手人' },
 
   // ── 跨台组件 / 服务 ──
   { file: SRC + 'components/feedback/issue-form.js', line: 102, field: '标题', flow: 'component/议题提交', machine: true, msg: '请输入标题' },
@@ -371,10 +371,10 @@ export const VALIDATION_SITES = [
   //   而原种子没有任何活动带 `result` ⇒ 结构性不可达。本批**按「造出真机可达且自洽的前置」处理**
   //   （而非维持不可达）：新增 `act-35`（线下支委会，议程项已通过——无 `voteConfig` 故不经表决硬校验，
   //   是真机可达成状态；详见 `docs/src/data/mock/activities.js` 该条注释），入口＝支书台「活动管理」切到 2026-08。
-  { file: SRC + 'components/governance/resolution-followup-manager.js', line: 143, field: '待落实事项', flow: 'component/决议落实', machine: true, msg: '请填写待落实事项' },
-  { file: SRC + 'components/governance/resolution-followup-manager.js', line: 144, field: '责任人', flow: 'component/决议落实', machine: true, msg: '请选择责任人' },
-  { file: SRC + 'components/governance/resolution-followup-manager.js', line: 145, field: '落实时限', flow: 'component/决议落实', machine: true, msg: '请选择落实时限' },
-  { file: SRC + 'components/governance/vote-widget.js', line: 79, field: '表态', flow: 'component/表决控件', machine: true, msg: '请先选择表态' },
+  { file: SRC + 'components/governance/panels/resolution-followup-manager.js', line: 143, field: '待落实事项', flow: 'component/决议落实', machine: true, msg: '请填写待落实事项' },
+  { file: SRC + 'components/governance/panels/resolution-followup-manager.js', line: 144, field: '责任人', flow: 'component/决议落实', machine: true, msg: '请选择责任人' },
+  { file: SRC + 'components/governance/panels/resolution-followup-manager.js', line: 145, field: '落实时限', flow: 'component/决议落实', machine: true, msg: '请选择落实时限' },
+  { file: SRC + 'components/governance/panels/vote-widget.js', line: 79, field: '表态', flow: 'component/表决控件', machine: true, msg: '请先选择表态' },
   { file: SRC + 'components/record/inspector.js', line: 598, field: '表态', flow: 'component/活动巡查·表决', machine: true, msg: '请先选择表态' },
   // 2026-10-20 数据生命周期批：纪检台写口不再硬编码 2400012354，改为按角色派生；无纪检委员时提示去档案维护。
   //   这不是表单字段校验，而是「角色前置缺失」⇒ 无可稳定造出的真机表单路径，只登记不造数据。
@@ -382,7 +382,7 @@ export const VALIDATION_SITES = [
   { file: SRC + 'components/record/inspector.js', line: 1431, field: '活动名称', flow: 'component/活动巡查·信息编辑', machine: true, msg: '请填写活动名称' },
   { file: SRC + 'components/record/inspector.js', line: 1432, field: '日期', flow: 'component/活动巡查·信息编辑', machine: true, msg: '请选择日期' },
   { file: SRC + 'components/record/inspector.js', line: 1433, field: '活动地点', flow: 'component/活动巡查·信息编辑', machine: true, msg: '请填写活动地点' },
-  { file: SRC + 'components/governance/person-edit-modal.js', line: 429, field: '成员姓名', flow: 'component/人员编辑浮窗', machine: true, msg: '成员姓名不能为空' },
+  { file: SRC + 'components/governance/pickers/person-edit-modal.js', line: 429, field: '成员姓名', flow: 'component/人员编辑浮窗', machine: true, msg: '成员姓名不能为空' },
   // 批次 47-M（2026-09-16）：**独立页 `docs/wizard.html` · 「新建支部…」面板**——一条流程覆盖该面板**两处**校验点。
   // ⚠ 原 reason「需进入支部配置向导的对应步（多步向导）」/「同上：多步向导」**两条都错**：
   //   `_doCreate` 的两处守卫根本不在「多步向导的某一步」里，而在**页顶常驻的「新建支部…」小面板**上，
@@ -395,8 +395,8 @@ export const VALIDATION_SITES = [
   //   党委账号在向导页（未选支部）`PersonStore.getMembers()` 为空 ⇒ `appointable=false` ⇒ **整块不渲染**
   //   （真机探针 500ms/2s/5s/10s 均无 `#wz-create-appoint`）⇒ 该支在本形态不可达，改 `machine:false` 登记。
   //   校验序：① 模式切「复制现有」后源支部为空 →「请选择源支部」；② 放行后 →「请选择首任支书…」（仅支部账号）。
-  { file: SRC + 'components/governance/org-setup-wizard.js', line: 1520, field: '源支部', flow: 'component/组织配置向导', machine: true, msg: '请选择源支部' },
-  { file: SRC + 'components/governance/org-setup-wizard.js', line: 434, field: '首任支书', flow: 'component/组织配置向导', machine: false, msg: '请选择首任支书', reason: '【批次 531（B-515-6）改准 · 原判「结构不可达」已被前置修复推翻】就地任命区块的渲染前提是 `appointable`（现役成员候选非空），而党委账号在向导页未选支部时 `GET /users` 不回支部成员（`resourceRowsForActor`：party-staff 无 branchId ⇒ `[]`）⇒ `#wz-create-appoint` 不渲染、该支不可达。本批把真机流程的入口补成 `/wizard.html?branchId=br-b1`（`api-adapter._withSelectedBranch` 为党委读口补支部范围）⇒ 候选名册非空、`#wz-create-appoint` 按设计渲染且 id 不漂移；「无可任命成员」时该区块改为渲染说明（不再静默消失）。校验本体已就位（勾选且未选首任支书 ⇒ `#wz-create-appoint-secretary-err` 显示错误 + 控件 `aria-invalid` + 阻止提交）。**仍保留 machine:false**：本批只修前置/选择器、不新增判据条目（该支尚未编入真机流），下一批纳管时同批改成 machine:true 并补流程。' },
+  { file: SRC + 'components/governance/wizard/org-setup-wizard.js', line: 1520, field: '源支部', flow: 'component/组织配置向导', machine: true, msg: '请选择源支部' },
+  { file: SRC + 'components/governance/wizard/org-setup-wizard.js', line: 434, field: '首任支书', flow: 'component/组织配置向导', machine: false, msg: '请选择首任支书', reason: '【批次 531（B-515-6）改准 · 原判「结构不可达」已被前置修复推翻】就地任命区块的渲染前提是 `appointable`（现役成员候选非空），而党委账号在向导页未选支部时 `GET /users` 不回支部成员（`resourceRowsForActor`：party-staff 无 branchId ⇒ `[]`）⇒ `#wz-create-appoint` 不渲染、该支不可达。本批把真机流程的入口补成 `/wizard.html?branchId=br-b1`（`api-adapter._withSelectedBranch` 为党委读口补支部范围）⇒ 候选名册非空、`#wz-create-appoint` 按设计渲染且 id 不漂移；「无可任命成员」时该区块改为渲染说明（不再静默消失）。校验本体已就位（勾选且未选首任支书 ⇒ `#wz-create-appoint-secretary-err` 显示错误 + 控件 `aria-invalid` + 阻止提交）。**仍保留 machine:false**：本批只修前置/选择器、不新增判据条目（该支尚未编入真机流），下一批纳管时同批改成 machine:true 并补流程。' },
   { file: SRC + 'components/sections/references.js', line: 909, field: '标题', flow: 'module/制度参考·写入', machine: true, msg: '请填写标题' },
   { file: SRC + 'components/sections/references.js', line: 913, field: '制度正文', flow: 'module/制度参考·写入', machine: true, msg: '请填写制度正文' },
   { file: SRC + 'components/sections/references.js', line: 915, field: '要上传的文件', flow: 'module/制度参考·写入', machine: true, msg: '请选择要上传的文件' },
@@ -457,7 +457,7 @@ export const VALIDATION_SITES = [
   //   `workbench-revision-contract` 的静态断言覆盖（字段存在 + 校验文案在位）。
   { file: SRC + 'entries/tabs/prop/tasks-tab.js', line: 118, field: '任务类型', flow: 'prop/宣传任务·登记', machine: false, msg: '请选择任务类型', reason: '【2026-10-18 新立】按 `D-753`（测试套件压到 ≤10 分钟）不新增慢件；登记表单与校验文案由 `workbench-revision-contract` 静态断言覆盖。' },
   { file: SRC + 'entries/tabs/prop/tasks-tab.js', line: 123, field: '任务内容', flow: 'prop/宣传任务·登记', machine: false, msg: '请填写任务内容', reason: '同上：与任务类型同属一个新登记表单，本批不新增慢件。' },
-  { file: SRC + 'components/governance/signup-panel.js', line: 248, field: '是否线下参加', flow: 'activity/报名·线下选择', machine: false, msg: '请先选择是否线下参加本次主题党日', reason: '【2026-10-18 补登记】该分支须先有可报名的主题党日并进入线下选择；随演示库活动状态变化，缺稳定前置，本批只登记不造数据。' },
+  { file: SRC + 'components/governance/panels/signup-panel.js', line: 248, field: '是否线下参加', flow: 'activity/报名·线下选择', machine: false, msg: '请先选择是否线下参加本次主题党日', reason: '【2026-10-18 补登记】该分支须先有可报名的主题党日并进入线下选择；随演示库活动状态变化，缺稳定前置，本批只登记不造数据。' },
   // ── 2026-11-11 批次 546（D-868/D-869）：专班承办方 + 支委提案 ──────────────
   //   三处新写字段级必填校验；按 `D-753` 不新增慢件，先登记为 machine:false。
   { file: SRC + 'entries/tabs/org/taskforce-tab.js', line: 1614, field: '专班承办方', flow: 'org/专班管理·补选承办方', machine: false, msg: '请选择承办方', reason: '【批次 546 新立】补选承办方弹窗只在历史专班（`organizingScope` 为空）出现；演示库当前无此类行，缺稳定前置，本批只登记不造数据。' },
@@ -776,9 +776,9 @@ export const MACHINE_FLOWS = [
     ],
     submit: [{ click: '.fu-add' }],
     expect: [
-      { file: SRC + 'components/governance/resolution-followup-manager.js', field: '待落实事项', msg: '请填写待落实事项', carrier: '.fu-new-item', satisfy: { setValue: { selector: '.fu-new-item', value: '（真机普查）补充发展对象阶段材料' } } },
-      { file: SRC + 'components/governance/resolution-followup-manager.js', field: '责任人', msg: '请选择责任人', carrier: '.fu-new-owner', satisfy: { selectValue: { selector: '.fu-new-owner', value: 'role:org-commissioner' } } },
-      { file: SRC + 'components/governance/resolution-followup-manager.js', field: '落实时限', msg: '请选择落实时限', carrier: '.fu-new-deadline' },
+      { file: SRC + 'components/governance/panels/resolution-followup-manager.js', field: '待落实事项', msg: '请填写待落实事项', carrier: '.fu-new-item', satisfy: { setValue: { selector: '.fu-new-item', value: '（真机普查）补充发展对象阶段材料' } } },
+      { file: SRC + 'components/governance/panels/resolution-followup-manager.js', field: '责任人', msg: '请选择责任人', carrier: '.fu-new-owner', satisfy: { selectValue: { selector: '.fu-new-owner', value: 'role:org-commissioner' } } },
+      { file: SRC + 'components/governance/panels/resolution-followup-manager.js', field: '落实时限', msg: '请选择落实时限', carrier: '.fu-new-deadline' },
     ],
   },
   {
@@ -843,7 +843,7 @@ export const MACHINE_FLOWS = [
     ],
     submit: [{ click: '.vote-submit' }],
     expect: [
-      { file: SRC + 'components/governance/vote-widget.js', field: '表态', msg: '请先选择表态', carrier: '.vote-btn' },
+      { file: SRC + 'components/governance/panels/vote-widget.js', field: '表态', msg: '请先选择表态', carrier: '.vote-btn' },
     ],
   },
   {
@@ -862,7 +862,7 @@ export const MACHINE_FLOWS = [
     ],
     submit: [{ click: '[data-ot-confirm]' }],
     expect: [
-      { file: SRC + 'components/governance/organizer-transfer.js', field: '接手人', msg: '请选择接手人', carrier: '#ot-picker-slot .person-picker-trigger' },
+      { file: SRC + 'components/governance/panels/organizer-transfer.js', field: '接手人', msg: '请选择接手人', carrier: '#ot-picker-slot .person-picker-trigger' },
     ],
   },
   {
@@ -974,7 +974,7 @@ export const MACHINE_FLOWS = [
     ],
     submit: [{ click: '[data-modal-submit="person-edit-modal"]' }],
     expect: [
-      { file: SRC + 'components/governance/person-edit-modal.js', field: '成员姓名', msg: '成员姓名不能为空', carrier: '#person-edit-modal-form input[data-field="name"]' },
+      { file: SRC + 'components/governance/pickers/person-edit-modal.js', field: '成员姓名', msg: '成员姓名不能为空', carrier: '#person-edit-modal-form input[data-field="name"]' },
     ],
   },
   {
@@ -1536,7 +1536,7 @@ export const MACHINE_FLOWS = [
     ],
     submit: [{ click: '[data-wz-act="do-create"]' }],
     expect: [
-      { file: SRC + 'components/governance/org-setup-wizard.js', field: '源支部', msg: '请选择源支部', carrier: '#wz-create-source', satisfy: { selectFirstOption: '#wz-create-source' } },
+      { file: SRC + 'components/governance/wizard/org-setup-wizard.js', field: '源支部', msg: '请选择源支部', carrier: '#wz-create-source', satisfy: { selectFirstOption: '#wz-create-source' } },
     ],
   },
   {

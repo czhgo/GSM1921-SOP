@@ -100,7 +100,7 @@ test('S4 矩阵类实现收敛台账：全站只允许单一源矩阵（表态�
 // 判据：人维分页是矩阵的**缺省能力**；仅当该域人维本身有界（单场固定名单、非随年份累积）才可豁免，
 //   且豁免必须**登记在案**——防「私自关掉分页」与「白名单僵尸」两类回潮。
 test('S5 人维分页不得被调用点私自关掉（rowLimit: 0 须登记备案，且白名单防僵尸）', () => {
-  const ALLOW = new Set(['components/governance/vote-summary-panel.js']); // 表态矩阵：人维＝本场应到（单场有界），须一屏看全
+  const ALLOW = new Set(['components/governance/panels/vote-summary-panel.js']); // 表态矩阵：人维＝本场应到（单场有界），须一屏看全
   const hits = [];
   for (const f of walkJs(SRC_DIR)) {
     const r = rel(f);

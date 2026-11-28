@@ -561,7 +561,7 @@ await (async () => {
     // 2026-10-01 批次 315（支书 V-11「党委组织员本来不是我们支部的，为什么要强调」取甲）：
     //   `org-setup-wizard.js` 的「换组织向导的配置权限：党委组织员（party-staff）可配置任意支部；…」一条
     //   已随该句改写而**不再超 80 字** ⇒ **按收基线纪律同批删条目**、`BASE_C2_TOTAL` 12 → 11（文件数不变）。
-    'docs/src/components/governance/org-setup-wizard.js': [
+    'docs/src/components/governance/wizard/org-setup-wizard.js': [
       '新支部为空、支书席位空缺：勾选后创建时一并就地任命首任骨干——新任支书凭本人账号登录即可接管该支部（组织信息/模块/名册可在支书工作台与支部配置中继续完善）。任命对象来自现有成员（如跨支部兼任/调任）：若其在原支部任支委/组长，原支部对应席位将空缺（界面明示）；人员后续也可在成员管理/名单导入中补入新支部后再次调整。',
       '新支部为空：config默认全开、业务域为空、支书席位空缺——勾选上方「就地任命首任骨干」时随创建一并任命（已就地任命首任支书/组织委员者，创建后即建册、支书登录即可接管新支部）；不勾选则按原路径：创建后在下方分步填入组织信息/模块/分工，或按「换壳工作单」补数据。记录变更：config.configChangeHistory追加branch-created。',
     ],
@@ -593,7 +593,7 @@ await (async () => {
   const BASELINE_C5 = {
     // 2026-10-01 批次 315（支书 V-11 取甲）：`org-setup-wizard.js` 原「党委组织员…（party-staff）…（副书同权）…（config…）」
     //   一句有 ≥3 个括注；改写后**括注降到 2** ⇒ 按收基线纪律同批删条目、`BASE_C5_TOTAL` 4 → 3（文件数不变）。
-    'docs/src/components/governance/org-setup-wizard.js': [
+    'docs/src/components/governance/wizard/org-setup-wizard.js': [
       '新支部为空、支书席位空缺：勾选后创建时一并就地任命首任骨干——新任支书凭本人账号登录即可接管该支部（组织信息/模块/名册可在支书工作台与支部配置中继续完善）。任命对象来自现有成员（如跨支部兼任/调任）：若其在原支部任支委/组长，原支部对应席位将空缺（界面明示）；人员后续也可在成员管理/名单导入中补入新支部后再次调整。',
     ],
     'docs/src/entries/tabs/leader/attendance-tab.js': [
@@ -951,7 +951,7 @@ await (async () => {
    * （about / settings / 通知模板等均不在本批授权面内）⇒ 逐条登记为基线，待各自批次收。
    */
   const BASELINE = {
-    'docs/src/components/governance/org-setup-wizard.js': [
+    'docs/src/components/governance/wizard/org-setup-wizard.js': [
       '模块/块组合、角色分工与组织档案（页眉/自述/主题',            // 换组织向导表单标签（与 §5.2 向导说明同句）
       '；日常分工调整请走支书台「支部分工」的支委会议题流程',        // 向导内嵌分工说明（与 §5.2 同句）
     ],

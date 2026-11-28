@@ -26,7 +26,7 @@ import { renderRelationMatrix, MATRIX_COL_LIMIT } from '../../../components/ui/r
 import { loadActivities } from '../../../services/activity/activity.js?v=20261120a';
 import { filterActivitiesForViewer } from '../../../services/core/visibility.js?v=20261120a';
 import { currentUserId } from '../../../services/core/auth.js?v=20261120a';
-import { PersonPicker } from '../../../components/governance/pickers.js?v=20261120a';
+import { PersonPicker } from '../../../components/governance/pickers/pickers.js?v=20261120a';
 // 「本位」nudge 确认弹窗（单一源 = components/ui/modal.js::confirmNudge）
 import { confirmNudge, confirmDanger } from '../../../components/ui/modal.js?v=20261120a';
 import { generateId } from '../../../core/base/id.js?v=20261120a';

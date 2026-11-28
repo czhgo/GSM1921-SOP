@@ -19,11 +19,11 @@ import { PersonStore, getPersonName, renameMemberAccount, deriveDevelopStageSinc
 import { getDataSource, migrateLegacyPersonId } from '../../data/data-adapter.js?v=20261120a';
 import { loadMemberProfile } from '../../services/member/profile.js?v=20261120a';
 import { getBranchById } from '../../services/branch/branch.js?v=20261120a';
-import { openPersonEditModal } from '../../components/governance/pickers.js?v=20261120a';
+import { openPersonEditModal } from '../../components/governance/pickers/pickers.js?v=20261120a';
 import {
   renderSelfDescriptionSection,
   renderThoughtReportsSection,
-} from '../../components/governance/person-profile-sections.js?v=20261120a';
+} from '../../components/governance/pickers/person-profile-sections.js?v=20261120a';
 // 思想汇报按人归集（既有服务读口；制度承诺「提交即入库、算法归集至个人档案」的落地）
 import {
   listThoughtReportsByPerson, canReadThoughtReport,

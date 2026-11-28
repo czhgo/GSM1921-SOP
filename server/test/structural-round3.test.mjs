@@ -19,7 +19,7 @@ const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 
 const TODO_SHELL = 'docs/src/components/record/todo-tab-shell.js';
 const TASKFORCE_TAB = 'docs/src/entries/tabs/org/taskforce-tab.js';
-const WORK_OVERVIEW = 'docs/src/components/governance/work-overview.js';
+const WORK_OVERVIEW = 'docs/src/components/governance/views/work-overview.js';
 const WORKBENCHES = ['secretary', 'org', 'prop', 'disc', 'leader', 'visitor'];
 
 test('S0 守卫自检：被测源文件非空且关键锚点可命中（防空转）', () => {

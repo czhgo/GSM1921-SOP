@@ -253,9 +253,9 @@ test('S2 禁止凭姓名认身份：find(p => p.name === …)（重名/改名即
 // §3.1「统一扎口」纪律：同域可以有若干实现文件，但**对外只暴露一个库文件**；
 // 调用方一律 import 该库、不直连内部实现（样板：ui/forms.js · ui/badges.js · record/reporting.js）。
 // 选人域＝person-picker（选人载体）+ person-edit-modal（档案编辑浮窗）⇒ 唯一出口
-// = components/governance/pickers.js。两条断言：① 除库自身外全站零直连；② 库确把两名重导出（防空壳）。
-test('S5 选人域唯一出口：除 governance/pickers.js 外全站不得直连实现文件（§3.1 扎口纪律）', () => {
-  const LIB_REL = 'components/governance/pickers.js';
+// = components/governance/pickers/pickers.js。两条断言：① 除库自身外全站零直连；② 库确把两名重导出（防空壳）。
+test('S5 选人域唯一出口：除 governance/pickers/pickers.js 外全站不得直连实现文件（§3.1 扎口纪律）', () => {
+  const LIB_REL = 'components/governance/pickers/pickers.js';
   const offenders = [];
   for (const file of walkJs(SRC_DIR)) {
     const rel = file.slice(SRC_DIR.length + 1).replace(/\\/g, '/');

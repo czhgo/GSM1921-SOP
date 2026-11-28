@@ -745,7 +745,7 @@ export function rejectActivity({ activityId, by, role, mode, note } = {}) {
 // 支书裁定（2026-09-22，逐字）：「复用已有的"线上表决"（支委会线上开的那个），把批准当成一次表决。」
 // 复用面（**不另造第二套表决**）：载体＝活动主源既有的 `agenda`（议程项）＋ `voteConfig`（线上异步表决
 //   配置，单一源 `services/activity/vote-config.js::defaultVoteConfig('branch-committee')`）＋ 既有表态组件
-//   （`components/governance/vote-widget.js`）＋ 既有议程结果记录链（`services/activity/agenda-follow-up.js::recordAgendaResult`
+//   （`components/governance/panels/vote-widget.js`）＋ 既有议程结果记录链（`services/activity/agenda-follow-up.js::recordAgendaResult`
 //   → 本段的 `applyActivityApprovalResult`，与品牌认定 `applyBrandDesignationResult` 同法）。
 // 流程（**本批取最小做法**）：
 //   · 「提请支委会表决」⇒ 在**本活动上**挂一条 `kinds:['activity-approval']` 的议程项 ＋ 支委会档 voteConfig

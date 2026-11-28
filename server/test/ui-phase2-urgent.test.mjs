@@ -78,7 +78,7 @@ test('U4 卡片 hover：默认无 hover 规则，只有 card--interactive 才给
 });
 
 test('U5 选人面板：向上展开有顶栏安全线；弹窗内不再叠第二层黑遮罩', () => {
-  const js = read('docs/src/components/governance/person-picker.js');
+  const js = read('docs/src/components/governance/pickers/person-picker.js');
   assert.match(js, /const topSafe = headerEl/, '向上展开应计算顶栏安全线');
   assert.match(js, /top = Math\.max\(topSafe, rect\.top - GAP - panelH\)/, '向上展开的 top 不得越过顶栏安全线');
   assert.match(js, /closest\('\[role="dialog"\]'\)/, '应识别「在弹窗内打开」');
@@ -114,7 +114,7 @@ test('U7 活动风采卡可键盘触发', () => {
 
 // ── 第二批：页标题 / 零值 / 数字对齐 ─────────────────────────────
 
-const OVERVIEW = 'docs/src/components/governance/work-overview.js';
+const OVERVIEW = 'docs/src/components/governance/views/work-overview.js';
 const TODO_SHELL = 'docs/src/components/record/todo-tab-shell.js';
 const COMMITTEE = 'docs/src/entries/tabs/secretary/committee-meeting-tab.js';
 const GROUP = 'docs/src/entries/tabs/secretary/group-progress-tab.js';

@@ -8,7 +8,7 @@ import { BranchService } from '../../services/core/runtime.js?v=20261120a';
 import { STATE, setState, registerRenderCallback, getAppState } from '../../core/base/state.js?v=20261120a';
 import { NoticeStore } from '../../services/governance/notice.js?v=20261120a';
 // 视图层独立：renderNoticeList 属「通知视图层」（G1 第③项服务层不产 UI，2026-09-28 迁出）
-import { renderNoticeList } from '../../components/governance/notice-view.js?v=20261120a';
+import { renderNoticeList } from '../../components/governance/views/notice-view.js?v=20261120a';
 import { TaskForceRecordStore } from '../../services/activity/taskforce.js?v=20261120a';
 import { getBasePath, escHtml } from '../../core/base/utils.js?v=20261120a';
 import { loadAttendanceRecords, loadActiveAttendanceRecords } from '../../services/activity/attendance.js?v=20261120a';

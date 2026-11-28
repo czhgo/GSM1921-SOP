@@ -1,16 +1,16 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  components/governance/branch-filter.js — 「支部筛选」下拉（党委台「全院治理」组各页**共用**）
+//  components/governance/views/branch-filter.js — 「支部筛选」下拉（党委台「全院治理」组各页**共用**）
 // ════════════════════════════════════════════════════════════════
 // 2026-10-04 批次 374 · 支书 `#10` 单一轴（支书圈**甲**）：支书逐字「**如果叫全院治理，那就按照下设支部
 //   筛选信息。**」⇒ 该组的信息页页首加「支部筛选」下拉（**全部支部** ＋ 各支部），选中后各页只出该支部的行。
 // **组件复用律**（`D-765` ⑤）：当前支部筛选由党委台「支部审核」「下发通知」「支部监控」三页共用——不各写一份。
 // 体例：筛选一律用**下拉**（禁 chip，规范 §筛选）；选择随模块自持（同 `list-filter` 的 `stateKey` 体例）
 //   ⇒ 页内重绘不丢选择。支部管理页自身就是支部目录，因此不重复挂筛选。
-import { DEFAULT_BRANCH_ID } from '../../core/domain/constants.js?v=20261120a';
-import { pageHref } from '../../core/base/page-url.js?v=20261120a';
-import { mockDB } from '../../core/domain/domain.js?v=20261120a';
-import { escHtml } from '../../core/base/utils.js?v=20261120a';
+import { DEFAULT_BRANCH_ID } from '../../../core/domain/constants.js?v=20261120a';
+import { pageHref } from '../../../core/base/page-url.js?v=20261120a';
+import { mockDB } from '../../../core/domain/domain.js?v=20261120a';
+import { escHtml } from '../../../core/base/utils.js?v=20261120a';
 
 /** `stateKey` → 当前选中支部 id。API 模式的范围放在 URL，便于整页共用。 */
 const _selected = new Map();

@@ -142,7 +142,7 @@ test('S7 自写搜索框须落在 .lf-kw（筛选行载体单一源）', () => {
   // 防回潮：新增的筛选搜索框若自写 flex-1 min-w-[140px] 就会重新长出第二套载体。
   const offenders = [];
   for (const f of walkJs(SRC_DIR)) {
-    if (rel(f) === 'components/governance/person-picker.js') continue; // 选人器内嵌搜索（表单内，非筛选行）
+    if (rel(f) === 'components/governance/pickers/person-picker.js') continue; // 选人器内嵌搜索（表单内，非筛选行）
     lines(f).forEach((line, i) => {
       if (!/input-flat/.test(line)) return;
       if (!/placeholder="搜索/.test(line)) return;
@@ -178,9 +178,9 @@ test('S8 分页控件单一源（禁借 chip 选中态）', () => {
 //   任命 / 指派到人 → 允许下拉），据实登记 3 处例外并锁白名单，禁新代码再长出第 4 处。
 test('S9 选人载体：用 select 列人名的只允许「任命 / 指派到人」三处例外（详见 DESIGN_SYSTEM §4.13）', () => {
   const ALLOW = new Set([
-    'components/governance/org-setup-wizard.js',                // 换组织向导内任命
+    'components/governance/wizard/org-setup-wizard.js',                // 换组织向导内任命
     'entries/tabs/secretary/workforce-panel.js',     // 支书台分工到人（角色 或 到人）
-    'components/governance/resolution-followup-manager.js',     // 决议落实责任人（同口径）
+    'components/governance/panels/resolution-followup-manager.js',     // 决议落实责任人（同口径）
   ]);
   // 判据：某行 `<option>` 的内容直接插值「人名变量」（p / m / person / member 的 .name）。
   // 注：不可按「文件里既有 <select> 又有人源」判——那样会把「下拉选活动/类型 + 同一文件另有
@@ -270,9 +270,9 @@ test('S12 手写表格收敛台账：`<table` 只允许出现在登记在案的�
     ['entries/tabs/secretary/group-progress-tab.js', '党小组清单（行数＝党小组数，天然有界）'],
     ['entries/tabs/party-committee/branches-tab.js', '党委支部目录（角色范围固定，行表数据采用统一 .data-table 样式）'],
     ['entries/pages/branch-readonly-entry.js', '党委只读支部名册（规模可达 50 人，统一 .data-table 样式并提供检索分页）'],
-    ['components/governance/person-profile-sections.js', '档案内嵌 list 字段表：字段级嵌套表，非独立数据视图；使用 .data-table 单一源类'],
-    ['components/governance/work-overview.js', '工作概况条线表：六行固定条线，天然有界；使用 .data-table + tableHeadHtml'],
-    ['components/governance/org-setup-wizard.js', '换组织向导第②步 3 张配置表（模块 14 / 产出块 4 / 工作流 6，行数有界）；暂不迁引擎，见 D-940'],
+    ['components/governance/pickers/person-profile-sections.js', '档案内嵌 list 字段表：字段级嵌套表，非独立数据视图；使用 .data-table 单一源类'],
+    ['components/governance/views/work-overview.js', '工作概况条线表：六行固定条线，天然有界；使用 .data-table + tableHeadHtml'],
+    ['components/governance/wizard/org-setup-wizard.js', '换组织向导第②步 3 张配置表（模块 14 / 产出块 4 / 工作流 6，行数有界）；暂不迁引擎，见 D-940'],
   ]);
   const offenders = [];
   for (const f of walkJs(SRC_DIR)) {

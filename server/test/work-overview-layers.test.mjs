@@ -21,7 +21,7 @@ import { join } from 'node:path';
 const ROOT = join(import.meta.dirname, '..', '..');
 const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 
-const OVERVIEW = read('docs/src/components/governance/work-overview.js');
+const OVERVIEW = read('docs/src/components/governance/views/work-overview.js');
 const STYLES = read('docs/src/styles.css');
 
 test('W1 三层骨架：结论带 / 工作分工表 / 待我处理标记齐备', () => {

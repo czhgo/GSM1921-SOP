@@ -4,7 +4,7 @@
 // 意见随结论回传支部侧；已处理历史可查。
 // **名实**（2026-10-04 批次 374 · 支书圈丙）：支书逐字「**党委不上报，而是接收信息，回复支部信息！**」
 //   ⇒ 页签名按**对象**（**支部上报事项台账**），**批 / 驳是页内动作**（原「上报审批」＝对象＋动作混名）。
-// **支部筛选**（同批 · 支书圈甲「按下设支部筛选信息」）：页首共用件 `components/governance/branch-filter.js`。
+// **支部筛选**（同批 · 支书圈甲「按下设支部筛选信息」）：页首共用件 `components/governance/views/branch-filter.js`。
 // 数据源：reviewRequests（services/governance/review-request.js，mock 与 API 双引擎同源）
 // 设计权威源：content/04_web_design/contracts/PARTY_COMMITTEE_DESIGN.md §5 P3
 
@@ -18,7 +18,7 @@ import { showToast, escHtml as esc, fmtDt, smoothScroll } from '../../../core/ba
 // 统一检索引擎（2026-09-14 批次 37）：待批复 / 已处理两区各接一个实例（关键词 + 类型/状态分面 + 分页）
 import { renderFilteredList } from '../../../components/ui/list-filter.js?v=20261120a';
 // 支部筛选共用件（2026-10-04 批次 374 · 支书「按下设支部筛选信息」）——三页复用同一件，不各写一份
-import { renderBranchFilter, filterByBranch } from '../../../components/governance/branch-filter.js?v=20261120a';
+import { renderBranchFilter, filterByBranch } from '../../../components/governance/views/branch-filter.js?v=20261120a';
 import { renderTabHeader } from '../../../components/shell/page-frame.js?v=20261120a';
 
 /** 本页支部筛选的 stateKey（选择随模块自持，页内重绘不丢） */

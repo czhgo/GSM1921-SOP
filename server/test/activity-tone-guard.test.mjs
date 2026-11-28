@@ -84,7 +84,7 @@ const INFO_SCOPE_FILES = [
   // 活动类别 / 状态
   'docs/src/components/record/inspector.js',
   'docs/src/components/record/activity-view.js',
-  'docs/src/components/governance/activity-progress.js',
+  'docs/src/components/governance/views/activity-progress.js',
   'docs/src/entries/pages/activity-entry.js',
   'docs/src/entries/pages/archive-entry.js',
   'docs/src/entries/tabs/prop/archive-tab.js',
@@ -95,7 +95,7 @@ const INFO_SCOPE_FILES = [
   'docs/src/entries/tabs/today/today-tab.js',
   // 允许 info 的五类语义（通知重要 / 已发布 / 待汇报 / 建议选修 / 配置标注）
   'docs/src/components/shell/header.js',
-  'docs/src/components/governance/notice-view.js',
+  'docs/src/components/governance/views/notice-view.js',
   'docs/src/components/record/todo-tab-shell.js',
   'docs/src/components/record/report-inbox.js',
   'docs/src/entries/tabs/disc/makeup-tab.js',
@@ -109,7 +109,7 @@ const INFO_SCOPE_FILES = [
  */
 const INFO_EXCEPTIONS = [
   { file: 'docs/src/components/shell/header.js', snippet: "normal: badgeHtml('重要', 'info'),", reason: '通知重要（normal 优先级）' },
-  { file: 'docs/src/components/governance/notice-view.js', snippet: "normal: badgeHtml('重要', 'info'),", reason: '通知重要（normal 优先级）' },
+  { file: 'docs/src/components/governance/views/notice-view.js', snippet: "normal: badgeHtml('重要', 'info'),", reason: '通知重要（normal 优先级）' },
   { file: 'docs/src/components/record/todo-tab-shell.js', snippet: "n.priority === 'normal' ? badgeHtml('重要', 'info')", reason: '通知重要（normal 优先级）' },
   // Task 3（2026-10-25）：归档库「通知」页签退役（归档页只留活动 / 专班），原白名单随之撤下。
 

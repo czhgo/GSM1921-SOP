@@ -37,7 +37,7 @@ function walk(dir, out = []) {
 const SECRETARY_LITERAL_BASELINE = Object.freeze({
   'docs/src/core/domain/deputy-capability.js': 1,
   'docs/src/core/domain/constants.js': 1,
-  'docs/src/components/governance/org-setup-wizard.js': 1,
+  'docs/src/components/governance/wizard/org-setup-wizard.js': 1,
   'docs/src/entries/pages/party-committee-meeting-entry.js': 1,
   'docs/src/services/branch/branch.js': 2,
   'docs/src/components/record/inspector.js': 2,

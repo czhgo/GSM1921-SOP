@@ -40,7 +40,7 @@ import { getPersonById, getPersonName } from '../../../services/member/person.js
 // 党小组常态清单唯一来源（活组、按 seq 升序；新增/改名/解散后随渲染即时可见）——禁再手写组名数组
 import { groupOptions } from '../../../services/member/party-group.js?v=20261120a';
 import { TaskForceRecordStore } from '../../../services/activity/taskforce.js?v=20261120a';
-import { PersonPicker } from '../../../components/governance/pickers.js?v=20261120a';
+import { PersonPicker } from '../../../components/governance/pickers/pickers.js?v=20261120a';
 // 本位 nudge 单一源（2026-09-27：赋权三情景各自本位不同——非本位操作人写库前弹确认）
 import { confirmNudge } from '../../../components/ui/modal.js?v=20261120a';
 import { DEFAULT_BRANCH_ID, ROLE_LABELS, PROJECT_ROLES, BRANCH_COMMISSIONER_ASSIGNABLE_ROLES } from '../../../core/domain/constants.js?v=20261120a';

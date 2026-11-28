@@ -2,7 +2,7 @@
 // 2026-10-02 批次 338（`SOP-G-1` 授权口径收口 · 支书裁「甲」）：`project-auth-granted` 的 `authorize` 判据定向件。
 // **病灶**：旧判据只看「支委层 ＋ 对象存在」⇒ 前端放行、服务端 **403 静默丢弃**。
 // **本件给的是正面证据**：① 支委层（原面不变）· ② **组长**（甲案新增）· ③ **该场现任组织者本人**（甲案新增，
-//   形状同 `docs/src/components/governance/organizer-transfer.js::organizerOf`）· ④ 无关成员/非组织者的项目角色行
+//   形状同 `docs/src/components/governance/panels/organizer-transfer.js::organizerOf`）· ④ 无关成员/非组织者的项目角色行
 //   （`deep`）**仍拒**（证「没有放宽到人人可发」）· ⑤ 对象不存在一律拒。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

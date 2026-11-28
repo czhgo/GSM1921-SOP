@@ -18,7 +18,7 @@ test('周期归档界面按期次日期混合排序并显示冻结规则标签',
 test('书记概况统一三层：结论带 / 条线表 / 待我处理，不再保留三卡', async () => {
   const shell = await read('../../docs/src/entries/tabs/secretary/overview-tab.js');
   assert.match(shell, /renderWorkOverview/);
-  const source = await read('../../docs/src/components/governance/work-overview.js');
+  const source = await read('../../docs/src/components/governance/views/work-overview.js');
   assert.match(source, /data-wo-layer="summary"/);
   assert.match(source, /data-wo-layer="lines"/);
   assert.match(source, /data-wo-layer="actions"/);
@@ -54,7 +54,7 @@ test('组织委员专班页只提供专班工作组与报名总表；活动进�
   const wrapper = await read('../../docs/src/entries/tabs/org/activity-calendar-tab.js');
   assert.match(wrapper, /renderSharedCalendar/, '活动日历页仍复用共享只读日历');
   assert.match(wrapper, /renderActivityProgress/, '活动日历页须挂本台「活动进展」分段');
-  const progress = await read('../../docs/src/components/governance/activity-progress.js');
+  const progress = await read('../../docs/src/components/governance/views/activity-progress.js');
   assert.match(progress, />活动进展</);
   assert.match(progress, /organizingScope/, '活动进展须按承办范围展示');
   assert.match(progress, /标记完成/, '活动收尾只能写「标记完成」');
@@ -98,7 +98,7 @@ test('已结束专班的成员与授权历史只读，待办联动写入完成�
 });
 
 test('党委支部筛选只纳入明确归属当前支部的记录，支部管理转义支部配置文本', async () => {
-  const filter = await read('../../docs/src/components/governance/branch-filter.js');
+  const filter = await read('../../docs/src/components/governance/views/branch-filter.js');
   const branches = await read('../../docs/src/entries/tabs/party-committee/branches-tab.js');
   assert.match(filter, /String\(r\.branchId \|\| DEFAULT_BRANCH_ID\) === fid/);
   assert.match(branches, /esc\(b\.config\?\.headerTitle \|\| b\.name\)/);
@@ -106,7 +106,7 @@ test('党委支部筛选只纳入明确归属当前支部的记录，支部管�
 });
 
 test('党委选中支部后整页数据请求都带同一支部范围，未选择时不出现“全部明细”入口', async () => {
-  const filter = await read('../../docs/src/components/governance/branch-filter.js');
+  const filter = await read('../../docs/src/components/governance/views/branch-filter.js');
   const adapter = await read('../../docs/src/data/adapters/api-adapter.js');
   assert.match(filter, /url\.searchParams\.set\('branchId',/);
   assert.match(filter, /window\.location\.assign\((?:pageHref\()?url\.toString\(\)/);
@@ -155,7 +155,7 @@ test('专班卡片人数只汇总组织者与深度参与者，不读历史普�
 });
 
 test('共享概况把支书实时派生组并入待办，待答复与答复收件箱同源', async () => {
-  const source = await read('../../docs/src/components/governance/work-overview.js');
+  const source = await read('../../docs/src/components/governance/views/work-overview.js');
   assert.match(source, /SecretaryTodoDeriver\.computeAggregates\(\)/);
   assert.match(source, /const seen = new Set\(ctx\.todoGroups\.map/, '实时组须按 groupKey 去重后并入');
   assert.match(source, /realtime\.filter\(\(group\) => !seen\.has\(group\.groupKey\)\)/);
@@ -164,7 +164,7 @@ test('共享概况把支书实时派生组并入待办，待答复与答复收�
 });
 
 test('党委支部筛选与支部目录转义支部配置文本，避免存储型 XSS', async () => {
-  const filter = await read('../../docs/src/components/governance/branch-filter.js');
+  const filter = await read('../../docs/src/components/governance/views/branch-filter.js');
   const branches = await read('../../docs/src/entries/tabs/party-committee/branches-tab.js');
   assert.match(filter, /import\s*\{\s*escHtml\s*\}\s*from/);
   assert.match(filter, /value="\$\{escHtml\(b\.id\)\}"/);
@@ -409,7 +409,7 @@ test('反馈管理只留反馈：列表与合并目标排除 kind=report', async
 });
 
 test('工作概况汇报区只读：无提交入口，唯一动作跳待办「我经办的反馈」', async () => {
-  const source = await read('../../docs/src/components/governance/work-overview.js');
+  const source = await read('../../docs/src/components/governance/views/work-overview.js');
   assert.match(source, /getReportRequestsFor\(personId\)/);
   assert.doesNotMatch(source, /wo-req-submit|data-report-submit|请填写汇报内容|renderFilteredList/, '概况不得保留汇报行内提交/校验载体');
   assert.match(source, /data-wo-go-dispatch/, '汇报摘要须给出唯一动作按钮');
@@ -439,7 +439,7 @@ test('纯展示列表行只用分隔线，整卡可点的交互卡片仍保留�
   // 基线只降不升：当前命中数已清零，后续新增完整框或删掉交互卡边框都会失败。
   const rowFiles = [
     '../../docs/src/components/shell/header.js',
-    '../../docs/src/components/governance/notice-view.js',
+    '../../docs/src/components/governance/views/notice-view.js',
     '../../docs/src/components/record/todo-list.js',
     '../../docs/src/components/feedback/issue-dispatch-view.js',
     '../../docs/src/components/feedback/issue-list.js',

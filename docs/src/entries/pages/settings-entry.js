@@ -599,7 +599,7 @@ async function openWizardEmbed(panel) {
     <div id="settings-wizard-host"></div>`;
   const host = panel.querySelector('#settings-wizard-host');
   try {
-    const { mountOrgSetupWizard } = await import('../../components/governance/org-setup-wizard.js?v=20261120a');
+    const { mountOrgSetupWizard } = await import('../../components/governance/wizard/org-setup-wizard.js?v=20261120a');
     if (seq !== _govSeq || !host) return;
     mountOrgSetupWizard(host, { actor: { personId, role }, branchId: _govBranchId, embed: true });
   } catch (e) {

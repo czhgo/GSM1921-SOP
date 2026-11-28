@@ -20,7 +20,7 @@ import { HandoffStore } from '../../../services/governance/handoff.js?v=20261120
 import { PersonStore } from '../../../services/member/person.js?v=20261120a';
 import { loadActivities } from '../../../services/activity/activity.js?v=20261120a';
 import { loadInspectionRecords } from '../../../services/activity/inspection.js?v=20261120a';
-import { preloadMemberChangeRequests, getCachedMemberChangeRequests, buildMcBulkRows, renderMcBulkRowsHtml, bindMcBulk } from '../../../components/governance/member-change-panel.js?v=20261120a';
+import { preloadMemberChangeRequests, getCachedMemberChangeRequests, buildMcBulkRows, renderMcBulkRowsHtml, bindMcBulk } from '../../../components/governance/panels/member-change-panel.js?v=20261120a';
 // 发展推进「进入当前阶段日期」读口：单一源＝成员档案字段 `developStageSince`（2026-09-28 服务端化，
 // 原为本机键 gsm1921-dev-stage-overrides；读口形状不变）
 import { loadStageEntryDates } from '../../../services/member/member-confirmation.js?v=20261120a';

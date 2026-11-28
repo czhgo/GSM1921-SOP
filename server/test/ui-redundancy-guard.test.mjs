@@ -81,7 +81,7 @@ test('R2 非空转：正样本命中、负样本不命中，且扫描面覆盖�
     'docs/workspace/secretary.html',
     'docs/workspace/visitor.html',
     'docs/src/entries/pages/person-entry.js',
-    'docs/src/components/governance/work-overview.js',
+    'docs/src/components/governance/views/work-overview.js',
     'docs/src/components/ui/custom-select.js',
   ]) {
     assert.ok(files.includes(rel), `扫描面漏掉关键文件 ${rel}`);

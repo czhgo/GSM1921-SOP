@@ -93,11 +93,11 @@ const SLICE10_FACE = join(ROOT, 'docs', 'src');
  * 余下 39 条均为 ISO 日展示 / 键归一化 / 列表截断（见下方边界），各自 reason 说明用途。
  */
 const SLICE10_BASELINE = Object.freeze({
-  'docs/src/components/governance/person-profile-sections.js:190': '显示 submittedAt（思想汇报卡副题）',
-  'docs/src/components/governance/resolution-followup-manager.js:43': '显示 completedAt（落实项时限文案）',
-  'docs/src/components/governance/work-overview.js:586': '显示 completedAt（「完成于」文案）',
-  'docs/src/components/governance/work-overview.js:919': '显示 submittedAt（上报卡副题）',
-  'docs/src/components/governance/work-overview.js:959': '显示 submittedAt（上报卡副题）',
+  'docs/src/components/governance/pickers/person-profile-sections.js:190': '显示 submittedAt（思想汇报卡副题）',
+  'docs/src/components/governance/panels/resolution-followup-manager.js:43': '显示 completedAt（落实项时限文案）',
+  'docs/src/components/governance/views/work-overview.js:586': '显示 completedAt（「完成于」文案）',
+  'docs/src/components/governance/views/work-overview.js:919': '显示 submittedAt（上报卡副题）',
+  'docs/src/components/governance/views/work-overview.js:959': '显示 submittedAt（上报卡副题）',
   'docs/src/components/record/inspector.js:766': '显示 recordedAt（记录人副题）',
   'docs/src/components/record/inspector.js:862': '显示 brandDesignatedAt（品牌活动说明）',
   'docs/src/components/sections/help-catalog.js:180': '列表截断（uniqueHits 取前 10；非日期）',

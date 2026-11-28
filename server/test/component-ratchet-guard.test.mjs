@@ -25,11 +25,11 @@ await (async () => {
   const HAND_BADGE_BASELINE = new Set([
     'docs/src/components/feedback/issue-dispatch-view.js',
     'docs/src/components/feedback/reactions.js',
-    'docs/src/components/governance/org-setup-wizard.js',
-    'docs/src/components/governance/person-edit-modal.js',
-    'docs/src/components/governance/resolution-followup-manager.js',
-    'docs/src/components/governance/workforce-duty-card.js',
-    'docs/src/components/governance/workgroup-member-editor.js',
+    'docs/src/components/governance/wizard/org-setup-wizard.js',
+    'docs/src/components/governance/pickers/person-edit-modal.js',
+    'docs/src/components/governance/panels/resolution-followup-manager.js',
+    'docs/src/components/governance/panels/workforce-duty-card.js',
+    'docs/src/components/governance/panels/workgroup-member-editor.js',
     'docs/src/components/record/activity-view.js',
     'docs/src/components/record/inspector.js',
     'docs/src/components/record/taskforce-view.js',
@@ -185,7 +185,7 @@ await (async () => {
   const PAGES = [
     { label: '支书 · 党小组', file: join(ROOT, 'docs', 'src', 'entries', 'tabs', 'secretary', 'group-progress-tab.js') },
     { label: '支书 · 支委会', file: join(ROOT, 'docs', 'src', 'entries', 'tabs', 'secretary', 'committee-meeting-tab.js') },
-    { label: '支书 · 全局概况', file: join(ROOT, 'docs', 'src', 'components', 'governance', 'work-overview.js') },
+    { label: '支书 · 全局概况', file: join(ROOT, 'docs', 'src', 'components', 'governance', 'views', 'work-overview.js') },
     { label: '支书 · 待办', file: join(ROOT, 'docs', 'src', 'components', 'record', 'todo-list.js') },
   ];
   
@@ -790,7 +790,7 @@ await (async () => {
   const TAB_BAR = readFileSync(join(SRC, 'components', 'shell', 'tab-bar.js'), 'utf8');
   const TODAY = readFileSync(join(SRC, 'entries', 'tabs', 'today', 'today-tab.js'), 'utf8');
   const TODO_SHELL = readFileSync(join(SRC, 'components', 'record', 'todo-tab-shell.js'), 'utf8');
-  const WORK_OVERVIEW = readFileSync(join(SRC, 'components', 'governance', 'work-overview.js'), 'utf8');
+  const WORK_OVERVIEW = readFileSync(join(SRC, 'components', 'governance', 'views', 'work-overview.js'), 'utf8');
   const STATS = readFileSync(join(SRC, 'components', 'dashboard', 'stats.js'), 'utf8');
   const LIST_ROW = readFileSync(join(SRC, 'components', 'ui', 'list-row.js'), 'utf8');
   
@@ -869,7 +869,7 @@ await (async () => {
       reason: '议题详情状态下拉仍带 `rounded`（Task 2 存量；JS 所有权不在 12.1）',
     },
     {
-      rel: 'docs/src/components/governance/workgroup-member-editor.js',
+      rel: 'docs/src/components/governance/panels/workgroup-member-editor.js',
       kind: 'text-sm',
       max: 1,
       reason: '工作组分工下拉仍带 `text-sm`（Task 2 存量；JS 所有权不在 12.1）',
@@ -3036,14 +3036,14 @@ await (async () => {
   //   F4 resize / orientationchange 重定位；390px 宽度与 left 均收敛在视口内；
   //   F5 CSS 不得再用 transition: all（属性变化不可控）。
   //
-  // 单一源：docs/src/components/governance/person-picker.js、docs/src/components/person-picker.css。
+  // 单一源：docs/src/components/governance/pickers/person-picker.js、docs/src/components/person-picker.css。
   const { test } = await import('node:test');
   const assert = (await import('node:assert/strict')).default;
   const { readFileSync } = await import('node:fs');
   const { join, dirname } = await import('node:path');
   const { fileURLToPath } = await import('node:url');
   const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-  const JS = join(ROOT, 'docs', 'src', 'components', 'governance', 'person-picker.js');
+  const JS = join(ROOT, 'docs', 'src', 'components', 'governance', 'pickers', 'person-picker.js');
   const CSS = join(ROOT, 'docs', 'src', 'components', 'person-picker.css');
   
   const jsSrc = readFileSync(JS, 'utf8');
@@ -3436,7 +3436,7 @@ await (async () => {
     });
   
     test('G4 成员档案浮窗：标题纯文本，完整档案入口在 body 内', () => {
-      const src = read('components/governance/person-edit-modal.js');
+      const src = read('components/governance/pickers/person-edit-modal.js');
       const title = src.match(/title:\s*`([^`]*)`/)?.[1] ?? '';
       assert.ok(title, 'person-edit-modal 应有 title');
       assert.doesNotMatch(title, /<[a-z/]/i, 'R3-01：标题不得拼 HTML 标签');
@@ -3736,7 +3736,7 @@ await (async () => {
     const SRC = join(ROOT, 'docs', 'src');
     const MODAL = readFileSync(join(SRC, 'components/ui/modal.js'), 'utf8');
     const LOGIN = readFileSync(join(SRC, 'entries/pages/login-entry.js'), 'utf8');
-    const WIZARD = readFileSync(join(SRC, 'components/governance/org-setup-wizard.js'), 'utf8');
+    const WIZARD = readFileSync(join(SRC, 'components/governance/wizard/org-setup-wizard.js'), 'utf8');
   
     /** 截取函数源码（到下一个顶层 export 为止） */
     function fnSource(src, name) {

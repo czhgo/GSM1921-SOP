@@ -22,7 +22,7 @@ import { TaskforceStatus } from '../../../core/domain/domain.js?v=20261120a';
 import { isReadonlyBranchDrilldown } from '../../../services/core/branch-demo-nav.js?v=20261120a';
 // 站内信（批次 348 · 支书 `#4`「站内信是一个很重要的形式」）：受众「指定人（私发）」——选人用 PersonPicker
 //（选人规范 §2.2：姓名/学号搜索，不手写名单）
-import { PersonPicker } from '../../../components/governance/pickers.js?v=20261120a';
+import { PersonPicker } from '../../../components/governance/pickers/pickers.js?v=20261120a';
 import { renderTabHeader } from '../../../components/shell/page-frame.js?v=20261120a';
 
 import { renderCardHeader } from '../../../components/shell/page-frame.js?v=20261120a';

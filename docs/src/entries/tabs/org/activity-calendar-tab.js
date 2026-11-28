@@ -5,12 +5,12 @@
 //   与「活动日历」回答同一个问题，且让 D-442 锁定的页签名覆盖了不归它管的对象。
 //   裁定保留页签名「专班管理」，把活动这一面迁回「活动日历」——本文件就是那次迁移的承载面：
 //   · 上半部仍是六台共用的只读日历（单一源 `entries/tabs/shared/activity-calendar-tab.js`，不改）；
-//   · 下半部是本台专属的「活动进展」分段（组件单一源 `components/governance/activity-progress.js`）。
+//   · 下半部是本台专属的「活动进展」分段（组件单一源 `components/governance/views/activity-progress.js`）。
 //   ⚠ 不新造页签、不改注册序；`?tab=calendar` / 旧 `?tab=tf-view` 别名均不受影响。
 
 import { getAppState, setState } from '../../../core/base/state.js?v=20261120a';
 import { renderContent as renderSharedCalendar } from '../shared/activity-calendar-tab.js?v=20261120a';
-import { renderActivityProgress } from '../../../components/governance/activity-progress.js?v=20261120a';
+import { renderActivityProgress } from '../../../components/governance/views/activity-progress.js?v=20261120a';
 import { mockDB } from '../../../core/domain/domain.js?v=20261120a';
 import { getAdapter } from '../../../data/data-adapter.js?v=20261120a';
 import { loadPartyGroups } from '../../../services/member/party-group.js?v=20261120a';
