@@ -20,6 +20,9 @@ import { WORKGROUP_PERMISSION_TEMPLATES_BY_KIND } from '../../../docs/src/core/d
 import { syncActivityWorkgroup, workgroupIdFor } from '../../../docs/src/data/seed/activity-workgroup-sync.js';
 // 供 resources/index.js 复用同一投影（避免在那边新增 import 行导致 README 行号引用漂移）
 export { syncActivityWorkgroup };
+// S2 抽取（批次 648 · D-942）：活动↔工作组投影 / 授权撤销 / 考勤确认纯判定下沉 services；import 供内部使用并再导出保符号面
+import { activityWorkgroupUpdate, activityWorkgroupSyncUpdates, grantsRevokedByMembershipRemoval, isAttendanceConfirmOnlyChange } from '../../services/activity/workgroup.js';
+export { activityWorkgroupUpdate, activityWorkgroupSyncUpdates, grantsRevokedByMembershipRemoval, isAttendanceConfirmOnlyChange };
 
 const COMMITTEE = new Set(BRANCH_COMMISSION_ROLES);
 const SECRETARY = new Set(SECRETARY_AND_DEPUTY_ROLES);
@@ -60,61 +63,6 @@ const sendWorkgroupWriteDeny = (res, workgroup) => {
 };
 const memberIdFor = (workgroupId, personId) => `wgm-${encodeURIComponent(workgroupId)}-${encodeURIComponent(personId)}`;
 
-/**
- * 活动 → 工作组主记录（R9 Task 4.3 单一投影）。
- * 创建 / PATCH / 归档 / 快照写穿四处共用；缺失时补建最小主记录（成员仍须走成员语义接口）。
- * @param {Object} db
- * @param {Object} activity 活动行（合并后的权威值）
- * @param {string|null} actorId
- * @returns {Object|null} 待写入的 workgroups 行
- */
-export function activityWorkgroupUpdate(db, activity, actorId = null, read) {
-  const patch = syncActivityWorkgroup(activity);
-  if (!patch) return null;
-  const current = rowOf(db, 'workgroups', patch.id, read);
-  const at = new Date().toISOString();
-  if (!current) {
-    return {
-      ...patch,
-      branchId: activity.branchId || DEFAULT_BRANCH_ID,
-      kind: 'activity', sourceType: 'activity', sourceId: activity.id,
-      status: patch.status || 'active',
-      migrationState: activity.organizingScope ? 'ready' : 'pending-review',
-      createdBy: actorId || activity.createdBy || null,
-      createdAt: activity.createdAt || at,
-      updatedBy: actorId, updatedAt: at,
-    };
-  }
-  const next = { ...current, ...patch, updatedBy: actorId || current.updatedBy || null, updatedAt: at };
-  // R10-D05（批次 504）：活动恢复归档 ⇒ 工作组回可写；其余编辑不改状态。
-  if (current.status === 'archived' && activity.archived !== true && activity.status !== 'cancelled') {
-    next.status = 'active';
-  }
-  return next;
-}
-
-/**
- * 快照写穿路径：payload.activities 里的活动 → 工作组同步更新清单。
- * 前端编辑活动走 persist() 快照（而非 PATCH），故此处必须与 PATCH 同源。
- */
-export function activityWorkgroupSyncUpdates(db, payload, actor, read) {
-  if (!Array.isArray(payload?.activities)) return [];
-  const updates = [];
-  for (const row of payload.activities) {
-    if (!row?.id) continue;
-    const current = rowOf(db, 'activities', row.id, read);
-    if (!current) continue;
-    const merged = { ...current, ...row };
-    const next = activityWorkgroupUpdate(db, merged, actor?.id || null, read);
-    if (!next) continue;
-    const before = rowOf(db, 'workgroups', next.id, read);
-    const fields = ['name', 'organizingScope', 'hostGroupId', 'hostGroup', 'recruitmentScope', 'crossGroupCoordinatorId', 'status'];
-    const unchanged = before && fields.every((field) => JSON.stringify(before[field]) === JSON.stringify(next[field]));
-    if (unchanged) continue;
-    updates.push(next);
-  }
-  return updates;
-}
 const isTaskforcePackageEnabled = (db, workgroup) => workgroup?.kind !== 'taskforce'
   || _assertCapabilityPackageEnabled(db, { branchId: workgroup.branchId }, 'taskforce-workgroup');
 const isDisabledTaskforceHistory = (db, workgroup) => {
@@ -126,14 +74,6 @@ const isDisabledActivityHistory = (db, activity) => !!activity
   && !_assertCapabilityPackageEnabled(db, { branchId: activity.branchId || DEFAULT_BRANCH_ID }, 'activity-organization')
   && (isActivityEnded(activity) || activity.status === 'cancelled');
 
-export function grantsRevokedByMembershipRemoval(grants, { workgroupId, personId, removedBy, removedAt }) {
-  return (Array.isArray(grants) ? grants : [])
-    .filter((grant) => grant.workgroupId === workgroupId && grant.personId === personId && grant.status === 'active')
-    .map((grant) => ({
-      ...grant, status: 'revoked', revokedBy: removedBy, revokedAt: removedAt,
-      revocationReason: 'membership-removed',
-    }));
-}
 
 function userOf(db, id) { return rowOf(db, 'users', id); }
 function groupOf(db, id) { return rowOf(db, 'party_groups', id); }
@@ -426,18 +366,6 @@ export function attendanceWriteDeny(db, actor, attendance) {
 
 /** 确认权（2026-10-22 第八轮 P1）：考勤确认只看角色，不看「上传位」。 */
 export const ATTENDANCE_CONFIRM_ROLES = new Set(['disc-commissioner', ...SECRETARY_AND_DEPUTY_ROLES]);
-const ATTENDANCE_CONFIRM_FIELDS = new Set(['confirmed', 'confirmedBy', 'confirmedAt']);
-
-/** 是否为「只改确认字段」的变更（确认与上传留痕分离的判据）。 */
-export function isAttendanceConfirmOnlyChange(previous, next) {
-  if (!previous || !next) return false;
-  const keys = new Set([...Object.keys(previous), ...Object.keys(next)]);
-  const changed = [];
-  for (const key of keys) {
-    if (JSON.stringify(previous[key]) !== JSON.stringify(next[key])) changed.push(key);
-  }
-  return changed.length > 0 && changed.every((key) => ATTENDANCE_CONFIRM_FIELDS.has(key));
-}
 
 /**
  * 考勤确认门：纪检 / 支书 / 副支书可确认本支部考勤；

@@ -5,6 +5,9 @@
 import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
 import { requireAuth, requireRole, requireCommissioner } from './auth.js';
+// S2 抽取（批次 648 · D-942）：纯字段工具下沉 services；import 供内部使用并再导出保符号面
+import { renamePersonRefs, fullMonthsBetween } from '../services/member/person-fields.js';
+export { renamePersonRefs };
 import { requireSecretaryAction } from './resources/deputy-policy.js';
 // P2c（2026-09-03）：角色/支委名单单一源 = docs/src/core/domain/constants.js（勿手写）
 // Q-21-3（2026-09-13）：在册状态枚举 RESIDENCE 同源 = constants.js（原先经 org-base-data-preview 转出，
@@ -50,28 +53,6 @@ function writeRow(db, table, row) {
   db.prepare(`INSERT OR REPLACE INTO ${table} (id, data) VALUES (?, ?)`).run(row.id, JSON.stringify(row));
 }
 
-/**
- * 人员主键重命名（纯函数，可单测）：递归替换 JSON 中**精确等于旧 id** 的字符串引用。
- * · 数组元素逐项递归（含嵌套对象/数组）；
- * · 对象键也按同口径替换（历史 `personStages: { <personId>: stage }` 这类以人员 id 为键的映射）；
- * · 仅「整值相等」才替换——备注、审计原文等自由文本里出现旧 id 时保持原样（不做子串改写）。
- * @param {*} value 任意 JSON 值
- * @param {string} from 旧人员 id
- * @param {string} to 新人员 id
- * @returns {*} 替换后的新值（不修改入参）
- */
-export function renamePersonRefs(value, from, to) {
-  if (typeof value === 'string') return value === from ? to : value;
-  if (Array.isArray(value)) return value.map((item) => renamePersonRefs(item, from, to));
-  if (value && typeof value === 'object') {
-    const out = {};
-    for (const [key, item] of Object.entries(value)) {
-      out[key === from ? to : key] = renamePersonRefs(item, from, to);
-    }
-    return out;
-  }
-  return value;
-}
 
 /** 支部可调参数：积极分子 → 发展对象最短考察月数（缺省 12；0＝不设期限）（`D-887` / `SOP-B-27`） */
 function policyActivistMinMonths(db, branchId) {
@@ -84,16 +65,6 @@ function policyActivistMinMonths(db, branchId) {
   } catch (_) { return 12; }
 }
 
-/** 整月差（`YYYY-MM-DD` → 今天）；非法日期 → null */
-function fullMonthsBetween(ymd, now) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ''));
-  if (!m) return null;
-  const y = Number(m[1]); const mo = Number(m[2]); const d = Number(m[3]);
-  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
-  let months = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - mo);
-  if (now.getDate() < d) months -= 1;
-  return months;
-}
 
 export function createMemberRouter(db) {
   const router = Router();

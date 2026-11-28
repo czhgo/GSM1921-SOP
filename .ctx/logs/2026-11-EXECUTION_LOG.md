@@ -2,13 +2,21 @@
 title: "2026年11月执行日志"
 type: execution_log
 role: "[工程师]+[AI]"
-last_updated: "2026-11-28"
+last_updated: "2026-11-29"
 status: active
 ---
 
 # 2026年11月执行日志
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
+
+## 批次 648（2026-11-29）· S2：服务端纯判定下沉 `services/`（执行 `D-942` ADR）
+
+- **为什么**：结构 ADR 的 S2——`workgroup-routes`（1350 行）/ `todo-groups` / `member` 把「活动↔工作组投影、授权撤销、考勤确认、待办业务域、人员主键重命名、整月差」等**不碰 req/res 的纯判定**写在路由层，抬高单文件体积且不便单测。
+- **做法**：新建 3 个服务文件——`services/activity/workgroup.js`（`activityWorkgroupUpdate` / `activityWorkgroupSyncUpdates` / `grantsRevokedByMembershipRemoval` / `isAttendanceConfirmOnlyChange`）、`services/governance/todo-domain.js`（`WORK_DOMAIN` / `_LEGACY_DOMAIN` / `REALTIME_GROUP_DOMAIN` / `inferDomain` / `realtimeGroupDomainOf`）、`services/member/person-fields.js`（`renamePersonRefs` / `fullMonthsBetween`）；路由侧改为 import ＋ 再导出，**符号面不变**（21 个直接 import 路由符号的测试与 `resources/index.js` / `semantic-routes.js` 零改动）。
+- **拿不准（2 处，已当场处置）**：① 抽走函数会抬高 `workgroup-routes.js`（-72 行）/ `member.js`（-29 行）的后续行号，连带 `write-policy-matrix.mjs` 的 evidence `file:line` 与 `branch-resolve` 的 `|| DEFAULT_BRANCH_ID` 基线——**同批把矩阵 23 条 evidence 按实测平移、`BRANCH_FALLBACK_BASELINE` 24→23**（只减不增）；② `todo-groups::inferDomain` 与浏览器侧 `docs/src/services/governance/todo.js::inferDomain` 在 `signup-review` / `authorize` 的 scenario 细化上不等价——本批**逐字搬迁、零行为变化**，两端口径收敛留后续批次（已在文件头写明不得互换）。
+- **读数**：`module-load` E1–E5 5/5（含 E4 真机装配）；`write-policy-*` 10/10；`branch-resolve` / `state-enum` / `roles-sync` / `periodic-archive-scope` / `deputy-policy` / `todo-derive-parity` 24/24；`todo-groups-api` / `permission-gate` / `r3-data-permission-regression` / `records-endpoints` 52/52；`doc-consistency` / `doc-lifecycle` / `single-fact` 82/82；`numbering-audit` 五类 0；`ssot-audit` 5 条 0 红；`test:daily` **266 全绿 237.8s**。
+- **边界**：不改 IA / 路由路径 / 响应字段；矩阵门名与条数（163）不变，只平移行号；不动 `mock-adapter.js`；不 push（`D-935`）。
 
 ## 批次 647（2026-11-28）· 部署模板契约机检（`D-944`）
 

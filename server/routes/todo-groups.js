@@ -25,11 +25,13 @@ import { listTable } from './resources/store.js';
 import { branchSelectionError, createTableReader, resolveBranchIdForActor, resolveRowBranchId, resourceRowsForActor } from './resources/branch-scope.js';
 // 待办行读权限单一源（读口 `GET /todos` 与派生口 `GET /todo-groups` 共用；批次 541）
 import { canReadTodoRow } from './resources/todo-read-policy.mjs';
+// S2 抽取（批次 648 · D-942）：业务域判定下沉 services；import 供本文件使用并再导出保符号面
+import { inferDomain, realtimeGroupDomainOf } from '../services/governance/todo-domain.js';
+export { inferDomain, realtimeGroupDomainOf };
 // 周期口径（月 / 季 / 半年 / 年）与模块目录：均为零依赖叶子件，服务端直导可载（与客户端同一份口径）
 import { expandWorkforce } from '../../docs/src/core/domain/work-map.js';
 // 实时组纯派生**单一源**（零业务依赖叶子件；浏览器与 node 同源 import）
 import {
-  DERIVE_GROUP_DOMAIN,
   deriveAttendanceRemindGroup,
   deriveInspectionRemindGroup,
   deriveResolutionFollowupRemindGroup,
@@ -49,32 +51,6 @@ import { today } from '../services/reporting.js';
 import { sanitizeConfigPolicyOverrides } from '../../docs/src/services/branch/config-clean.js';
 import { effectivePolicyWith } from '../../docs/src/core/domain/policy-defaults.js';
 
-// ── 业务域键（**单一源** = `docs/src/services/governance/todo.js::WORK_DOMAIN`）──────────────
-// 本文件只用域键做组归位标注，不参与任何写口；取值必须与前端一致（`D-787` 合并后 6 类 + NONE）。
-const WORK_DOMAIN = {
-  PROJECT: 'project',
-  ATTENDANCE: 'attendance',
-  INSPECTION: 'inspection',
-  MEMBER_DEV: 'member-dev',
-  REPORT_UP: 'report-up',
-  ARCHIVE: 'archive',
-  NONE: 'none',
-};
-/** 合并前域键 → 合并后域键（单一源 = todo.js::_LEGACY_DOMAIN） */
-const _LEGACY_DOMAIN = {
-  meeting: 'project', activity: 'project', taskforce: 'project',
-  resolution: 'report-up', report: 'report-up',
-};
-/** 实时组 actionKey → 业务域（单一源 = todo.js::REALTIME_GROUP_DOMAIN；7 类键直接展开叶子件映射） */
-const REALTIME_GROUP_DOMAIN = {
-  ...DERIVE_GROUP_DOMAIN,
-  'attendance-confirm': WORK_DOMAIN.ATTENDANCE,
-  'inspection-confirm': WORK_DOMAIN.INSPECTION,
-  'develop-node-remind': WORK_DOMAIN.MEMBER_DEV,
-  'half-year-inspection-remind': WORK_DOMAIN.MEMBER_DEV,
-  'module-cycle-remind': WORK_DOMAIN.PROJECT,
-};
-
 /**
  * 待办行读权限（**单一源** = `routes/resources/todo-read-policy.mjs`，本文件只再导出）。
  * `routes/resources/index.js::_canReadTodoRow` 与本文件同 import 该叶子件 ⇒ 读口 / 派生口一个判据。
@@ -83,48 +59,6 @@ const REALTIME_GROUP_DOMAIN = {
  */
 export { canReadTodoRow };
 
-/**
- * 业务域兼容推断（**单一源** = `todo.js::inferDomain`，同判据精简复刻）。
- * 边界：显式 `domain` 一律原样归一，不做推断覆盖；未知输入 → NONE，不抛错。
- * @param {Object} [todo]
- * @returns {string} WORK_DOMAIN 值
- */
-export function inferDomain(todo) {
-  if (!todo || typeof todo !== 'object') return WORK_DOMAIN.NONE;
-  if (todo.domain) return _LEGACY_DOMAIN[todo.domain] || todo.domain;
-  const key = String(todo.actionKey || '');
-  const type = String(todo.actionType || '');
-  if (key) {
-    if (key.startsWith('attendance-')) return WORK_DOMAIN.ATTENDANCE;
-    if (key.startsWith('inspection-')) return WORK_DOMAIN.INSPECTION;
-    if (key.startsWith('member-') || key.startsWith('semester-')) return WORK_DOMAIN.MEMBER_DEV;
-    if (key.startsWith('taskforce-')) return WORK_DOMAIN.PROJECT;
-    if (key.startsWith('resolution-')) return WORK_DOMAIN.REPORT_UP;
-    if (key.startsWith('archive-') || key.endsWith('-archive')) return WORK_DOMAIN.ARCHIVE;
-    if (key.startsWith('handoff-')) {
-      return key === 'handoff-inspection-report' ? WORK_DOMAIN.INSPECTION : WORK_DOMAIN.ATTENDANCE;
-    }
-    // 报名审核（`D-787` 合并后一律「项目」域；sourceType=taskforce 与活动源同域）
-    if (key === 'signup-review') return WORK_DOMAIN.PROJECT;
-    if (key.startsWith('notice-') || key === 'read') return WORK_DOMAIN.NONE;
-  }
-  const t = type || key;
-  if (t === 'read') return WORK_DOMAIN.NONE;
-  // authorize / participate：三会一课场景与活动型在 `D-787` 合并后同属「项目」域（同域键）。
-  if (t === 'authorize' || t === 'participate') return WORK_DOMAIN.PROJECT;
-  if (t === 'archive') return WORK_DOMAIN.ARCHIVE;
-  if (todo.category === 'notice') return WORK_DOMAIN.NONE;
-  if (todo.category === 'archive') return WORK_DOMAIN.ARCHIVE;
-  return WORK_DOMAIN.NONE;
-}
-
-/** 实时组 → 业务域（单一源 = `todo.js::realtimeGroupDomainOf`：先查 actionKey 表，未收录回退 inferDomain） */
-export function realtimeGroupDomainOf(group) {
-  if (!group || typeof group !== 'object') return WORK_DOMAIN.NONE;
-  const key = group.actionKey || group.groupKey;
-  if (key && REALTIME_GROUP_DOMAIN[key]) return REALTIME_GROUP_DOMAIN[key];
-  return inferDomain(group);
-}
 
 // ── 三类确定性复算组（发展节点 / 半年考察 / 模块周期）─────────────────────────────
 //  2026-11-09 批次 539：实现已迁入 `docs/src/core/domain/todo-derive.js`（纯函数单一源），
