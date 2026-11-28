@@ -101,7 +101,7 @@ const RESOURCE_META = {
       PATCH: ['members/activityId/branchId（须走工作组语义接口）', '终态（须走收尾接口）'],
       DELETE: [],
     },
-    evidence: 'server/routes/resources/index.js#L457-L466,#L724-L745,#L885-L889; server/test/taskforce-lifecycle.test.mjs',
+    evidence: 'server/routes/resources/index.js::createResourcesRouter; server/test/taskforce-lifecycle.test.mjs',
   },
   signups: {
     roleGate: {
@@ -126,7 +126,7 @@ const RESOURCE_META = {
     ownership: 'organizer',
     fieldLocks: { POST: [], PATCH: [], DELETE: [] },
     status: { POST: 'enforced', PATCH: 'enforced', DELETE: 'enforced' },
-    evidence: 'server/routes/resources/branch-scope.js::aggregateWriteDeny; server/routes/resources/gates/gates.js::aggregateSubRecordWriteDeny/_snapshotAggregateSubRecordDeny（快照写穿同判据）; server/routes/resources/index.js#L418-L421,#L602-L609; server/test/write-policy-gaps.test.mjs; server/test/security-redteam.test.mjs',
+    evidence: 'server/routes/resources/branch-scope.js::aggregateWriteDeny; server/routes/resources/gates/gates.js::aggregateSubRecordWriteDeny/_snapshotAggregateSubRecordDeny（快照写穿同判据）; server/routes/resources/index.js::createResourcesRouter; server/test/write-policy-gaps.test.mjs; server/test/security-redteam.test.mjs',
   },
   tfSubRecords: {
     roleGate: {
@@ -137,7 +137,7 @@ const RESOURCE_META = {
     ownership: 'organizer',
     fieldLocks: { POST: [], PATCH: [], DELETE: [] },
     status: { POST: 'enforced', PATCH: 'enforced', DELETE: 'enforced' },
-    evidence: 'server/routes/resources/branch-scope.js::aggregateWriteDeny; server/routes/resources/gates/gates.js::aggregateSubRecordWriteDeny/_snapshotAggregateSubRecordDeny（快照写穿同判据）; server/routes/resources/index.js#L418-L421,#L602-L609; server/test/write-policy-gaps.test.mjs; server/test/security-redteam.test.mjs',
+    evidence: 'server/routes/resources/branch-scope.js::aggregateWriteDeny; server/routes/resources/gates/gates.js::aggregateSubRecordWriteDeny/_snapshotAggregateSubRecordDeny（快照写穿同判据）; server/routes/resources/index.js::createResourcesRouter; server/test/write-policy-gaps.test.mjs; server/test/security-redteam.test.mjs',
   },
 };
 
@@ -438,19 +438,19 @@ const NON_RESOURCE_ROWS = [
     method: 'POST', path: '/api/v1/branches', resource: 'branches',
     middleware: 'requireAuth', roleGate: 'PARTY_STAFF_ROLE（handler 内判定）', ownership: 'party-staff',
     fieldLocks: ['secretaryId（新建空缺，待任命）'],
-    evidence: 'server/routes/resources/index.js#L971-L1030', status: 'enforced',
+    evidence: 'server/routes/resources/index.js::createResourcesRouter', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/activities/:id/archive', resource: 'activities',
     middleware: 'requireAuth', roleGate: 'activityOperationAllowed(activity.edit)', ownership: 'organizer',
     fieldLocks: ['archived/archivedAt（服务端会话）'],
-    evidence: 'server/routes/resources/index.js#L992-L997; server/routes/resources/workgroup-routes.js::activityOperationAllowed', status: 'enforced',
+    evidence: 'server/routes/resources/index.js::createResourcesRouter; server/routes/resources/workgroup-routes.js::activityOperationAllowed', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/activities/:id/brand', resource: 'activities',
     middleware: 'requireRole(BRANCH_COMMITTEE_ROLES)', roleGate: '支委层；仅允许取消品牌（认定须走支委会议程）', ownership: 'branch',
     fieldLocks: ['isBrand（只能 true → false）', 'brandRevokedBy/At（服务端会话）'],
-    evidence: 'server/routes/resources/index.js#L1104-L1114', status: 'enforced',
+    evidence: 'server/routes/resources/index.js::createResourcesRouter', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/snapshot', resource: 'snapshot',

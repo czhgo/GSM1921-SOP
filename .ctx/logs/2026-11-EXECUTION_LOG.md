@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 663（2026-11-29）· S3 第 11 片：`index.js` 切出通用资源读口（`resource-read-routes.js`）
+
+- **为什么**：`index.js` 的读侧（可下推列 / 游标分页 / 行级投影装配 / 公共归档只读判定 ＋ `GET /<资源名>` 循环 ＋ `/bootstrap`）与写侧互不相干；先切读侧，写侧再切时不再被读 helper 牵连。
+- **做法**：机械逐行搬迁到 `resource-read-routes.js`（`registerResourceReadRoutes` ＋ `registerBootstrapRoute`，在原注册点分别调用）；index 只保留 `_isPublicArchiveRead` 供 router 级前置中间件使用。index.js 1214→**1030**（E6 基线 1030）。
+- **矩阵 evidence**：5 处残留 `index.js#L…` 行号证据统一改 `index.js::createResourcesRouter`（行号漂移免疫，`D-922` 口径）。
+- **拿不准（2 处，当场修复）**：① 首轮漏导 `_isPublicArchiveRead` 与 `canReadThoughtReport` ⇒ 启动报 not defined / does not provide；② `doc-consistency S14` 的「路由循环声明数」原只扫 index.js，读循环迁出后计数少 1 ⇒ 改为按 `server/routes/**` 全量计（与 declAll 同面，README 数字不变）。
+- **读数**：server-base / permission-gate / r3 / 多支部五证 / records-endpoints / 写口矩阵 / evidence / branch-resolve → **72/72**；`doc-consistency` 23/23；`module-load` E6/E7 2/2；`test:daily` **270 全绿 161.0s**。
+- **边界**：读门口径 / 分页 / 水合 / 公开归档判据一字不动；余 `index.js` 写主循环与支部语义口待续；不 push（`D-935`）。
+
 ## 批次 662（2026-11-29）· S3 第 10 片：`index.js` 切出快照写穿（`snapshot-routes.js` ＋ `archive-snapshot.js`）
 
 - **为什么**：`index.js` 的快照写穿（POST /snapshot 61 行 ＋ 考察记录人复算 ＋ 行级「保留未见行」投影）与前一片下沉的读投影同源；切出后 index.js 只剩通用 CRUD 主循环与支部级语义口。归档规则快照（2 函数）被 CRUD 与快照共用，单独下沉叶子件避免双向依赖。

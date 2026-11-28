@@ -798,7 +798,8 @@ test('S14 可数事实对账：文档里的「枚举 / 计数」必须等于代�
   // ⑩ 路由数（权威＝`server/routes/**` 声明数 ＋ `server/app.js` 声明数，减循环声明、加循环展开）
   const routeSrc = walkJs(join(ROOT, 'server', 'routes')).map(read).join('\n');
   const declAll = (routeSrc.match(/\brouter\.(get|post|patch|delete|put)\s*\(/g) || []).length;
-  const declLoop = (read(RESOURCES_ROUTE).match(/router\.(get|post|patch|delete|put)\(`\/\$\{name\}/g) || []).length;
+  // S3 批次 663：通用资源循环已可从 index.js 切到同目录模块 ⇒ 循环声明数按 `server/routes/**` 全量计（与 declAll 同面）
+  const declLoop = (routeSrc.match(/router\.(get|post|patch|delete|put)\(`\/\$\{name\}/g) || []).length;
   const declApp = (read(join(ROOT, 'server', 'app.js')).match(/\bapp\.(get|post|patch|delete|put)\s*\(/g) || []).length;
   const resNames = (read(RESOURCES_STORE).match(/const RESOURCE_TABLES = \{([\s\S]*?)\n\};/)[1].match(/^\s{2}(\w+):/gm) || []).length;
   const routeExplicit = declAll - declLoop + declApp;
