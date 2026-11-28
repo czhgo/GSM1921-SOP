@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 653（2026-11-29）· S3 第 1 片：`semantic-routes` 切出申诉队列（`D-942`）
+
+- **为什么**：支书选定下一批做 S3（结构重构）。`semantic-routes.js` 1619 行五职混合，先按「一个语义一个出口」切出**内聚且自足**的申诉组（出勤 / 考察两条队列各 GET/POST/PATCH），风险最小。
+- **做法**：新建 `semantic-appeals.js::registerAppealRoutes(router, db)`（自带 APPEAL 常量 ＋ readScoped/readAppeals/submitAppeal/disposeAppeal 闭包，原样搬迁）；`registerExtraSemanticRoutes` 在**原注册点**调用它 ⇒ **路由集合与注册顺序不变**。semantic-routes.js 1619→1548（-71）。
+- **拿不准（1 处，已处置）**：抽走 71 行会抬高 semantic-routes.js 后续行号——但该文件无任何 `file:line` 证据消费者（矩阵仅 `::registerExtraSemanticRoutes` 符号引用；README-server 按「文件＋符号」不写行号，`D-922`），故行号平移安全；只须把 E6 基线 `semantic-routes.js 1620→1548`（只减不增）。
+- **读数**：`write-policy-matrix` 24/24（**运行期写路由 ≡ 矩阵**、evidence 行号可解析）；`records-endpoints` 绿；`module-load` E1–E7 7/7（含 E6 新基线、E7 依赖方向）；`doc-consistency` S14 绿（路由数不变）；`test:daily` **270 全绿 171.0s**；numbering 五类 0、ssot 0 红。
+- **边界**：不改路由路径 / 响应字段 / 业务语义（逐字搬迁）；`index.js` 拆 CRUD/快照/配置 与 `gates` 归组留后续片；不 push（`D-935`）。
+
 ## 批次 652（2026-11-29）· 体验维复核：全站页签审计复跑（46 页签 P0/P1/P2 0）＋ 评估残项改准
 
 - **为什么**：支书授权「体验维改」；按 TAB_AUDIT_PLAYBOOK 先跑全站审计拿读数再定项（不先改）。
