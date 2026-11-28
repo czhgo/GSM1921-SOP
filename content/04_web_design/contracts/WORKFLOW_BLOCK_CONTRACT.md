@@ -3,7 +3,7 @@ title: "工作流块封装契约"
 type: contract
 role: "[工程师]+[AI]"
 created: 2026-09-03
-last_updated: "2026-11-24"
+last_updated: "2026-11-29"
 status: active
 version: "1.1"
 owner: "支书（契约裁决）；[工程师]+[AI]（维护）"
@@ -282,7 +282,7 @@ related_files: [../evolution/ARCHITECTURE_EVOLUTION.md, ../../../.ctx/ENGINEERIN
 ### 8.1 运行时面：**「支部停用某块」采服务端硬执行**
 
 - **为什么**：本仓命题是「制度即代码：把制度文本嵌入系统中**必须遵守**」；现前端只做到「入口看不见」——**直连 API 仍可写入**，与命题不符。按 `D-677`（**API 优先**：判据须落在 api 面的真实行为上），前端守卫不足以作为「停用」的判据。
-- **执行三步**：ⓐ `scenarioId → blockId` 映射**从 `BLOCK_MANIFESTS` 派生**（三会一课四块 `blockId ≡ scenarioId`；主题党日别名 `theme-party → theme-party-day` 已在 `server/test/scene-write-sync.test.mjs` 登记）；ⓑ `server/routes/resources/gates.js` 新增 `_assertActivityBlockEnabled(db, actor, …)`，在活动 **POST** 与 **PATCH（改类型 / 场景时）** 两处调用 ⇒ 命中「该支部停用该块」⇒ **403 ＋ 可懂原因**；ⓒ **默认零影响**——支部 config 缺省（未设 `hiddenBlockIds`）⇒ 全块启用 ⇒ 既有用例行为不变，**只在支部显式停用后生效**。
+- **执行三步**：ⓐ `scenarioId → blockId` 映射**从 `BLOCK_MANIFESTS` 派生**（三会一课四块 `blockId ≡ scenarioId`；主题党日别名 `theme-party → theme-party-day` 已在 `server/test/scene-write-sync.test.mjs` 登记）；ⓑ `server/routes/resources/gates/gates.js` 新增 `_assertActivityBlockEnabled(db, actor, …)`，在活动 **POST** 与 **PATCH（改类型 / 场景时）** 两处调用 ⇒ 命中「该支部停用该块」⇒ **403 ＋ 可懂原因**；ⓒ **默认零影响**——支部 config 缺省（未设 `hiddenBlockIds`）⇒ 全块启用 ⇒ 既有用例行为不变，**只在支部显式停用后生效**。
 - **边界**：只管「**活动写入**」这一面；**任务派生 / 通知**是否随块停用而停，**同批只登记**（不扩口径）。
 
 ### 8.2 ② 表单条目轴：以「**写面板真实字段**」为锚，双向对齐；支部可配面**只开两类策略**

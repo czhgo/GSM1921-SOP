@@ -5,7 +5,7 @@
 //  为什么：`POST /api/v1/snapshot` 是整表写穿。原实现对 `actSubRecords` / `tfSubRecords`
 //  直接 `continue`，普通成员构造 `{ actSubRecords: [{ id:'__root__', body:{} }] }`
 //  即可清空全支部子记录（红队探针实测 200 + 数据被改，判 P0）。
-//  修复落点＝`server/routes/resources/gates.js::_snapshotAggregateSubRecordDeny`：
+//  修复落点＝`server/routes/resources/gates/gates.js::_snapshotAggregateSubRecordDeny`：
 //  按父键复算「值变化」与「删除面」，复用既有 `aggregateSubRecordWriteDeny` 的组织者/支委判据。
 //
 //  本文件只跑临时 `:memory:` + 真 HTTP，不连 3000、不写运行库。

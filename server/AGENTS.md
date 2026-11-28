@@ -7,7 +7,7 @@
 
 ## 改什么
 - 新语义端点 → `routes/resources/semantic-<domain>.js`（在 `routes/resources/semantic-routes.js::registerExtraSemanticRoutes` 按原序追加一行注册）；通用资源 → `routes/resources/index.js`。
-- 写门 / 批准门 → `routes/resources/gates.js` / `approval-gates.js`；支部作用域 → `branch-scope.js`。
+- 写门 / 批准门 → `routes/resources/gates/gates.js` / `approval-gates.js`；支部作用域 → `branch-scope.js`。
 - 表结构 / 索引 → `db.js` 的 `MIGRATIONS`（追加 vN，不改 v1 基线）。
 - 种子 → `seed.js`（演示）/ `seed-baseline.js`（空库组织基线）。
 - 业务服务 → `services/reporting.js`、`services/mailer*.js`；上传 → `routes/uploads.js`。
@@ -48,7 +48,7 @@ cd server; npm run test:full
 | 件 | 内容 |
 |---|---|
 | 触发条件 | 新增写口（POST / PATCH / DELETE）或新增角色可见动作 |
-| 唯一落点 | `routes/resources/gates.js::RESOURCE_WRITE_GATE`（或对应业务写门）+ `semantic-*.js` |
+| 唯一落点 | `routes/resources/gates/gates.js::RESOURCE_WRITE_GATE`（或对应业务写门）+ `semantic-*.js` |
 | 检查方式 | `permission-gate` + `r3-data-permission-regression` + `roles-sync` 全绿 |
 
 党委内容写口（`/committee/activities*`）落点 ＝ `routes/resources/semantic-committee.js::registerCommitteeRoutes`；党委多域写入（院级资料 / 支部档案 / 名册提案 / 公开通知 / 支部走访 / 跨组汇总）落点 ＝ `routes/resources/semantic-committee-multidomain.js::registerCommitteeMultidomainRoutes`；发布留痕只经 `routes/resources/publication-audit.js::writePublicationAudit`。检查方式 ＝ `server/test/committee-activities.test.mjs` + `write-policy-matrix`。

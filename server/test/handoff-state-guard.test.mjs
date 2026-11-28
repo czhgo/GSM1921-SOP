@@ -27,7 +27,7 @@ import {
 import {
   INSPECTION_WRITE_ROLE_SET,
   INSPECTION_CONFIRM_ROLE_SET,
-} from '../routes/resources/gates.js';
+} from '../routes/resources/gates/gates.js';
 import { HandoffStore } from '../../docs/src/services/governance/handoff.js?v=20261120a';
 import { TodoStore } from '../../docs/src/services/governance/todo.js?v=20261120a';
 import {

@@ -344,7 +344,7 @@ export const NoticePermission = {
    * @param {string} role 常设角色键
    * @param {string} [personId] 当前人（缺省＝只按角色白名单判定，保持既有调用点行为）
    * @param {Object|null} [notice] 待发布通知；给定则组织者例外只放行「**本场**活动通知」
-   *   （与服务端 `routes/resources/gates.js::_isActivityOrganizer` 同一判据，R4-F03）
+   *   （与服务端 `routes/resources/gates/gates.js::_isActivityOrganizer` 同一判据，R4-F03）
    */
   canPublish(role, personId, notice = null) {
     if (PUBLISH_NOTICE_ROLES.has(role)) return true;

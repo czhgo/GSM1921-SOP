@@ -11,7 +11,7 @@ import { randomUUID } from 'node:crypto';
 import { requireRole } from '../auth.js';
 import { BRANCH_COMMISSIONER_ASSIGNABLE_ROLES, BRANCH_COMMISSIONER_FALLBACK_ROLE, branchCommissionerWriteDeny, DEFAULT_BRANCH_ID } from '../../../docs/src/core/domain/constants.js';
 import { listTable, getRow, writeRow } from './store.js';
-import { PARTY_STAFF_ROLE, SECRETARY_AND_DEPUTY_ROLE_SET } from './gates.js';
+import { PARTY_STAFF_ROLE, SECRETARY_AND_DEPUTY_ROLE_SET } from './gates/gates.js';
 import { today as todayLocal } from '../../services/reporting.js';
 
 export function registerBranchRoleRoutes(router, db) {

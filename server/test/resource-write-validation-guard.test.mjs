@@ -22,7 +22,7 @@ import { RESOURCE_TABLES } from '../routes/resources/store.js';
 import {
   LIST_PAGE_ROW_LIMIT, RESOURCE_WRITE_VALIDATION, RESOURCE_WRITE_VALIDATION_EXEMPTIONS,
   TITLE_MAX_LENGTH, validateResourceWrite,
-} from '../routes/resources/write-validation.js';
+} from '../routes/resources/gates/write-validation.js';
 import { normalizeListPayload } from '../../docs/src/data/adapters/api-adapter.js?v=20261120a';
 
 const ROOT = join(import.meta.dirname, '..', '..');
@@ -57,10 +57,10 @@ test('G1 每个通用资源都声明字段校验或显式豁免（双向）', ()
 });
 
 test('G2 枚举单一源：校验模块从 constants.js / domain.js 取枚举，不另造任务/考勤状态表', () => {
-  const src = read('server/routes/resources/write-validation.js');
-  assert.match(src, /from '\.\.\/\.\.\/\.\.\/docs\/src\/core\/domain\/constants\.js'/,
+  const src = read('server/routes/resources/gates/write-validation.js');
+  assert.match(src, /from '\.\.\/\.\.\/\.\.\/\.\.\/docs\/src\/core\/domain\/constants\.js'/,
     'write-validation.js 未从 core/domain/constants.js 取活动类型 / 任务三态');
-  assert.match(src, /from '\.\.\/\.\.\/\.\.\/docs\/src\/core\/domain\/domain\.js'/,
+  assert.match(src, /from '\.\.\/\.\.\/\.\.\/\.\.\/docs\/src\/core\/domain\/domain\.js'/,
     'write-validation.js 未从 core/domain/domain.js 取考勤状态');
   assert.match(src, /ACTIVITY_SUBTYPES/, '未使用 ACTIVITY_SUBTYPES（活动类型权威子类）');
   assert.match(src, /TASK_STATUS_TONE/, '未使用 TASK_STATUS_TONE（任务三态单一源）');
@@ -72,7 +72,7 @@ test('G2 枚举单一源：校验模块从 constants.js / domain.js 取枚举，
 
 test('G3 接线：POST / PATCH 落库前校验并返回 422；列表未分页按 LIST_PAGE_ROW_LIMIT 截断且给信号', () => {
   const src = read('server/routes/resources/index.js');
-  assert.match(src, /from '\.\/write-validation\.js'/, 'index.js 未引入 write-validation.js');
+  assert.match(src, /from '\.\/gates\/write-validation\.js'/, 'index.js 未引入 gates/write-validation.js');
   assert.match(src, /validateResourceWrite/, 'index.js 未引入 validateResourceWrite');
   assert.match(src, /LIST_PAGE_ROW_LIMIT/, 'index.js 未引入 LIST_PAGE_ROW_LIMIT');
 

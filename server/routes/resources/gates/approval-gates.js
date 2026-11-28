@@ -1,11 +1,11 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  server/routes/resources/approval-gates.js —— **活动批准门**（服务端状态转移门 + 绕行路径收口）
+//  server/routes/resources/gates/approval-gates.js —— **活动批准门**（服务端状态转移门 + 绕行路径收口）
 //  判据单一源＝ docs/src/services/activity/activity.js（自带 import 随块搬迁）。
 // ════════════════════════════════════════════════════════════════
 
-import { DEFAULT_BRANCH_ID } from '../../../docs/src/core/domain/constants.js';
-import { listTable } from './store.js';
+import { DEFAULT_BRANCH_ID } from '../../../../docs/src/core/domain/constants.js';
+import { listTable } from '../store.js';
 
 // ════════════════════════════════════════════════════════════════
 //  活动批准门的**服务端**状态转移门（2026-09-22 批次 151 · 支书裁定「加一道」）
@@ -28,7 +28,7 @@ import { listTable } from './store.js';
 // ⚠ 本块（含 import）置于文件末尾：**不改动上文任何行号**——README-server.md 里有 380 处 `文件:行号` 引用
 //   指向本文件（`doc-line-ref` 守卫逐条核），插入一行即整段漂移；ESM 的 import 声明在模块顶层任意位置均被提升，
 //   置末尾不影响语义（本项目既有同法：`services/activity/decision-tree.js` 用动态 import 保行号）。
-import { canApproveActivity, PENDING_APPROVAL_STATUS, pendingApprovalPatchOnWrite } from '../../../docs/src/services/activity/activity.js';
+import { canApproveActivity, PENDING_APPROVAL_STATUS, pendingApprovalPatchOnWrite } from '../../../../docs/src/services/activity/activity.js';
 
 /** 批准门状态转移拦截文案 */
 const ACTIVITY_APPROVAL_TRANSITION_DENY_MSG = '无权限：该活动处于「待批」，不得直接改为发布/取消——须经批准（补丁须携带批准语义 approval.state）';

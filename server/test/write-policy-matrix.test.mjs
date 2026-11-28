@@ -21,7 +21,7 @@ import {
   WRITE_POLICY_STATUSES,
   matrixFor,
 } from '../security/write-policy-matrix.mjs';
-import { RESOURCE_WRITE_GATE } from '../routes/resources/gates.js';
+import { RESOURCE_WRITE_GATE } from '../routes/resources/gates/gates.js';
 
 const WRITE_METHODS = new Set(['post', 'patch', 'delete', 'put']);
 const ROUTE_KEYS = new Set();
@@ -149,7 +149,7 @@ test('反例自证：未登记路由 / 删除矩阵行都会判红（不改生�
  * 反例自证：把一个不存在的门名塞进克隆集合，必须被判为 unhandled。
  */
 const ROOT = join(import.meta.dirname, '..', '..');
-const GATES_SRC = readFileSync(join(ROOT, 'server', 'routes', 'resources', 'gates.js'), 'utf8');
+const GATES_SRC = readFileSync(join(ROOT, 'server', 'routes', 'resources', 'gates', 'gates.js'), 'utf8');
 
 /** 纯函数：返回没有处理分支的门名（便于反例自证） */
 export function unhandledGates(names, src = GATES_SRC) {

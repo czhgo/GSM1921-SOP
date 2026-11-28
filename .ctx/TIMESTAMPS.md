@@ -39,7 +39,7 @@ dynamic_role:
 | --------- | ------------- | -------- | ------ | ------ |
 | README.md | 2026-11-26 | — | [用户]+[AI] | 产品 README：是什么 / 给谁用 / 三分钟试用 / 部署 / 去哪深入 ＋ 附录（功能地图 · 真机台账 · 开发路径指针）；批次 642 重排 |
 | README-members.md | 2026-10-16 | — | [用户]+[AI] | 支部成员版说明；匿名反馈为登录后的支部内闭环，处置权不含揭名权（`D-824`）。 |
-| README-server.md | 2026-11-26 | — | [用户]+[AI] | 后端对接说明书；2026-11-24 批次 621：380 处「文件:行号」改为「文件 ＋ 括注符号」（`D-922`）；批次 642：测试读数改为指针（不重复预算数） |
+| README-server.md | 2026-11-29 | — | [用户]+[AI] | 后端对接说明书；2026-11-24 批次 621：380 处「文件:行号」改为「文件 ＋ 括注符号」（`D-922`）；批次 642：测试读数改为指针（不重复预算数）；批次 660 写门文件路径改到 `resources/gates/` |
 | CLAUDE.md | 2026-11-26 | — | [工程师]+[AI] | 宪法＋路由：`H10.4` 判例转规范须给判据（`D-930`）· `H25` 机检只定位（`D-941`）· `H20.3-7` 人工核三列呈现（`D-942`）；`H20.5` / `H40.4` / `H30` 见 `D-923` |
 | CHECKLIST.md | — | — | — | 🗑️ 已删除（迁移至 content/05_ai_coding/DATA_CONSISTENCY_CHECKLIST.md） |
 | LICENSE | 2026-05-18 | — | [用户] |  |
@@ -161,7 +161,7 @@ dynamic_role:
 | content/04_web_design/evolution/archive/DESIGN_METHODOLOGY.md | 2026-11-08 | — | [工程师]+[AI] | 方法论档案（2026-09-26 补行） |
 | content/04_web_design/contracts/PARTY_COMMITTEE_DESIGN.md | 2026-11-28 | — | [工程师]+[AI] | 党委治理契约；2026-11-23 批次 604 增 §2.7 对象挂靠单一源指针（`D-914`） |
 | content/04_web_design/evolution/archive/ROLE_PERMISSION_DESIGN.md | 2026-11-24 | — | [工程师]+[AI] | 权限收敛档案（2026-09-26 补行） |
-| content/04_web_design/contracts/WORKFLOW_BLOCK_CONTRACT.md | 2026-11-24 | — | [工程师]+[AI] | 块封装契约；批次 609 追加 §8.5 画布 / 块决定 tab 方案稿（待支书定稿） |
+| content/04_web_design/contracts/WORKFLOW_BLOCK_CONTRACT.md | 2026-11-29 | — | [工程师]+[AI] | 块封装契约；批次 609 追加 §8.5 画布 / 块决定 tab 方案稿（待支书定稿）；批次 660 更新写门文件路径（`resources/gates/`） |
 | content/04_web_design/module/PUBLIC_ENTRANCE.md | 2026-11-26 | — | [工程师]+[AI] | 门厅设计已裁定（公开门厅的规范编号 2026-11-10 批次 541 回填为 SD-604）。 |
 | content/04_web_design/deploy/WECHAT_INTEGRATION.md | 2026-09-05 | — | [工程师]+[AI] | 🗑️ **已删除**：正文**整体并入** `content/04_web_design/deploy/DEPLOYMENT_GUIDE.md` 的 **§五 |
 | content/05_ai_coding/DATA_CONSISTENCY_CHECKLIST.md | 2026-11-28 | — | [用户]+[AI] | 见日志批次 597 |
@@ -466,7 +466,7 @@ dynamic_role:
 | server/routes/resources/branch-scope.js | 2026-11-19 | — | [工程师]+[AI] | 服务端支部范围判定（行级 / 请求级 / 版本命名空间单一入 |
 | server/routes/resources/deputy-policy.js | 2026-11-20 | — | [工程师]+[AI] | 副支书操作权服务端入口（`requireSecretaryA |
 | server/routes/resources/workgroup-routes.js | 2026-11-29 | — | [工程师]+[AI] | 工作组语义 API；成员与权限全量替换在单事务内校验、写入并 |
-| server/routes/resources/signup-write-guard.js | 2026-10-17 | — | [工程师]+[AI] | 报名创建/状态转换/快照统一校验；主题党日线下选择、普通参与 |
+| server/routes/resources/gates/signup-write-guard.js | 2026-11-29 | — | [工程师]+[AI] | 报名创建/状态转换/快照统一校验；主题党日线下选择、普通参与；S3 批次 660 迁入 `resources/gates/` |
 | server/routes/uploads.js | 2026-11-19 | — | [工程师]+[AI] | 附件上传（jpg/png/pdf/docx/xlsx，≤10 |
 | server/services/reporting.js | 2026-10-14 | — | [工程师]+[AI] | 报表活动人数：分配成员与已通过、未作废报名按 `person |
 | server/services/logger.js | 2026-11-15 | — | [工程师]+[AI] | 结构化请求日志（请求 id / 路由 / 状态 / 耗时 / |

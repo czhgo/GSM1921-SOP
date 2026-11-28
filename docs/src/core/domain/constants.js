@@ -1112,7 +1112,7 @@ export function isPartyGroupLeaderRole(role) {
 // ════════════════════════════════════════════════════════════════
 //  组长可创建的活动类型（R7-19 单一源，2026-10-22）
 // ════════════════════════════════════════════════════════════════
-// 病灶：服务端 `routes/resources/gates.js`（活动写门）与 `system-notice-kinds.js`
+// 病灶：服务端 `routes/resources/gates/gates.js`（活动写门）与 `system-notice-kinds.js`
 //   （活动创建通知受众）各写一份 `Set(['党小组会','主题党日'])` ⇒ 调整时可出现
 //   「活动写门放行、通知受众不放行」（或反之）。本集为两处**唯一**判据源。
 // 口径：对齐 SYSTEM_ROLE_PERMISSION §9a 与组长手册（组长限办本组党小组会 / 主题党日）。

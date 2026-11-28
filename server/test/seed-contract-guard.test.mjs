@@ -21,7 +21,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { initDb, rebuildShadowTables, compareShadowTables } from '../db.js';
 import { seedDatabase } from '../seed.js';
-import { _inspectionPersonMembershipDeny } from '../routes/resources/gates.js';
+import { _inspectionPersonMembershipDeny } from '../routes/resources/gates/gates.js';
 import {
   normalizeSeedActivitySeedRows,
   ensureLegacySourceWorkgroups,

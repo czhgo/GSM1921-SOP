@@ -1,15 +1,15 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  server/routes/resources/gates.js —— **资源写门（全部角色门）**
+//  server/routes/resources/gates/gates.js —— **资源写门（全部角色门）**
 //  切分依据：资源级写门与「支委身份写门靶向判据」互相引用 ⇒ 必须同文件（拆开即成环）；逐字搬迁、口径零改写。
 // ════════════════════════════════════════════════════════════════
 
-import { requireAuth, requireCommissioner } from '../auth.js';
-import { BRANCH_COMMISSION_ROLES, PARTY_STAFF_ROLE as PARTY_STAFF_KEYS, SECRETARY_AND_DEPUTY_ROLES, NOTICE_PUBLISH_ROLES, NOTICE_MANAGE_ROLES, MEMBER_FLOW_ROLES, ORG_COMMISSIONER_ROLES, INSPECTION_WRITE_ROLES, INSPECTION_CONFIRM_ROLES, branchCommissionerWriteDeny, isAnonymousForced, PARTY_GROUP_LEADER_ROLES, isPartyGroupLeaderRole, DEFAULT_BRANCH_ID, LEADER_CREATABLE_ACTIVITY_TYPES, isBranchPendingUser } from '../../../docs/src/core/domain/constants.js';
-import { RESOURCE_TABLES, listTable } from './store.js';
-import { actorBranchId, createTableReader, resourceBranchId } from './branch-scope.js';
-import { deputyResourceDeny } from './deputy-policy.js';
-import { CAPABILITY_PACKAGES } from '../../../docs/src/core/domain/capability-packages.js';
+import { requireAuth, requireCommissioner } from '../../auth.js';
+import { BRANCH_COMMISSION_ROLES, PARTY_STAFF_ROLE as PARTY_STAFF_KEYS, SECRETARY_AND_DEPUTY_ROLES, NOTICE_PUBLISH_ROLES, NOTICE_MANAGE_ROLES, MEMBER_FLOW_ROLES, ORG_COMMISSIONER_ROLES, INSPECTION_WRITE_ROLES, INSPECTION_CONFIRM_ROLES, branchCommissionerWriteDeny, isAnonymousForced, PARTY_GROUP_LEADER_ROLES, isPartyGroupLeaderRole, DEFAULT_BRANCH_ID, LEADER_CREATABLE_ACTIVITY_TYPES, isBranchPendingUser } from '../../../../docs/src/core/domain/constants.js';
+import { RESOURCE_TABLES, listTable } from '../store.js';
+import { actorBranchId, createTableReader, resourceBranchId } from '../branch-scope.js';
+import { deputyResourceDeny } from '../deputy-policy.js';
+import { CAPABILITY_PACKAGES } from '../../../../docs/src/core/domain/capability-packages.js';
 
 // ── P3 上线前收紧（2026-09-03，design §7 登记项落地）：资源级写角色门 ──────────
 // 默认仍 requireAuth；以下资源写权限按角色收紧（防支部成员自批/篡改治理档案）：
@@ -240,8 +240,8 @@ export const INSPECTION_CONFIRM_ROLE_SET = new Set(INSPECTION_CONFIRM_ROLES);
 //  ⚠ 本段置于文件末尾：上方 `gates.js:24-36`（`RESOURCE_WRITE_GATE`）等行号是 `README-server.md`
 //    的取证靶点，**置尾追加不会让任何既有行号漂移**（import 声明被提升，置尾不影响语义）。
 // ════════════════════════════════════════════════════════════════
-import { SCENARIO_LABELS } from '../../../docs/src/core/domain/constants.js';
-import { BLOCK_ID_ALIASES } from '../../../docs/src/workflow/blocks/manifests.js';
+import { SCENARIO_LABELS } from '../../../../docs/src/core/domain/constants.js';
+import { BLOCK_ID_ALIASES } from '../../../../docs/src/workflow/blocks/manifests.js';
 
 /** 活动写入被「支部停用该块」拒绝时的**可懂原因**（403 响应体用；区别于 `ACTIVITY_WRITE_DENY_MSG`） */
 export function activityBlockDisabledMsg(effectiveType) {

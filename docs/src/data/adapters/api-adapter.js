@@ -1374,7 +1374,7 @@ export const ApiAdapter = {
   // ── 水合窗口（2026-11-16 · 列表上限 2000 ＋ 全量灌库不截断）────────────────────
   // 开窗方只有两处：`data-adapter.js::init()` 的 from-server 灌库路径，以及 `_refreshCollections`（集合重拉 /
   //   409 冲突恢复 / 远端探测，批次 564 Task 17.3）。窗口内 GET 带 `X-Hydrate: 1`，
-  //   服务端按「已登录 ⇒ 整集合不截断」返回（`server/routes/resources/write-validation.js::hydrateReadMode`）。
+  //   服务端按「已登录 ⇒ 整集合不截断」返回（`server/routes/resources/gates/write-validation.js::hydrateReadMode`）。
   // 窗口外的一切读口仍是 2000 上限 ＋ `X-Has-More`，标记不放大普通读面。
   beginHydrate() { _hydrateDepth += 1; },
   endHydrate() { _hydrateDepth = Math.max(0, _hydrateDepth - 1); },

@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 660（2026-11-29）· S3 第 8 片：`resources/gates` 归组（4 件迁入 `gates/`）
+
+- **为什么**：ADR 目标树 `routes/resources/gates/`（gates · approval-gates · write-validation · signup-write-guard）此前未落，四件散在 resources/ 顶层。归组只移动位置，不改判据。
+- **做法**：`git mv` 四件到 `resources/gates/`；脚本统一改相对 import 深度（被移动件 +1 层）、30 个代码文件 specifier、4 处 active 文档路径、矩阵 evidence 路径、E6 / branch-resolve 基线键、audit `GATES_FILE`。判据 / 导出名 / 行为零改动。
+- **矩阵**：evidence 由 `resources/gates.js::…` 改为 `resources/gates/gates.js::…`（`signup-write-guard.js` 同理）。
+- **拿不准（3 处，当场修复）**：① 被移动件相对 import 出现 `.././store.js` 冗余形态 → 归一 `../store.js`；② `resource-write-validation-guard` G2/G3 与 `member-flow` / `write-policy-matrix` 测试硬编码旧路径 → 改指新路径（判据不变）；③ README-server 一处 `index.js（ISSUE_DISPOSITION_SET）` 因 658 已迁出、R2 判红 → 改指 `issues-routes.js`。
+- **读数**：`test:guards` 81 文件 **112/112 全绿 260.2s**；定向 62/62；`doc-lifecycle` 54/54；`module-load` E3/E5/E6/E7 4/4；`test:daily` **270 全绿 161.8s**。
+- **边界**：不改任何门判据 / 路由 / 响应字段；不 push（`D-935`）。
+
 ## 批次 659（2026-11-29）· S3 第 7 片：`index.js` 切出支部配置写口（`branch-config-routes.js`）
 
 - **为什么**：`index.js` 第 2 片。配置两块（`PATCH /branches/:id/config` ＋ `/config/rollback`，246 行）是独立写域：写权 / 净化 / 留痕裁剪都在本域内闭合，不与通用 CRUD 主循环共享闭包。

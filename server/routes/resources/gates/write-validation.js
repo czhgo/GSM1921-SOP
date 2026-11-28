@@ -1,6 +1,6 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  server/routes/resources/write-validation.js —— **通用资源写口字段校验**（T12 · 2026-11-16）
+//  server/routes/resources/gates/write-validation.js —— **通用资源写口字段校验**（T12 · 2026-11-16）
 //
 //  为什么：通用 POST / PATCH 过去只判角色与归属，字段值形状不判 ⇒ `status:'乱码'`、超长 title
 //    也能落库。本文件只做「最小但真实」的字段校验：失败由 `index.js` 返回 **422** 且不落库。
@@ -30,9 +30,9 @@
 // ════════════════════════════════════════════════════════════════
 import {
   ACTIVITY_SUBTYPES, ACTIVITY_CLASSIFICATION, TASK_STATUS_TONE, normalizeActivityType,
-} from '../../../docs/src/core/domain/constants.js';
-import { AttendanceStatus } from '../../../docs/src/core/domain/domain.js';
-import { writeJsonLine } from '../../services/logger.js';
+} from '../../../../docs/src/core/domain/constants.js';
+import { AttendanceStatus } from '../../../../docs/src/core/domain/domain.js';
+import { writeJsonLine } from '../../../services/logger.js';
 
 /** 列表读口未显式分页时的硬上限（超过不静默截断：响应头 `X-Total-Count` / `X-Has-More` 给出信号） */
 export const LIST_PAGE_ROW_LIMIT = 2000;

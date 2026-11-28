@@ -12,7 +12,7 @@
 import { randomUUID } from 'node:crypto';
 import { requireRole } from '../auth.js';
 import { listTable, getRow, writeRow } from './store.js';
-import { ORG_COMMISSIONER_ROLE_SET, PARTY_STAFF_ROLE, SECRETARY_AND_DEPUTY_ROLE_SET } from './gates.js';
+import { ORG_COMMISSIONER_ROLE_SET, PARTY_STAFF_ROLE, SECRETARY_AND_DEPUTY_ROLE_SET } from './gates/gates.js';
 import { today as todayLocal } from '../../services/reporting.js';
 import { actorBranchId, resourceBranchId } from './branch-scope.js';
 import { aliasMemberChangeRow } from '../../data/domain-contract.mjs';
@@ -21,7 +21,7 @@ import { writePublicationAudit } from './publication-audit.js';
 import { bumpCollectionVersion } from '../../db.js';
 import { registerCommitteeNoticeRoutes } from './committee-notices.js';
 import { DEVELOP_STAGE_OPTIONS } from '../../../docs/src/services/branch/org-base-data-preview.js';
-import { checkDate } from './write-validation.js';
+import { checkDate } from './gates/write-validation.js';
 import { rosterEligibleIds } from '../../../docs/src/core/domain/roster-eligibility.js';
 
 export function registerCommitteeMultidomainRoutes(router, db) {

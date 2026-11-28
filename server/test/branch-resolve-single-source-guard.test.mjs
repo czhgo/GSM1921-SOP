@@ -41,9 +41,9 @@ export const BRANCH_FALLBACK_BASELINE = Object.freeze({
   'server/routes/iaaa.js': 2,
   'server/routes/leader-progress.js': 1,
   'server/routes/member.js': 2,
-  'server/routes/resources/approval-gates.js': 1,
+  'server/routes/resources/gates/approval-gates.js': 1,
   'server/routes/resources/branch-scope.js': 7,
-  'server/routes/resources/gates.js': 6,
+  'server/routes/resources/gates/gates.js': 6,
   'server/routes/resources/branch-config-routes.js': 3,
   'server/routes/resources/index.js': 11,
   'server/routes/resources/issues-routes.js': 4,
@@ -52,7 +52,7 @@ export const BRANCH_FALLBACK_BASELINE = Object.freeze({
   'server/routes/resources/semantic-branch-roles.js': 1,
   'server/routes/resources/semantic-committee-multidomain.js': 2,
   'server/routes/resources/semantic-handoffs.js': 1,
-  'server/routes/resources/signup-write-guard.js': 1,
+  'server/routes/resources/gates/signup-write-guard.js': 1,
   'server/routes/resources/workgroup-routes.js': 23,
 });
 

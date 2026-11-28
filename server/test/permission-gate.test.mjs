@@ -992,7 +992,7 @@ test('支委身份写门：本支部现任支书 / 副支书可配本支部成�
 });
 
 // ── 2026-10-05 批次 393（发送权面于批次 406 · `D-793` 放开到全体成员）：站内信（私信）**服务端写门**的 api 面实证 ──
-// 判据落点：`server/routes/resources/gates.js::_snapshotNoticeMessageGateDeny`（快照口复算）；纯判定另有
+// 判据落点：`server/routes/resources/gates/gates.js::_snapshotNoticeMessageGateDeny`（快照口复算）；纯判定另有
 //   单元件 `notice-message.test.mjs::N3/N4`。本件证「接线」——直连 `POST /snapshot` **代他人**发私信须 403。
 test('站内信写门（api 面）：代他人伪造私信 → 403；本人发（任何角色）→ 放行', async () => {
   const { token: memToken } = await login('2400012351');    // br-b1 普通成员（participant）

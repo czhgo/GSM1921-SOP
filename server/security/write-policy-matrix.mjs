@@ -24,7 +24,7 @@
 // ════════════════════════════════════════════════════════════════
 
 import { RESOURCE_TABLES } from '../routes/resources/store.js';
-import { RESOURCE_WRITE_GATE, COMMISSIONER_WRITE_RESOURCES } from '../routes/resources/gates.js';
+import { RESOURCE_WRITE_GATE, COMMISSIONER_WRITE_RESOURCES } from '../routes/resources/gates/gates.js';
 
 /** 允许的 status（测试与审计共用；新增状态须同批改测试） */
 export const WRITE_POLICY_STATUSES = Object.freeze(['enforced', 'self-service', 'public', 'known-risk']);
@@ -72,7 +72,7 @@ const RESOURCE_META = {
       PATCH: ['assignments（须走 /workgroups/:id/members）', 'organizingScope/hostGroupId（创建后不可修改）', 'voteConfig（无记名强制）'],
       DELETE: [],
     },
-    evidence: 'server/routes/resources/gates.js::_assertActivityWrite + assertCommitteeMeetingWrite; server/routes/resources/workgroup-routes.js::activityOperationAllowed; server/test/permission-gate.test.mjs; server/test/committee-meeting-gate.test.mjs',
+    evidence: 'server/routes/resources/gates/gates.js::_assertActivityWrite + assertCommitteeMeetingWrite; server/routes/resources/workgroup-routes.js::activityOperationAllowed; server/test/permission-gate.test.mjs; server/test/committee-meeting-gate.test.mjs',
   },
   attendances: {
     roleGate: {
@@ -87,7 +87,7 @@ const RESOURCE_META = {
       DELETE: [],
     },
     status: { POST: 'enforced', PATCH: 'enforced', DELETE: 'enforced' },
-    evidence: 'server/routes/resources/gates.js::attendance-row/_attendanceDeleteAllowed（读旧行判定）; server/routes/resources/workgroup-routes.js::attendanceWriteDeny/attendanceConfirmDeny; server/test/write-policy-gaps.test.mjs; server/test/r3-data-permission-regression.test.mjs',
+    evidence: 'server/routes/resources/gates/gates.js::attendance-row/_attendanceDeleteAllowed（读旧行判定）; server/routes/resources/workgroup-routes.js::attendanceWriteDeny/attendanceConfirmDeny; server/test/write-policy-gaps.test.mjs; server/test/r3-data-permission-regression.test.mjs',
   },
   taskforces: {
     roleGate: {
@@ -115,7 +115,7 @@ const RESOURCE_META = {
       PATCH: ['sourceType/sourceId/personId/role/branchId/createdAt/note/onsite（创建后不可修改）'],
       DELETE: [],
     },
-    evidence: 'server/routes/resources/signup-write-guard.js; server/test/signup-onsite-roster.test.mjs; server/test/soft-void.test.mjs',
+    evidence: 'server/routes/resources/gates/signup-write-guard.js; server/test/signup-onsite-roster.test.mjs; server/test/soft-void.test.mjs',
   },
   actSubRecords: {
     roleGate: {
@@ -126,7 +126,7 @@ const RESOURCE_META = {
     ownership: 'organizer',
     fieldLocks: { POST: [], PATCH: [], DELETE: [] },
     status: { POST: 'enforced', PATCH: 'enforced', DELETE: 'enforced' },
-    evidence: 'server/routes/resources/branch-scope.js::aggregateWriteDeny; server/routes/resources/gates.js::aggregateSubRecordWriteDeny/_snapshotAggregateSubRecordDeny（快照写穿同判据）; server/routes/resources/index.js#L418-L421,#L602-L609; server/test/write-policy-gaps.test.mjs; server/test/security-redteam.test.mjs',
+    evidence: 'server/routes/resources/branch-scope.js::aggregateWriteDeny; server/routes/resources/gates/gates.js::aggregateSubRecordWriteDeny/_snapshotAggregateSubRecordDeny（快照写穿同判据）; server/routes/resources/index.js#L418-L421,#L602-L609; server/test/write-policy-gaps.test.mjs; server/test/security-redteam.test.mjs',
   },
   tfSubRecords: {
     roleGate: {
@@ -137,7 +137,7 @@ const RESOURCE_META = {
     ownership: 'organizer',
     fieldLocks: { POST: [], PATCH: [], DELETE: [] },
     status: { POST: 'enforced', PATCH: 'enforced', DELETE: 'enforced' },
-    evidence: 'server/routes/resources/branch-scope.js::aggregateWriteDeny; server/routes/resources/gates.js::aggregateSubRecordWriteDeny/_snapshotAggregateSubRecordDeny（快照写穿同判据）; server/routes/resources/index.js#L418-L421,#L602-L609; server/test/write-policy-gaps.test.mjs; server/test/security-redteam.test.mjs',
+    evidence: 'server/routes/resources/branch-scope.js::aggregateWriteDeny; server/routes/resources/gates/gates.js::aggregateSubRecordWriteDeny/_snapshotAggregateSubRecordDeny（快照写穿同判据）; server/routes/resources/index.js#L418-L421,#L602-L609; server/test/write-policy-gaps.test.mjs; server/test/security-redteam.test.mjs',
   },
 };
 
@@ -174,7 +174,7 @@ function resourceRow(name, method) {
           : 'requireAuth（无资源写门）'),
     ownership: valueFor(meta.ownership, method, (gate && GATE_OWNERSHIP[gate]) || (commissionerOnly ? 'branch' : 'none')),
     fieldLocks: valueFor(meta.fieldLocks, method, []),
-    evidence: meta.evidence || 'server/routes/resources/gates.js::RESOURCE_WRITE_GATE + _assertResourceWrite',
+    evidence: meta.evidence || 'server/routes/resources/gates/gates.js::RESOURCE_WRITE_GATE + _assertResourceWrite',
     status,
   };
   if (status === 'known-risk') {
@@ -456,7 +456,7 @@ const NON_RESOURCE_ROWS = [
     method: 'POST', path: '/api/v1/snapshot', resource: 'snapshot',
     middleware: 'requireAuth', roleGate: '_snapshotResourceWriteGateDeny + _snapshotAggregateSubRecordDeny + scope/approval gates（逐集合复算）', ownership: 'branch',
     fieldLocks: ['_versions（逐集合乐观锁）', 'users/branches（由 snapshotScopeDeny 整体拒绝）'],
-    evidence: 'server/routes/resources/index.js#L1088; server/routes/resources/gates.js::_snapshotResourceWriteGateDeny/_snapshotAggregateSubRecordDeny; server/test/permission-gate.test.mjs; server/test/security-redteam.test.mjs', status: 'enforced',
+    evidence: 'server/routes/resources/index.js#L1088; server/routes/resources/gates/gates.js::_snapshotResourceWriteGateDeny/_snapshotAggregateSubRecordDeny; server/test/permission-gate.test.mjs; server/test/security-redteam.test.mjs', status: 'enforced',
   },
   {
     method: 'PATCH', path: '/api/v1/branches/:id/config', resource: 'branches',
