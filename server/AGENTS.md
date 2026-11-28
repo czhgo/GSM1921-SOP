@@ -34,7 +34,7 @@ cd server; npm run test:full
 ```
 
 ## 交接口
-- 前端消费：`docs/src/data/api-adapter.js` / `data-adapter.js`（快照集合名与字段必须同步）。
+- 前端消费：`docs/src/data/adapters/api-adapter.js` / `data-adapter.js`（快照集合名与字段必须同步）。
 - 数据模型：`content/04_web_design/data/DATA_MODEL.md`。
 - 角色权限：`content/02_institution/SYSTEM_ROLE_PERMISSION.md` + `docs/src/core/domain/constants.js`。
 - 部署 / 环境：`deploy/**`、`server/.env.example`、`README-server.md`。

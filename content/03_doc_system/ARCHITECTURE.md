@@ -151,7 +151,7 @@ Layer 7: 审计参考层（审计与参考）
 │       ├── components/                [工程师]+[AI] 共享组件（ui/shell/sections/feedback/record/governance/dashboard，非全量）
 │       ├── capabilities/              [工程师]+[AI] 能力声明（2026-09-29 批次 267 由 modules/capabilities/ 上提为顶层，非全量）
 │       ├── core/                      [工程师]+[AI] 内核（2026-09-29 批次 267 分四子域：base/domain/boot/session，非全量）
-│       ├── data/                      [工程师]+[AI] 数据形态层（2026-09-29 批次 267 新立：data-adapter/api-adapter/mock-adapter/data-loader + mock/，非全量）
+│       ├── data/                      [工程师]+[AI] 数据形态层（门面 `data-adapter.js` ＋ `adapters/` 运行时适配 ＋ `seed/` 种子与迁移 ＋ `mock/` 演示数据）
 │       ├── services/                  [工程师]+[AI] 服务层（含 todo/auth/notice/decision-tree 等，非全量）
 │       ├── workflow/                  [工程师]+[AI] 工作流引擎（definitions/engine/renderer/sop 等，非全量）
 │       ├── config/                    [工程师]+[AI] 部署配置（deploy.js）
@@ -556,7 +556,7 @@ content/02_institution/sop/ → docs/src/workflow/ → core/constants/utils → 
 | 全员可见性矩阵 | `services/core/visibility.js` | 全站共用（数据维度投影） | 「谁看谁」可见性投影（L0 个人 / L1 条线 / L2 全局）；看 ≠ 做，不授予操作权 | RC §9b + P-011（SECRETARY_DIRECTIVES） |
 | 表决配置 | `services/activity/vote-config.js` | 活动创建（表决配置区块） | voteConfig 解析与场景默认：deliberative（交流式）/ formal（正式表决）参数化（optionSet/quorumCheck/voterScope） | — |
 | 支部分工提议 | `services/branch/workforce.js` | `workspace/secretary.html`（支部分工）、各工作台概况（履职卡） | 改派提议（可会前草稿）→ 生成支委会议题 → 支委经表决 UI 表态（门槛：应到 2/3 且无异议，2026-09-05）→ 支书采纳生效 → 合并 config.workforce 落库 → 各工作台概况「支部安排·我的分工」履职卡可见 | BRANCH_WORK_MAP.md（L4 M2 闭环） |
-| Mock 服务层 | `services/core/mock.js` | （数据基础设施） | Mock 持久化/种子引擎（saveDB/loadDB/seed 同步收敛至 data/mock-adapter.js） | — |
+| Mock 服务层 | `services/core/mock.js` | （数据基础设施） | Mock 持久化/种子引擎（saveDB/loadDB/seed 同步收敛至 data/adapters/mock-adapter.js） | — |
 | 线上表决 API | `server/routes/committee.js` | `/api/v1/agenda-votes`（API） | 异步表态提交/汇总/截止锁定服务端（voteConfig 校验；角色名单单一源 constants.js） | 与前端 committee-vote 配套（活动详情表决区块 ＋ 支委会会议页共用） |
 | 成员变更审批 API | `server/routes/member.js` | `/api/v1/member-change-requests`（API） | 成员变更申请 → 组织委员审批 → 全体支委广播 → 支书确认 → 更新 developStage | [组织委员工作流程指南](../02_institution/sop/组织委员工作流程指南.md) |
 | 数据上报 API | `server/routes/report.js` | `/api/v1/report`（API） | 四域（member/activity/attendance/study）JSON 拉取 / CSV 导出 / 触发推送 | DEPLOYMENT_GUIDE.md（数据上报对接） |

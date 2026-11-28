@@ -10,6 +10,16 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 645（2026-11-28）· S1a：`docs/src/data/` 分三子目录（执行 `D-942` ADR）
+
+- **为什么**：结构 ADR 的 S1a——把「运行时适配 / 种子与迁移 / 演示数据」三类职责分开，解决 `data/` 11 散件与 `mock/` 平铺。
+- **做法**：`git mv` 10 件（5 → `adapters/`、5 → `seed/`）；`data-adapter.js` 留根作唯一门面（81 个调用方路径不变）；一次性脚本改签 117 文件 / 167 处；`adapters/` 与 `seed/` 内跨层相对路径补一级 `../`（51 处）；16 个 HTML 的 `modulepreload` 同步。
+- **拿不准（1 处）**：`mock-adapter.js` 属冻结件（`D-678` 禁改），但移动必然改其内部 40 处相对 import。判定：`D-678` 禁的是**逻辑/数据**，机械改签不算改语义——`git diff -M` 显示相似度高、行为零变化（daily 与真机装配均绿）。此边界已写入本条，后续同类移动照此处理。
+- **计划外（已补）**：计划写「不动 HTML」，实测 16 个页面用 `<link rel="modulepreload">` 直接引用 `api-adapter` / `data-loader` / `public-portal-client`——同批改签，`link-integrity` 与 `version-stamp::S8` 绿。
+- **顺手**：`server/README.md` 一处「`mock-adapter.js:442`」去行号（`D-922`）；`docs/README.md` 禁改清单与 `deploy/CUTOVER_RUNBOOK.md` 的旧路径改准。
+- **读数**：`import-path-guard` ＋ `module-load`（含 E4 真机装配 / E5 能力表 41 模块）7/7；`link-integrity` ＋ `navigation-guard` ＋ `version-stamp` 77/77；`test:daily` 与 `test:guards` 见终验；旧路径 grep 仅剩 `.ctx/logs/**`（历史不改）。
+- **边界**：不动 `mock/` 18 件内容；不改 `?v=` 戳；不改路由 / 响应字段；不 push（`D-935`）。
+
 ## 批次 644（2026-11-28）· 三条在册人工核 AI 核完并闭环（`D-943`）
 
 - **为什么**：支书要求「人工核优先 AI 核，核不了的直接 ask」；三条在册项（`B-632-1` / `B-637-1` / `B-640-1`）挂着未处理。

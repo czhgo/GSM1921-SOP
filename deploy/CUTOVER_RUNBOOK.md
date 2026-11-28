@@ -2,7 +2,7 @@
 title: "数据换轨 Runbook（export-all / import-all / preflight-cutover）"
 type: runbook
 role: "[运维执行人]+[工程师]"
-last_updated: 2026-11-19
+last_updated: 2026-11-28
 status: active
 ---
 
@@ -188,7 +188,7 @@ copy(localStorage.getItem('gsm1921-pending-writes-outbox'))
 ```
 
 **committeeBroadcasts（本机-only）**：
-- `docs/src/data/cache-registry.js::LOCAL_ONLY_COLLECTION_META` 已标注为本机域；
+- `docs/src/data/adapters/cache-registry.js::LOCAL_ONLY_COLLECTION_META` 已标注为本机域；
   `export-all` 的 `manifest.localOnly` 也显式列出 `committeeBroadcasts`。
 - **不随库迁移**。换轨前由用户手工导出 localStorage（逐浏览器/逐设备各一份）：
 

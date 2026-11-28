@@ -2,7 +2,7 @@
 title: "前端实现层索引（docs/）"
 type: index
 role: "[工程师]+[AI]"
-last_updated: 2026-11-26
+last_updated: 2026-11-28
 status: active
 ---
 
@@ -25,7 +25,7 @@ status: active
 
 | 文件 | 一句话作用 | 权威源？（是/指针） |
 |------|-----------|-------------------|
-| `src/` | 应用层代码：`core/`（base / domain / boot / session）、`data/`（adapter 与演示数据）、`services/`（core / member / activity / governance / branch）、`components/`（ui / shell / sections / feedback / record / governance / dashboard）、`capabilities/`、`entries/`（pages / workspace / tabs）、`workflow/`、`config/deploy.js`、`styles.css` | 子本 → [ARCHITECTURE.md §十一](../content/03_doc_system/ARCHITECTURE.md)、[DESIGN_SYSTEM.md](../content/04_web_design/design-system/DESIGN_SYSTEM.md)、[DATA_MODEL.md](../content/04_web_design/data/DATA_MODEL.md) |
+| `src/` | 应用层代码：`core/`（base / domain / boot / session）、`data/`（门面 `data-adapter.js` ＋ `adapters/` 运行时适配 ＋ `seed/` 种子与迁移 ＋ `mock/` 演示数据）、`services/`（core / member / activity / governance / branch）、`components/`（ui / shell / sections / feedback / record / governance / dashboard）、`capabilities/`、`entries/`（pages / workspace / tabs）、`workflow/`、`config/deploy.js`、`styles.css` | 子本 → [ARCHITECTURE.md §十一](../content/03_doc_system/ARCHITECTURE.md)、[DESIGN_SYSTEM.md](../content/04_web_design/design-system/DESIGN_SYSTEM.md)、[DATA_MODEL.md](../content/04_web_design/data/DATA_MODEL.md) |
 | `workspace/` | 七个角色工作台壳页面：支书 / 组织 / 宣传 / 纪检 / 党小组组长 / 成员 / 党委（另含 `branch-readonly.html` 支部只读视图壳） | 指针 → 各台薄壳 `src/entries/workspace/ws-*-entry.js`；页签清单见 `src/capabilities/*-workspace.js` |
 | 根页 `index.html` / `login.html` | 首页与登录页；登录后按身份直达对应工作台「今天」 | 指针 → `src/entries/pages/main-entry.js` / `login-entry.js` |
 | 根页 `help.html` / `settings.html` | 帮助手册 / 设置中心（外观、我的工作台、支部治理） | 指针 → `src/entries/pages/help-entry.js` / `settings-entry.js` |
@@ -128,7 +128,7 @@ content/ 文档是**支书批改的权威源**（制度先改文本、后同步�
 
 ### 开发纪律
 
-- **禁改清单**：`content/`（支书批改层）、`docs/src/styles.css`、`docs/src/data/mock-adapter.js`、`inspector.js`、`roster.js`、`work-overview.js`、`secretary/overview-tab.js` 等须**支书特批**才内改（读链可只读复用其导出）
+- **禁改清单**：`content/`（支书批改层）、`docs/src/styles.css`、`docs/src/data/adapters/mock-adapter.js`、`inspector.js`、`roster.js`、`work-overview.js`、`secretary/overview-tab.js` 等须**支书特批**才内改（读链可只读复用其导出）
 - **测试节奏**：日常只跑与改动面相关的定向守卫或整档 `npm run test:daily`；**收尾 / 提交前**跑**覆盖本批改动面的那一片**（`$env:SWEEP_SHARD=<k>; npm test`，**≤10 分钟**）；**发布前 / 大批改动**跑 `npm run test:full`
 - **提交节奏**：**小步提交**——每完成一个可独立验证的小步即提交（守卫绿 → 提交 → 再下一步），不积压
 - **push 须支书批准**（分支 ahead 待批时不得自行推送）

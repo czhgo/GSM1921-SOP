@@ -1192,7 +1192,7 @@ icon('bell', { className: 'w-4 h-4' })
 |---|---|---|
 | `components/shell/sidebar.js`（退出登录） | 无确认面 | 非破坏性动作：只结束本机会话，不改任何业务数据，重新登录即回 |
 | 打回 / 退回原因的原生 `prompt`（`entries/tabs/disc/inspection-tab.js`、`entries/tabs/org/taskforce-tab.js`、`entries/tabs/prop/archive-tab.js` 等） | 原生 prompt | 属**录入面**（必填原因），不在确认面判据内，且文案已说明后续走向；本轮范围只收 `confirm(`，`prompt` 收口另批 |
-| `data/api-adapter.js`、`data/mock-adapter.js` 的 `.confirm(id)` | 非对话框 | 业务方法名（交接 / 变更确认），与浏览器原生对话框无关，不适用 SD-311 |
+| `data/adapters/api-adapter.js`、`data/adapters/mock-adapter.js` 的 `.confirm(id)` | 非对话框 | 业务方法名（交接 / 变更确认），与浏览器原生对话框无关，不适用 SD-311 |
 
 
 ### 4.28 筛选形态选择（2026-10-20 立 · 阈值来自名册判例）
@@ -1551,7 +1551,7 @@ icon('bell', { className: 'w-4 h-4' })
 | SD-605 | 支委会议程来源与类型（`agenda-classify.js` 及其消费面） | 来源 → 类型（决策 / 讨论 / 同步）→ 待议池由一份纯函数算，客户端与服务端同源 import；「六类 ＋ 另纳入两类」增删须同批改契约；客户端页面不得本地自判分类，只经 `adapter.agendaCandidates` 取数 | `agenda-classify`（来源表 / 四反例 / 两端逐字段一致 / 双支部过滤） | CASE-DESIGN-037（正文见 [AGENDA_DERIVATION_CONTRACT.md](../contracts/AGENDA_DERIVATION_CONTRACT.md) §一–§三） |
 | SD-315 | 表格载体（`data-table.js` 及其调用点） | 同列同语义 ≥3 行一律走 `renderDataTable`；列宽只三档（内容 auto / 固定 `colgroup` / 最小 `min-width`），全表只允许一列截断且该列是 `1fr` 余量列；数据行高 40px，展开详情用 `colspan` 插行；手写 `<table>` 存量按棘轮只减不增 | `table-contract-guard::T1–T7` | CASE-DESIGN-038（正文见 [TABLE_COMPONENT_CONTRACT.md](../contracts/TABLE_COMPONENT_CONTRACT.md) §一–§四） |
 
-> **批次 513 口径（SD-603）**：本条只判四层边界，不重复各权威源——缓存键四类清单＝`docs/src/data/cache-registry.js`；种子逐表口径＝[DATA_SEED_CONTRACT.md](../data/DATA_SEED_CONTRACT.md)；演示窗口单一源＝`docs/src/data/mock/demo-window.js::DEMO_WINDOW`；测试分层＝`server/test-tier-registry.mjs` ＋ `server/scripts/cleanup.mjs --test-residue`；部署四开关（`APP_ENV` / `DISABLE_SEED` / `SEED_FALLBACK` / `ALLOW_DEMO_DATA`）与只读演练见 [DEPLOYMENT_GUIDE.md](../deploy/DEPLOYMENT_GUIDE.md)。
+> **批次 513 口径（SD-603）**：本条只判四层边界，不重复各权威源——缓存键四类清单＝`docs/src/data/adapters/cache-registry.js`；种子逐表口径＝[DATA_SEED_CONTRACT.md](../data/DATA_SEED_CONTRACT.md)；演示窗口单一源＝`docs/src/data/mock/demo-window.js::DEMO_WINDOW`；测试分层＝`server/test-tier-registry.mjs` ＋ `server/scripts/cleanup.mjs --test-residue`；部署四开关（`APP_ENV` / `DISABLE_SEED` / `SEED_FALLBACK` / `ALLOW_DEMO_DATA`）与只读演练见 [DEPLOYMENT_GUIDE.md](../deploy/DEPLOYMENT_GUIDE.md)。
 
 > **批次 514 口径（旧号 49…52；新号见 §12.9）**：四条只补「改到存在 ≠ 可感知」这一层，不重写既有条文。
 > ① **SD-411** 取代 SD-404 / SD-409 / §12.10 的「静态下划线」，链接识别改为颜色 ＋ 箭头/图标/底色 hover；表格分隔线、卡边、选中态边线属 `border-*`，不判。

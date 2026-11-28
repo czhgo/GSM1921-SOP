@@ -11,7 +11,7 @@
 - 领域单一源：`core/domain/constants.js`（角色、活动类别 tone、状态枚举）。
 - 服务层：`services/{activity,branch,core,governance,member}/`。
 - 样式：`styles.css` 只消费 token；组件样式落在 `components/ui/*`。
-- 数据：运行时门面 `data/data-adapter.js` / `data/api-adapter.js`；演示种子 `data/mock/*`。
+- 数据：运行时门面 `data/data-adapter.js` / `data/adapters/api-adapter.js`；演示种子 `data/mock/*`。
 
 ## 禁什么（3 条硬禁）
 1. 不得在 `docs/**` 新增硬编码 hex（`#RGB` / `#RRGGBB`，含 JS 模板串）。判定：`cd server; node --test test/color-ratchet-guard.test.mjs`（源件 1 hex-hardcode）；例外只能登记进 `test/style-baseline.mjs`。
@@ -38,7 +38,7 @@ cd server; npm run test:full
 ## 常见坑
 - 改 `docs/src/**` 后忘 bump `?v=`：`version-stamp` 必红；同页两个模块实例还会静默空白。
 - 把 `docs/src/…js` 路径当数据字符串写进测试，`docs/scripts/bump-version.mjs` 会误改（批次 44 事故）；写成 `SRC + '相对路径'`。
-- `data/mock-adapter.js` 的 mock 延迟是单一源且可配置（默认 80ms；`window.__MOCK_DELAY_MS` / `process.env.MOCK_DELAY_MS` 可覆盖，上限 5000ms）；测试变慢不是回归，不要为此改断言。判定：`server/test/frontend-foundations-guard.test.mjs::F11`。
+- `data/adapters/mock-adapter.js` 的 mock 延迟是单一源且可配置（默认 80ms；`window.__MOCK_DELAY_MS` / `process.env.MOCK_DELAY_MS` 可覆盖，上限 5000ms）；测试变慢不是回归，不要为此改断言。判定：`server/test/frontend-foundations-guard.test.mjs::F11`。
 
 ## 防逃逸三件套（示例）
 | 件 | 内容 |

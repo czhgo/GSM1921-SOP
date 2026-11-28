@@ -552,7 +552,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **守卫**：`write-truth-guard::A1–A4/B1–B5`（六个读口闸门、快照单一源、flush 分流、outbox 与语义端点）＋ `seed-contract-guard::C1–C10`（种子契约与 v12 结构）＋ `localstorage-key-guard::L4–L10`（四类键与版本校验）＋ `test-isolation-guard::I1–I4`（测试不留运行库）。
 - **对应规范编号**：SD-603（缓存边界 / 写确认 / 演示窗口 / 测试残留分层）。
 - **边界**：纯展示偏好（主题 / 字号 / 强调色 / 页签顺序）长期留浏览器不算越界；mock 形态与显式 `SEED_FALLBACK=1` 的演示仍可回退种子，但**不得写入服务器**；`committee_broadcasts` 为 v12 恒只读表，标注改走系统通知，不得新增写口。
-- **证据指针**：`docs/src/data/cache-registry.js`（四类键）；`docs/src/services/activity/{activity,attendance,inspection,signup}.js` 与 `services/governance/{notice,todo}.js` 的 api 闸门；`docs/src/data/data-adapter.js` 的 flush 分流；`server/test/write-truth-guard.test.mjs` / `seed-contract-guard.test.mjs` / `navigation-guard.test.mjs`；`content/04_web_design/data/DATA_SEED_CONTRACT.md`；`.ctx/logs/2026-10-EXECUTION_LOG.md` 批次 513。
+- **证据指针**：`docs/src/data/adapters/cache-registry.js`（四类键）；`docs/src/services/activity/{activity,attendance,inspection,signup}.js` 与 `services/governance/{notice,todo}.js` 的 api 闸门；`docs/src/data/data-adapter.js` 的 flush 分流；`server/test/write-truth-guard.test.mjs` / `seed-contract-guard.test.mjs` / `navigation-guard.test.mjs`；`content/04_web_design/data/DATA_SEED_CONTRACT.md`；`.ctx/logs/2026-10-EXECUTION_LOG.md` 批次 513。
 
 ---
 

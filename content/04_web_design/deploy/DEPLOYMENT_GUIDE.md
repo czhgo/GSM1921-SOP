@@ -5,7 +5,7 @@ role: "[工程师]+[AI]"
 created: 2026-08-19
 last_updated: "2026-11-18"
 status: active
-related_files: [docs/src/data/data-adapter.js, docs/src/data/api-adapter.js, docs/src/services/core/runtime.js, docs/src/config/deploy.js, docs/src/core/boot/bootstrap.js, docs/src/components/shell/sidebar.js, docs/src/components/shell/header.js, docs/login.html, docs/src/services/core/auth.js, server/server.js, server/app.js, server/db.js, server/routes/auth.js, server/routes/resources.js, server/routes/uploads.js]
+related_files: [docs/src/data/data-adapter.js, docs/src/data/adapters/api-adapter.js, docs/src/services/core/runtime.js, docs/src/config/deploy.js, docs/src/core/boot/bootstrap.js, docs/src/components/shell/sidebar.js, docs/src/components/shell/header.js, docs/login.html, docs/src/services/core/auth.js, server/server.js, server/app.js, server/db.js, server/routes/auth.js, server/routes/resources.js, server/routes/uploads.js]
 ---
 
 # 部署与对外对接
@@ -268,9 +268,9 @@ AI_API_BASE_URL = 'https://<计算中心提供的域名>/ai/v1'
 | 文档 | 位置 | 内容 |
 |------|------|------|
 | 数据架构设计 | `content/04_web_design/data/DATA_MODEL.md` | 全部数据模型定义、字段规格、DataAdapter 接口规范、API 路由设计 |
-| API 适配器实现 | `docs/src/data/api-adapter.js` | REST API 完整路由映射（35 资源分组 + 服务端点 auth/login/logout、snapshot、uploads、health、bootstrap，见 api-adapter.js 头部路由表），学校计算中心按此实现后端 |
+| API 适配器实现 | `docs/src/data/adapters/api-adapter.js` | REST API 完整路由映射（35 资源分组 + 服务端点 auth/login/logout、snapshot、uploads、health、bootstrap，见 api-adapter.js 头部路由表），学校计算中心按此实现后端 |
 | 后端参考实现 | `server/` | Express + better-sqlite3 全栈：db.js 35 资源表结构、routes/resources.js CRUD 语义、auth.js 认证、uploads.js 附件上传——计算中心可对照实现或直接迁移 |
-| Mock 适配器实现 | `docs/src/data/mock-adapter.js` | DataAdapter 的 mock 实现，供参考数据结构和业务逻辑 |
+| Mock 适配器实现 | `docs/src/data/adapters/mock-adapter.js` | DataAdapter 的 mock 实现，供参考数据结构和业务逻辑 |
 | 数据访问抽象层 | `docs/src/data/data-adapter.js` | 统一切换机制（setDataSource），学校计算中心无需修改 |
 | 运行时插槽 | `docs/src/services/core/runtime.js` | 初始化入口，注册适配器实例 |
 | 认证流程说明 | `docs/src/services/core/auth.js` + 本文件 §四 | 登录/注销/会话管理逻辑 + 5 场景部署认证模型 + 登录门控四层 |

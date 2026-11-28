@@ -1128,7 +1128,7 @@ pending ──用户开始处理──→ in_progress ──完成──→ comp
 | residenceHistory | array | 在册状态变更留痕（from/to/updatedBy/updatedAt/note） |
 | selfProfile | object | **成员「自我描述」**（2026-10-05 `D-788` / `V-10b`：支书提供问卷字段清单 ⇒ 落点＝扩本实体）。**字段模型单一源＝`docs/src/core/domain/self-profile.js`**（15 字段 · 四类形态：`text` / `bool` / `multi` / `list`）；详见下表 |
 
-> **人员主键口径（2026-10-20 起，BREAKING）**：`id` 即**学号/工号**，与 `studentId` 同值；学生用学号，教工/党委组织员用工号。`p*` 不再作为人员 id 出现在界面或数据里。服务端 schema **v7 `person-id-student-number`** 在启动时一次性把 `users.id`、`sessions.person_id`、`attachments.uploaded_by` 与全部 JSON 表里的人员引用（组织者/记录人/指派对象/工作组成员/表决名单等）改为学号：单事务、先改 `users.id` 再改引用，无法映射即抛错并在清单里列出、整体回滚；重跑幂等（已全为学号时 `mapped=0`）。旧 id 映射只保留在 `server/migrations/legacy-person-ids.js` 与前端 `docs/src/data/legacy-person-ids.js`（deprecated，仅适配器迁移路径可引用）：旧 `p*` 只作**登录别名**，登录后会话一律存学号；旧链接 `person.html?id=p13` 按映射改写为学号并 `replaceState`，不 404。
+> **人员主键口径（2026-10-20 起，BREAKING）**：`id` 即**学号/工号**，与 `studentId` 同值；学生用学号，教工/党委组织员用工号。`p*` 不再作为人员 id 出现在界面或数据里。服务端 schema **v7 `person-id-student-number`** 在启动时一次性把 `users.id`、`sessions.person_id`、`attachments.uploaded_by` 与全部 JSON 表里的人员引用（组织者/记录人/指派对象/工作组成员/表决名单等）改为学号：单事务、先改 `users.id` 再改引用，无法映射即抛错并在清单里列出、整体回滚；重跑幂等（已全为学号时 `mapped=0`）。旧 id 映射只保留在 `server/migrations/legacy-person-ids.js` 与前端 `docs/src/data/seed/legacy-person-ids.js`（deprecated，仅适配器迁移路径可引用）：旧 `p*` 只作**登录别名**，登录后会话一律存学号；旧链接 `person.html?id=p13` 按映射改写为学号并 `replaceState`，不 404。
 
 **`selfProfile` 子表（字段模型单一源＝`docs/src/core/domain/self-profile.js::SELF_PROFILE_FIELDS`）：**
 
@@ -1283,7 +1283,7 @@ pending ──用户开始处理──→ in_progress ──完成──→ comp
 | 形态 | 写口 | 同事务动作 |
 |---|---|---|
 | mock | `docs/src/services/core/mock.js::archiveActivity`（BranchService） | 置 `archived`；`upsertActivityArchiveRecord` 创建/同步归档记录；`NoticeStore.archiveBySource('activity', id)`；`TodoStore.completeByAction('activity', id, 'activity-archive')` |
-| mock（适配器旧口） | `docs/src/data/mock-adapter.js::activities.archive` | 同上（同一纯函数与同一 Store 入口） |
+| mock（适配器旧口） | `docs/src/data/adapters/mock-adapter.js::activities.archive` | 同上（同一纯函数与同一 Store 入口） |
 | API | `server/routes/resources/index.js::POST /activities/:id/archive` | 同一 `db.transaction` 内更新 activities / archive_records / notices / todos |
 
 「待归档」待办改阶段：活动结束（`isActivityEnded`）即由 `LifecycleTodoDeriver.derivePendingArchiveTodos` 生成一条（幂等键 `sourceType+sourceId+actionKey`），归档动作负责完成；历史「归档完成后新建」的滞留待办由 `migrateStaleArchiveTodos` 一次性作废（幂等）。
@@ -1604,7 +1604,7 @@ pending ──用户开始处理──→ in_progress ──完成──→ comp
 
 | 键名 | 存储内容 | 格式 | 读写位置 |
 |---|---|---|---|
-| `workflowos_branch_db_v1` | 完整 mockDB 状态（全量序列化） | JSON | [data/mock-adapter.js `_saveToStorage()`](../../../docs/src/data/mock-adapter.js#L48-L109)（saveDB/loadDB 已收敛至 MockAdapter，services/core/mock.js 仅保留 API 模式扎口代理） |
+| `workflowos_branch_db_v1` | 完整 mockDB 状态（全量序列化） | JSON | [data/adapters/mock-adapter.js `_saveToStorage()`](../../../docs/src/data/adapters/mock-adapter.js#L48-L109)（saveDB/loadDB 已收敛至 MockAdapter，services/core/mock.js 仅保留 API 模式扎口代理） |
 
 **全量键字段清单**（`mock-adapter.js _saveToStorage()` 实际序列化的 41 个字段，按代码顺序）：
 
@@ -1673,7 +1673,7 @@ pending ──用户开始处理──→ in_progress ──完成──→ comp
 
 **持久化机制细节：**
 
-- `workflowos_branch_db_v1`：当前 `SANDBOX_MODE = false`（[data/mock-adapter.js](../../../docs/src/data/mock-adapter.js)，与 services/core/mock.js 对齐）——默认**跨刷新持久化**：localStorage 存在且 `_schema` 匹配的合法数据时全量恢复；无数据或数据被污染（核心数组为空）时回退加载初始 seed（`_seedInitialData`），并按种子基线增量同步（删除已移除种子/覆盖已变更种子/补齐缺失种子，保留用户运行时字段）
+- `workflowos_branch_db_v1`：当前 `SANDBOX_MODE = false`（[data/adapters/mock-adapter.js](../../../docs/src/data/adapters/mock-adapter.js)，与 services/core/mock.js 对齐）——默认**跨刷新持久化**：localStorage 存在且 `_schema` 匹配的合法数据时全量恢复；无数据或数据被污染（核心数组为空）时回退加载初始 seed（`_seedInitialData`），并按种子基线增量同步（删除已移除种子/覆盖已变更种子/补齐缺失种子，保留用户运行时字段）
 - Schema 版本校验：loadDB 检查 `_schema` 与当前 `SCHEMA_VERSION`（值为 1）是否匹配，不匹配则拒绝加载脏数据
 - 写入策略：CRUD 写操作后经 `persist()` / `MockAdapter.saveDB()` 将 mockDB 全量序列化到单一键；saveDB 含持久化守卫（`mockDB._loaded` 为 false 即 loadDB 完成前拒绝写入，防止加载早期空数据覆盖用户已存数据）
 - SANDBOX 清理（仅 `SANDBOX_MODE = true` 时启用，当前为 false 不触发）：`loadDB()` 不仅清理全量键，还清理旧版独立键（`assignment_records`/`attendance_records` 等 legacyKeys 兼容清理），随后重灌 seed

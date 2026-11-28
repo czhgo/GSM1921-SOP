@@ -330,7 +330,7 @@ status: active
 |---|---|---|---|---|
 | 1 | `ACTIVE_RULINGS.md:225` 禁改清单特批（styles.css 仅批 `.badge--brand` 两条） | **降级为普通约定** | 本表本条；长期约束由 `hex-hardcode-guard` H1–H3 ＋ `theme-palette-guard` T1/T3 承担 | 这是一次**批次范围**的授权（批次 337 / `D-740`），不是长期不变量。把它上锁会把 `.badge--brand` 永久冻结，后续合法的主题微调每次都要改守卫；而真正要防的「徽章色写死 hex / 绕过令牌」已由颜色族守卫覆盖。 |
 | 2 | `ACTIVE_RULINGS.md:216` `.btn-ghost` 存量迁移「守卫待迁移到一定比例后再立」 | **补守卫（复用既有 ＋ 补反例 ＋ 补指针）** | `ui-control-system-guard::V4`（行载体白名单，逐文件 `max` 处数，多一处即红；本批补 3 条反例断言：白名单外 / 标记缺失 / 合法行载体）＋ `B8`（`btn-ghost` 作动作按钮的存量棘轮 4） | 迁移已完成，`btn-ghost` 只剩 4 处非动作行载体；V4 的白名单处数与 B8 的棘轮已经能判红。缺的不是新判据，而是裁定正文仍写「守卫待立」——已把该句改为指向 V4 / B8 的指针，并标注「本条例外关闭」。 |
-| 3 | `docs/src/AGENTS.md:41` `data/mock-adapter.js` 固定 600ms「不要为此改断言」 | **补守卫** | `frontend-foundations-guard::F11`（默认 80ms ＋ `window.__MOCK_DELAY_MS` / `process.env.MOCK_DELAY_MS` 两入口 ＋ 5000ms 上限 ＋ 业务代码禁写死 600；含 2 类反例） | 文档本身已过期：2026-10-26 Task 2.1 起默认 80ms，600ms 只能显式配置。把「现状」写成静态断言后，既可防止默认值被改回 600，也不会再让读者按旧文档改断言。 |
+| 3 | `docs/src/AGENTS.md:41` `data/adapters/mock-adapter.js` 固定 600ms「不要为此改断言」 | **补守卫** | `frontend-foundations-guard::F11`（默认 80ms ＋ `window.__MOCK_DELAY_MS` / `process.env.MOCK_DELAY_MS` 两入口 ＋ 5000ms 上限 ＋ 业务代码禁写死 600；含 2 类反例） | 文档本身已过期：2026-10-26 Task 2.1 起默认 80ms，600ms 只能显式配置。把「现状」写成静态断言后，既可防止默认值被改回 600，也不会再让读者按旧文档改断言。 |
 | 4 | `OPERATIONS_GUIDE.md:241` 禁改面 4 份文档（授权面之外） | **降级为普通约定** | 本表本条；行号引用由 `docs-governance-guard::R1/R2/R6` 守 | 这 4 份是**活文档**（角色权限 / 数据模型 / 部署指南 / 内容目录），正常编辑频繁。整文件哈希或冻结守卫会在每次合法更新时判红，最后只会逼人绕过守卫；真正需要守的是 `README-server.md` 的「文件:行号」取证引用，已由 R1/R2/R6 覆盖。 |
 | 5 | `GUARD_INVENTORY.md:2` 台账标题「72 → 77 → 64 件」与正文 65 件矛盾 | **补守卫** | `test-tier-guard::T7`（标题 / §一 标题 / 正文「现行 N 件」三处数字一致；表内行数不得少于声明件数；含标题改大 1 的反例） | 标题与正文各写一个数时，读者无法判断现行值。T7 只钉三处现行数一致，不重写历史批次记录；任何一处漂移即红并指出是哪两处不一致。 |
 

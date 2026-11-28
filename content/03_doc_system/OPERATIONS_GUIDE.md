@@ -1719,7 +1719,7 @@ AI 对支书原话的展开，目标是**吃透支书精神后用自己的语言
 - **FLAT_DESIGN（旧词）**：扁平化组织设计权威文档的旧名，已改名 [FLAT_ORGANIZATION_DESIGN.md](../02_institution/COMMISSIONER_DUTY_FRAMEWORK.md)（组织者与深度参与者的扁平化设计 v2.2）——新文档/文件名一律用新名；**2026-09-26 该文件已全文并入 [COMMISSIONER_DUTY_FRAMEWORK.md §G](../02_institution/COMMISSIONER_DUTY_FRAMEWORK.md)（《支部组织与委员体系》）**，故 `FLAT_ORGANIZATION_DESIGN.md` 现亦为历史文件名（引用一律改指 `COMMISSIONER_DUTY_FRAMEWORK.md §G`）
 - **CLICK_MAP（旧词）**：点击落点规范的旧名，现行权威源为 [DS_05_MAP_AND_REFERENCE.md §十 点击落点映射](../04_web_design/design-system/DS_05_MAP_AND_REFERENCE.md)（「哪些地方可点、点了落在哪」的全局规范，支书 2026-08-29 分层原则裁定）
 - **ROLE_KEYS**：代码层角色英文键枚举（`secretary` / `deputy-secretary` / 各委员 / `leader`…）——角色标签、主题色、权限声明的单一事实源，对齐制度层角色键全表（[constants.js](../../docs/src/core/domain/constants.js) 导出，对照 [SYSTEM_ROLE_PERMISSION.md §9a0](../02_institution/SYSTEM_ROLE_PERMISSION.md)（系统角色权限矩阵））
-- **mockDB**：浏览器端「模拟数据库」对象（演示/无后端形态可用）——数据读写统一收敛于 [mock.js](../../docs/src/services/core/mock.js)（对象定义于 [domain.js](../../docs/src/core/domain/domain.js)，持久化由 `data/mock-adapter.js` 承担），勿绕过该层直接改数据
+- **mockDB**：浏览器端「模拟数据库」对象（演示/无后端形态可用）——数据读写统一收敛于 [mock.js](../../docs/src/services/core/mock.js)（对象定义于 [domain.js](../../docs/src/core/domain/domain.js)，持久化由 `data/adapters/mock-adapter.js` 承担），勿绕过该层直接改数据
 - **CLAUDE.md（harness 文件名惯例）**：仓库约定「给 AI 的主指令文件」固定命名为 CLAUDE.md（根目录一份；harness = 规则/工作流骨架，分甲/乙/丙三部）；「CLAUDE.md Hxx / T-xxx」即指该文件的编号条款（[CLAUDE.md](../../CLAUDE.md)）
 
 > **2026-09-09 补录**（支部 config 写权分层相关黑话，随 [PARTY_COMMITTEE_DESIGN.md §2.6](../04_web_design/contracts/PARTY_COMMITTEE_DESIGN.md) / [§9h 写权矩阵](../02_institution/SYSTEM_ROLE_PERMISSION.md) 审定定稿）：

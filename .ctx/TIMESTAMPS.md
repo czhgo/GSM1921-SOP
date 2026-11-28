@@ -128,9 +128,9 @@ dynamic_role:
 | content/03_doc_system/PROCESS_GUIDE.md | 2026-09-13 | — | [工程师]+[AI] | 🗑️ **已删除**：正文**整体并入** `content/03_doc_system/OPERATIONS_GUIDE.md`《运行与协作规范》的 **§ |
 | content/03_doc_system/USAGE_POLICY.md | 2026-09-15 | — | [工程师]+[AI] | 🗑️ 已删除（正文并入 `OPERATIONS_GUIDE.md`《运行与协作规范》**§19–§23**）。沿革见 `.ctx/logs/`。 |
 | content/03_doc_system/INFORMATION_COMPUTATION.md | 2026-11-08 | — | [工程师]+[AI] | 信息计算与呈现口径：通知可见性 / 铃铛 / 待办派生 / 概况 / 考勤五项；未统一项与待裁定分列。 |
-| content/03_doc_system/ARCHITECTURE.md | 2026-11-28 | — | [工程师]+[AI] | 核心架构与单一事实源（2026-09-25 三份合一）；结构树与 `.ctx` 白名单 7→10 对齐、补齐各层文件。 |
-| content/03_doc_system/STRUCTURE_TARGET.md | 2026-11-28 | — | [工程师]+[AI] | 结构目标 ADR（`D-942`）：五条设计原则、目标树、S1–S4 迁移批次与验收 / 回滚 |
-| content/03_doc_system/DOC_MAP.md | 2026-11-28 | — | [工程师]+[AI] | 全局文档导航：五类载体索引 ＋ 目录作用表；补三行、`docs/src` 改 8 子目录、`workspace` 改 8 页。 |
+| content/03_doc_system/ARCHITECTURE.md | 2026-11-28 | — | [工程师]+[AI] | 核心架构与单一事实源（2026-09-25 三份合一）；结构树与 `.ctx` 白名单 7→10 对齐、补齐各层文件、`data/` 改三子目录描述。 |
+| content/03_doc_system/STRUCTURE_TARGET.md | 2026-11-28 | — | [工程师]+[AI] | 结构目标 ADR（`D-942`）：五条设计原则、目标树、S1–S4 迁移批次与验收 / 回滚；S1a 已完成（批次 645） |
+| content/03_doc_system/DOC_MAP.md | 2026-11-28 | — | [工程师]+[AI] | 全局文档导航：五类载体索引 ＋ 目录作用表；补三行、`docs/src` 改 8 子目录（含 data 三子目录）、`workspace` 改 8 页。 |
 | content/03_doc_system/NUMBERING_REGISTRY.md | 2026-11-28 | — | [工程师]+[AI] | 编号注册表（全仓唯一分配器）：SD 70 条清单 ＋ 分配流水；规则正文在 `OPERATIONS_GUIDE §9.6/§9.7`；机检 `numbering-audit`；批次 644 D 下一号 944。 |
 | content/03_doc_system/SSOT_REGISTRY.md | 2026-11-28 | — | [工程师]+[AI] | SSOT 事实登记表：允许重复＝「有对账 ∧ 已登记」；5 条在册 ＋ 5 条不登记理由；机检 `ssot-audit`（S23）；批次 644 改准 §三 第 5 条措辞。 |
 | content/03_doc_system/TERMINOLOGY.md | 2026-11-24 | — | [工程师]+[AI] | 术语表（全仓唯一术语定义源）：20 条 × 9 字段；`OPERATIONS_GUIDE §19` 与 `sop/INDEX.md` 只留指针。 |
@@ -475,12 +475,12 @@ dynamic_role:
 | docs/src/core/boot/registry.js | 2026-09-29 | — | [工程师]+[AI] | 能力注册表三原语（`registerCapability` |
 | docs/src/core/domain/constants.js | 2026-10-22 | — | [工程师]+[AI] | 静态常量；新增正式会议名单单一判据 `usesFormalM |
 | docs/src/core/session/cross-page-state.js | 2026-09-29 | — | [工程师]+[AI] | 跨页状态（版本化 `CODE_VERSION`；`docs/ |
-| docs/src/data/data-loader.js | 2026-09-29 | — | [工程师]+[AI] | 数据加载 |
+| docs/src/data/adapters/data-loader.js | 2026-09-29 | — | [工程师]+[AI] | 数据加载 |
 | docs/src/data/data-adapter.js | 2026-11-17 | — | [工程师]+[AI] | **（现状）** 数据源切换与装配（mock / api 双 |
 | docs/src/core/session/login-snapshot.js | 2026-09-29 | — | [工程师]+[AI] | 登录快照轻量读取（零依赖，静态页登录态感知壳用） |
-| docs/src/data/api-adapter.js | 2026-11-17 | — | [工程师]+[AI] | API REST 适配器；批次 504 直连写后推进版本基线 |
-| docs/src/data/mock-adapter.js | 2026-10-23 | — | [工程师]+[AI] | Mock 模式适配器；旧活动/专班种子幂等建立工作组映射，成 |
-| docs/src/data/workgroup-seed-sync.js | 2026-10-23 | — | [工程师]+[AI] | 旧 mock 活动/专班工作组兼容映射；冲突关联不猜测，清除 |
+| docs/src/data/adapters/api-adapter.js | 2026-11-17 | — | [工程师]+[AI] | API REST 适配器；批次 504 直连写后推进版本基线 |
+| docs/src/data/adapters/mock-adapter.js | 2026-10-23 | — | [工程师]+[AI] | Mock 模式适配器；旧活动/专班种子幂等建立工作组映射，成 |
+| docs/src/data/seed/workgroup-seed-sync.js | 2026-10-23 | — | [工程师]+[AI] | 旧 mock 活动/专班工作组兼容映射；冲突关联不猜测，清除 |
 | docs/src/core/domain/domain.js | 2026-10-23 | — | [工程师]+[AI] | 领域模型（2026-09-21 批次 120：`ImageR |
 | docs/src/core/domain/capability-packages.js | 2026-10-16 | — | [工程师]+[AI] | 业务能力包目录：制度依据、适用范围、配置权与依赖元数据。 |
 | docs/src/core/domain/party-group-scope.js | 2026-11-25 | — | [工程师]+[AI] | 组归属作用域纯函数；服务端 `routes/leader-progress.js` 直接消费（**不可删**，批次 635 审计补的服务端种子即指此处）。 |

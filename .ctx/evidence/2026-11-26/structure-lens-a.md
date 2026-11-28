@@ -16,7 +16,7 @@ status: active
 |---|---|---|---|
 | A1 | 跨层 import 分布：entries→services 389 · entries→components 372 · entries→core 292 · components→core 183 · services→core 167 · components→services 138 · services→data 63 · data→core 31 · entries→entries 28 | 全量相对 import 解析（`docs/src/**/*.js`） | 全层 |
 | A2 | `services → components` 边为 0（E3 已守住） | `server/test/module-load.test.mjs:153-165` | 0 |
-| A3 | `data → services` 反向边 7 条 | `data/data-loader.js:6,9,12`；`data/mock-adapter.js:35,46,47`；`data/mock/thought-reports.js:16` | 3 文件 |
+| A3 | `data → services` 反向边 7 条 | `data/adapters/data-loader.js:6,9,12`；`data/adapters/mock-adapter.js:35,46,47`；`data/mock/thought-reports.js:16` | 3 文件 |
 | A4 | `core →` 反向边集中在组合根 `bootstrap.js`（components 3 ＋ services 3 ＋ data 2） | `core/boot/bootstrap.js:7-11,15,22-23` | 1 文件 |
 | A5 | `capabilities ↔ components` 成环 | `capabilities/activity-calendar.js:8`；`components/shell/workspace-shell.js:48-50` | 2 文件 |
 | A6 | `components → workflow`、`services → workflow` 各 1 条 | `components/governance/org-setup-wizard.js:28,30`；`services/activity/decision-tree.js:7` | 2 文件 |
@@ -27,7 +27,7 @@ status: active
 | A11 | 12 件 capabilities 与 7 个 workspace 入口非一一对应；`workspace-shell` 只静态加载 3 个 | `capabilities/{components,data-source,sop-scenarios,taskforce}.js`；`workspace-shell.js:48-50` | 12 / 7 |
 | A12 | 62 个 tabs 中 12 个不被能力表 import（9 个被其它 tab 私有 import） | `entries/tabs/visitor/growth-tab.js`；`entries/tabs/disc/attendance-tab.js:55,63` | 12 |
 | A13 | 最大 10 文件职责混装（各文件内函数作证）：mock-adapter 2879（适配+存储+迁移+种子修复）· calendar-tab 1988（日历+筛选+写表单+范围配置）· taskforce-tab 1833（看板+8 区块+解散）· todo.js 1641（聚合+4 派生+枚举+迁移）· data-adapter 1633（门面+源切换+写穿透+远端探测）· org-setup-wizard 1630（5 步+主题+草稿）· settings-entry 1618 · about-entry 1582 · activity-entry 1455 · archive-tab 1453 | 各文件函数列表 | 10 |
-| A14 | `data/` 11 散件分类：适配器 4（data/api/mock/data-loader）· 种子 2（seed-manifest/workgroup-seed-sync）· 迁移 3（legacy-person-ids/seed-drift/activity-workgroup-sync）· 其它 2（cache-registry/public-portal-client） | `data/data-adapter.js`（81 引用）；`data/api-adapter.js`（24）；`data-loader.js`←`pages/main-entry.js` | 11 |
+| A14 | `data/` 11 散件分类：适配器 4（data/api/mock/data-loader）· 种子 2（seed-manifest/workgroup-seed-sync）· 迁移 3（legacy-person-ids/seed-drift/activity-workgroup-sync）· 其它 2（cache-registry/public-portal-client） | `data/data-adapter.js`（81 引用）；`data/adapters/api-adapter.js`（24）；`data-loader.js`←`pages/main-entry.js` | 11 |
 | A15 | 同概念散落：todo 12 文件 · attendance 9 文件 · person 24 文件 | 文件名清点（todo/attendance/person） | 45 |
 | A16 | E3 盲区：只遍历 `services/**`、只匹配 `from '…components/`；查不到 A3/A4/A5/A6/A8 与 `services→data` | `module-load.test.mjs:153-160` | 上述各类 |
 
