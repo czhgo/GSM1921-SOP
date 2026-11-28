@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 647（2026-11-28）· 部署模板契约机检（`D-944`）
+
+- **为什么**：结构计划 §六 部署维要「不靠真机也能拿读数」。复核发现部署资产已基本齐备（`install.sh` 内联 systemd unit、`nginx.sample.conf`、`backup-cron.example`、`systemd/gsm-backup.*`、`smoke.mjs`），缺的是**模板必填项的机检**与**日志轮转**。
+- **做法**：新增 `deploy/verify-templates.mjs`（22 项静态契约：unit 的 ExecStart/WorkingDirectory/EnvironmentFile/Restart/User/WantedBy、nginx 的 `client_max_body_size ≥10m` 与 `/src/config/deploy.js` 放行、cron 的 SHELL 与日志重定向、logrotate 五项）；新增 `deploy/logrotate.sample.conf`；`verify-linux.sh` 加第 ⑦ 步（CI `deploy-verify` job 自动覆盖）；`deploy/README` 表补两行。
+- **拿不准（1 处，已记 `D-944`）**：ADR 原写「CI 跑 `systemd-analyze verify` ＋ `nginx -t`」，但 runner 不保证 systemd 运行为 init、nginx 需额外安装，且 `deploy/README:56` 的既有口径是「依赖 root/systemd 的标注仅真机、不假跑」。改为**仓库自带静态契约校验**（不新增环境依赖），unit 唯一权威仍是 `install.sh` 内联段（不另存第二份 .service，避免双源漂移）。
+- **不涨分的如实说明**：部署维仍 70——本批只增「模板契约有机检」一条证据，**不足以加分**（`D-894`：无新证据不得重评；真机 systemd 起停与签收仍是外部门）。
+- **读数**：`node deploy/verify-templates.mjs` → 22/22 全通过；`verify-linux.sh` 本机无 bash 未跑（CI `deploy-verify` 覆盖），改动仅一行调用、与既有 `|| die` 风格一致。
+- **边界**：不改 `install.sh` / `nginx.sample.conf` / `backup-cron.example` 内容；不改 CI workflow 文件；不 push。
+
 ## 批次 646（2026-11-28）· S1b：`components/governance/` 拆四子域（执行 `D-942` ADR）
 
 - **为什么**：结构 ADR 的 S1b——`governance/` 22 件混放向导（1630 行）/ 选人 / 面板 / 视图四类职责。

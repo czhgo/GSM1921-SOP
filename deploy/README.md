@@ -43,6 +43,8 @@ status: active
 | [update.sh](update.sh) | 换版本：预检新包 → **先备份** → 停服 → 替换 `docs/`+`server/` 代码 → 装依赖 → 起服 → 冒烟 | 已有实例**升级**到新发布包（`sudo bash deploy/update.sh <新包目录>`） | ② 备份是否生成（失败即中止）；⑦ 冒烟输出；回滚提示见脚本尾段；**库结构不回退** | 指针 → `DEPLOYMENT_GUIDE` 附录 A.2.1 |
 | [package.mjs](package.mjs) | 白名单打包器：生成发布包，剥离名单与测试产物；默认不带依赖 | 发布前出包；目标机无外网时加 `--with-deps` | 打包器打印的白名单/黑名单断言（命中即拒绝出包，如包内出现成员姓名） | 指针 → 脚本头注的打包口径 |
 | [smoke.mjs](smoke.mjs) | 上线/更新后的冒烟：探 `/api/v1/health`，可选 `--login` 再探登录与 `/auth/me` | 每次安装或更新后、以及排障时验证服务真的活着 | 每项 `✖` 的 HTTP 状态与响应体；退出码 1 表示有失败 | 指针 → 脚本头注的三条判据 |
+| [verify-templates.mjs](verify-templates.mjs) | 部署模板**契约机检**（批次 647）：systemd unit 内联段 / nginx 反代两条硬要求 / 备份 cron / logrotate / 备份定时器的必填项 | 改 `install.sh`、`nginx.sample.conf`、`backup-cron.example`、`logrotate.sample.conf` 之后，以及每次 CI（已并入 `verify-linux.sh` 第 ⑦ 步） | 每条 `·` 指名缺哪一项；退出码 1 即不满足 | 指针 → 脚本头注「只做静态契约，不等于 `systemd-analyze verify` / `nginx -t`」 |
+| [logrotate.sample.conf](logrotate.sample.conf) | 日志轮转模板（批次 647）：`server/backups/backup.log` 与 nginx 访问 / 错误日志 | 备份日志只增不减时；装到 `/etc/logrotate.d/gsm1921` | 改完跑 `node deploy/verify-templates.mjs` | 指针 → 文件头注「journald 自管进程日志」 |
 | [doctor.mjs](doctor.mjs) | 只读自检：逐项印「已就绪 / 缺什么 / 下一步」，不改任何文件 | 安装前预检、排障、交接前体检 | 每项的 `👉 下一步`（通常是一条可复制命令或一个网址） | 指针 → 脚本头注；判据随 `DEPLOYMENT_GUIDE` 更新 |
 | [nginx.sample.conf](nginx.sample.conf) | 反向代理样例：含上传体积与 `/src/config/deploy.js` 单独放行的两条硬要求 | 需要域名 / HTTPS 反代时复制改名 | 413 或「关于」页部署形态判错，先查这两条硬要求 | 指针 → `DEPLOYMENT_GUIDE` 附录 A.2 第 10 / 11 条 |
 | [env.production.example](env.production.example) | 生产环境变量模板：APP_ENV / 口令 / 库与附件路径 / 播种开关 | 手写 systemd 或计划任务时对照 | 变量没生效先确认由进程管理器注入（`server/` 不读 `.env`） | 指针 → `README-server.md §5.3` |

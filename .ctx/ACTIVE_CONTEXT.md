@@ -5,7 +5,7 @@ role: "[AI]"
 layer: active
 last_updated: "2026-11-28"
 last_verified: "2026-11-28"
-latest_decision: "D-943"
+latest_decision: "D-944"
 budget: "≤300 行 / ≤30KB"
 source: [CLAUDE.md, .ctx/SNAPSHOT.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/ACTIVE_RULINGS.md, .ctx/logs/2026-11-DECISION_LOG.md]
 status: active
@@ -29,7 +29,7 @@ status: active
 - **测试（四层）**：daily **32 文件 / 263 断言**；guards **81 文件 / 915 断言**（静态 `test()` 调用点口径，与 `test-tier-guard::T4` 同源）；`npm run probe:stage` 6 步断点探针。source：`server/test-tier-registry.mjs`。**guards 当前 0 红**（批次 641 清完 `B-639-2` 的 5 红）。
 - **换轨**：`preflight-cutover --strict` exit 0；契约 50 表；生产只走个人密码（`D-882`）。source：`deploy/CUTOVER_RUNBOOK.md`。
 - **分支 / CI**：当前在 `main`（已合并 `release/2026-11-launch` 88 条）；远端 main = `f3c94848b`；619–636 已推送（含脏乱繁专项七批 ＋ 五次收口）；CI run `45573630775`（daily / deploy-verify / install-linux 三 job success）@ `f3c94848b`；`P-7` 已按 `D-924` 恢复深链展开；**637 起不主动 push**（`D-935`）。
-- **结构**：S1a ✅ ＋ S1b ✅（批次 645 / 646：`data/` 分 `adapters/` `seed/` `mock/`；`components/governance` 分 `wizard/` `pickers/` `panels/` `views/`）；S2 / S3 / S4 待做——目标与判据见 `content/03_doc_system/STRUCTURE_TARGET.md`（`D-942`）。三份 lens 证据：`.ctx/evidence/2026-11-26/structure-lens-a.md`、`.ctx/evidence/2026-11-26/structure-lens-b.md`、`.ctx/evidence/2026-11-26/structure-lens-c.md`。
+- **结构**：S1a ✅ ＋ S1b ✅（批次 645 / 646）：`data/` 分 `adapters/` `seed/` `mock/`，`components/governance` 分 `wizard/` `pickers/` `panels/` `views/`；部署模板契约机检 ✅（批次 647，`deploy/verify-templates.mjs` 22 项）。S2 / S3 / S4 待做——目标与判据见 `content/03_doc_system/STRUCTURE_TARGET.md`（`D-942`）。lens 证据：`.ctx/evidence/2026-11-26/structure-lens-a.md`、`.ctx/evidence/2026-11-26/structure-lens-b.md`、`.ctx/evidence/2026-11-26/structure-lens-c.md`。
 
 ## §2 现行裁定摘要（只留仍影响下一步）
 

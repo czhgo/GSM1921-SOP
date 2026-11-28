@@ -13,6 +13,7 @@
 #      ④ smoke --login：对 ③ 的服务探「存活 ＋ 登录 ＋ 读本人」
 #      ⑤ preflight-cutover --strict：对 ③ 产出的临时生产库
 #      ⑥ package 出包 ＋ 包内断言（不得含 data.db / uploads / test）
+#      ⑦ 部署模板契约：unit 内联 / nginx / cron / logrotate / backup timer 的必填项（批次 647）
 #
 #  **不在本脚本**（清单见 deploy/README.md「容器可验证 / 仅真机可验证」）：
 #    install.sh 的 useradd / systemd / cron；update.sh 的停服切换与备份；nginx 反代；真实域名与 HTTPS。
@@ -151,8 +152,12 @@ if grep -qE '(^|/)uploads/' "$TMP/pkg-list.txt"; then die "包内含 uploads/"; 
 if grep -qE '(^|/)test/' "$TMP/pkg-list.txt"; then die "包内含 test/"; fi
 ok "包内无 data.db / uploads / test（$(wc -l <"$TMP/pkg-list.txt" | tr -d ' ') 个条目）"
 
+# ── ⑦ 部署模板契约（批次 647）────────────────────────────────────
+say "⑦ 部署模板契约（unit 内联 / nginx / cron / logrotate）"
+node deploy/verify-templates.mjs || die "部署模板契约不满足"
+
 say "结论"
-ok "容器可验证项 6/6 通过（shell 语法 · doctor · 起服务 · smoke · preflight · package）"
+ok "容器可验证项 7/7 通过（shell 语法 · doctor · 起服务 · smoke · preflight · package · 模板契约）"
 printf '  · 仅真机可验证：install.sh 的 useradd/systemd/cron、update.sh 的停服切换与备份、nginx 反代。\n'
 
 # 显式成功退出：Windows 下 EXIT trap 的 `rm -rf` 偶因文件句柄未释放返回非零，

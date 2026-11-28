@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-943`，共 117 条**；下一条自 **`D-944`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-944`，共 118 条**；下一条自 **`D-945`**。
 
 ## 本月目录（2026-11）
 
@@ -137,6 +137,18 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 判例复核更正 3 条＋机检只定位原则入库；测试预算按静态口径校准；根 README 改产品 README | `D-941` | 2026-11-26 | 已落（批次 642） |
 | 结构三 lens 审查定稿：目标树 ADR（S1–S4）＋ 人工核项对话内呈现规则（CASE-AI-013） | `D-942` | 2026-11-26 | 已落（批次 643） |
 | 三条在册人工核由 AI 逐条核完并闭环；口径定为「能核的 AI 核，核不了的直接问支书」 | `D-943` | 2026-11-28 | 已落（批次 644） |
+| 部署模板契约改为仓库自带静态机检（不引 systemd/nginx 环境依赖）；unit 唯一权威＝install.sh 内联段 | `D-944` | 2026-11-28 | 已落（批次 647） |
+
+## D-944 2026-11-28 — 部署模板契约机检口径（批次 647）
+
+> **评议 → 裁定 → 落点**：`STRUCTURE_TARGET §六` 原写「CI 跑 `systemd-analyze verify` ＋ `nginx -t`」。复核发现：GitHub Actions runner 不保证 systemd 运行为 init、nginx 需额外安装；且 `deploy/README:56` 的既有口径是「依赖 root / systemd / cron / 真机的，一律标注仅真机、不假跑」。
+> - **裁定**：改为**仓库自带静态契约校验** `deploy/verify-templates.mjs`（22 项：unit 必填字段 / nginx 两条硬要求 / cron / logrotate / 备份定时器），并入 `verify-linux.sh` 第 ⑦ 步由 CI `deploy-verify` job 覆盖；不新增 CI 环境依赖、不改 workflow 文件。
+> - **单一源纪律**：systemd unit 的**唯一权威仍是 `install.sh` 内联段**，不另存 `.service` 模板（避免两份漂移）；校验脚本从 `install.sh` 抽取该段做断言。
+> - **新增资产**：`deploy/logrotate.sample.conf`（覆盖 `server/backups/backup.log` 与 nginx 访问 / 错误日志）。
+> - **未选**：① 在 CI 里装 nginx 跑 `nginx -t`（增依赖、且仍不等于真机转发）；② 抽出 `.service` 模板并让 `install.sh` 引用它（改安装脚本风险高，且收益只是形式）；③ 直接按原计划写 `systemd-analyze verify`（runner 上会假失败或需特权）。
+> - **边界**：本批**不涨分**（`D-894`：无新证据不得重评）——只增「模板契约有机检」一条证据；systemd 起停 / nginx 实转发 / 签收仍是外部门。
+> - **读数**：`node deploy/verify-templates.mjs` → **22/22** 全通过。
+> - **落点**：`deploy/verify-templates.mjs`、`deploy/logrotate.sample.conf`、`deploy/verify-linux.sh`、`deploy/README.md`。
 
 ## D-943 2026-11-28 — 三条在册人工核 AI 核完并闭环（批次 644）
 
@@ -1105,7 +1117,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-943`**（共 **117** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-944`**（共 **118** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 
