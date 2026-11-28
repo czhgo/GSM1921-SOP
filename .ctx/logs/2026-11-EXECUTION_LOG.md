@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 655（2026-11-29）· S3 第 3 片：切出交接 / 成员确认 / 里程碑组（`D-942`）
+
+- **为什么**：继续 S3。切出 `semantic-routes.js` 第三块内聚语义——三委数据交接（handoffs ＋ 接收方确认）、名册成员确认（发起 ＋ 决策）、批次里程碑（只读）。
+- **做法**：机械逐行搬迁到 `semantic-handoffs.js::registerHandoffRoutes(router, db)`（自带 readScoped ＋ 全部所需 import）；`registerExtraSemanticRoutes` 在原注册点调用 ⇒ 路由集与顺序不变。semantic-routes.js 1364→1260。
+- **矩阵 evidence**：4 行（`POST /handoffs` · `/handoffs/:id/confirm` · `/member-confirmations` · `/member-confirmations/:id/decide`）的证据由 `semantic-routes.js::registerExtraSemanticRoutes` 改准为 `semantic-handoffs.js::registerHandoffRoutes`（按 path 精确定位，不改其余党委行）。
+- **读数**：`write-policy-matrix` 31/31（**运行期写路由 ≡ 矩阵**、evidence 符号可解析）；`records-endpoints` 绿；`module-load` E1–E7 7/7（E6 基线 semantic-routes→1260）；`test:daily` **270 全绿 155.5s**。
+- **边界**：不改路由路径 / 响应字段 / 业务语义（逐行搬迁）；余「党委内容」大块（`registerExtraSemanticRoutes` 尾部 ~1000 行）与 `index.js` 拆域、`gates` 归组留后续片；不 push（`D-935`）。
+
 ## 批次 654（2026-11-29）· S3 第 2 片：切出反馈未读 / 授权审计组 ＋ 矩阵 evidence 对齐（`D-942`）
 
 - **为什么**：继续 S3。切出 `semantic-routes.js` 里第二块内聚语义——意见反馈「逐人未读标记」＋ 授权审计留痕（两条 GET/POST 写门）。

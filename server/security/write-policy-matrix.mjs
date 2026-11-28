@@ -244,25 +244,25 @@ const NON_RESOURCE_ROWS = [
     method: 'POST', path: '/api/v1/handoffs', resource: 'handoffs',
     middleware: 'requireAuth', roleGate: 'HANDOFF_TYPES[type].from === actor.role', ownership: 'branch',
     fieldLocks: ['from/to（由类型派生）', 'status（按自动交接类型服务端确定）'],
-    evidence: 'server/routes/resources/semantic-routes.js::registerExtraSemanticRoutes', status: 'enforced',
+    evidence: 'server/routes/resources/semantic-handoffs.js::registerHandoffRoutes', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/handoffs/:id/confirm', resource: 'handoffs',
     middleware: 'requireAuth', roleGate: 'row.to === actor.role（仅接收方）', ownership: 'branch',
     fieldLocks: ['confirmedBy/confirmedAt（服务端会话）'],
-    evidence: 'server/routes/resources/semantic-routes.js::registerExtraSemanticRoutes', status: 'enforced',
+    evidence: 'server/routes/resources/semantic-handoffs.js::registerHandoffRoutes', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/member-confirmations', resource: 'memberConfirmations',
     middleware: 'requireRole(ORG_COMMISSIONER_ROLE_SET)', roleGate: '组织委员', ownership: 'branch',
     fieldLocks: ['status（服务端置 pending）', 'decidedBy/decidedAt'],
-    evidence: 'server/routes/resources/semantic-routes.js::registerExtraSemanticRoutes', status: 'enforced',
+    evidence: 'server/routes/resources/semantic-handoffs.js::registerHandoffRoutes', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/member-confirmations/:id/decide', resource: 'memberConfirmations',
     middleware: 'requireRole(SECRETARY_AND_DEPUTY_ROLE_SET)', roleGate: '支书/副支书', ownership: 'branch',
     fieldLocks: ['decidedBy/decidedAt（服务端会话）'],
-    evidence: 'server/routes/resources/semantic-routes.js::registerExtraSemanticRoutes', status: 'enforced',
+    evidence: 'server/routes/resources/semantic-handoffs.js::registerHandoffRoutes', status: 'enforced',
   },
   // ── 党委内容写口（2026-11-08 批次 536 · 党委内容与公开发布 Task 2）──
   // 归属 / 版本 / 创建人均由服务端强制；发布留痕统一走 `publication-audit.js`。
