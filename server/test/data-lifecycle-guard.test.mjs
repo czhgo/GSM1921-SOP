@@ -337,7 +337,7 @@ test('⑬ 重建边界：生产拒绝 demo、目标已存在拒绝、baseline �
 });
 
 test('⑭ 档案归档单删联动物理文件（或保留仍被其他表引用的文件）', () => {
-  const source = readFileSync(join(ROOT, 'server', 'routes', 'resources', 'index.js'), 'utf8');
+  const source = readFileSync(join(ROOT, 'server', 'routes', 'resources', 'resource-write-routes.js'), 'utf8');
   assert.match(source, /name === 'archiveRecords'/, 'archiveRecords 必须进入文件类删除联动分支');
   assert.match(source, /stillReferenced[\s\S]{0,200}deleteUploadedFile\(doc\.filePath\)/,
     'archiveRecords 单删必须联动 deleteUploadedFile，并在他处仍引用时保留');

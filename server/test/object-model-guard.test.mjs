@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const workgroupRoutes = readFileSync(new URL('../routes/resources/workgroup-routes.js', import.meta.url), 'utf8');
-const resourceRoutes = readFileSync(new URL('../routes/resources/index.js', import.meta.url), 'utf8');
+const resourceRoutes = readFileSync(new URL('../routes/resources/resource-write-routes.js', import.meta.url), 'utf8');
 const dataModel = readFileSync(new URL('../../content/04_web_design/data/DATA_MODEL.md', import.meta.url), 'utf8');
 const { WORK_MAP_MODULES } = await import('../../docs/src/core/domain/work-map.js?v=20261120a');
 

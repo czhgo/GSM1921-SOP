@@ -71,23 +71,25 @@ test('G2 枚举单一源：校验模块从 constants.js / domain.js 取枚举，
 });
 
 test('G3 接线：POST / PATCH 落库前校验并返回 422；列表未分页按 LIST_PAGE_ROW_LIMIT 截断且给信号', () => {
-  const src = read('server/routes/resources/index.js');
-  assert.match(src, /from '\.\/gates\/write-validation\.js'/, 'index.js 未引入 gates/write-validation.js');
-  assert.match(src, /validateResourceWrite/, 'index.js 未引入 validateResourceWrite');
-  assert.match(src, /LIST_PAGE_ROW_LIMIT/, 'index.js 未引入 LIST_PAGE_ROW_LIMIT');
+  // S3 批次 663/664：写循环在 resource-write-routes.js、读循环在 resource-read-routes.js（原 index.js 内联）
+  const srcWrite = read('server/routes/resources/resource-write-routes.js');
+  assert.match(srcWrite, /from '\.\/gates\/write-validation\.js'/, 'resource-write-routes.js 未引入 gates/write-validation.js');
+  assert.match(srcWrite, /validateResourceWrite/, 'resource-write-routes.js 未引入 validateResourceWrite');
 
-  const postCalls = [...src.matchAll(/validateResourceWrite\(name, row, 'post'\)/g)].length;
-  const patchCalls = [...src.matchAll(/validateResourceWrite\(name, req\.body, 'patch'\)/g)].length;
+  const postCalls = [...srcWrite.matchAll(/validateResourceWrite\(name, row, 'post'\)/g)].length;
+  const patchCalls = [...srcWrite.matchAll(/validateResourceWrite\(name, req\.body, 'patch'\)/g)].length;
   assert.equal(postCalls, 1, `通用 POST 应恰有一处写口校验（实测 ${postCalls}）`);
   assert.equal(patchCalls, 1, `通用 PATCH 应恰有一处写口校验（实测 ${patchCalls}）`);
-  assert.match(src, /writeInvalid\) return res\.status\(422\)/, 'POST 校验失败必须返回 422');
-  assert.match(src, /patchInvalid\) return res\.status\(422\)/, 'PATCH 校验失败必须返回 422');
+  assert.match(srcWrite, /writeInvalid\) return res\.status\(422\)/, 'POST 校验失败必须返回 422');
+  assert.match(srcWrite, /patchInvalid\) return res\.status\(422\)/, 'PATCH 校验失败必须返回 422');
 
-  assert.match(src, /res\.set\('X-Total-Count', String\(rows\.length\)\)/, '列表读口缺 X-Total-Count 信号');
-  assert.match(src, /X-Has-More/, '列表读口缺 X-Has-More 信号（不得静默截断）');
-  assert.match(src, /rows\.slice\(0, LIST_PAGE_ROW_LIMIT\)/, '列表读口未按 LIST_PAGE_ROW_LIMIT 截断');
-  assert.match(src, /Math\.min\(LIST_PAGE_ROW_LIMIT, Number\(query\.pageSize\)/, 'pageSize 未用同一硬上限');
-  assert.match(src, /hasMore: start \+ slice\.length < sorted\.length/, '分页响应缺 hasMore 字段');
+  const srcRead = read('server/routes/resources/resource-read-routes.js');
+  assert.match(srcRead, /LIST_PAGE_ROW_LIMIT/, 'resource-read-routes.js 未引入 LIST_PAGE_ROW_LIMIT');
+  assert.match(srcRead, /res\.set\('X-Total-Count', String\(rows\.length\)\)/, '列表读口缺 X-Total-Count 信号');
+  assert.match(srcRead, /X-Has-More/, '列表读口缺 X-Has-More 信号（不得静默截断）');
+  assert.match(srcRead, /rows\.slice\(0, LIST_PAGE_ROW_LIMIT\)/, '列表读口未按 LIST_PAGE_ROW_LIMIT 截断');
+  assert.match(srcRead, /Math\.min\(LIST_PAGE_ROW_LIMIT, Number\(query\.pageSize\)/, 'pageSize 未用同一硬上限');
+  assert.match(srcRead, /hasMore: start \+ slice\.length < sorted\.length/, '分页响应缺 hasMore 字段');
 });
 
 test('G4 行为：乱码 status / 超长 title / 非法日期判 422 文案；合法值放行', () => {

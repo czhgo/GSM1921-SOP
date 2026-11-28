@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 664（2026-11-29）· S3 收口：`index.js` 切出通用写口 ＋ 活动删除级联（`resource-write-routes.js` / `activity-delete-cascade.js` / `activity-capability-guard.js`）
+
+- **为什么**：`index.js` 写侧（`POST/PATCH/DELETE /<资源名>` 三条循环 ＋ 公开面 / 表决名单 / 物理删除级联）是最后一块；切出后 index.js 只剩装配与三个支部语义口，S3「拆 CRUD / 快照 / 配置」全部落地。
+- **做法**：机械逐行搬迁 —— 写循环 ＋ `_publicFaceWriteDeny` / `_activityVoteConfigDeny` → `resource-write-routes.js::registerResourceWriteRoutes`；`deleteActivityCascade` → `activity-delete-cascade.js`；`_disabledActivityHistoryReadOnly` → 新叶子件 `activity-capability-guard.js`（**不放 `gates.js`**：E6 基线只减不增，gates 已 958 行）。index.js 1030→**263**（装配 ＋ `POST /branches` / 活动归档 / 品牌认定）。
+- **拿不准（4 处，当场修复）**：① 首轮脚本的 import 语句解析把「行尾注释」误判为未结束，吞掉后续代码（index 被截成 29 行）⇒ 改为 `from '…';` 判定并回滚重做；② `_disabledActivityHistoryReadOnly` 先放 gates 致 E6 超基线 ⇒ 独立叶子件；③ 静态守卫仍读 `index.js`（object-model O2/O3、data-lifecycle ⑭、resource-write-validation G3、seed-contract C7）⇒ 改指新模块（判据不变）；④ `branch-resolve` 基线按下沉位置改签（index 11→1、gates 6→7→6、新增 write 9 / guard 1 / cascade 0，总数守恒 17）。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿 256.1s**；定向 96/96；`module-load` E6/E7 2/2；`test:daily` **270 全绿 162.7s**。
+- **边界**：写门判据 / 字段锁 / 422·409 响应一字不动；`branches` 的 POST 仍走语义端点；不 push（`D-935`）。
+
 ## 批次 663（2026-11-29）· S3 第 11 片：`index.js` 切出通用资源读口（`resource-read-routes.js`）
 
 - **为什么**：`index.js` 的读侧（可下推列 / 游标分页 / 行级投影装配 / 公共归档只读判定 ＋ `GET /<资源名>` 循环 ＋ `/bootstrap`）与写侧互不相干；先切读侧，写侧再切时不再被读 helper 牵连。
