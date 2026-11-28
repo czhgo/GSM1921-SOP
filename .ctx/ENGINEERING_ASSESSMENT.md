@@ -19,12 +19,12 @@ related_files: [content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md, conte
 
 > 评分只表达当前证据下的成熟度，不作六维平均。高风险单独列出；同一系统可在本地单支部场景很好用，却仍不适合多支部共享部署。
 >
-> **当前值（`D-918` 严格重评 · 2026-11-24）**：业务与数据 **78** · 安全与权限 **77** · 最小三成本体验 **75** · 测试与发布 **70** · 架构与可维护性 **72** · 运行部署 **70**。**重评依据**：只认证据。加分项——多支部读面逐口取证＋开关演练 26/26、CI `45573630775` 三 job 绿、Linux 安装/更新全链、IA A40/B6、D2/C2 收口、备份 integrity ok、`npm audit` 0；扣分项——full 长期未绿且本次修掉 12 处夹具/守卫漂移（测试维护质量实证不足）、共享口令仍作非生产回退、systemd/nginx 真机段未验、nightly 四片在 Playwright 安装步失败（环境类）、双适配器与组件散件未收敛。
+> **当前值（`D-918` 严格重评 · 2026-11-24；安全维 2026-11-29 按 `D-945` 校准）**：业务与数据 **78** · 安全与权限 **80** · 最小三成本体验 **75** · 测试与发布 **70** · 架构与可维护性 **72** · 运行部署 **70**。**重评依据**：只认证据。加分项——多支部读面逐口取证＋开关演练 26/26、CI `45573630775` 三 job 绿、Linux 安装/更新全链、IA A40/B6、D2/C2 收口、备份 integrity ok、`npm audit` 0；扣分项——full 长期未绿且本次修掉 12 处夹具/守卫漂移（测试维护质量实证不足）、共享口令仍作非生产回退、systemd/nginx 真机段未验、nightly 四片在 Playwright 安装步失败（环境类）、双适配器与组件散件未收敛。
 
 | 维度 | 得分 | 证据、风险与未完成项 |
 |------|------|---------------------|
 | 业务与数据正确性 | **78 / 100** | 46 页签 D1 读口全 2xx；换轨逐表行数与 sha256 一致（批次 527，契约 50 表）；应到口径单一源 `roster-eligibility.js`、待办读权限 `todo-read-policy.mjs`；议程分类两端同源；D2 处置 46/46（5 条对账规则 pass ＋ 41 条 `countSkip` 理由，`W7` 守）；C2 往返 **37 pass** / 12 destructive exception（有理由）。残项：D2 规则仅覆盖 5 个「单集合」页签。 |
-| 安全与权限 | **77 / 100** | 矩阵 **163 条**（156 enforced / 5 self-service / 2 public / 0 known-risk），守卫断言运行期路由 ≡ 矩阵；会话 3 小时；production 单支部；public 门厅 fail-closed；`security-hardening` 8/8、`multi-branch-read-filter` 9 组、个人密码 21/21；多支部读面逐口取证 ＋ 开关演练 26/26（`evidence/2026-11-23/multi-branch-read-ports.md`）。残项：共享口令仅非生产回退。 |
+| 安全与权限 | **80 / 100** | 矩阵 **163 条**（156 enforced / 5 self-service / 2 public / 0 known-risk），守卫断言运行期路由 ≡ 矩阵；会话 3 小时；production 单支部；public 门厅 fail-closed；`security-hardening` 8/8、`multi-branch-read-filter` 9 组、个人密码 21/21；多支部读面逐口取证 ＋ 开关演练 26/26（`evidence/2026-11-23/multi-branch-read-ports.md`）。残项：共享口令仅非生产回退。 |
 | 最小三成本体验（含前端与交互） | **75 / 100** | 46 页签 **P0 0 / P1 0 / P2 0 / exception 44**；F1–F8 全绿；跳转 fail-closed、活动详情四段、卡头单源、三份前端契约；页签 IA **A 40 / B 6 / C 0**；手机验收台把真人动作压到 3 次点击。残项：真人签收未完成、6 个超 4 块页签登记例外、F-2 待裁（`P-5`）。 |
 | 测试与发布质量 | **70 / 100** | daily **32 文件 / 267 断言**；guards **81 文件 / 915 断言**（静态 `test()` 调用点口径）；四层 runner 由 registry 单一源驱动；CI run `45573630775`（daily / deploy-verify / install-linux 三 job success，push `f3c94848b`）。残项：full 刚恢复全绿（本批修掉 12 处夹具/守卫漂移，说明测试维护长期滞后）、nightly 四片 run `45528018581` 均止于 Playwright 安装步（环境类，断言未执行）、审计脚本不进 daily。 |
 | 架构与可维护性（原「架构复杂度与变更成本」） | **72 / 100** | `write-policy-matrix` 为写权限唯一机读源；契约落 `content/04_web_design/contracts/`；四层 runner 单源；壳层尺寸已单表（`DS_03 §12.7`）。残项：双适配器未收敛、组件散件触发制（`B-541-7`）、守卫台账与代码同步成本高（本批 71 条行号漂移）。 |
@@ -69,10 +69,10 @@ related_files: [content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md, conte
 **残项**：D2 仅 46 个页签中 5 个有可对账的「单集合」列表（其余 41 个为派生 / 分段 / 表单视图，已逐页签登记 `countSkip` 理由并由 `W7` 守）；C2 的 12 条 exception 均为 destructive 流程（无配方，已写理由）。
 **下一改进项**（`B-605-1` 已收口）：D2 处置完整性由 `workbench-audit-coverage::W7` 机检（有规则或写理由、total 规则带 `countSelector`、规则数只增不减）；C2 验收＝审计报告 `C2 pass > 0`（现值 **37**）。后续每新增「单集合」列表页签，须同批补规则并上调 `D2_RULE_BASELINE`。复评触发：任一页签新增列表 / 计数面。
 
-### 2.2 安全与权限 —— 77/100
+### 2.2 安全与权限 —— 80/100
 
 **证据**：`write-policy-matrix` **163 条**（0 known-risk），守卫断言 Express 运行期写路由 ≡ 矩阵登记面并带反例；`SESSION_TTL_HOURS` 缺省 3 小时；production 多支部拒绝启动；`start:review` 独立演示库；`security-hardening` 8/8、`multi-branch-read-filter` 9 组、`personal-password` 21/21；公共门厅过期 / 缺失有效期一律 404 fail-closed。批次 650（`D-945`）新增登录失败限流（8 次/5 分钟）、三条安全响应头（nosniff/SAMEORIGIN/Referrer-Policy）、请求体 2MB→413 与生产禁演示回退 daily 断言。
-**残项**：共享口令仅非生产回退。多支部读面已接线并完成开关演练（`ALLOW_MULTI_BRANCH` 仍关闭）；CI 安全类守卫已有 run id（`45573630775`）。
+**残项**：共享口令仅非生产回退（属 85+ 门槛项，故安全维止于 80）。多支部读面已接线并完成开关演练（`ALLOW_MULTI_BRANCH` 仍关闭）；CI 安全类守卫已有 run id（`45573630775`）。**重评（`D-945` · 批次 650）**：补齐登录失败限流 ＋ 三条安全响应头 ＋ 请求体 413 与生产禁演示回退 daily 断言三条控制，证据充分，安全维评为 **80**。
 **下一改进项**（`B-603-2` / `B-541-3` 已收口）：矩阵「门函数 / 角色集合 ≡ 运行期」断言与多支部开关演练均已落（读数见 `.ctx/evidence/2026-11-23/multi-branch-read-ports.md`，26/26）。新增写口登记时同批补矩阵行；新增读口时同批补双支部夹具或在取证表写明「有判据、无夹具」。复评触发：任一新写口 / 新读口登记。
 
 ### 2.3 最小三成本体验（含前端与交互） —— 75/100
@@ -251,7 +251,7 @@ related_files: [content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md, conte
 
 ### 5.2 当前值（一屏看现状）
 
-- **六维（当前 · `D-918` 重评）**：业务与数据正确性 **78** · 安全与权限 **77** · 最小三成本体验（含前端与交互） **75** · 测试与发布质量 **70** · 架构与可维护性 **72** · 运行/部署/跨组织复用 **70**。**不计算平均总分**；高风险见 §一「阻断级风险」，逐维依据见 §二；重评理由见 `DECISION_LOG D-918`。
+- **六维（当前 · `D-918` 重评＋`D-945` 校准）**：业务与数据正确性 **78** · 安全与权限 **80** · 最小三成本体验（含前端与交互） **75** · 测试与发布质量 **70** · 架构与可维护性 **72** · 运行/部署/跨组织复用 **70**。**不计算平均总分**；高风险见 §一「阻断级风险」，逐维依据见 §二；重评理由见 `DECISION_LOG D-918`。
 - **目录分层（当前 · 2026-09-29 批次 267 收官）**：`core/` **4 子域**（base 7 · domain 7 · boot 4 · session 4 = 22 件）· `data/` **新立**（4 适配器 ＋ `mock/` 15 件）· `services/` **5 域**（core 9 · member 9 · activity 12 · governance 11 · branch 8 = 49 件）· `components/` **7 域**（ui 13 · shell 6 · sections 2 · feedback 4 · record 11 · governance 13 · dashboard 4 = 53 件）· `capabilities/` **顶层 12 件**（2026-09-29 批次 268 增 `taskforce.js`） · `entries/` **3 类**（pages 15 · workspace 7 · tabs 68）· `workflow/` 8 件 · `config/` 1 件。**`modules/` 已消解**（能力声明上提顶层；3 件跨页件按判据归位：`branch-demo-nav` → `services/core/` · `references`/`help-catalog` → `components/sections/`）。落地方式与硬成本 ⇒ 见 §六 G2。
 - **测试规模**：**动态口径，不写死**——以 `server/test/` 实测为准（分档见 `server/README.md`「测试耗时台账」）。
 - **纪律与判据索引（当前）**：`§3.4` 收敛台账 **R13–R30 共 19 行**（含 `R28-附` / `R29` / `R30`）；`CLAUDE.md` 现行纪律 **R-68 ~ R-80**（真机同环境量测 · 不得以「等裁定」结束回合 · 授权声明可核验 · 异常面下沉动作级 · 守卫覆盖按接口逐维数 · 台账完备性三缺一 · 等待窗口须覆盖真实耗时 · 判据落在事实上而非手段上 · 增量而非绝对值 · 判据之间不得互相冒充 · 「不可达」只有两条出口 · 「成功」须确认落库 · 每个字段都要有判据）；自查问句 = `DATA_CONSISTENCY_CHECKLIST §0.1`（**现到二十七问**）；范本 = 同文件（**第六–第二十七**）；判例集 = `content/05_ai_coding/TEST_AND_VERIFICATION.md`。**逐条「哪一批增了哪一问 / 哪一范本」属沿革 ⇒ 见日志**。

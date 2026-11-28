@@ -149,6 +149,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > - **未选**：① 收窄 CSP（会断页面）；② 分布式限流（当前单实例内存足够，多实例再评估）；③ 再收紧请求体上限（`/snapshot` 需 24MB，2MB JSON 已够业务）。
 > - **读数**：`security-hardening` 15/15；`auth-password` / `auth` / `run-mode` / `session-ttl` / `doc-*` 97/97；`test:daily` **270 全绿 212.0s**（含 +4 断言）。
 > - **落点**：`server/security-headers.js`、`server/app.js`、`server/routes/auth.js`、`server/test/security-hardening.test.mjs`、`server/test-tier-registry.mjs`、`content/03_doc_system/SSOT_REGISTRY.md`。
+> - **重评（评分即资产）**：三条新增控制（限流 / 响应头 / 413 与禁回退断言）证据充分，安全维由 77 升至 **80**；共享口令回退属 85+ 门槛项不改，故止于 80。EA §一 / §2.2 / §5.2、ACTIVE_CONTEXT §1、TIMESTAMPS 同批改准。复评触发：新增写口 / 读口或限流阈值调整。
 
 ## D-944 2026-11-28 — 部署模板契约机检口径（批次 647）
 
