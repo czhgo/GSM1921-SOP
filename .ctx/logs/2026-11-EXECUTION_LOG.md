@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 661（2026-11-29）· S3 第 9 片：`index.js` 切出行级读投影（`resource-read-projection.js`）
+
+- **为什么**：`index.js` 的列表读投影（活动 / 考勤 / 考察 / 待办的行级判据 ＋ 考察读上下文，115 行）与快照「保留未见行」投影共用同一套判据；先下沉为叶子件，快照切片才能单向依赖、不再反向 import 主干。
+- **做法**：机械逐行搬迁到 `resource-read-projection.js`（9 个导出：`_hasFullRead` / `_activityRow` / `_isActivityOrganizer` / `_activityPartyGroup` / `_isTaskforceOrganizerByWorkgroupId` / `_canReadAttendanceRow` / `_canReadInspectionRow` / `_buildInspectionReadContext` / `_canReadTodoRow`）；`index.js` 改为导入，并删尾部 `canReadTodoRow` 置尾 import。index.js 1486→**1368**（E6 基线 1368）。
+- **口径不变**：待办行仍是 `todo-read-policy.mjs::canReadTodoRow` 别名；活动承办党小组与前端同口径（`R10-D07`）；无路由 / 响应 / 权限改动。
+- **读数**：permission-gate / r3 / 多支部五证 / branch-resolve / 写口矩阵 / records-endpoints → **60/60**；`module-load` E6/E7 2/2；`test:daily` **270 全绿 157.2s**。
+- **边界**：不改判据；快照 handler 与 `_retainRowScopedSnapshotRows` / `_canReadProjectedRow` 留待下一片；不 push（`D-935`）。
+
 ## 批次 660（2026-11-29）· S3 第 8 片：`resources/gates` 归组（4 件迁入 `gates/`）
 
 - **为什么**：ADR 目标树 `routes/resources/gates/`（gates · approval-gates · write-validation · signup-write-guard）此前未落，四件散在 resources/ 顶层。归组只移动位置，不改判据。
