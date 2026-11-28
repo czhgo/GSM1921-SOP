@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 654（2026-11-29）· S3 第 2 片：切出反馈未读 / 授权审计组 ＋ 矩阵 evidence 对齐（`D-942`）
+
+- **为什么**：继续 S3。切出 `semantic-routes.js` 里第二块内聚语义——意见反馈「逐人未读标记」＋ 授权审计留痕（两条 GET/POST 写门）。
+- **做法**：机械逐行搬迁 42–227 行到 `semantic-audit-unread.js::registerAuditUnreadRoutes(router, db)`（自带 readScoped ＋ 全部所需 import）；`registerExtraSemanticRoutes` 在原注册点调用 ⇒ 路由集与顺序不变。semantic-routes.js 1548→1364。
+- **拿不准（1 处，已当场处置）**：切出后 `write-policy-evidence-guard` 报红——矩阵中 semantic-routes 的 `#L51-L72 / #L74-L91 / #L155-L249 / #L254 / #L385 / #L443-L476 / #L478-L487 / #L498-L523 / #L524-L537` 是**原始 1619 行布局的行号**，两次抽取后整体漂移（批 653 的弱检查侥幸未红、语义已偏）。**根治**：全部改为 `::符号` 引用（申诉→`semantic-appeals.js::submitAppeal/disposeAppeal`；未读/审计→`semantic-audit-unread.js::issueUnreadWriteDeny/registerAuditUnreadRoutes`；其余→`semantic-routes.js::registerExtraSemanticRoutes`），从此行号漂移不再断链。
+- **读数**：`write-policy-matrix` 24/24（**运行期写路由 ≡ 矩阵**、evidence 符号可解析）；`records-endpoints` 绿；`module-load` E1–E7 7/7（E6 基线 semantic-routes→1364、E7 方向）；`test:daily` **270 全绿 152.2s**；doc/编号/SSOT 见终验。
+- **边界**：不改路由路径 / 响应字段 / 业务语义（逐行搬迁）；`index.js` 拆 CRUD/快照/配置 ＋ `gates` 归组留后续片；不 push（`D-935`）。
+
 ## 批次 653（2026-11-29）· S3 第 1 片：`semantic-routes` 切出申诉队列（`D-942`）
 
 - **为什么**：支书选定下一批做 S3（结构重构）。`semantic-routes.js` 1619 行五职混合，先按「一个语义一个出口」切出**内聚且自足**的申诉组（出勤 / 考察两条队列各 GET/POST/PATCH），风险最小。

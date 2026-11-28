@@ -83,7 +83,7 @@ services/
 | **S3** | `semantic-routes`（1533）拆四片；`resources/index`（1952）拆 CRUD / 快照 / 配置；`resources/gates` 归组 4 件 | 约 14 文件 | 同上 ＋ `records-endpoints` ＋ 写口矩阵条数不变（以矩阵文件为准） | revert 本批 |
 | **S4** | 超大文件拆分，按域分批（每批 ≤3 文件）：前端 `constants` / `calendar-tab` / `taskforce-tab` / `todo.js` / `data-adapter` / `settings-entry` / `activity-entry` / `archive-tab`；服务端 `semantic` 余项 | 每批 ≤3 文件 | 行为零变化（daily ＋ 对应定向）＋ E4 基线下降 | 逐批 revert |
 
-> **执行进度**：S1a ✅（批次 645）· S1b ✅（批次 646，`components/governance` 分 `wizard/` `pickers/` `panels/` `views/`，22 件；228 ＋ 110 处改签）· S2 ✅（批次 648，服务端纯判定下沉 `services/{activity,governance,member}/`；矩阵 evidence 行号随抽取平移）；S3 进行中（批次 653：`semantic-routes` 先切出 `semantic-appeals.js` 申诉组，路由集与顺序不变，-71 行；余片 ＋ `index.js` 拆 CRUD/快照/配置 ＋ `gates` 归组待续）· S4 待做。
+> **执行进度**：S1a ✅（批次 645）· S1b ✅（批次 646，`components/governance` 分 `wizard/` `pickers/` `panels/` `views/`，22 件；228 ＋ 110 处改签）· S2 ✅（批次 648，服务端纯判定下沉 `services/{activity,governance,member}/`；矩阵 evidence 行号随抽取平移）；S3 进行中（批次 653/654：已切出 `semantic-appeals.js`（申诉）＋ `semantic-audit-unread.js`（反馈未读 / 授权审计），路由集与顺序不变，`semantic-routes` 1619→1364；矩阵 evidence 由 `#L` 行号对齐为 `::符号`；余片 ＋ `index.js` 拆 CRUD/快照/配置 ＋ `gates` 归组待续）· S4 待做。
 
 **每批必做（文件移动协议，缺一视为未完成）**：
 
