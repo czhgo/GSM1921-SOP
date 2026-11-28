@@ -462,13 +462,13 @@ const NON_RESOURCE_ROWS = [
     method: 'PATCH', path: '/api/v1/branches/:id/config', resource: 'branches',
     middleware: 'requireAuth', roleGate: 'party-staff / 本支部支书；副支书按 role.deputySecretary.branchConfig；域负责人仅本域 policyOverrides', ownership: 'branch',
     fieldLocks: ['config.modules/blocks/capabilityPackages（域负责人不可写）', 'configChangeHistory（服务端追加）'],
-    evidence: 'server/routes/resources/index.js#L1248; server/test/branch-config-audit.test.mjs', status: 'enforced',
+    evidence: 'server/routes/resources/branch-config-routes.js::registerBranchConfigRoutes; server/test/branch-config-audit.test.mjs', status: 'enforced',
   },
   {
     method: 'PATCH', path: '/api/v1/branches/:id/config/rollback', resource: 'branches',
     middleware: 'requireAuth', roleGate: 'party-staff / 本支部支书·副支书', ownership: 'branch',
     fieldLocks: ['CONFIG_ROLLBACK_KEYS（单键白名单）', 'configChangeHistory（服务端追加回滚行）'],
-    evidence: 'server/routes/resources/index.js#L1438', status: 'enforced',
+    evidence: 'server/routes/resources/branch-config-routes.js::registerBranchConfigRoutes', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/issues', resource: 'issues',

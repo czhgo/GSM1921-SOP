@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 659（2026-11-29）· S3 第 7 片：`index.js` 切出支部配置写口（`branch-config-routes.js`）
+
+- **为什么**：`index.js` 第 2 片。配置两块（`PATCH /branches/:id/config` ＋ `/config/rollback`，246 行）是独立写域：写权 / 净化 / 留痕裁剪都在本域内闭合，不与通用 CRUD 主循环共享闭包。
+- **做法**：机械逐行搬迁到 `branch-config-routes.js::registerBranchConfigRoutes(router, db)`，原注册点调用 ⇒ 路由集合与顺序不变。index.js 1756→**1486**（E6 基线 1486）；同步清掉主干里 4 行成为孤儿的 import（config-clean / capability-packages / policy-defaults 的未用符号 / deputy-policy）。
+- **矩阵 evidence**：`PATCH /branches/:id/config` 与 `/config/rollback` 两行由 `index.js#L…` 改为 `branch-config-routes.js::registerBranchConfigRoutes`。
+- **基线**：`branch-resolve` index.js 14→11、增 `branch-config-routes.js`: 3（总数守恒 18）。
+- **读数**：配置六件（branch-config-audit / policy / module / org / wizard / block-field / workflow-block / empty-template）＋ 写口矩阵 ＋ records-endpoints ＋ branch-resolve → **102/102**；`doc-consistency` 23/23；`module-load` E6/E7 2/2；`test:daily` **270 全绿 161.7s**。
+- **边界**：不改路由路径 / 响应字段 / 写权口径；`index.js` 余 CRUD 主循环 / 快照两块待续；不 push（`D-935`）。
+
 ## 批次 658（2026-11-29）· S3 第 6 片：`index.js` 切出意见反馈域（`issues-routes.js`）＋ 乐观锁判据下沉
 
 - **为什么**：S3 从语义端点转到 `resources/index.js`（2021 行）。先切**自足且边界清晰**的意见反馈域（5 条路由 ＋ 脱敏 / 受众 / 表态投影），并顺带把该域依赖的 `_assertRowVersion` 从主干下沉到叶子件，避免新模块反向 import 主干。
