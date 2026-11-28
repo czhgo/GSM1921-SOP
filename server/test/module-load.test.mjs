@@ -378,3 +378,167 @@ test('E5 工作台能力表页签模块：路径真实 / ESM 可解析 / 调用�
   console.log(`[E5] 页签模块：${uniqueTargets.length} 个模块 / ${entries.length} 条注册调用，通过路径·ESM 解析·导出名校验`);
   assert.deepEqual(noExport, [], `注册表调用名与模块导出不一致：\n  ${noExport.join('\n  ')}`);
 });
+
+// ════════════════════════════════════════════════════════════════
+//  E6 / E7 结构守卫（ADR `content/03_doc_system/STRUCTURE_TARGET.md §五`；批次 649 · D-942）
+//  · E6 文件行数上限：docs/src ＋ server 的 .js/.mjs 源文件 ≤800 行；存量进 LARGE_FILE_BASELINE（只减不增）。
+//  · E7 依赖方向：data→services、core→上层（boot/bootstrap.js 豁免）、server services→routes，
+//    反向边进 DEP_BASELINE（只减不增）；core 除 bootstrap 外新增反向边即红。
+//  命名说明：ADR 原写 E4/E5，但 module-load 已有 E4（真机装配）/ E5（能力表模块），故顺延为 E6/E7。
+//  层级说明：本文件属 precommit 层（D-859：daily 只跑结果门禁，静态结构守卫不进 daily）。
+// ════════════════════════════════════════════════════════════════
+const STRUCT_ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const E6_SKIP_FRONT = new Set(['node_modules']);
+const E6_SKIP_SERVER = new Set(['node_modules', 'test', '.tmp', 'backups', '.browsers', 'uploads', 'dist']);
+const E6_LINE_LIMIT = 800;
+
+function walkSrc(dir, skip, out = []) {
+  let names;
+  try { names = readdirSync(dir); } catch { return out; }
+  for (const name of names) {
+    if (skip.has(name)) continue;
+    const full = join(dir, name);
+    let st; try { st = statSync(full); } catch { continue; }
+    if (st.isDirectory()) walkSrc(full, skip, out);
+    else if (/\.(js|mjs)$/.test(name)) out.push(full);
+  }
+  return out;
+}
+const lineCountOf = (f) => readFileSync(f, 'utf8').split(/\r?\n/).length;
+const relRepoOf = (f) => relative(STRUCT_ROOT, f).replace(/\\/g, '/');
+
+/** 文件行数上限「只减不增」基线（批次 649 实测值；拆小后须同批下调 / 删除条目）。 */
+const LARGE_FILE_BASELINE = Object.freeze({
+  'docs/src/data/adapters/mock-adapter.js': 2991,
+  'docs/src/entries/tabs/secretary/calendar-tab.js': 2126,
+  'server/routes/resources/index.js': 2021,
+  'docs/src/entries/tabs/org/taskforce-tab.js': 1943,
+  'docs/src/services/governance/todo.js': 1772,
+  'server/db.js': 1770,
+  'docs/src/data/data-adapter.js': 1736,
+  'docs/src/entries/pages/about-entry.js': 1708,
+  'docs/src/entries/pages/settings-entry.js': 1701,
+  'docs/src/components/governance/wizard/org-setup-wizard.js': 1694,
+  'server/routes/resources/semantic-routes.js': 1620,
+  'docs/src/entries/tabs/prop/archive-tab.js': 1536,
+  'docs/src/components/record/inspector.js': 1512,
+  'docs/src/entries/pages/activity-entry.js': 1508,
+  'docs/src/entries/tabs/disc/attendance-tab.js': 1494,
+  'docs/src/data/adapters/api-adapter.js': 1385,
+  'docs/src/services/governance/issues.js': 1370,
+  'server/routes/resources/workgroup-routes.js': 1279,
+  'docs/src/entries/tabs/leader/write-tab.js': 1257,
+  'docs/src/entries/tabs/secretary/todo-tab.js': 1247,
+  'docs/src/components/record/todo-tab-shell.js': 1214,
+  'docs/src/core/domain/constants.js': 1203,
+  'docs/src/components/record/calendar.js': 1189,
+  'docs/src/services/branch/branch.js': 1163,
+  'docs/src/components/governance/views/work-overview.js': 1158,
+  'docs/src/components/shell/tab-bar.js': 1135,
+  'docs/src/services/governance/notice.js': 1131,
+  'docs/src/components/sections/references.js': 1119,
+  'docs/src/services/core/auth.js': 1046,
+  'docs/src/services/activity/attendance.js': 1003,
+  'server/routes/resources/gates.js': 958,
+  'docs/src/entries/tabs/secretary/group-progress-tab.js': 953,
+  'docs/src/services/member/person.js': 938,
+  'server/scripts/audit/endpoint-map.mjs': 913,
+  'docs/src/components/ui/modal.js': 912,
+  'docs/src/entries/pages/party-committee-meeting-entry.js': 897,
+  'docs/src/services/activity/activity.js': 868,
+  'docs/src/components/shell/workspace-shell.js': 848,
+  'docs/src/entries/tabs/party-committee/content-tab.js': 837,
+  'docs/src/services/activity/taskforce.js': 805,
+});
+
+test('E6 文件行数上限：源文件 >800 行进只减不增基线（新超限 / 超基线即红）', () => {
+  const files = [...walkSrc(join(STRUCT_ROOT, 'docs/src'), E6_SKIP_FRONT), ...walkSrc(join(STRUCT_ROOT, 'server'), E6_SKIP_SERVER)];
+  const actual = {};
+  for (const f of files) { const n = lineCountOf(f); if (n > E6_LINE_LIMIT) actual[relRepoOf(f)] = n; }
+  const grew = [];
+  for (const [rel, n] of Object.entries(actual)) {
+    const base = LARGE_FILE_BASELINE[rel];
+    if (base === undefined) grew.push(`${rel}: ${n} 行（新超限文件，未入基线）`);
+    else if (n > base) grew.push(`${rel}: ${n} 行 > 基线 ${base} 行`);
+  }
+  const shrank = [];
+  for (const [rel, base] of Object.entries(LARGE_FILE_BASELINE)) {
+    const n = actual[rel] ?? lineCountOf(join(STRUCT_ROOT, rel));
+    if (n <= E6_LINE_LIMIT) shrank.push(`${rel}: 现 ${n} 行（已 ≤800，请从基线删除该条）`);
+  }
+  assert.ok(files.length > 100, `E6 扫描面过小（${files.length} 个源文件）：判据可能被改坏`);
+  assert.deepEqual(grew, [], '文件行数超上限（拆分或改从基线「只减不增」）：\n  ' + grew.join('\n  '));
+  assert.deepEqual(shrank, [], '文件已降到 ≤800 行：请同批从 LARGE_FILE_BASELINE 删除（基线只减不增）：\n  ' + shrank.join('\n  '));
+});
+
+/** 依赖方向「只减不增」基线（批次 649 实测；mock-adapter 属冻结桥接件，反向边计入基线不追改）。 */
+const DEP_BASELINE = Object.freeze({
+  dataServices: Object.freeze({
+    'docs/src/data/adapters/data-loader.js': 3,
+    'docs/src/data/adapters/mock-adapter.js': 19,
+    'docs/src/data/mock/thought-reports.js': 1,
+  }),
+  serverServicesRoutes: Object.freeze({
+    'server/services/health-alerts.js': 1,
+    'server/services/mailer-hooks.js': 1,
+  }),
+});
+
+/** 去注释后取 import 规格符（行注释 + 块注释），避免注释里的示例路径被误判。 */
+function specifiersOf(src) {
+  const clean = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  const re = /(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g;
+  const out = [];
+  let m;
+  while ((m = re.exec(clean))) out.push(m[1]);
+  return out;
+}
+/** 相对规格符 → 仓库内绝对路径（去 ?v= 戳）；非相对返回 null */
+function resolveRelSpec(fromFile, spec) {
+  if (!spec.startsWith('.')) return null;
+  return join(dirname(fromFile), spec).replace(/\\/g, '/').replace(/\?.*$/, '');
+}
+/** 统计某目录下文件指向 predicate 的相对 import 边（自 → 目标） */
+function reverseEdges(fromDir, skip, predicate) {
+  const perFile = {};
+  for (const f of walkSrc(join(STRUCT_ROOT, fromDir), skip)) {
+    const rel = relRepoOf(f);
+    let n = 0;
+    for (const spec of specifiersOf(readFileSync(f, 'utf8'))) {
+      const target = resolveRelSpec(f, spec);
+      if (target && predicate(target)) n += 1;
+    }
+    if (n > 0) perFile[rel] = n;
+  }
+  return perFile;
+}
+function assertNoGrow(label, actual, baseline) {
+  const grew = [];
+  for (const [rel, n] of Object.entries(actual)) {
+    if (n > (baseline[rel] ?? 0)) grew.push(`${rel}: ${n} 条反向边 > 基线 ${baseline[rel] ?? 0}`);
+  }
+  const shrank = [];
+  for (const [rel, base] of Object.entries(baseline)) {
+    const n = actual[rel] ?? 0;
+    if (n < base) shrank.push(`${rel}: 现 ${n} 条 < 基线 ${base}（请下调基线）`);
+  }
+  assert.deepEqual(grew, [], `${label} 反向依赖新增（须改走下层 / 唯一出口）：\n  ` + grew.join('\n  '));
+  assert.deepEqual(shrank, [], `${label} 反向依赖减少：请同批下调基线（只减不增）：\n  ` + shrank.join('\n  '));
+}
+
+test('E7 依赖方向：data→services / core→上层 / server services→routes 反向边只减不增（core 除 bootstrap 必须 0）', () => {
+  assertNoGrow('data→services', reverseEdges('docs/src/data', E6_SKIP_FRONT, (p) => p.includes('/services/')), DEP_BASELINE.dataServices);
+  const coreActual = {};
+  for (const f of walkSrc(join(STRUCT_ROOT, 'docs/src/core'), E6_SKIP_FRONT)) {
+    const rel = relRepoOf(f);
+    if (rel.endsWith('core/boot/bootstrap.js')) continue;
+    let n = 0;
+    for (const spec of specifiersOf(readFileSync(f, 'utf8'))) {
+      const target = resolveRelSpec(f, spec);
+      if (target && (target.includes('/services/') || target.includes('/components/') || target.includes('/entries/') || target.includes('/data/'))) n += 1;
+    }
+    if (n > 0) coreActual[rel] = n;
+  }
+  assert.deepEqual(coreActual, {}, 'core 除 boot/bootstrap.js 外不得 import 上层（services / components / entries / data）：\n  ' + Object.entries(coreActual).map(([k, v]) => `${k}: ${v} 条`).join('\n  '));
+  assertNoGrow('server services→routes', reverseEdges('server/services', E6_SKIP_SERVER, (p) => p.includes('/server/routes/')), DEP_BASELINE.serverServicesRoutes);
+});

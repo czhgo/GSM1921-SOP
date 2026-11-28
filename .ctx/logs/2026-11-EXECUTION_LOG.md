@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 649（2026-11-29）· 结构守卫 E6 / E7 入 module-load（执行 `D-942` ADR §五）
+
+- **为什么**：S1 / S2 只搬文件，缺「防回潮」机检——没有守卫时新增大文件、新增反向依赖都不会判红，结构改造会反弹。
+- **做法**：`module-load.test.mjs` 追加两条纯静态守卫——**E6** 文件行数（`docs/src` / `server` 源文件 ≤800 行，存量进 `LARGE_FILE_BASELINE` 40 条，只减不增）；**E7** 依赖方向（`data→services` 23 条 / `core→上层` 0 条（`boot/bootstrap.js` 豁免）/ `server services→routes` 2 条，均进只减不增基线）。命名顺延为 E6/E7（E4/E5 已被真机装配 / 能力表占用）。
+- **拿不准（1 处，已当场处置）**：ADR §五 原写「E4/E5」且「两条进 daily、预算按 S14 ⑱ 上调」；但 `module-load` 已有 E4/E5，且 `D-859` 定「daily 只跑结果门禁、静态守卫进 guards/precommit」——故**顺延为 E6/E7、留在 module-load（precommit 层）**，precommit 无预算常量，不改 daily/guards 预算（比硬塞进 daily 更守 tier 契约）。ADR §五 已同批改准。
+- **实测校准（ADR 早稿数字偏差，按实测改准）**：文件 >800 行**实测 40 件**（ADR 估 30）；`data→services` **23 条**（ADR 估 7，主因 `mock-adapter.js` 冻结桥接件 19 条）；`server services→routes` **2 条**（ADR 估 6）；`core→上层` 除 bootstrap **0 条**（ADR 的 1 处经核实为 `tab-loader.js` 注释里的示例路径，去注释后不判）。
+- **读数**：`module-load` E1–E7 **7/7**（含 E4 真机装配 58s）；E6/E7 非空转（基线 40 / 23 / 2 与实测逐值相等，grew / shrank 均空）；`node --check` 绿。
+- **边界**：纯静态守卫，不改产品行为；E6/E7 只防「新增」回潮，不追改既有大文件与反向边（存量由 S3/S4 逐批下降）；不 push（`D-935`）。
+
 ## 批次 648（2026-11-29）· S2：服务端纯判定下沉 `services/`（执行 `D-942` ADR）
 
 - **为什么**：结构 ADR 的 S2——`workgroup-routes`（1350 行）/ `todo-groups` / `member` 把「活动↔工作组投影、授权撤销、考勤确认、待办业务域、人员主键重命名、整月差」等**不碰 req/res 的纯判定**写在路由层，抬高单文件体积且不便单测。

@@ -89,12 +89,17 @@ services/
 
 1. import specifiers（含 `?v=` 戳）；2. 能力表 / 入口装配路径；3. 测试路径与 `readFileSync` 扫描路径；4. 守卫白名单 / 基线（`style-baseline`、`branch-resolve`、E4/E5）；5. `ARCHITECTURE §五` / `DOC_MAP §五` / 目录 README；6. `TIMESTAMPS`；7. `SSOT_REGISTRY`（若涉及事实复述）；8. `NUMBERING_REGISTRY` 流水（若新增编号）。
 
-## 五、新守卫（2 条，并入 `module-load.test.mjs`，不新起文件）
+## 五、新守卫 E6 / E7（并入 `module-load.test.mjs`，precommit 层；不新起文件）
 
-- **E4 文件行数**：`docs/src` / `server` 的 `.js|.mjs` 文件 ≤800 行；存量超限进 `LARGE_FILE_BASELINE`（初始 30 / 18 条，记录路径与行数），**只降不增**；新文件超限即红。
-- **E5 依赖方向**：在 E3（services 不得 import components）之上补三类：`data` 不得 import `services`（当前 7 条反向边进基线）、`core` 除 `boot/bootstrap.js` 外不得 import 上层（1 文件豁免）、`server/routes` 不得被 `server/services` import（当前 6 处进基线）。基线只减不增。
+> 命名：ADR 早稿写 E4/E5，但 `module-load.test.mjs` 已有 E4（真机装配）/ E5（能力表模块），故顺延为 **E6 / E7**。
+> 层级：二者属静态结构守卫，按 `D-859`「daily 只跑结果门禁」留在 `module-load`（precommit 层，precommit / full 覆盖），**不进 daily**；precommit 层无预算常量，故不占 `S14 ⑱` 的 daily / guards 断言额度。
 
-> 依据 `H25`（新增守卫并入归并件）与 `D-910`（不新起守卫文件）。两条进 daily，预算按 `S14 ⑱` 同批记实上调。
+- **E6 文件行数**：`docs/src` / `server` 的 `.js|.mjs` 源文件 ≤800 行（排除 `node_modules`；`server` 另排除 `test` / `.tmp` / `backups` / `.browsers` / `uploads` / `dist`）；存量超限进 `LARGE_FILE_BASELINE`（批次 649 实测 **40 条**，逐条记路径与行数），**只降不增**；新文件超限或超基线即红；拆到 ≤800 须同批删条目。
+- **E7 依赖方向**（在 E3「services 不得 import components」之上补三类）：
+  - `docs/src/data` 不得 import `services`（批次 649 实测 **23 条**反向边进基线：`mock-adapter.js` 19 / `data-loader.js` 3 / `thought-reports.js` 1；mock-adapter 属冻结桥接件）；
+  - `docs/src/core` 除 `boot/bootstrap.js` 外不得 import 上层（services / components / entries / data）——基线 **0**，新增即红；
+  - `server/services` 不得 import `server/routes`（批次 649 实测 **2 条**进基线：`health-alerts.js` / `mailer-hooks.js`）。
+  - 反向边按「去注释后的 import 规格符」计数（注释里的示例路径不判）；基线只减不增，减少须同批下调。
 
 ## 六、明确不做 / 延后
 
