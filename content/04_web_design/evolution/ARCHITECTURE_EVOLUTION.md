@@ -3,7 +3,7 @@ title: "架构演进——组件化落地评估与轻量插件化设计"
 type: design
 role: "[工程师]+[AI]"
 created: 2026-08-22
-last_updated: 2026-11-22
+last_updated: 2026-11-29
 status: active
 related_files: [DATA_MODEL.md, SOP_WEBSITE_GUIDE.md, DEPLOYMENT_GUIDE.md, ../module/PUBLIC_ENTRANCE.md, ../../03_doc_system/ARCHITECTURE.md, ../../05_ai_coding/README.md]
 ---
@@ -217,7 +217,7 @@ related_files: [DATA_MODEL.md, SOP_WEBSITE_GUIDE.md, DEPLOYMENT_GUIDE.md, ../mod
 | 待办组派生 | `server/routes/todo-groups.js::_scopeBranchId` / `_belongsTo` / `_visibleTodos` / `_membersOfBranch` / `rowsOf` | 已接线，自成一套判据（10.7-3/4） |
 | 报表四域 | `server/routes/report.js` ＋ `server/services/reporting.js::extractDomain({ branchId })` | 已接线；党委未选支部时 null 语义见 10.7-7 |
 | 申诉 / 议题 / 名册变更等语义读口 | `server/routes/resources/semantic-routes.js::readScoped`、`server/routes/member.js::GET /member-change-requests`、`server/routes/committee.js`（agenda_votes） | 已接线（同一 helper） |
-| 快照写穿 | `branch-scope.js::scopedSnapshotWriteDeny` / `mergeScopedSnapshotWrites`；`resources/index.js::_retainRowScopedSnapshotRows` | 已接线 |
+| 快照写穿 | `branch-scope.js::scopedSnapshotWriteDeny` / `mergeScopedSnapshotWrites`；`resources/snapshot-routes.js::_retainRowScopedSnapshotRows` | 已接线 |
 
 **（b）本职跨支部的域**
 

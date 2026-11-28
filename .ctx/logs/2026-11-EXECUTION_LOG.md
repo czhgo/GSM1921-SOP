@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 662（2026-11-29）· S3 第 10 片：`index.js` 切出快照写穿（`snapshot-routes.js` ＋ `archive-snapshot.js`）
+
+- **为什么**：`index.js` 的快照写穿（POST /snapshot 61 行 ＋ 考察记录人复算 ＋ 行级「保留未见行」投影）与前一片下沉的读投影同源；切出后 index.js 只剩通用 CRUD 主循环与支部级语义口。归档规则快照（2 函数）被 CRUD 与快照共用，单独下沉叶子件避免双向依赖。
+- **做法**：机械逐行搬迁 —— `snapshot-routes.js::registerSnapshotRoutes`（POST /snapshot）与 `registerSnapshotVersionRoutes`（GET /snapshot/versions）在**原注册点**分别调用；`archive-snapshot.js` 导出 `_archiveSnapshotForActor` / `_freezeArchiveSnapshots`。index.js 1368→**1214**（E6 基线 1214）。
+- **矩阵 evidence**：`POST /snapshot` 行由 `index.js#L1088` 改为 `snapshot-routes.js::registerSnapshotRoutes`。
+- **拿不准（1 处，当场修复）**：`snapshotScopeDeny` 实际导出在 `workgroup-routes.js`（原 index.js import 行如此），首轮误放 `branch-scope.js` ⇒ 应用启动报「does not provide an export」；已改准。
+- **读数**：server-base / permission-gate / r3 / 多支部五证 / 写口矩阵 / evidence / records-endpoints → **69/69**；`module-load` E6/E7 2/2；`doc-lifecycle` 54/54；`test:daily` **270 全绿 159.6s**。
+- **边界**：不改快照协议 / 写门 / 响应；余 index.js 通用 CRUD 主循环待续；不 push（`D-935`）。
+
 ## 批次 661（2026-11-29）· S3 第 9 片：`index.js` 切出行级读投影（`resource-read-projection.js`）
 
 - **为什么**：`index.js` 的列表读投影（活动 / 考勤 / 考察 / 待办的行级判据 ＋ 考察读上下文，115 行）与快照「保留未见行」投影共用同一套判据；先下沉为叶子件，快照切片才能单向依赖、不再反向 import 主干。

@@ -456,7 +456,7 @@ const NON_RESOURCE_ROWS = [
     method: 'POST', path: '/api/v1/snapshot', resource: 'snapshot',
     middleware: 'requireAuth', roleGate: '_snapshotResourceWriteGateDeny + _snapshotAggregateSubRecordDeny + scope/approval gates（逐集合复算）', ownership: 'branch',
     fieldLocks: ['_versions（逐集合乐观锁）', 'users/branches（由 snapshotScopeDeny 整体拒绝）'],
-    evidence: 'server/routes/resources/index.js#L1088; server/routes/resources/gates/gates.js::_snapshotResourceWriteGateDeny/_snapshotAggregateSubRecordDeny; server/test/permission-gate.test.mjs; server/test/security-redteam.test.mjs', status: 'enforced',
+    evidence: 'server/routes/resources/snapshot-routes.js::registerSnapshotRoutes; server/routes/resources/gates/gates.js::_snapshotResourceWriteGateDeny/_snapshotAggregateSubRecordDeny; server/test/permission-gate.test.mjs; server/test/security-redteam.test.mjs', status: 'enforced',
   },
   {
     method: 'PATCH', path: '/api/v1/branches/:id/config', resource: 'branches',

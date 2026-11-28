@@ -156,7 +156,7 @@ dynamic_role:
 | content/04_web_design/design-system/COMPONENT_SPEC.md | 2026-09-24 | — | [工程师]+[AI] | 🗑️ **已删除**（**2026-09-24 批次 172**：正文**整体并入** `content/04_web_design/design-syste |
 | content/04_web_design/module/ABOUT_PAGE_DESIGN.md | 2026-10-05 | — | [工程师]+[AI] | 见日志批次 597 |
 | content/04_web_design/deploy/PKU_PARTY_INTEGRATION.md | 2026-09-20 | — | [工程师]+[AI] | 🗑️ **已删除**：正文**整体并入** `content/04_web_design/deploy/DEPLOYMENT_GUIDE.md` 的 **§六 |
-| content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md | 2026-11-22 | — | [工程师]+[AI] | 见日志批次 597 |
+| content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md | 2026-11-29 | — | [工程师]+[AI] | 见日志批次 597；批次 662 快照投影指针改到 `resources/snapshot-routes.js` |
 | content/04_web_design/evolution/archive/BRANCH_WORK_MAP.md | 2026-11-24 | — | [工程师]+[AI] | 支部工作地图档案（2026-10-28 页签命名改准） |
 | content/04_web_design/evolution/archive/DESIGN_METHODOLOGY.md | 2026-11-08 | — | [工程师]+[AI] | 方法论档案（2026-09-26 补行） |
 | content/04_web_design/contracts/PARTY_COMMITTEE_DESIGN.md | 2026-11-28 | — | [工程师]+[AI] | 党委治理契约；2026-11-23 批次 604 增 §2.7 对象挂靠单一源指针（`D-914`） |

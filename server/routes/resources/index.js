@@ -1,9 +1,8 @@
 // server/routes/resources.js — 资源读写 API（list + bootstrap + 资源级 CRUD + snapshot 快照写穿）
 import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
-import { gunzipSync } from 'node:zlib';
 import { requireAuth, requireCommissioner, requireRole, getSessionUser } from '../auth.js';
-import { replaceCollectionsAtomic, readCollectionVersions, bumpCollectionVersion, rebuildShadowTables } from '../../db.js';
+import { readCollectionVersions, bumpCollectionVersion, rebuildShadowTables } from '../../db.js';
 import { deleteUploadedFile } from '../uploads.js';
 import { afterResourceWrite } from '../../services/mailer-hooks.js';
 // R-26③（2026-10-05 批次 388）：日期口径统一到**本地**（服务端单一源 `services/reporting.js`）
@@ -23,7 +22,6 @@ import { workgroupIdFor } from '../../../docs/src/data/seed/activity-workgroup-s
 // Task 2.2（2026-10-25）：归档单一事实——归档记录同步纯函数与 mock 同源
 import { upsertActivityArchiveRecord } from '../../../docs/src/data/mock/derive.js';
 import { validateAgendaStructure } from '../../../docs/src/services/activity/agenda-relations.js';
-import { deriveArchivePeriod } from '../../../docs/src/services/governance/periodic-archive.js';
 // R4-B04：思想汇报读口与前端同一判据（本人或支委层），单一源 = services/governance/thought-report.js
 import { canReadThoughtReport } from '../../../docs/src/services/governance/thought-report.js';
 
@@ -31,54 +29,18 @@ import { canReadThoughtReport } from '../../../docs/src/services/governance/thou
 // T-218：新增 4 张 niche 表（键名与前端快照 payload 键名完全一致）
 // T-209 全栈同步：补齐前端 mockDB 全部持久化域，使 API 模式全链路可用
 import { RESOURCE_TABLES, ID_PREFIX, listTable, getRow, writeRow } from './store.js'; import { LIST_PAGE_ROW_LIMIT, SNAPSHOT_GUNZIP_MAX_BYTES, validateResourceWrite, hydrateReadMode, assertRowVersion } from './gates/write-validation.js'; // T12：通用写口字段校验 + 列表硬上限 + 水合整集合标记（同行接入，保下文行号零位移）；B-552-4：快照解压上限同在此处
-import { RESOURCE_WRITE_GATE, COMMISSIONER_WRITE_RESOURCES, _assertResourceWrite, _writeDenyMsg, ACTIVITY_WRITE_DENY_MSG, _assertActivityWrite, assertCommitteeMeetingWrite, COMMITTEE_MEETING_DENY_MSG, _ballotModeReject, BRANCH_COMMITTEE_ROLES, PARTY_STAFF_ROLE, _assertActivityBlockEnabled, _assertWorkflowBlockEnabled, _assertCapabilityPackageEnabled, activityBlockDisabledMsg, workflowBlockDisabledMsg, _snapshotNoticeMessageGateDeny, _snapshotResourceWriteGateDeny, _retainUngatedSnapshotRows, _inspectionDecisionDeny, _inspectionSourceKeyDeny, _inspectionImmutableKeyDeny, _inspectionPersonMembershipDeny, aggregateSubRecordWriteDeny } from './gates/gates.js';
-import { _activityApprovalGateDeny, _snapshotActivityApprovalGateDeny, _activityCreateGatePatch } from './gates/approval-gates.js';
-import { _snapshotBaseVersions, _snapshotWrites, _snapshotMissingVersions, _allCollectionVersions, _snapshotVersionConflicts, _normalizeSnapshotAliases, recordSnapshotConflicts } from './snapshot-versions.js';
+import { RESOURCE_WRITE_GATE, COMMISSIONER_WRITE_RESOURCES, _assertResourceWrite, _writeDenyMsg, ACTIVITY_WRITE_DENY_MSG, _assertActivityWrite, assertCommitteeMeetingWrite, COMMITTEE_MEETING_DENY_MSG, _ballotModeReject, BRANCH_COMMITTEE_ROLES, PARTY_STAFF_ROLE, _assertActivityBlockEnabled, _assertWorkflowBlockEnabled, _assertCapabilityPackageEnabled, activityBlockDisabledMsg, workflowBlockDisabledMsg, _inspectionDecisionDeny, _inspectionSourceKeyDeny, _inspectionImmutableKeyDeny, _inspectionPersonMembershipDeny, aggregateSubRecordWriteDeny } from './gates/gates.js';
+import { _activityApprovalGateDeny, _activityCreateGatePatch } from './gates/approval-gates.js';
 import { registerExtraSemanticRoutes } from './semantic-routes.js'; import { registerTodoGroupRoutes } from '../todo-groups.js'; // 批次 532·B-500-7：待办实时派生的服务端只读端点（同行接入，保下文行号零位移）
 import { registerIssueRoutes } from './issues-routes.js'; // S3 切片（批次 658）：意见反馈语义端点
 import { registerBranchConfigRoutes } from './branch-config-routes.js'; // S3 切片（批次 659）：支部配置写口
-import { activityCreationDeny, activityOrganizerExceptionDeny, activityOperationAllowed, activityWorkgroupSyncUpdates, activityWorkgroupUpdate, approvedTaskforceDissolutionWorkgroups, attendanceWriteDeny, attendanceConfirmDeny, isAttendanceConfirmOnlyChange, createActivityWorkgroup, createTaskforceWorkgroup, snapshotScopeDeny, syncActivityWorkgroup, taskforceScopeDeny, taskforceScopePatchDeny, taskforceStatusWorkgroups } from './workgroup-routes.js';
-import { actorBranchId, aggregateWriteDeny, branchForNewResource, branchSelectionError, createTableReader, mergeAggregateBody, mergeScopedSnapshotWrites, recordBranchWriteDeny, requireAssignedBranch, resolveVersionBranchId, resourceRowsForActor, resourceBranchId, scopedSnapshotWriteDeny } from './branch-scope.js';
-import { DUPLICATE_SIGNUP_MSG, insertSignupRow, normalizeSignupCreate, normalizeSignupPatch, signupCreateDeny, signupSnapshotDeny } from './gates/signup-write-guard.js';
+import { activityCreationDeny, activityOrganizerExceptionDeny, activityOperationAllowed, activityWorkgroupUpdate, attendanceWriteDeny, attendanceConfirmDeny, isAttendanceConfirmOnlyChange, createActivityWorkgroup, createTaskforceWorkgroup, syncActivityWorkgroup, taskforceScopeDeny, taskforceScopePatchDeny } from './workgroup-routes.js';
+import { actorBranchId, aggregateWriteDeny, branchForNewResource, branchSelectionError, createTableReader, mergeAggregateBody, recordBranchWriteDeny, requireAssignedBranch, resourceRowsForActor, resourceBranchId, } from './branch-scope.js';
+import { DUPLICATE_SIGNUP_MSG, insertSignupRow, normalizeSignupCreate, normalizeSignupPatch, signupCreateDeny } from './gates/signup-write-guard.js';
 import { _hasFullRead, _activityRow, _isActivityOrganizer, _activityPartyGroup, _isTaskforceOrganizerByWorkgroupId, _canReadAttendanceRow, _canReadInspectionRow, _buildInspectionReadContext, _canReadTodoRow } from './resource-read-projection.js'; // S3 切片（批次 661）：行级读投影
+import { _archiveSnapshotForActor } from './archive-snapshot.js'; // S3 切片（批次 662）：归档规则快照
+import { registerSnapshotRoutes, registerSnapshotVersionRoutes } from './snapshot-routes.js'; // S3 切片（批次 662）：快照写穿 / 版本基线
 
-function _archiveSnapshotForActor(db, actor, submittedAt, report = {}) {
-  let branchId = actor?.branchId || null;
-  if (!branchId && actor?.id) {
-    const userRow = db.prepare('SELECT data FROM users WHERE id = ?').get(actor.id);
-    if (userRow) branchId = JSON.parse(userRow.data).branchId || null;
-  }
-  const branchRow = branchId ? db.prepare('SELECT data FROM branches WHERE id = ?').get(branchId) : null;
-  const config = branchRow ? (JSON.parse(branchRow.data).config || {}) : {};
-  const unit = config.policyOverrides?.archive?.periodic?.unit || POLICY_DEFAULTS.archive.periodic.unit;
-  const version = Math.max(1, Number(config.periodicArchiveVersion) || 1);
-  const periodDate = report.periodRange || report.weekRange || submittedAt || new Date();
-  const period = deriveArchivePeriod(unit, periodDate);
-  return {
-    id: 'branch-periodic-archive', version, unit: period.unit,
-    periodKey: period.key, periodLabel: period.label, periodRange: period.range,
-  };
-}
-
-function _freezeArchiveSnapshots(db, writes, actor) {
-  const write = writes.find((item) => item.table === 'periodic_archive_submissions');
-  if (!write) return;
-  const previous = new Map(db.prepare('SELECT id, data FROM periodic_archive_submissions').all()
-    .map((row) => [row.id, JSON.parse(row.data)]));
-  write.rows = write.rows.map((raw) => {
-    const row = { ...raw };
-    const before = previous.get(row.id);
-    if (before?.archivePolicySnapshot) {
-      row.archivePolicySnapshot = before.archivePolicySnapshot;
-      return row;
-    }
-    delete row.archivePolicySnapshot;
-    // 已提交的存量记录没有规则快照时保留未知态，不用当前规则猜历史。
-    if (before?.status === 'submitted' || row.status !== 'submitted') return row;
-    row.archivePolicySnapshot = _archiveSnapshotForActor(db, actor, row.submittedAt, row);
-    return row;
-  });
-}
 
 function _disabledActivityHistoryReadOnly(db, activity) {
   if (!activity) return false;
@@ -160,29 +122,6 @@ function _paginateRows(rows, query = {}) {
   return { rows: slice, total: sorted.length, pageSize, nextCursor, hasMore: start + slice.length < sorted.length };
 }
 
-/** R10-D09（批次 504）：快照写穿的考察留痕必须由服务端复算，不能采信客户端。 */
-function _forceInspectionRecorders(db, writes, actor, read) {
-  return (writes || []).map((write) => {
-    if (write.name !== 'inspections') return write;
-    const rows = (write.rows || []).map((row) => {
-      if (!row || typeof row !== 'object') return row;
-      const prev = row.id
-        ? (read ? read.get('inspections', row.id) : (() => { const found = db.prepare('SELECT data FROM inspections WHERE id = ?').get(String(row.id)); return found ? JSON.parse(found.data) : null; })())
-        : null;
-      const next = { ...row };
-      // 新建行：记录人＝会话；已有行：保留原记录人（不允许经快照改署）。
-      next.recordedBy = prev ? (prev.recordedBy || actor.id) : actor.id;
-      if (next.confirmedBy !== undefined && next.confirmedBy !== prev?.confirmedBy) {
-        next.confirmedBy = actor.id; next.confirmedAt = new Date().toISOString();
-      }
-      if (next.returnedBy !== undefined && next.returnedBy !== prev?.returnedBy) {
-        next.returnedBy = actor.id; next.returnedAt = new Date().toISOString();
-      }
-      return next;
-    });
-    return { ...write, rows };
-  });
-}
 
 function _resourceRowsForActor(db, name, table, actor, requestedBranchId, opts = {}) {
   // 请求级表读取器：仅本次调用内复用（请求结束即丢弃），**不做**模块级跨请求缓存。
@@ -1060,79 +999,14 @@ export function createResourcesRouter(db) {
     out.viewContext = viewContextForRequest(db, req); res.json(out);
   });
 
-  // 全量快照写穿透：认证后整表替换（data-adapter persist() 的落库目标）。**P0-1（2026-09-23）**：
-  // ① 逐集合乐观锁——payload._versions（集合名→基线版本）与服务端 collection_versions 比对，不一致 ⇒ **409 + conflicts**（不覆盖）；**payload 里出现但 `_versions` 里没有的集合 ⇒ 整批 428（不再无条件写）**。② 全部集合替换 + 版本 +1 在**同一事务**内（要么全成、要么全不动）；带 `_versions` ⇒ 200 + `{versions}`，未带（且 payload 无集合）⇒ 204。
-  // 2026-09-01：支持 gzip 压缩体（前端 CompressionStream 压缩，规避大 payload 传输限制）；兼容未压缩 JSON（server-base.test.mjs 等直连用例；批次 48 由 snapshot.test.js 等五件合并而来）。
-  router.post('/snapshot', requireAuth(db), (req, res) => {
-    let payload = req.body; if (Buffer.isBuffer(req.body) && req.body.length > SNAPSHOT_GUNZIP_MAX_BYTES) return res.status(413).json({ error: '快照请求体解压后超过 20MB 上限，已拒绝' }); // B-552-4：解析层可能已 inflate ⇒ 路由再按解压后字节数判一次（20MB）
-    try {
-      if (req.headers['content-encoding'] === 'gzip') {
-        try {
-          payload = JSON.parse(gunzipSync(req.body, { maxOutputLength: SNAPSHOT_GUNZIP_MAX_BYTES }).toString('utf8'));
-        } catch (e) {
-          if (e && e.code === 'ERR_BUFFER_TOO_LARGE') return res.status(413).json({ error: '快照请求体解压后超过 20MB 上限，已拒绝' }); // B-552-4
-          // 沙箱代理（TRAE）会自动解压 gzip 请求体但保留 Content-Encoding 头：服务器收到的是已解压 JSON，gunzip 必然失败 → 回退直接 parse。
-          payload = JSON.parse(req.body.toString('utf8'));
-        }
-      } else if (Buffer.isBuffer(req.body)) {
-        payload = JSON.parse(req.body.toString('utf8'));
-      }
-    } catch (e) {
-      return res.status(400).json({ error: '快照 payload 解析失败：' + e.message });
-    }
-    if (!payload || typeof payload !== 'object') {
-      return res.status(400).json({ error: '快照 payload 必须是 JSON 对象' });
-    }
-    const aliasResult = _normalizeSnapshotAliases(payload);
-    if (aliasResult.error) return res.status(400).json({ error: aliasResult.error });
-    payload = aliasResult.payload;
-    if (Array.isArray(payload.signups)) {
-      const signupResult = signupSnapshotDeny(db, payload.signups, req.actor);
-      if (signupResult.error) return res.status(403).json({ error: signupResult.error });
-      payload = { ...payload, signups: signupResult.rows };
-    }
-    // 请求级表读取器：本批写门的跨集合关联（activities / workgroups / users …）只读一次，逐行复用 Map。
-    const read = createTableReader(db);
-    const branchWriteDeny = scopedSnapshotWriteDeny(db, payload, req.actor, read);
-    if (branchWriteDeny) return res.status(403).json({ error: branchWriteDeny });
-    const snapshotWrites = _retainRowScopedSnapshotRows(db, _retainUngatedSnapshotRows(
-      db,
-      mergeScopedSnapshotWrites(db, _snapshotWrites(payload), req.actor, read),
-      req.actor,
-      read,
-    ), req.actor, read);
-    const validationPayload = { ...payload };
-    for (const write of snapshotWrites) validationPayload[write.name] = write.rows;
-    const scopeDeny = snapshotScopeDeny(db, validationPayload, req.actor, read);
-    if (scopeDeny) return res.status(403).json({ error: scopeDeny });
-    // R4-B01/F02：逐集合复算资源写门（notices / partyGroups / memberFlows / 文件元数据 + 无门集合的支部归属）
-    const writeGateDeny = _snapshotResourceWriteGateDeny(db, snapshotWrites, req.actor, read);
-    if (writeGateDeny) return res.status(403).json({ error: writeGateDeny });
-    const snapshotDeny = _snapshotActivityApprovalGateDeny(db, validationPayload, req.actor, read) || _snapshotNoticeMessageGateDeny(db, validationPayload, req.actor, read);
-    if (snapshotDeny) return res.status(403).json({ error: snapshotDeny });
-    const baseVersions = _snapshotBaseVersions(payload);
-    const missing = _snapshotMissingVersions(payload, baseVersions); if (missing.length) return res.status(428).json({ error: '快照被拒：payload 里的集合未随 `_versions` 给出基线版本（见本文件末「快照写穿的集合版本号协议」）', missingVersions: missing });
-    if (baseVersions) { const conflicts = _snapshotVersionConflicts(db, payload, baseVersions, resolveVersionBranchId(req.actor, req.query.branchId)); if (conflicts.length) { recordSnapshotConflicts(db, conflicts); return res.status(409).json({ error: '数据已被他人更新，本次写入未生效（版本冲突，请刷新后重试）', conflicts }); } }
-    const writes = _forceInspectionRecorders(db, snapshotWrites, req.actor, read);
-    _freezeArchiveSnapshots(db, writes, req.actor);
-    const workgroupUpdates = [
-      ...taskforceStatusWorkgroups(db, validationPayload, req.actor, read),
-      ...approvedTaskforceDissolutionWorkgroups(db, validationPayload, req.actor, read),
-      // R9 Task 4.3：活动改名 / 组织落点变化 / 归档随快照写穿同步到活动工作组（前端编辑走 persist 快照）
-      ...activityWorkgroupSyncUpdates(db, validationPayload, req.actor, read),
-    ];
-    const nextVersions = replaceCollectionsAtomic(db, writes, { workgroups: workgroupUpdates, branchId: resolveVersionBranchId(req.actor, req.query.branchId) });
-    return baseVersions ? res.json({ versions: nextVersions }) : res.status(204).end();
-  });
+  registerSnapshotRoutes(router, db); // 全量快照写穿（S3 切片后见 ./snapshot-routes.js）
 
   registerBranchConfigRoutes(router, db); // 支部配置写口（S3 切片后见 ./branch-config-routes.js）
 
   registerIssueRoutes(router, db); // 意见反馈语义端点（S3 切片后见 ./issues-routes.js）
 
-  router.get('/snapshot/versions', requireAuth(db), (req, res) => {
-    const versions = _allCollectionVersions(db, resolveVersionBranchId(req.actor, req.query.branchId));
-    res.json({ versions: { ...versions, weeklyReports: versions.periodicArchives } });
-  }); registerExtraSemanticRoutes(router, db); registerTodoGroupRoutes(router, db); // P0-1 集合版本基线查询（前端 init() 取基线；返回全集，未出现过的集合＝0）；2026-09-24 批次 169 追加申诉/未读/审计三组语义端点（函数体置文件末，保上文行号）
+  registerSnapshotVersionRoutes(router, db); // P0-1 集合版本基线查询（前端 init() 取基线；返回全集，未出现过的集合＝0）
+  registerExtraSemanticRoutes(router, db); registerTodoGroupRoutes(router, db); // 2026-09-24 批次 169 追加申诉/未读/审计三组语义端点（函数体置文件末，保上文行号）
   return router;
 }
 
@@ -1282,34 +1156,6 @@ function _projectResourceRowsExt(db, name, rows, actor) {
     }));
 }
 
-/** 行级读投影集合：非支委层快照写穿时，保留「本次未出现且本人不可见」的存量行 */
-const ROW_PROJECTED_SNAPSHOT_COLLECTIONS = new Set(['todos', 'thoughtReports', 'attendances', 'inspections']);
-
-function _canReadProjectedRow(db, name, row, actor, read, ctx) {
-  if (name === 'todos') return _canReadTodoRow(row, actor);
-  if (name === 'thoughtReports') return canReadThoughtReport(row, { personId: actor?.id, role: actor?.role });
-  if (name === 'attendances') return _canReadAttendanceRow(db, row, actor, read);
-  if (name === 'inspections') return _canReadInspectionRow(db, row, actor, read, ctx);
-  return true;
-}
-
-export function _retainRowScopedSnapshotRows(db, writes, actor, reader) {
-  if (!actor || _hasFullRead(actor)) return writes;
-  const own = actorBranchId(actor);
-  if (!own) return writes;
-  const read = reader || createTableReader(db);
-  const ctx = {}; // 每请求共享：专班组织者集合只算一次（`D-882`）
-  return writes.map((write) => {
-    const { name, table, rows } = write;
-    if (!ROW_PROJECTED_SNAPSHOT_COLLECTIONS.has(name)) return write;
-    const incoming = new Set(rows.map((row) => String(row && row.id)));
-    const retained = read.rows(table).filter((row) => row && row.id
-      && !incoming.has(String(row.id))
-      && resourceBranchId(db, name, row, read) === own
-      && !_canReadProjectedRow(db, name, row, actor, read, ctx));
-    return retained.length ? { ...write, rows: [...rows, ...retained] } : write;
-  });
-}
 
 // 受众判定单一源 = 前端 `canReadNotice`（私信 / 定向 / 角色 sentinel 同一套规则；勿另写一份）
 import { canReadNotice, kindOf } from '../../../docs/src/services/governance/notice.js';
