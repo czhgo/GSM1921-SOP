@@ -25,7 +25,7 @@ status: active
 - **数据**：业务表 50 张；SQLite 宽表 `id + data(JSON)`；schema **v19**。source：`server/data/domain-contract.mjs`。
 - **权限**：写入口矩阵 **163 条**（156 enforced / 5 self-service / 2 public / **0 known-risk**）；守卫断言运行期写路由 ≡ 矩阵。source：`server/security/write-policy-matrix.mjs`。
 - **六维（`D-918` 重评＋`D-945` 校准）**：业务 **78** / 安全 **80** / 体验 **75** / 测试 **70** / 架构 **72** / 部署 **70**；只作诊断，不单独阻断合并（`D-894`）。
-- **审计**：46 页签 **P0 0 / P1 0 / P2 0 / exception 44**（批次 603 实跑 239.7s，同值；source：`.ctx/evidence/2026-11-21/tab-audit/summary.md`）；D/C 维度（批次 605 实跑，批次 606 复跑同值）：**D2 处置 46/46**（5 条规则 pass ＋ 41 条 `countSkip` 理由）、**C2 37 pass** / 12 destructive exception、P0/P1/P2 0；复跑读数：`.ctx/evidence/2026-11-23/tab-audit/summary.md`。
+- **审计**：46 页签 **P0 0 / P1 0 / P2 0 / exception 44**（**2026-11-29 全站复跑 224.7s**，维度 F/D/C/E/M 全跑；source：`.ctx/evidence/2026-11-29/tab-audit/summary.md`）；**无 P0/P1/P2 缺陷**；余项＝真人签收（外部门）＋ **14 个超 4 块页签**（均登记理由，`TAB_BLOCK_BASELINE`）。D2 处置 46/46（5 条规则 ＋ 41 条 `countSkip`）、C2 pass 37 / destructive 例外。
 - **测试（四层）**：daily **32 文件 / 267 断言**；guards **81 文件 / 915 断言**（静态 `test()` 调用点口径，与 `test-tier-guard::T4` 同源）；`npm run probe:stage` 6 步断点探针。source：`server/test-tier-registry.mjs`。**guards 当前 0 红**（批次 641 清完 `B-639-2` 的 5 红）。
 - **换轨**：`preflight-cutover --strict` exit 0；契约 50 表；生产只走个人密码（`D-882`）。source：`deploy/CUTOVER_RUNBOOK.md`。
 - **分支 / CI**：当前在 `main`（已合并 `release/2026-11-launch` 88 条）；远端 main = `f3c94848b`；619–636 已推送（含脏乱繁专项七批 ＋ 五次收口）；CI run `45573630775`（daily / deploy-verify / install-linux 三 job success）@ `f3c94848b`；`P-7` 已按 `D-924` 恢复深链展开；**637 起不主动 push**（`D-935`）。
@@ -66,7 +66,7 @@ status: active
 - `L-02`（**外部门**）Linux：CI `install-linux` 全链已绿（run `45572866398`）；systemd / useradd / cron / nginx 待真机。
 - `M-01`（**外部门**）手机验收台已备（`npm run acceptance` → `/mobile`）；三任务真机点击待支书完成。
 - `CI`（**外部门**）daily / deploy-verify / install-linux 三 job 已绿（run `45572866398`）；nightly 四片 run `45528018581` 均止于「安装 Playwright 浏览器」步（环境类，待重跑）。
-- `L-13` 页签 IA：A 40 / B 6 / C 0；6 个超 4 块页签登记例外；F-2 已按 `D-932` 落地（卡头 CTA＋合卡）。
+- `L-13` 页签 IA：A 40 / B 6 / C 0；**14 个超 4 块页签**登记例外；F-2 已按 `D-932` 落地（卡头 CTA＋合卡）。
 - `L-14` / `L-15` 工作流新维度：先出方案；`L-17` 宽表阈值：单表 ≥ 1 万行触发；`L-18` 组件散件：随改动收敛。
 
 ### 下一批任务

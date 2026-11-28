@@ -56,7 +56,7 @@ dynamic_role:
 | .ctx/SNAPSHOT.md | 2026-11-22 | — | [AI] | 系统现状基线（reference）：只答「系统现在长什么样」；schema v19 / 业务 50 表。 |
 | .ctx/ACTIVE_RULINGS.md | 2026-11-29 | — | [工程师]+[AI] | 现行有效裁定**索引**（reference）：只答「到哪找某条现行口径」；跨域摘要 + 18 领域索引，规则正文在 `content/01–05`。 |
 | .ctx/ENGINEERING_ASSESSMENT.md | 2026-11-29 | — | [工程师]+[AI] | 工程化评估与改造行动线（reference）：六维证据 / 残项 / 改进项与 §四 外部门台账；判例覆盖与测试读数以 `test-tier-registry.mjs` 与证据台账为准；六维 78/80/75/70/72/70（`D-918`＋`D-945`） |
-| .ctx/REVIEW_QUEUE.md | 2026-11-28 | — | [工程师]+[AI] | 支书评议队列（reference）：只答「要评议什么 ＋ 评议怎么做」；批次 644 三条人工核 AI 核完闭环删行（余 `B-639-1`）。 |
+| .ctx/REVIEW_QUEUE.md | 2026-11-29 | — | [工程师]+[AI] | 支书评议队列（reference）：只答「要评议什么 ＋ 评议怎么做」；批次 644 三条人工核 AI 核完闭环删行（余 `B-639-1`）。 |
 | .ctx/logs/archive/2026-10/AUDIT_ROUND1_WORKBENCH_STRUCTURE.md | 2026-10-19 | — | [工程师]+[AI] | Round 1 工作台结构审计报告（53 条 triage + 三路审查 + 共识/分歧/裁定 + 证据门）；修复 spec 落盘后可归档或删除。 |
 | .ctx/logs/archive/2026-10/AUDIT_ROUND2_MINIMUM_THREE_COSTS.md | 2026-10-19 | — | [工程师]+[AI] | 见日志批次 597 |
 | .ctx/logs/archive/2026-10/AUDIT_ROUND3_4_COMBINED.md | 2026-10-19 | — | [工程师]+[AI] | 见日志批次 597 |

@@ -25,7 +25,7 @@ related_files: [content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md, conte
 |------|------|---------------------|
 | 业务与数据正确性 | **78 / 100** | 46 页签 D1 读口全 2xx；换轨逐表行数与 sha256 一致（批次 527，契约 50 表）；应到口径单一源 `roster-eligibility.js`、待办读权限 `todo-read-policy.mjs`；议程分类两端同源；D2 处置 46/46（5 条对账规则 pass ＋ 41 条 `countSkip` 理由，`W7` 守）；C2 往返 **37 pass** / 12 destructive exception（有理由）。残项：D2 规则仅覆盖 5 个「单集合」页签。 |
 | 安全与权限 | **80 / 100** | 矩阵 **163 条**（156 enforced / 5 self-service / 2 public / 0 known-risk），守卫断言运行期路由 ≡ 矩阵；会话 3 小时；production 单支部；public 门厅 fail-closed；`security-hardening` 8/8、`multi-branch-read-filter` 9 组、个人密码 21/21；多支部读面逐口取证 ＋ 开关演练 26/26（`evidence/2026-11-23/multi-branch-read-ports.md`）。残项：共享口令仅非生产回退。 |
-| 最小三成本体验（含前端与交互） | **75 / 100** | 46 页签 **P0 0 / P1 0 / P2 0 / exception 44**；F1–F8 全绿；跳转 fail-closed、活动详情四段、卡头单源、三份前端契约；页签 IA **A 40 / B 6 / C 0**；手机验收台把真人动作压到 3 次点击。残项：真人签收未完成、6 个超 4 块页签登记例外、F-2 待裁（`P-5`）。 |
+| 最小三成本体验（含前端与交互） | **75 / 100** | 46 页签 **P0 0 / P1 0 / P2 0 / exception 44**；F1–F8 全绿；跳转 fail-closed、活动详情四段、卡头单源、三份前端契约；页签 IA **A 40 / B 6 / C 0**；手机验收台把真人动作压到 3 次点击。残项：真人签收未完成、**14 个超 4 块页签均登记例外**、F-2 待裁（`P-5`）。 |
 | 测试与发布质量 | **70 / 100** | daily **32 文件 / 267 断言**；guards **81 文件 / 915 断言**（静态 `test()` 调用点口径）；四层 runner 由 registry 单一源驱动；CI run `45573630775`（daily / deploy-verify / install-linux 三 job success，push `f3c94848b`）。残项：full 刚恢复全绿（本批修掉 12 处夹具/守卫漂移，说明测试维护长期滞后）、nightly 四片 run `45528018581` 均止于 Playwright 安装步（环境类，断言未执行）、审计脚本不进 daily。 |
 | 架构与可维护性（原「架构复杂度与变更成本」） | **72 / 100** | `write-policy-matrix` 为写权限唯一机读源；契约落 `content/04_web_design/contracts/`；四层 runner 单源；壳层尺寸已单表（`DS_03 §12.7`）。残项：双适配器未收敛、组件散件触发制（`B-541-7`）、守卫台账与代码同步成本高（本批 71 条行号漂移）。 |
 | 运行、部署与跨组织复用 | **70 / 100** | 换轨逐表 sha256 一致（批次 527）；生产空库 `preflight-cutover --strict` exit 0 / 警告 0；迁移前备份；`start:review` 独立库；`deploy/verify-linux.sh` 6/6；Linux CI `install-linux` 全链绿（run `45479385134`）；备份 `integrity_check=ok`；`npm audit --omit=dev` **0**。残项：systemd / useradd / cron / nginx 真机段未验。 |
@@ -77,8 +77,8 @@ related_files: [content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md, conte
 
 ### 2.3 最小三成本体验（含前端与交互） —— 75/100
 
-**证据**：46 页签 **P0 0 / P1 0 / P2 0 / exception 44**；F1–F8 全绿；M1–M3 与 4 个独立对象池例外在位；待办跳转 fail-closed（31 类动作 × 6 台登记）；议程待议池同源；`renderDataTable` 单一出口；活动详情四段；分工视图 2；卡头单源；三份前端契约常驻。
-**残项**：真人 5 任务签收未完成（自动走查 ＋ 截图不计验收）；页签 IA **A 40 / B 6 / C 0**；6 个超 4 块页签登记例外；顶栏同族漏改一次（`CASE-DESIGN-044`：`<a>` 改 36、`<button>` 仍 44）。
+**证据**：46 页签 **P0 0 / P1 0 / P2 0 / exception 44**（**2026-11-29 全站复跑 224.7s**，F/D/C/E/M 全维度；无 P0/P1/P2 缺陷）；F1–F8 全绿；M1–M3 与 4 个独立对象池例外在位；待办跳转 fail-closed（31 类动作 × 6 台登记）；议程待议池同源；`renderDataTable` 单一出口；活动详情四段；分工视图 2；卡头单源；三份前端契约常驻。
+**残项**：真人 5 任务签收未完成（自动走查 ＋ 截图不计验收，属外部门）；页签 IA **A 40 / B 6 / C 0**；**14 个超 4 块页签**均登记例外理由（`TAB_BLOCK_BASELINE`；2026-11-29 全站复跑实测，无未登记超限）；顶栏六控件已于批次 603（`D-913`）统一为桌面 36 / 移动 44——`CASE-DESIGN-044` 的「`<button>` 仍 44」残句已消。
 **下一改进项**（`B-603-3`）：**不再设「压到 200 以下」这类数字目标**——调色板状态文字（基线 **291 处 / 56 文件**）与手拼徽章（基线 **43 文件**）的验收标准就是守卫本身：逐文件不超基线、不出现新文件（`color-ratchet-guard::①` / `component-ratchet-guard::①`）。新增代码必须走 `--status-*-text` / `badgeHtml()`；存量只在动到该文件时顺带下降并同批下调基线。复评触发：任一基线计数下降或出现新文件（守卫判红）。
 
 ### 2.4 架构与可维护性（原「架构复杂度与变更成本」） —— 72/100
