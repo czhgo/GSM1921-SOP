@@ -83,7 +83,8 @@ test('S2 写入口径锁定：前端 submitIssue/approveDraft 与服务端 POST/
   assert.ok((issues.match(/branchId:\s*_writeBranchId\(\)/g) || []).length >= 2,
     'submitReport/requestReport 等内部写口亦须落 branchId');
 
-  const resources = read(join(ROOT, 'server', 'routes', 'resources', 'index.js'));
+  // S3 批次 658：意见反馈语义端点已切到 `issues-routes.js`（原 index.js 内联块）
+  const resources = read(join(ROOT, 'server', 'routes', 'resources', 'issues-routes.js'));
   assert.match(resources, /const branchId = actorBranchId\(actor\)/, 'server POST 须取登录人所属支部（权威），党委不得回落默认支部');
   // PowerShell checkout uses CRLF; allow either LF or CRLF between record fields.
   assert.match(resources, /branchId,\r?\n\s*title:/, 'server 落库记录须含 branchId');

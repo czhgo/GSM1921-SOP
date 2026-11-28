@@ -10,6 +10,16 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 658（2026-11-29）· S3 第 6 片：`index.js` 切出意见反馈域（`issues-routes.js`）＋ 乐观锁判据下沉
+
+- **为什么**：S3 从语义端点转到 `resources/index.js`（2021 行）。先切**自足且边界清晰**的意见反馈域（5 条路由 ＋ 脱敏 / 受众 / 表态投影），并顺带把该域依赖的 `_assertRowVersion` 从主干下沉到叶子件，避免新模块反向 import 主干。
+- **做法**：机械逐行搬迁 268 行到 `issues-routes.js::registerIssueRoutes(router, db)`，在原注册点调用 ⇒ 路由集合与顺序不变；`_assertRowVersion` → `write-validation.js::assertRowVersion（导出，index.js 与 issues-routes 同引一份）`。index.js 2021→**1756**（E6 基线下调 1756）。
+- **矩阵 evidence**：3 行（`POST /issues` · `PATCH /issues/:id` · `POST /issues/:id/reactions`）由 `index.js#L…` 行号改为 `issues-routes.js::registerIssueRoutes`（行号漂移免疫）。
+- **拿不准（1 处，当场修复）**：首轮搬迁漏导 `resourceRowsForActor` 与 `_assertRowVersion` ⇒ 7 个 issue 测试 500；补导并把乐观锁下沉到 `write-validation.js`（单一源，两处调用同用）。另 `issue-branch S2` 静态断言原读数指向 index.js，已改指新模块（判据不变）。
+- **基线**：`branch-resolve` index.js 18→14、增 `issues-routes.js`: 4（总数守恒）；`module-load` E6 index.js 2021→1756。
+- **读数**：issue 七件 ＋ 写口校验 / 生命周期判据 ＋ 写口矩阵 ＋ records-endpoints → **92/92**；`branch-resolve` ＋ `doc-consistency` 26/26；`module-load` E6/E7 2/2；`test:daily` **270 全绿 164.6s**。
+- **边界**：不改路由路径 / 响应字段 / 业务语义；`index.js` 余 CRUD 主循环 / 快照 / 配置三块待续；不 push（`D-935`）。
+
 ## 批次 657（2026-11-29）· S3 第 5 片：切出支书任命 / 支委身份配置（`semantic-branch-roles.js`，`semantic-routes` 收成 40 行装配）
 
 - **为什么**：S3 收口 `semantic-routes`。最后一块内聚语义（支书任命 ＋ 支委身份配置，169 行）切出后，本文件只剩注册调用；后续新增语义端点按域建模块、在装配点追加一行即可。

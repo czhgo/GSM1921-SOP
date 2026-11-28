@@ -474,19 +474,19 @@ const NON_RESOURCE_ROWS = [
     method: 'POST', path: '/api/v1/issues', resource: 'issues',
     middleware: 'requireAuth', roleGate: '须有支部归属（党委账号拒绝）；本人提交', ownership: 'self',
     fieldLocks: ['submittedBy/_realPersonId（服务端会话）', 'status（服务端置 open）', 'tokenHash（服务端生成）'],
-    evidence: 'server/routes/resources/index.js#L1483-L1579', status: 'self-service',
+    evidence: 'server/routes/resources/issues-routes.js::registerIssueRoutes', status: 'self-service',
   },
   {
     method: 'PATCH', path: '/api/v1/issues/:id', resource: 'issues',
     middleware: 'requireRole(ISSUE_DISPOSITION_SET)', roleGate: '支委层处置位 + 同支部', ownership: 'branch',
     fieldLocks: ['白名单字段局部合并（不擦匿名真身）'],
-    evidence: 'server/routes/resources/index.js#L1643', status: 'enforced',
+    evidence: 'server/routes/resources/issues-routes.js::registerIssueRoutes', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/issues/:id/reactions', resource: 'issues',
     middleware: 'requireAuth', roleGate: '登录成员 + 同支部 + 可读该反馈；只写本人表态', ownership: 'self',
     fieldLocks: ['reactions（只增删本人 personId）', '出口只回计数与 myReactions，不回传 personId 数组'],
-    evidence: 'server/routes/resources/index.js#L1704-L1738; server/test/issue-reactions.test.mjs', status: 'self-service',
+    evidence: 'server/routes/resources/issues-routes.js::registerIssueRoutes; server/test/issue-reactions.test.mjs', status: 'self-service',
   },
 
   // ── resources/workgroup-routes.js ───────────────────────────────

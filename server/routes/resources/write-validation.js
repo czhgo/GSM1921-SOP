@@ -203,3 +203,27 @@ export function validateResourceWrite(name, body, method = 'post') {
 
   return errors.length ? errors.join('；') : null;
 }
+
+// ════════════════════════════════════════════════════════════════
+//  全资源乐观锁（批次 564 · Task 16；S3 批次 658 自 `index.js` 原样下沉）
+// ════════════════════════════════════════════════════════════════
+// 口径：PATCH 写库前比对 `If-Match` 与库内 `updatedAt`——
+//   · 缺头且行内已有 `updatedAt` ⇒ 428 `PRECONDITION_REQUIRED`（不写库；客户端须先读到该行版本）；
+//   · 头值与库值都给出且不等 ⇒ 409 `VERSION_CONFLICT`，带 `latest`（服务端当前整行，供前端就地刷新）；
+//   · `If-Match: *` ⇒ 显式强制写；行内无 `updatedAt`（历史库 / 回填前）⇒ 放行，不得 500。
+// 为什么单点注入：版本只在读口拿得到，写口在 `api-adapter.js::_request` 统一注入 ⇒ 表单文件零改动。
+// 边界：聚合根行（`actSubRecords` / `tfSubRecords` 的 `__root__` 单行）不带按行版本，调用侧跳过——
+//   这两域的并发由快照 `_versions` 集合锁拦（同一套锁的另一层）。
+export function assertRowVersion(existingData, req) {
+  const current = existingData && typeof existingData === 'object' ? existingData.updatedAt : undefined;
+  if (!current) return null; // 历史行无版本戳：放行（`db.js::backfillUpdatedAt` 幂等补齐，启动后即有）
+  const ifMatch = String(req.get('If-Match') || '').trim();
+  if (!ifMatch) {
+    return { status: 428, body: { error: '缺少 If-Match：请携带该行当前 updatedAt', code: 'PRECONDITION_REQUIRED' } };
+  }
+  if (ifMatch === '*') return null;
+  if (ifMatch !== current) {
+    return { status: 409, body: { error: '该记录已被他人修改，请刷新后重试', code: 'VERSION_CONFLICT', latest: existingData } };
+  }
+  return null;
+}

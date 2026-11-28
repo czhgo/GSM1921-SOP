@@ -3,7 +3,7 @@
 // ════════════════════════════════════════════════════════════════
 // 为什么要这层守卫：
 //   · 批次 564 给通用资源 PATCH 加了乐观锁：缺 `If-Match` 返回 428、戳不符返回 409
-//     （`server/routes/resources/index.js::_assertRowVersion`）。
+//     （`server/routes/resources/write-validation.js::assertRowVersion`；S3 批次 658 自 index.js 下沉）。
 //   · 审计驱动 `scripts/audit/checks-crud.mjs` 的 C2 往返仍发裸 PATCH ⇒ 每次 `audit-tabs --all`
 //     把正常 CRUD 往返记成 P0（实测 23 条：todos 21 / partyGroups 1 / notices 1，全 428）。
 //   · 本守卫把「审计脚本内的 PATCH 必须带版本头」钉成静态判据：允许统一助手 `patchRow` 自带
