@@ -148,7 +148,7 @@ Layer 7: 审计参考层（审计与参考）
 │   │   └── party-committee.html       [工程师]+[AI] 党委后台工作台（支部实例+支书任命+支部上报，P1-P3）
 │   └── src/                           [工程师]+[AI] ESM 模块化源码
 │       ├── entries/                   [工程师]+[AI] 页面入口（基础页 entry + ws-* 工作台入口 + tabs/ 角色 Tab，非全量）
-│       ├── components/                [工程师]+[AI] 共享组件（ui/shell/sections/feedback/record/governance/dashboard，非全量）
+│       ├── components/                [工程师]+[AI] 共享组件（ui/shell/sections/feedback/record/governance〔wizard/pickers/panels/views〕/dashboard）
 │       ├── capabilities/              [工程师]+[AI] 能力声明（2026-09-29 批次 267 由 modules/capabilities/ 上提为顶层，非全量）
 │       ├── core/                      [工程师]+[AI] 内核（2026-09-29 批次 267 分四子域：base/domain/boot/session，非全量）
 │       ├── data/                      [工程师]+[AI] 数据形态层（门面 `data-adapter.js` ＋ `adapters/` 运行时适配 ＋ `seed/` 种子与迁移 ＋ `mock/` 演示数据）

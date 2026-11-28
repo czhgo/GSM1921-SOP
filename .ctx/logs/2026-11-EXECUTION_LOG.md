@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 646（2026-11-28）· S1b：`components/governance/` 拆四子域（执行 `D-942` ADR）
+
+- **为什么**：结构 ADR 的 S1b——`governance/` 22 件混放向导（1630 行）/ 选人 / 面板 / 视图四类职责。
+- **做法**：`git mv` 22 件（wizard 1 / pickers 4 / panels 10 / views 7）；脚本改签 45 文件 228 处（含 `style-baseline` 12 处基线路径）；补漏两种形态——`../governance/NAME.js` 与 `join('components','governance','NAME.js')`，68 文件 110 处；`style-ratchet::R3` 的 `MODULES` 数组同批改准。
+- **拿不准（1 处）**：`workgroup-permissions.js` 全仓 0 处 import——按 ADR 放入 `panels/` 而非删除（是否死件由 `component-ratchet::D3` 与入口可达性判决，本批不扩权）。
+- **含 645 遗留**：9 份 content md 的 frontmatter 未刷卡（645 只改其路径引用），本批统一刷到 2026-11-28 并同步 `TIMESTAMPS` 9 行（`doc-consistency::S13`）。
+- **读数**：`import-path` ＋ `module-load` 绿；`component` ＋ `color` ＋ `style` ＋ `module-load` 308/308；`test:daily` 与 `test:guards` 见终验；旧路径 grep 0。
+- **边界**：不改组件逻辑与样式；`pickers.js` 仍是选人域唯一出口（`person-consistency::S5` 未变）；不 push。
+
 ## 批次 645（2026-11-28）· S1a：`docs/src/data/` 分三子目录（执行 `D-942` ADR）
 
 - **为什么**：结构 ADR 的 S1a——把「运行时适配 / 种子与迁移 / 演示数据」三类职责分开，解决 `data/` 11 散件与 `mock/` 平铺。
