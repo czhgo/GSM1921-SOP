@@ -4,7 +4,8 @@
 //
 //  为什么单列一件：`publication_audits` 是「谁在什么时候把哪条内容放到了什么可见范围」的
 //  只增不改台账（发布 / 撤回 / 改期 / 过期 / 支部采纳都会写）。党委内容写口
-//  （`semantic-routes.js::registerExtraSemanticRoutes` 尾部）与后续任务共用同一处写入逻辑，
+//  （`semantic-committee.js::registerCommitteeRoutes` / `semantic-committee-multidomain.js::registerCommitteeMultidomainRoutes`）
+//  与后续任务共用同一处写入逻辑，
 //  避免两条写口各拼一份字段而漂移。
 //
 //  口径（与 `server/data/domain-contract.mjs` 的 `publication_audits` 契约同形）：

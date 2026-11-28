@@ -14,7 +14,8 @@
 //    · 发布面变化只经 `publication-audit.js::writePublicationAudit` 一条出口留痕
 //      （resourceType='notice'，action = publish / unpublish / update-scope）。
 //
-//  挂载：`semantic-routes.js::registerExtraSemanticRoutes` 末尾（纯追加，不移动既有行号）。
+//  挂载：`semantic-committee-multidomain.js::registerCommitteeMultidomainRoutes`（由
+//    `semantic-routes.js::registerExtraSemanticRoutes` 在原注册点调用）。
 // ════════════════════════════════════════════════════════════════
 import { randomUUID } from 'node:crypto';
 import { requireRole } from '../auth.js';

@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 656（2026-11-29）· S3 第 4 片：切出党委内容 / 党委多域写入（两个模块，`D-942`）
+
+- **为什么**：继续 S3。`semantic-routes.js` 尾部党委块 ~1009 行，整片切出会再造一个 >800 行文件（E6 只降不增）⇒ 按「活动内容 / 多域写入与查看」两片切，两新件均落 ≤800。
+- **做法**：脚本按行切片、机械逐行搬迁 —— `semantic-committee.js::registerCommitteeRoutes`（活动创建/编辑/取消/归档/发布面 + 发布留痕读 + 下发/采用/同步 + 强调通知，621 行）与 `semantic-committee-multidomain.js::registerCommitteeMultidomainRoutes`（院级资料 / 支部档案补录 / 名册提案 / 党委公开通知 / 支部走访 / 跨组汇总，441 行）；`registerExtraSemanticRoutes` 在原注册点按原序调用 ⇒ **路由集合与注册顺序不变**（脚本对 HEAD 做 24 条路由集合比对，missing 0）。semantic-routes.js 1260→**217**（薄装配：工作组 + 申诉 + 未读/审计 + 任命/支委 + 交接 + 党委两模块）。两新件 ≤800 ⇒ 不进 E6 基线；semantic-routes 降至 217 ⇒ 从 `LARGE_FILE_BASELINE` 删除（40→39 条）。
+- **矩阵 evidence**：16 行党委写口改准 —— 活动九行 → `semantic-committee.js::registerCommitteeRoutes（…）`；院级资料 / 补录档案 / 名册提案 / 走访四组七行 → `semantic-committee-multidomain.js::registerCommitteeMultidomainRoutes（…）`；任命 / 支委两行仍指 `semantic-routes.js`（该块未切）。
+- **拿不准（1 处，当场发现并修复）**：`branch-resolve-single-source-guard` R1 报红 —— 653–655 切出的 `semantic-appeals.js`(1) / `semantic-audit-unread.js`(4) / `semantic-handoffs.js`(1) 三件**从未登记基线**（当时未跑该守卫，属跨批遗留红）。本批补登三件，并把 `semantic-routes.js` 9→1、新增 `semantic-committee-multidomain.js` 2，回落处数总数守恒 9（`semantic-committee.js` 0 处不入表）。
+- **读数**：`write-policy-matrix` / `write-policy-evidence-guard` / `write-policy-gaps` / `records-endpoints` / `roles-sync` / 党委四件 → **57/57**；`branch-resolve` 3/3；`module-load` E1–E7 **7/7**（E6 39 条、E7 方向不变）；doc 组 **77/77**；`test:daily` **270 全绿 185.2s**。
+- **边界**：不改路由路径 / 响应字段 / 业务语义（逐行搬迁）；余 `resources/index.js` 拆 CRUD/快照/配置、`gates` 归组、任命/支委块待后续片；不 push（`D-935`）。
+
 ## 批次 655（2026-11-29）· S3 第 3 片：切出交接 / 成员确认 / 里程碑组（`D-942`）
 
 - **为什么**：继续 S3。切出 `semantic-routes.js` 第三块内聚语义——三委数据交接（handoffs ＋ 接收方确认）、名册成员确认（发起 ＋ 决策）、批次里程碑（只读）。

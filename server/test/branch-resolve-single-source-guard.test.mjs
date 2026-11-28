@@ -45,7 +45,11 @@ export const BRANCH_FALLBACK_BASELINE = Object.freeze({
   'server/routes/resources/branch-scope.js': 7,
   'server/routes/resources/gates.js': 6,
   'server/routes/resources/index.js': 18,
-  'server/routes/resources/semantic-routes.js': 9,
+  'server/routes/resources/semantic-appeals.js': 1,
+  'server/routes/resources/semantic-audit-unread.js': 4,
+  'server/routes/resources/semantic-committee-multidomain.js': 2,
+  'server/routes/resources/semantic-handoffs.js': 1,
+  'server/routes/resources/semantic-routes.js': 1,
   'server/routes/resources/signup-write-guard.js': 1,
   'server/routes/resources/workgroup-routes.js': 23,
 });
