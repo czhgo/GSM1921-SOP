@@ -18,6 +18,31 @@ function loginPasswordOk(password) {
     password === (process.env.LOGIN_PASSWORD || (isProductionEnv() ? '' : '123456'));
 }
 
+// ── 登录失败限流（进程内；批次 650 · D-945）──────────────────────────────────────
+// 判据：同一 (personId + IP) 在窗口内累计失败达上限 ⇒ 429（带 retryAfterMs）；登录成功即清零。
+// 只计「未知人员 / 口令错误」两类失败；停用账号（transferOut）与迁移别名失败不累计。
+// 阈值可由 env 注入（LOGIN_RATE_MAX / LOGIN_RATE_WINDOW_MS），缺省 8 次 / 5 分钟。
+const LOGIN_RATE_MAX = Number(process.env.LOGIN_RATE_MAX || 8);
+const LOGIN_RATE_WINDOW_MS = Number(process.env.LOGIN_RATE_WINDOW_MS || 5 * 60 * 1000);
+const loginFailState = new Map();
+function loginKey(req, personId) { return `${String(personId || '')}|${req.ip || ''}`; }
+function loginRateBlocked(key, now = Date.now()) {
+  const rec = loginFailState.get(key);
+  if (!rec) return 0;
+  if (now - rec.firstAt > LOGIN_RATE_WINDOW_MS) { loginFailState.delete(key); return 0; }
+  if (rec.count < LOGIN_RATE_MAX) return 0;
+  return LOGIN_RATE_WINDOW_MS - (now - rec.firstAt);
+}
+function recordLoginFail(key, now = Date.now()) {
+  const rec = loginFailState.get(key);
+  if (!rec || now - rec.firstAt > LOGIN_RATE_WINDOW_MS) loginFailState.set(key, { count: 1, firstAt: now });
+  else rec.count += 1;
+}
+function clearLoginFail(key) { loginFailState.delete(key); }
+/** 测试钩子：清空 / 读条目数（供 security-hardening 用例隔离状态）。 */
+export function __resetLoginRate() { loginFailState.clear(); }
+export function __loginRateState() { return loginFailState.size; }
+
 export function createAuthRouter(db) {
   const router = Router();
 
@@ -34,10 +59,14 @@ export function createAuthRouter(db) {
       }
       personId = mapped;
     }
+    const rateKey = loginKey(req, personId);
+    const blockedMs = loginRateBlocked(rateKey);
+    if (blockedMs > 0) return res.status(429).json({ error: 'too many requests', retryAfterMs: blockedMs });
     const userRow = db.prepare('SELECT data FROM users WHERE id = ?').get(personId);
-    if (!userRow) return res.status(401).json({ error: '未知人员' });
+    if (!userRow) { recordLoginFail(rateKey); return res.status(401).json({ error: '未知人员' }); }
     const user = JSON.parse(userRow.data);
     if (!passwordCheckDisabled() && !loginPasswordForUser(password, user)) {
+      recordLoginFail(rateKey);
       return res.status(401).json({ error: '口令错误' });
     }
     // 2026-09-14 批次 25：成员流出/转出 → 账号停用（软标记行保留，登录一律拒绝）
@@ -47,6 +76,7 @@ export function createAuthRouter(db) {
     const sessionBranch = branchOrDefault(user.branchId);
     db.prepare('INSERT INTO sessions (token, person_id, created_at, branch_id) VALUES (?, ?, ?, ?)')
       .run(token, personId, new Date().toISOString(), sessionBranch);
+    clearLoginFail(rateKey);
     res.json({ token, user: stripPasswordHash(user) });
   });
 

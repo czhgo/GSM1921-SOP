@@ -55,7 +55,7 @@ dynamic_role:
 | .ctx/TIMESTAMPS.md | 2026-11-28 | — | [工程师]+[AI] | 文件时间戳注册表；备注列只写**现状 / 边界 / 指针**（`R-89`）；纯代码行（`.js` / `.mjs`）不再逐条登记，改动日以 git 为准（批次 597）。 |
 | .ctx/SNAPSHOT.md | 2026-11-22 | — | [AI] | 系统现状基线（reference）：只答「系统现在长什么样」；schema v19 / 业务 50 表。 |
 | .ctx/ACTIVE_RULINGS.md | 2026-11-26 | — | [工程师]+[AI] | 现行有效裁定**索引**（reference）：只答「到哪找某条现行口径」；跨域摘要 + 18 领域索引，规则正文在 `content/01–05`。 |
-| .ctx/ENGINEERING_ASSESSMENT.md | 2026-11-28 | — | [工程师]+[AI] | 工程化评估与改造行动线（reference）：六维证据 / 残项 / 改进项与 §四 外部门台账；判例覆盖与测试读数以 `test-tier-registry.mjs` 与证据台账为准；六维 78/77/75/70/72/70（`D-918`） |
+| .ctx/ENGINEERING_ASSESSMENT.md | 2026-11-29 | — | [工程师]+[AI] | 工程化评估与改造行动线（reference）：六维证据 / 残项 / 改进项与 §四 外部门台账；判例覆盖与测试读数以 `test-tier-registry.mjs` 与证据台账为准；六维 78/77/75/70/72/70（`D-918`） |
 | .ctx/REVIEW_QUEUE.md | 2026-11-28 | — | [工程师]+[AI] | 支书评议队列（reference）：只答「要评议什么 ＋ 评议怎么做」；批次 644 三条人工核 AI 核完闭环删行（余 `B-639-1`）。 |
 | .ctx/logs/archive/2026-10/AUDIT_ROUND1_WORKBENCH_STRUCTURE.md | 2026-10-19 | — | [工程师]+[AI] | Round 1 工作台结构审计报告（53 条 triage + 三路审查 + 共识/分歧/裁定 + 证据门）；修复 spec 落盘后可归档或删除。 |
 | .ctx/logs/archive/2026-10/AUDIT_ROUND2_MINIMUM_THREE_COSTS.md | 2026-10-19 | — | [工程师]+[AI] | 见日志批次 597 |
@@ -82,7 +82,7 @@ dynamic_role:
 | .ctx/logs/archive/2026-09-EXECUTION_LOG.md | 2026-10-06 | 2026-10-06 | [工程师]+[AI] | 见日志批次 597 |
 | .ctx/logs/2026-10-EXECUTION_LOG.md | 2026-10-27 | — | [工程师]+[AI] | 见日志批次 597 |
 | .ctx/logs/2026-10-DECISION_LOG.md | 2026-10-22 | — | [工程师]+[AI] | 见日志批次 597 |
-| .ctx/logs/2026-11-DECISION_LOG.md | 2026-11-28 | — | [工程师]+[AI] | 11 月决策日志（当月活跃 · 决议权威源）；当前 `D-827`…`D-943`。 |
+| .ctx/logs/2026-11-DECISION_LOG.md | 2026-11-29 | — | [工程师]+[AI] | 11 月决策日志（当月活跃 · 决议权威源）；当前 `D-827`…`D-945`。 |
 | .ctx/logs/archive/2026-10/2026-10-AUDIT_R10_DATA_LIFECYCLE.md | 2026-10-23 | — | [工程师]+[AI] | 第十轮数据生命周期审查（75 条；R10 四批的依据）。 |
 | .ctx/logs/archive/2026-10/2026-10-AUDIT_UI_R11.md | 2026-10-23 | — | [工程师]+[AI] | 第十一轮前端脏乱繁审查（P0/P1/P2 与旧号 1…11）。 |
 | .ctx/logs/archive/2026-10/2026-10-R10_P3_CLOSURE.md | 2026-10-23 | — | [工程师]+[AI] | R10 P3 收口对账（R6 21 / R7 18 / 帮助注释 9）。 |
@@ -132,7 +132,7 @@ dynamic_role:
 | content/03_doc_system/STRUCTURE_TARGET.md | 2026-11-29 | — | [工程师]+[AI] | 结构目标 ADR（`D-942`）：五条设计原则、目标树、S1–S4 迁移批次与验收 / 回滚；S1a 已完成（批次 645） |
 | content/03_doc_system/DOC_MAP.md | 2026-11-28 | — | [工程师]+[AI] | 全局文档导航：五类载体索引 ＋ 目录作用表；补三行、`docs/src` 改 8 子目录（含 data 三子目录）、`workspace` 改 8 页。 |
 | content/03_doc_system/NUMBERING_REGISTRY.md | 2026-11-28 | — | [工程师]+[AI] | 编号注册表（全仓唯一分配器）：SD 70 条清单 ＋ 分配流水；规则正文在 `OPERATIONS_GUIDE §9.6/§9.7`；机检 `numbering-audit`；批次 644 D 下一号 944。 |
-| content/03_doc_system/SSOT_REGISTRY.md | 2026-11-28 | — | [工程师]+[AI] | SSOT 事实登记表：允许重复＝「有对账 ∧ 已登记」；5 条在册 ＋ 5 条不登记理由；机检 `ssot-audit`（S23）；批次 644 改准 §三 第 5 条措辞。 |
+| content/03_doc_system/SSOT_REGISTRY.md | 2026-11-29 | — | [工程师]+[AI] | SSOT 事实登记表：允许重复＝「有对账 ∧ 已登记」；5 条在册 ＋ 5 条不登记理由；机检 `ssot-audit`（S23）；批次 644 改准 §三 第 5 条措辞。 |
 | content/03_doc_system/TERMINOLOGY.md | 2026-11-24 | — | [工程师]+[AI] | 术语表（全仓唯一术语定义源）：20 条 × 9 字段；`OPERATIONS_GUIDE §19` 与 `sop/INDEX.md` 只留指针。 |
 | content/03_doc_system/SSOT_INDEX.md | 2026-09-15 | — | [工程师]+[AI] | 🗑️ **已删除**（**2026-09-25 批次 179（`P.16` 第三批）**：正文**整体并入** `content/03_doc_system/ |
 | content/03_doc_system/SERVICE_CATALOG.md | 2026-09-20 | — | [工程师]+[AI] | 🗑️ 已删除（正文并入 `ARCHITECTURE.md` **§十一 统一服务目录与角色-服务权限矩阵**）。沿革见 `.ctx/logs/`。 |
@@ -457,10 +457,10 @@ dynamic_role:
 | 文件路径 | last_updated | 移入归档日 | 角色 | 备注 |
 | --------- | ------------- | -------- | ------ | ------ |
 | server/server.js | 2026-09-02 | — | [工程师]+[AI] | 启动入口（node server.js，默认端口 3000） |
-| server/app.js | 2026-11-15 | — | [工程师]+[AI] | createApp 工厂 + JSON 错误中间件。**批次 |
+| server/app.js | 2026-11-29 | — | [工程师]+[AI] | createApp 工厂 + JSON 错误中间件。**批次 |
 | server/db.js | 2026-10-23 | — | [工程师]+[AI] | 当前 schema v12：v12 删 `issue_rev |
 | server/seed.js | 2026-10-23 | — | [工程师]+[AI] | **（2026-09-28 批次 234 去冗余：删去本文件 |
-| server/routes/auth.js | 2026-11-19 | — | [工程师]+[AI] | 登录/token/me；登录固化 `sessions.bra |
+| server/routes/auth.js | 2026-11-29 | — | [工程师]+[AI] | 登录/token/me；登录固化 `sessions.bra |
 | server/routes/member.js | 2026-11-20 | — | [工程师]+[AI] | 成员与个人档案语义接口；发展对象硬门 ＋ 副支书 roste |
 | server/routes/committee.js | 2026-11-14 | — | [工程师]+[AI] | 议题投票写口；匿名参与记录与 tally 原子提交、重复提交 |
 | server/routes/resources/branch-scope.js | 2026-11-19 | — | [工程师]+[AI] | 服务端支部范围判定（行级 / 请求级 / 版本命名空间单一入 |

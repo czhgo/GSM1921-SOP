@@ -23,6 +23,7 @@ import path from 'node:path';
 // 导入 app 会经过 uploads.js（创建上传根）：走临时目录，不碰运行库 server/uploads。
 const TMP_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'gsm-security-hardening-'));
 process.env.UPLOAD_DIR = TMP_DIR;
+process.env.LOGIN_RATE_MAX = '3'; // 批次 650：登录失败限流阈值降到 3，便于确定性断言（须在 import app 之前设）
 
 const { createApp } = await import('../app.js');
 const { __downloadRateState, __pruneDownloadRateHits } = await import('../routes/public-portal.js');
@@ -422,5 +423,66 @@ test('541-3 v15：党委在途提案部分唯一索引存在；重复插入被�
 
   for (const id of ['mcr-541-a', 'mcr-541-b', 'mcr-541-agenda-1', 'mcr-541-agenda-2']) {
     db.prepare('DELETE FROM member_change_requests WHERE id = ?').run(id);
+  }
+});
+
+
+// ════════════════════════════════════════════════════════════════
+//  批次 650 · 安全加固：登录失败限流 / 安全响应头 / 请求体上限 / 生产禁演示回退
+// ════════════════════════════════════════════════════════════════
+
+test('650-1 登录失败限流：同 personId 连续失败达阈值 ⇒ 429（带 retryAfterMs），成功清除后表清空', async () => {
+  const { __resetLoginRate, __loginRateState } = await import('../routes/auth.js');
+  __resetLoginRate();
+  const fake = 'no-such-person-rate';
+  const attempt = () => fetch(`${base}/api/v1/auth/login`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ personId: fake, password: 'x' }),
+  });
+  // 阈值 LOGIN_RATE_MAX=3（文件头注入）：前 3 次 401，第 4 次 429
+  for (let i = 0; i < 3; i += 1) {
+    const r = await attempt();
+    assert.equal(r.status, 401, `第 ${i + 1} 次失败应为 401`);
+  }
+  const blocked = await attempt();
+  assert.equal(blocked.status, 429, '达阈值后应为 429');
+  const body = await blocked.json();
+  assert.ok(body.retryAfterMs > 0, `retryAfterMs 须为正数（实得 ${body.retryAfterMs}）`);
+  assert.ok(__loginRateState() >= 1, '限流表应有该键条目');
+  __resetLoginRate();
+  assert.equal(__loginRateState(), 0, '清空后限流表为空');
+});
+
+test('650-2 安全响应头：nosniff / SAMEORIGIN / Referrer-Policy 在公开、未登录、已登录三类响应上都在', async () => {
+  const check = (res) => {
+    assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+    assert.equal(res.headers.get('x-frame-options'), 'SAMEORIGIN');
+    assert.equal(res.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
+  };
+  check(await fetch(`${base}/api/v1/health`));
+  check(await fetch(`${base}/api/v1/auth/me`));
+  check(await fetch(`${base}/api/v1/committee/publication-audits?resourceType=document`, {
+    headers: { Authorization: `Bearer ${tokens['pc-1']}` },
+  }));
+});
+
+test('650-3 请求体上限：JSON 超 2MB ⇒ 413（不透传内部错误串）', async () => {
+  const big = JSON.stringify({ personId: 'x', pad: 'a'.repeat(2 * 1024 * 1024 + 1024) });
+  const r = await fetch(`${base}/api/v1/auth/login`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: big,
+  });
+  assert.equal(r.status, 413, '超 2MB 的 JSON 体应 413');
+});
+
+test('650-4 生产形态禁演示回退：NODE_ENV=production ⇒ 注入的 deploy.js 里 SEED_FALLBACK=false', async () => {
+  const prev = process.env.NODE_ENV;
+  process.env.NODE_ENV = 'production';
+  try {
+    const r = await fetch(`${base}/src/config/deploy.js`);
+    assert.equal(r.status, 200);
+    const text = await r.text();
+    assert.match(text, /SEED_FALLBACK = false/, '生产形态不得注入演示种子回退（须 false）');
+  } finally {
+    if (prev === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = prev;
   }
 });

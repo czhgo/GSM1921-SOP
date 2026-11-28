@@ -5,7 +5,7 @@ role: "[AI]"
 layer: active
 last_updated: "2026-11-29"
 last_verified: "2026-11-29"
-latest_decision: "D-944"
+latest_decision: "D-945"
 budget: "≤300 行 / ≤30KB"
 source: [CLAUDE.md, .ctx/SNAPSHOT.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/ACTIVE_RULINGS.md, .ctx/logs/2026-11-DECISION_LOG.md]
 status: active
@@ -26,7 +26,7 @@ status: active
 - **权限**：写入口矩阵 **163 条**（156 enforced / 5 self-service / 2 public / **0 known-risk**）；守卫断言运行期写路由 ≡ 矩阵。source：`server/security/write-policy-matrix.mjs`。
 - **六维（`D-918` 重评）**：业务 **78** / 安全 **77** / 体验 **75** / 测试 **70** / 架构 **72** / 部署 **70**；只作诊断，不单独阻断合并（`D-894`）。
 - **审计**：46 页签 **P0 0 / P1 0 / P2 0 / exception 44**（批次 603 实跑 239.7s，同值；source：`.ctx/evidence/2026-11-21/tab-audit/summary.md`）；D/C 维度（批次 605 实跑，批次 606 复跑同值）：**D2 处置 46/46**（5 条规则 pass ＋ 41 条 `countSkip` 理由）、**C2 37 pass** / 12 destructive exception、P0/P1/P2 0；复跑读数：`.ctx/evidence/2026-11-23/tab-audit/summary.md`。
-- **测试（四层）**：daily **32 文件 / 263 断言**；guards **81 文件 / 915 断言**（静态 `test()` 调用点口径，与 `test-tier-guard::T4` 同源）；`npm run probe:stage` 6 步断点探针。source：`server/test-tier-registry.mjs`。**guards 当前 0 红**（批次 641 清完 `B-639-2` 的 5 红）。
+- **测试（四层）**：daily **32 文件 / 267 断言**；guards **81 文件 / 915 断言**（静态 `test()` 调用点口径，与 `test-tier-guard::T4` 同源）；`npm run probe:stage` 6 步断点探针。source：`server/test-tier-registry.mjs`。**guards 当前 0 红**（批次 641 清完 `B-639-2` 的 5 红）。
 - **换轨**：`preflight-cutover --strict` exit 0；契约 50 表；生产只走个人密码（`D-882`）。source：`deploy/CUTOVER_RUNBOOK.md`。
 - **分支 / CI**：当前在 `main`（已合并 `release/2026-11-launch` 88 条）；远端 main = `f3c94848b`；619–636 已推送（含脏乱繁专项七批 ＋ 五次收口）；CI run `45573630775`（daily / deploy-verify / install-linux 三 job success）@ `f3c94848b`；`P-7` 已按 `D-924` 恢复深链展开；**637 起不主动 push**（`D-935`）。
 - **结构**：S1a ✅ ＋ S1b ✅（批次 645 / 646）：`data/` 分 `adapters/` `seed/` `mock/`，`components/governance` 分 `wizard/` `pickers/` `panels/` `views/`；部署模板契约机检 ✅（批次 647，`deploy/verify-templates.mjs` 22 项）。S2 ✅（批次 648，`workgroup-routes` / `todo-groups` / `member` 纯判定下沉 `services/{activity,governance,member}/`，原文件再导出保符号面）· 结构守卫 E6/E7（文件 ≤800 行 / 依赖方向只减不增基线，批次 649，`module-load` precommit 层）· S3 / S4 待做——目标与判据见 `content/03_doc_system/STRUCTURE_TARGET.md`（`D-942`）。lens 证据：`.ctx/evidence/2026-11-26/structure-lens-a.md`、`.ctx/evidence/2026-11-26/structure-lens-b.md`、`.ctx/evidence/2026-11-26/structure-lens-c.md`。
@@ -49,6 +49,7 @@ status: active
 12. **表态按人存、只本人可撤**；出口只回计数与 `myReactions`，匿名反馈不回传表态人。（`D-906`）→ `server/routes/resources/index.js`。
 13. **编号规则只在 `OPERATIONS_GUIDE §9.6/§9.7` 写一次**；注册表只做清单 / 流水 / 机检投影；新号先改「下一号」再写条文。（`D-939`）→ `content/03_doc_system/NUMBERING_REGISTRY.md`。
 14. **信息与口径纪律（批次 640–642 · `D-939` / `D-940` / `D-941`）**：SSOT 复述须「有对账守卫 ∧ 已登记」，登记 ≡ 实测双向相等（`SSOT_REGISTRY`、`OPERATIONS_GUIDE §1.5`、`S23`）；判例守卫由 AI 逐条核对并**进测试文件读断言原文**（真覆盖 / 部分 / 无覆盖，依据须带断言原文）；**机检只负责定位，改正由 AI 按原则 / 规则 / 判例执行**（`H25`）；测试预算按静态 `test()` 调用点口径与 registry 同源（`S14 ⑱`）。
+
 
 ## §3 当前风险与下一步
 

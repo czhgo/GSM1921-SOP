@@ -2,7 +2,7 @@
 title: "SSOT 事实登记表（允许重复的唯一条件）"
 type: index
 role: "[工程师]+[AI]"
-last_updated: "2026-11-28"
+last_updated: "2026-11-29"
 status: active
 related_files: [OPERATIONS_GUIDE.md, ARCHITECTURE.md, NUMBERING_REGISTRY.md, content/05_ai_coding/TEST_AND_VERIFICATION.md, server/test/doc-consistency.test.mjs]
 ---
@@ -37,7 +37,7 @@ related_files: [OPERATIONS_GUIDE.md, ARCHITECTURE.md, NUMBERING_REGISTRY.md, con
 | 写口矩阵 163 条 | `(?<!\d)163\s*条` | `server/security/write-policy-matrix.mjs::WRITE_POLICY_MATRIX` | `README-server.md`、`.ctx/ACTIVE_CONTEXT.md`、`.ctx/ACTIVE_RULINGS.md`、`.ctx/ENGINEERING_ASSESSMENT.md` | `server/test/doc-consistency.test.mjs::S14【写口矩阵条数】` | active |
 | 角色键 13 键 | `(?<!\d)13\s*键` | `docs/src/core/domain/constants.js::ROLE_KEYS` | `content/02_institution/SYSTEM_ROLE_PERMISSION.md`、`content/04_web_design/data/DATA_MODEL.md`、`README-server.md` | `server/test/doc-consistency.test.mjs::S14【角色键数（合计）】` | active |
 | 旧 67 页签台账（已退役） | `(?<!\d)67\s*页` | —（历史值，无唯一源） | `content/03_doc_system/OPERATIONS_GUIDE.md`、`content/05_ai_coding/GUARD_INVENTORY.md`、`content/05_ai_coding/TAB_AUDIT_PLAYBOOK.md` | 无（例外形态①：三处均带「旧 / 归档 / 不再作为现行口径」限定） | legacy |
-| 测试断言预算 263 / 915 | `(?<!\d)(?:26\d|9[0-9]{2})\s*断言` | `server/test-tier-registry.mjs::DAILY_TEST_BUDGET`＋`GUARDS_TEST_BUDGET` | `.ctx/ACTIVE_CONTEXT.md`、`.ctx/ENGINEERING_ASSESSMENT.md` | `server/test/doc-consistency.test.mjs::S14【测试断言预算】` | active |
+| 测试断言预算 267 / 915 | `(?<!\d)(?:26\d|9[0-9]{2})\s*断言` | `server/test-tier-registry.mjs::DAILY_TEST_BUDGET`＋`GUARDS_TEST_BUDGET` | `.ctx/ACTIVE_CONTEXT.md`、`.ctx/ENGINEERING_ASSESSMENT.md` | `server/test/doc-consistency.test.mjs::S14【测试断言预算】` | active |
 
 ### 为什么只有五行（不登记的事实）
 

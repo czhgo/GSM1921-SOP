@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 650（2026-11-29）· 安全加固：登录失败限流 ＋ 安全响应头 ＋ 回归断言入 daily（`D-945`）
+
+- **为什么**：安全维残项只写「共享口令仅非生产回退」；README-server 明载「无 CORS / 无安全响应头」，登录口无失败限流。三件都是标准安全控制，缺它们无法把安全维推到 80。
+- **做法**：① `routes/auth.js` 加进程内 `(personId+IP)` 失败限流（8 次 / 5 分钟 ⇒ 429，成功清零，env 可调）；② 新增 `security-headers.js` 挂 nosniff / SAMEORIGIN / Referrer-Policy 三头（**不设 CSP**），挂载点用 app.js 第 25 行原空行就地替换；③ `security-hardening` 增 4 条断言（429 / 三头 / 请求体 2MB 413 / 生产 `SEED_FALLBACK=false`）。
+- **拿不准（2 处，已当场处置）**：① app.js 前 90 行全是 README-server 取证靶点——安全头中间件**挂在原空行**、import 置尾，行号零位移（实测 `:26` 仍是 health、总行 119）；② 安全头若设 CSP 会打断内联脚本 / CDN 字体——**只挂三条低风险头**，CSP 另批评估。首版误写 `app.use(securityHeaders())`（当工厂调用 ⇒ res undefined 崩），改 `app.use(securityHeaders)` 后 15/15 绿。
+- **预算**：`DAILY_TEST_BUDGET` 静态 263→267（security-hardening 属 daily 层，+4 断言）；`SSOT_REGISTRY` / `ACTIVE_CONTEXT` / `EA` / `server/README` 读数同批改准（`S14 ⑱` / `ssot-audit` 绿）。
+- **读数**：`security-hardening` **15/15**；`auth-password`/`auth`/`run-mode`/`session-ttl`/`doc-*` **97/97**；`test:daily` **270 全绿 212.0s**；`ssot-audit` 5 条 0 红；`doc-consistency`＋`test-tier-guard`＋`evaluation-asset-guard` 36/36。
+- **边界**：限流只护登录口、进程内（单实例够用）；不设 CSP；不改 IA / 响应字段业务语义；不 push（`D-935`）。
+
 ## 批次 649（2026-11-29）· 结构守卫 E6 / E7 入 module-load（执行 `D-942` ADR §五）
 
 - **为什么**：S1 / S2 只搬文件，缺「防回潮」机检——没有守卫时新增大文件、新增反向依赖都不会判红，结构改造会反弹。

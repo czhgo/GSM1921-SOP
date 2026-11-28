@@ -2,7 +2,7 @@
 title: "2026年11月决策日志"
 type: decision_log
 role: "[工程师]+[AI]"
-last_updated: "2026-11-28"
+last_updated: "2026-11-29"
 status: active
 related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-DECISION_LOG.md, content/04_web_design/design-system/DS_01_COLOR_AND_THEME.md, content/04_web_design/design-system/DS_03_COMPONENTS.md, content/04_web_design/design-system/DS_04_INTERACTION_AND_RESPONSIVE.md]
 ---
@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-944`，共 118 条**；下一条自 **`D-945`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-945`，共 119 条**；下一条自 **`D-946`**。
 
 ## 本月目录（2026-11）
 
@@ -138,6 +138,17 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 结构三 lens 审查定稿：目标树 ADR（S1–S4）＋ 人工核项对话内呈现规则（CASE-AI-013） | `D-942` | 2026-11-26 | 已落（批次 643） |
 | 三条在册人工核由 AI 逐条核完并闭环；口径定为「能核的 AI 核，核不了的直接问支书」 | `D-943` | 2026-11-28 | 已落（批次 644） |
 | 部署模板契约改为仓库自带静态机检（不引 systemd/nginx 环境依赖）；unit 唯一权威＝install.sh 内联段 | `D-944` | 2026-11-28 | 已落（批次 647） |
+| 安全加固：登录失败限流（8 次/5 分钟）＋ 安全响应头（nosniff/SAMEORIGIN/Referrer-Policy，不设 CSP）＋ 请求体 413 与生产禁演示回退入 daily 断言 | `D-945` | 2026-11-29 | 已落（批次 650） |
+
+## D-945 2026-11-29 — 安全加固：登录失败限流 ＋ 安全响应头 ＋ 回归断言入 daily（批次 650）
+
+> **评议 → 裁定 → 落点**：EA §2.2 残项只写「共享口令仅非生产回退」，而 README-server 明载「无 CORS / 无安全响应头」；登录口虽有口令校验但无失败限流。
+> - **登录失败限流**：`server/routes/auth.js` 进程内 `(personId + IP)` 计数，窗口内失败达上限 ⇒ 429（带 `retryAfterMs`），登录成功即清零；只计「未知人员 / 口令错误」，停用账号（transferOut）与迁移别名失败不计；阈值 `LOGIN_RATE_MAX`（缺省 8）/ `LOGIN_RATE_WINDOW_MS`（缺省 5 分钟）可由 env 调。
+> - **安全响应头**：新增 `server/security-headers.js`，挂三条**低风险**头（`X-Content-Type-Options: nosniff` / `X-Frame-Options: SAMEORIGIN` / `Referrer-Policy: strict-origin-when-cross-origin`）；**不设 CSP**（内联脚本与 CDN 字体收窄 CSP 会断加载链，风险大于收益，留待单独评估）。挂载点＝`server/app.js` 第 25 行原空行**就地替换**，保 README-server 取证行号零位移。
+> - **回归断言入 daily**：`security-hardening` 增 4 条（限流 429 / 三头在位 / 请求体超 2MB 413 / 生产形态注入 `SEED_FALLBACK=false`）；`DAILY_TEST_BUDGET` 静态 263→267，`SSOT_REGISTRY` / `ACTIVE_CONTEXT` / `EA` / `server/README` 读数同批改准。
+> - **未选**：① 收窄 CSP（会断页面）；② 分布式限流（当前单实例内存足够，多实例再评估）；③ 再收紧请求体上限（`/snapshot` 需 24MB，2MB JSON 已够业务）。
+> - **读数**：`security-hardening` 15/15；`auth-password` / `auth` / `run-mode` / `session-ttl` / `doc-*` 97/97；`test:daily` **270 全绿 212.0s**（含 +4 断言）。
+> - **落点**：`server/security-headers.js`、`server/app.js`、`server/routes/auth.js`、`server/test/security-hardening.test.mjs`、`server/test-tier-registry.mjs`、`content/03_doc_system/SSOT_REGISTRY.md`。
 
 ## D-944 2026-11-28 — 部署模板契约机检口径（批次 647）
 
@@ -1117,7 +1128,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-944`**（共 **118** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-945`**（共 **119** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 

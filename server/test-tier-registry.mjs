@@ -88,7 +88,7 @@ export const DAILY_FILE_BUDGET = 32;
  *  2026-11-23 批次 605：`workbench-audit-coverage` 增 W7（D2 处置完整性：每页签有对账规则或 countSkip 理由、
  *    total 规则带 countSelector、规则数只增不减，含两条反例）⇒ 实测 **264**；按 264 登记（余量 0）。
  *  2026-11-26 批次 642：642 收口时按 `countTestCases`（静态 `test()` 调用点）实测校准为 **263**；此前常量与台账混用运行期读数，现统一到静态口径。 */
-export const DAILY_TEST_BUDGET = 263;
+export const DAILY_TEST_BUDGET = 267; // 批次 650：security-hardening +4（登录失败限流 / 安全响应头 / 请求体 413 / 生产禁演示回退），静态 263→267
 
 /** guards 文件数预算（静态守卫；按需跑，不阻塞日常）
  *  2026-11-08 波次 A：daily 迁入 6 件 ⇒ 实测 99 文件，按 99 登记。
