@@ -99,7 +99,9 @@ test('U5 新增界面不引入裸 text-[13px]，新增块无硬编码 hex', () =
   assert.ok(banner.length > 200, '抽取口径失效：详情横幅块为空（守卫会恒真）');
   assert.ok(!HEX_RE.test(banner), '详情横幅块不得写硬编码 hex');
   // 批次 540 波次 4：强调通知卡收进页尾「管理动作」折叠，抽取口径改为「常量起点 → 按钮 id」。
-  const emphasisCard = between(entry, 'const emphasisCardHtml = committeeCopy && canManageThisCopy', 'id="committee-emphasis-btn"');
+  // S4 批次 671：强调通知卡随 buildManageCards 进 activity-entry-manage.js（读点改准，判据不变）。
+  const manage = read('entries/pages/activity-entry-manage.js');
+  const emphasisCard = between(manage, 'const emphasisCardHtml = committeeCopy && canManageThisCopy', 'id="committee-emphasis-btn"');
   assert.ok(emphasisCard.length > 100, '抽取口径失效：强调通知块为空');
   assert.ok(!HEX_RE.test(emphasisCard), '强调通知块不得写硬编码 hex');
 

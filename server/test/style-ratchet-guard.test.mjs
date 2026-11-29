@@ -1361,8 +1361,9 @@ await (async () => {
     // 棘轮：只降不升。
     // 2026-11-29 批次 666 / 667（S4）：两个大 tab 拆件 ⇒ 含离档值的文件 99 → **107**
     //   （处数 1056 不动，纯切分；新增离档值仍由上面 total 判红）。
+    // 2026-11-30 批次 671（S4）：activity-entry 拆出 agenda / manage ⇒ 文件 113 → **115**（处数不动）。
     const TOTAL_BASELINE = 1056;
-    const FILE_BASELINE = 113;
+    const FILE_BASELINE = 115;
     const walk = (dir, out = []) => {
       for (const n of readdirSync(dir)) {
         if (n === 'vendor') continue;

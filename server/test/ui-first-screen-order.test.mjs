@@ -234,6 +234,8 @@ test('F9 基线非空转：规模 ≥45、每条含数值 blocks 与 reason 字�
 //   `.ctx/evidence/2026-11-10/activity-detail/`。
 test('F10 活动详情：对象头 + 事项轴，写口宿主与首屏块数守住', () => {
   const src = readFileSync(join(ROOT, 'docs', 'src', 'entries', 'pages', 'activity-entry.js'), 'utf8');
+  // S4 批次 671：页尾管理动作与汇报汇总随 buildManageCards / buildReportsSummaryHtml 进 manage 模块（读点改准）。
+  const manageSrc = readFileSync(join(ROOT, 'docs', 'src', 'entries', 'pages', 'activity-entry-manage.js'), 'utf8');
   const start = src.indexOf('<!-- ① 对象头（批次 540 波次 4 · A 方案）');
   assert.ok(start > 0, '未找到活动详情对象头注释：重排结构被写坏的征兆');
   const end = src.indexOf('\n  `;', start);
@@ -293,7 +295,7 @@ test('F10 活动详情：对象头 + 事项轴，写口宿主与首屏块数守�
   // 6) 写口宿主与既有调用不得因重排丢失
   for (const id of ['activity-signup-section', 'signup-close-btn', 'committee-emphasis-btn',
     'work-assignments-host', 'workgroup-reports-summary', 'activity-manage-section']) {
-    assert.ok(src.includes(id), `重排后丢了宿主 / 钩子 #${id}`);
+    assert.ok(src.includes(id) || manageSrc.includes(id), `重排后丢了宿主 / 钩子 #${id}`);
   }
   for (const call of ['renderSignupSection(', 'renderSignupList(', 'renderWorkgroupMemberEditor(',
     'bindSignupEvents(', 'bindWorkgroupMemberEditor(', '_bindWorkAssignments(', '_closureStepperHtml(']) {
@@ -310,9 +312,9 @@ test('F10 活动详情：对象头 + 事项轴，写口宿主与首屏块数守�
     '非正式会议才推「报名名单」视图');
   assert.match(src, /const signupInlineHtml[\s\S]{0,300}id="activity-signup-section"/,
     '报名区应内联在参与区顶部并保留 activity-signup-section 宿主');
-  assert.match(src, /const memberEditorCardHtml[\s\S]{0,400}memberEditorHtml/,
+  assert.match(manageSrc, /const memberEditorCardHtml[\s\S]{0,400}memberEditorHtml/,
     '成员与分工应包成管理动作卡（memberEditorCardHtml）');
-  assert.match(src, /const manageCards = \[memberEditorCardHtml/,
+  assert.match(src, /const manageCards = buildManageCards\(/,
     '成员与分工卡应并进 manageCards（页尾管理动作）');
   assert.match(src, /class="btn-accent detail-signup-cta"/,
     '跟随滚动的报名按钮缺失（.detail-signup-cta）');

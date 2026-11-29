@@ -3,8 +3,8 @@ title: "Active Context — 当前判断入口"
 type: active_context
 role: "[AI]"
 layer: active
-last_updated: "2026-11-29"
-last_verified: "2026-11-29"
+last_updated: "2026-11-30"
+last_verified: "2026-11-30"
 latest_decision: "D-945"
 budget: "≤300 行 / ≤30KB"
 source: [CLAUDE.md, .ctx/SNAPSHOT.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/ACTIVE_RULINGS.md, .ctx/logs/2026-11-DECISION_LOG.md]
@@ -29,7 +29,7 @@ status: active
 - **测试（四层）**：daily **32 文件 / 267 断言**；guards **81 文件 / 915 断言**（静态 `test()` 调用点口径，与 `test-tier-guard::T4` 同源）；`npm run probe:stage` 6 步断点探针。source：`server/test-tier-registry.mjs`。**guards 当前 0 红**（批次 641 清完 `B-639-2` 的 5 红）。
 - **换轨**：`preflight-cutover --strict` exit 0；契约 50 表；生产只走个人密码（`D-882`）。source：`deploy/CUTOVER_RUNBOOK.md`。
 - **分支 / CI**：当前在 `main`（已合并 `release/2026-11-launch` 88 条）；远端 main = `f3c94848b`；619–636 已推送（含脏乱繁专项七批 ＋ 五次收口）；CI run `45573630775`（daily / deploy-verify / install-linux 三 job success）@ `f3c94848b`；`P-7` 已按 `D-924` 恢复深链展开；**637 起不主动 push**（`D-935`）。
-- **结构**：S1a ✅ ＋ S1b ✅（批次 645 / 646）：`data/` 分 `adapters/` `seed/` `mock/`，`components/governance` 分 `wizard/` `pickers/` `panels/` `views/`；部署模板契约机检 ✅（批次 647，`deploy/verify-templates.mjs` 22 项）。S2 ✅（批次 648，`workgroup-routes` / `todo-groups` / `member` 纯判定下沉 `services/{activity,governance,member}/`，原文件再导出保符号面）· 结构守卫 E6/E7（文件 ≤800 行 / 依赖方向只减不增基线，批次 649，`module-load` precommit 层）· **结构 S3 ✅**（批次 653–664）：`semantic-routes` 全量切片 1619→40 纯装配；`resources/index.js` 2021→263（意见反馈 / 支部配置 / 行级读投影 / 快照写穿 / 通用读口 / 通用写口 / 活动删除级联 / 能力只读判据）；`resources/gates/` 归组；矩阵 evidence 一律 `::符号`。**S4 进行中**（批次 665 第 1 批：`core/domain/constants.js` 1203→773，按域切出 `theme.js` 155 / `accent.js` 232 / `misc.js` 77；批次 666 第 2 批：`entries/tabs/secretary/calendar-tab.js` 2126→**343**，切出 `calendar-tab-write-core/-form/-panel/-tail` 四件；批次 667 第 3 批：`entries/tabs/org/taskforce-tab.js` 1943→**474**，切出 `taskforce-tab-core/-drawer/-blocks/-cards/-recruit` 五件；批次 668 第 4 批：`services/governance/todo.js` 1772→**19** 纯出口，切出 `todo-enums/-core/-store/-derivers`；批次 669 第 5 批：`entries/tabs/prop/archive-tab.js` 1536→**335**，切出 `archive-tab-core/-render/-act/-photo`；批次 670 第 6 批：`entries/pages/settings-entry.js` 1701→**117**，切出 `settings-entry-state/-model/-core/-myws/-branch/-policy`，`entries/pages/activity-entry.js` 1508→**998**（部分拆分，仍 >800 留待续批），切出 `activity-entry-context/-widgets/-taskforce`；余 `data-adapter`（1736）与 `activity-entry` 余量，每批 ≤3 文件）——目标与判据见 `content/03_doc_system/STRUCTURE_TARGET.md`（`D-942`）。lens 证据：`.ctx/evidence/2026-11-26/structure-lens-a.md`、`.ctx/evidence/2026-11-26/structure-lens-b.md`、`.ctx/evidence/2026-11-26/structure-lens-c.md`。
+- **结构**：S1a ✅ ＋ S1b ✅（批次 645 / 646）：`data/` 分 `adapters/` `seed/` `mock/`，`components/governance` 分 `wizard/` `pickers/` `panels/` `views/`；部署模板契约机检 ✅（批次 647，`deploy/verify-templates.mjs` 22 项）。S2 ✅（批次 648，`workgroup-routes` / `todo-groups` / `member` 纯判定下沉 `services/{activity,governance,member}/`，原文件再导出保符号面）· 结构守卫 E6/E7（文件 ≤800 行 / 依赖方向只减不增基线，批次 649，`module-load` precommit 层）· **结构 S3 ✅**（批次 653–664）：`semantic-routes` 全量切片 1619→40 纯装配；`resources/index.js` 2021→263（意见反馈 / 支部配置 / 行级读投影 / 快照写穿 / 通用读口 / 通用写口 / 活动删除级联 / 能力只读判据）；`resources/gates/` 归组；矩阵 evidence 一律 `::符号`。**S4 进行中**（批次 665 第 1 批：`core/domain/constants.js` 1203→773，按域切出 `theme.js` 155 / `accent.js` 232 / `misc.js` 77；批次 666 第 2 批：`entries/tabs/secretary/calendar-tab.js` 2126→**343**，切出 `calendar-tab-write-core/-form/-panel/-tail` 四件；批次 667 第 3 批：`entries/tabs/org/taskforce-tab.js` 1943→**474**，切出 `taskforce-tab-core/-drawer/-blocks/-cards/-recruit` 五件；批次 668 第 4 批：`services/governance/todo.js` 1772→**19** 纯出口，切出 `todo-enums/-core/-store/-derivers`；批次 669 第 5 批：`entries/tabs/prop/archive-tab.js` 1536→**335**，切出 `archive-tab-core/-render/-act/-photo`；批次 670 第 6 批：`entries/pages/settings-entry.js` 1701→**117**，切出 `settings-entry-state/-model/-core/-myws/-branch/-policy`，`entries/pages/activity-entry.js` 1508→**998**（部分拆分，仍 >800 留待续批），切出 `activity-entry-context/-widgets/-taskforce`；批次 671 第 7 批：`entries/pages/activity-entry.js` 998→**800**，切出 `activity-entry-agenda` 95 / `activity-entry-manage` 188；余 `data-adapter`（1736，门面不变），每批 ≤3 文件）——目标与判据见 `content/03_doc_system/STRUCTURE_TARGET.md`（`D-942`）。lens 证据：`.ctx/evidence/2026-11-26/structure-lens-a.md`、`.ctx/evidence/2026-11-26/structure-lens-b.md`、`.ctx/evidence/2026-11-26/structure-lens-c.md`。
 
 ## §2 现行裁定摘要（只留仍影响下一步）
 
@@ -71,7 +71,7 @@ status: active
 
 ### 下一批任务
 
-1. **结构 S4（下一批）**：批次 665–670 已完成 `constants.js`（1203→773）、`calendar-tab.js`（2126→343）、`taskforce-tab.js`（1943→474）、`todo.js`（1772→19）、`archive-tab.js`（1536→335）与 `settings-entry.js`（1701→117）；`activity-entry.js` 已部分拆到 998（余 `renderActivity` 单函数，留待续批到 ≤800）。**下一批**：S4 第 7 批 —— `activity-entry.js` 续拆（≤800）＋ `data-adapter.js`（1736，门面不变）；每批 ≤3 文件、一条 commit、不 push、独立可回滚。
+1. **结构 S4（下一批）**：批次 665–671 已完成 `constants.js`（1203→773）、`calendar-tab.js`（2126→343）、`taskforce-tab.js`（1943→474）、`todo.js`（1772→19）、`archive-tab.js`（1536→335）、`settings-entry.js`（1701→117）与 `activity-entry.js`（1508→800，已完成 ≤800）。**下一批**：S4 第 8 批 —— `data-adapter.js`（1736，门面不变，状态重需 getter/setter；快照引擎 `_base`/`_versions`/`_cachedMockDB` 须整簇搬迁，且 `README-server.md` 行号取证点与 `doc-line-ref` 机检须同批改准）；每批 ≤3 文件、一条 commit、不 push、独立可回滚。
 2. **外部门 5 项（不阻断本机合并，需支书本人或授权）**：`L-02` systemd / useradd / cron / nginx 真机段；`M-01` 手机三任务（`npm run acceptance` → `/mobile`）；`/signoff` 签收；SMTP 第三方实投（需 `SMTP_*`）；nightly 四片重跑（run `45528018581` 均止于 Playwright 安装步，环境类）。
 3. **backlog（触发即做）**：`L-13`（余 8 条，F-2 已按 `D-932` 落地）、`L-14`·`L-15`（方案见 `WORKFLOW_BLOCK_CONTRACT §8.5`，形态已按 `D-933` 定稿）、`L-17`（`probe:scale` 未触发）、`L-18`（组件散件随改动收敛）。
 4. **已撤销**：`C-5`（`D-914`）——`text-xs` 是 DS_02 允许的「说明句」档，不设「全部上迁 13px」任务；新增由 `style-ratchet-guard::Q6` 的只减不增基线守住。

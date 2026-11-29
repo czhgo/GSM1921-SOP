@@ -86,6 +86,8 @@ const INFO_SCOPE_FILES = [
   'docs/src/components/record/activity-view.js',
   'docs/src/components/governance/views/activity-progress.js',
   'docs/src/entries/pages/activity-entry.js',
+  // S4 批次 671：议程区随 agendaSectionBody 进 agenda 模块（白名单按落点改签）。
+  'docs/src/entries/pages/activity-entry-agenda.js',
   // S4 批次 670：专班状态词表随 statusBadge 进 widgets（白名单按落点改签）。
   'docs/src/entries/pages/activity-entry-widgets.js',
   'docs/src/entries/pages/archive-entry.js',
@@ -141,7 +143,7 @@ const INFO_EXCEPTIONS = [
   //   这些是「议程步 / 成员变更类别 / 专班发起」语义，不是活动类别色，登记为受控例外。
   { file: 'docs/src/components/record/inspector.js', snippet: "badgeHtml('讨论项', 'info')", reason: '议程步：讨论项（非活动类别）' },
   { file: 'docs/src/components/record/activity-view.js', snippet: "badgeHtml('讨论项', 'info')", reason: '议程步：讨论项（非活动类别）' },
-  { file: 'docs/src/entries/pages/activity-entry.js', snippet: "badgeHtml('讨论项', 'info')", reason: '议程步：讨论项（非活动类别）' },
+  { file: 'docs/src/entries/pages/activity-entry-agenda.js', snippet: "badgeHtml('讨论项', 'info')", reason: '议程步：讨论项（非活动类别）' },
   { file: 'docs/src/entries/tabs/secretary/todo-tab.js', snippet: "const kindTone = action === 'developStage' ? 'info'", reason: '议程步：成员变更类别（发展节点）' },
   { file: 'docs/src/entries/tabs/secretary/todo-tab.js', snippet: "const kindTone = req.kind === 'dissolve' ? 'neutral' : 'info';", reason: '议程步：专班发起（非活动类别）' },
   // 2026-10-26 Task 4：宣传看板最后 3 处 info（类别徽章 + 两个分组标题）已迁移

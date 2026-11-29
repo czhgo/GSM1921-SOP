@@ -20,7 +20,7 @@ import { AuthStore } from '../../services/core/auth.js?v=20261120a';
 import { getPersonById } from '../../services/member/person.js?v=20261120a';
 // 品牌认定（2026-09-21 批次 132 · 支书口径二「支委/党小组组长均可以提案，支委会通过后确定」）：
 // 判据与写口单一源 = services/activity/activity.js；本页**不再有「点一下即认定」**（提案 / 撤回 / 取消认定三种动作）。
-import { canProposeBrand, brandProposalOf, proposeBrandDesignation, withdrawBrandProposal, revokeBrandDesignation } from '../../services/activity/activity.js?v=20261120a';
+import { proposeBrandDesignation, withdrawBrandProposal, revokeBrandDesignation } from '../../services/activity/activity.js?v=20261120a';
 // 转交组织者（SOP-G-2-② · 2026-10-01 批次 327 · 支书裁「乙：直接转交 ＋ 留痕」）：
 //   母本《常见工作场景快速指南》`:125`「组织者退出需经支委会确定好接手的组织者并负责地完成工作交接
 //   后方可退出」；可发起＝支书 / 副支书 / 组织委员 / **该场现任组织者本人**。判据与写口单一源＝
@@ -28,9 +28,9 @@ import { canProposeBrand, brandProposalOf, proposeBrandDesignation, withdrawBran
 import { canTransferOrganizer, openOrganizerTransfer, organizerOf } from '../../components/governance/panels/organizer-transfer.js?v=20261120a';
 // 追加复盘要求（2026-09-21 批次 135 · 裁定二「按推荐档落」）：支委会可额外要求本场组织者完成复盘；
 // 判据与写口单一源 = services/activity/activity.js；另有「交回状态」须读该场复盘记录（services/governance/review.js）。
-import { reviewRequestOf, isReviewReturned, isReviewRequestEligibleActivity, requestOrganizerReview, withdrawReviewRequest } from '../../services/activity/activity.js?v=20261120a';
+import { requestOrganizerReview, withdrawReviewRequest } from '../../services/activity/activity.js?v=20261120a';
 import { loadActivityReviews } from '../../services/governance/review.js?v=20261120a';
-import { getBasePath, escHtml as esc, showToast, describeWriteError, smoothScroll, fmtLocalDate } from '../../core/base/utils.js?v=20261120a';
+import { getBasePath, escHtml as esc, showToast, describeWriteError, smoothScroll } from '../../core/base/utils.js?v=20261120a';
 import { pageHref } from '../../core/base/page-url.js?v=20261120a';
 import { getActivityTypeColors, usesFormalMeetingRoster, SECRETARY_AND_DEPUTY_ROLES, isPartyGroupLeaderRole, isActivityLive } from '../../core/domain/constants.js?v=20261120a';
 import { getAppState } from '../../core/base/state.js?v=20261120a';
@@ -77,27 +77,21 @@ import { renderWorkgroupMemberEditor, bindWorkgroupMemberEditor } from '../../co
 import { openModal, closeModal, openFormModal, confirmDanger, confirmAction } from '../../components/ui/modal.js?v=20261120a';
 // 汇报汇总（批次 500 · B-499-2）：活动 / 专班上下文按工作组汇总；渲染复用汇报收件箱，不另造第二套。
 import { IssueStore } from '../../services/governance/issues.js?v=20261120a';
-import { renderReportInboxHtml, bindReportInbox, filterReportsByScope } from '../../components/record/reporting.js?v=20261120a';
+import { bindReportInbox } from '../../components/record/reporting.js?v=20261120a';
 
 import { emptyStateHtml } from '../../components/ui/empty-state.js?v=20261120a';
 import { renderCardHeader } from '../../components/shell/page-frame.js?v=20261120a';
 import { cardEl, ACTIVITY_TYPE_COLORS, currentUser, myId, selectedBranchId, ACTIVITY_PAGE_STATE } from './activity-entry-context.js?v=20261120a';
 import { _openConfirm, _openNotePrompt, _openEmphasisComposer, _mountWaPicker, _renderWorkAssignments, _bindWorkAssignments, _nextStepRowHtml, _closureStepperHtml, statusBadge } from './activity-entry-widgets.js?v=20261120a';
 import { renderTaskforce } from './activity-entry-taskforce.js?v=20261120a';
+import { agendaSectionBody } from './activity-entry-agenda.js?v=20261120a';
+import { missingActivityHtml, buildReportsSummaryHtml, buildManageCards } from './activity-entry-manage.js?v=20261120a';
 renderSidebar('dashboard');
 renderHeader('dashboard');
 
 /**
- * 数据 hydrate（2026-09-18 批次 83 · SOP-B-2 报名链的前提修复；S4 批次 670 起留在入口模块）
- *
- * 病灶（真机实测）：本页原只调 `BranchService.loadDB()`。该函数在 API 模式下**直接 return**
- * （数据由 `data-adapter.init()` 从服务器填充），而本页从未 `registerApiAdapter` / `init`
- * ⇒ 实际退回 mock 读：活动是**从本机 localStorage 备份**里读的，报名也只写进那份本地备份
- * ——**服务端一条都没有**。后果：组长台 / 纪检台（API 态，读服务端）永远看不到这份报名，
- * 「考勤候选默认选中报名者」（`D-288`）随之落空（真机实测：服务端 `/signups` 该活动为空，
- * 本地备份里有 `p13:approved`）。
- *
- * 处置：与 notice-entry.js 的既有做法同款——有 API 会话时先切数据源并 `init()` 拉全量，再渲染。
+ * 数据 hydrate（2026-09-18 批次 83 · SOP-B-2 报名链前提；S4 批次 670 起留在入口模块）。
+ * 病灶与处置沿革见 `.ctx/logs/2026-11-EXECUTION_LOG.md` 与 git；判定单一源＝`data/data-adapter.js::hydrateDataSource`。
  */
 async function _hydrateData() {
   try {
@@ -110,7 +104,6 @@ async function _hydrateData() {
     try { notifyDataLoaded(); } catch (_) { /* 静默 */ }
   }
 }
-
 
 // ════════════════════════════════════════════════════════════════
 //  入口分流
@@ -156,28 +149,7 @@ async function renderActivity(id) {
     return;
   }
   if (!act) {
-    // 有副本后，支部活动列表隐藏党委原件（服务端并集只回本支部行）⇒ 直开原件 id 时本地查不到行。
-    // 此时若本支部存在指向它的副本，仍给只读横幅（「本支部已采用」），并指向副本作为维护落点。
-    const viewerBranch = currentUser ? (currentUser.branchId || getBranchIdOfPerson(currentUser.personId)) : '';
-    const privileged = ['party-staff', 'org-commissioner'].includes(currentUser?.role);
-    const copyRow = (mockDB.activities || []).find((row) => row
-      && String(row.sourceActivityId || '') === String(id)
-      && (privileged || !viewerBranch || String(row.branchId || '') === String(viewerBranch)));
-    if (copyRow) {
-      const copyHref = objectDetailHref('activity', copyRow.id, { entry: 'home' });
-      cardEl.innerHTML = `
-        <div class="mb-4 flex flex-wrap items-center gap-2">
-          ${badgeHtml('院级', 'brand')}
-          <h2 class="font-title-cn text-xl font-bold text-gray-800 leading-snug">${esc(copyRow.title || '院级活动')}</h2>
-        </div>
-        <p class="text-sm text-gray-500">${esc(copyRow.date || '—')}${copyRow.location ? ' · ' + esc(copyRow.location) : ''}</p>
-        <div class="mt-3 rounded-xl border border-gray-100 bg-white px-4 py-3" role="note">
-          <p class="text-body-sm leading-6 text-gray-600">本支部已采用，请在支部副本中维护执行信息。</p>
-          ${copyHref ? `<a class="mt-1 inline-block text-body-sm font-medium text-accent focus-ring rounded" href="${getBasePath()}${copyHref}">打开支部副本 →</a>` : ''}
-        </div>`;
-      return;
-    }
-    cardEl.innerHTML = '<p class="text-sm text-gray-500 text-center py-12">活动不存在。请返回活动列表重新选择。</p>';
+    cardEl.innerHTML = missingActivityHtml(id, currentUser);
     return;
   }
   // 汇总面读口：与列表同一受众投影（`IssueStore` 内部 _visibleIssues）；加载失败时显示明确失败态（不静默成空，Task 7）。
@@ -304,11 +276,9 @@ async function renderActivity(id) {
   //   判据单一源＝AuthStore.isCommissioner（支委层）＋ `services/activity/activity.js::canProposeBrand`（含党小组组长）；
   //   **本页不再有「点一下即认定」**——只渲染 提案 / 撤回提案 / 取消已有认定（支委层，留痕）三种动作。
   const isCommittee = !!currentUser && AuthStore.isCommissioner(currentUser.role);
-  // 工作组汇报汇总（批次 500 · B-499-2）：只对该工作组组织者与支委层呈现；
-  // 条数与列表共用 `filterReportsByScope`（单一源），空态给 — 与下一步，不造假入口。
+  // 工作组汇报汇总（批次 500 · B-499-2）：条数与列表共用 `filterReportsByScope`（单一源，见 manage 模块）。
   const reportInboxRole = currentUser?.role || 'participant';
   const visibleReports = IssueStore.getVisibleReports();
-  const workgroupReports = filterReportsByScope(visibleReports, { workgroupId });
   const isWorkgroupOrganizer = organizerId === myId
     || editorMembers.some((row) => row.personId === myId && row.role === 'organizer');
   // 复盘提交权（2026-10-27 Task 3）：与成员台复盘清单同源——本人须是本场组织者或深度参与者。
@@ -324,103 +294,15 @@ async function renderActivity(id) {
   const isReviewParticipant = isWorkgroupOrganizer || myGrantRoles.has('organizer') || isDeepParticipant;
   // 已归档详情只读：汇报汇总含答复写口 ⇒ 归档后不再挂载。
   const canViewWorkgroupReports = !readOnly && (isCommittee || isWorkgroupOrganizer);
-  const reportsSummaryHtml = canViewWorkgroupReports ? `
-    <!-- 本工作组汇报汇总：复用汇报收件箱（reporting.js），按 workgroupId 过滤；可展开。
-         批次 540 波次 4：随「收口」段（材料 · 考勤 · 复盘 · 归档）一并收尾，不再单独占段。 -->
-    <details class="mt-4" id="workgroup-reports-summary">
-      <summary class="cursor-pointer select-none text-sm font-semibold text-gray-800">本工作组汇报汇总 <span class="tabular-nums text-gray-500">${workgroupReports.length}</span></summary>
-      <!-- 2026-10-27 Task 5：先出 H3 再进汇报收件箱（其卡头是 H4），避免 H4 先于 H3。 -->
-      ${renderCardHeader({ title: `汇报明细`, variant: 'panel' })}
-      <div class="mt-2">
-        ${renderReportInboxHtml({
-          reports: visibleReports,
-          scope: { workgroupId },
-          title: '本工作组汇报',
-          subtitle: reportsError ? '' : `${workgroupReports.length} 条待答复`,
-          role: reportInboxRole,
-          errorMsg: reportsError,
-          emptyMsg: '本工作组暂无汇报 · 下一步：工作组组织者可在「我经办的反馈」发起汇报，或请成员就本事项汇报',
-        })}
-      </div>
-    </details>` : '';
-  const isBrandActive = act.isBrand === true;
-  const brandProposal = brandProposalOf(act);
+  const reportsSummaryHtml = buildReportsSummaryHtml({
+    canViewWorkgroupReports, visibleReports, workgroupId, reportsError, reportInboxRole,
+  });
   const myRole = currentUser?.role || '';
   // 工作分工（`assignments` 表 · 批次 359 · `D-750` 续答「全 CRUD」）：与上面「参与人员」不是同一份数据
   const workRows = listWorkAssignments(act.id);
   const canManageWork = !readOnly && canManageWorkAssignments(act, myId, myRole);
-  let brandCardHtml = '';
-  if (!readOnly && (isCommittee || canProposeBrand(myRole))) {
-    const proposerName = brandProposal && brandProposal.by ? (getPersonById(brandProposal.by)?.name || brandProposal.by) : '';
-    const stateText = isBrandActive
-      ? `品牌认定（支委会）：本场已认定为品牌活动${act.brandDesignatedAt ? `（${fmtLocalDate(act.brandDesignatedAt)}）` : ''}`
-      : (brandProposal
-        ? `品牌认定（支委会）：提案待审议（提案人 ${esc(proposerName || '—')}）`
-        : '品牌认定（支委会）：本场尚未认定为品牌活动——须由支委 / 党小组组长提案，经支委会审议通过后认定');
-    const action = isBrandActive
-      ? (isCommittee ? '<button id="brand-revoke-btn" class="btn-outline text-xs px-3 py-1.5" style="cursor:pointer;">取消品牌认定</button>' : '')
-      : (brandProposal
-        ? ((isCommittee || brandProposal.by === myId) ? '<button id="brand-withdraw-btn" class="btn-outline text-xs px-3 py-1.5" style="cursor:pointer;">撤回提案</button>' : '')
-        : (canProposeBrand(myRole) ? '<button id="brand-propose-btn" class="btn-outline text-xs px-3 py-1.5" style="cursor:pointer;">提议认定为品牌活动</button>' : ''));
-    brandCardHtml = `
-    <!-- 品牌认定（支委会事项；2026-09-21 批次 132）：提案 → 支委会审议通过后确定。
-         本块是给**不在支书台**的支委（组织/宣传/纪检委员）与党小组组长的落点；普通成员与访客看不到该动作。 -->
-    <div class="flex items-center justify-between gap-3 rounded-xl border border-gray-100 bg-white px-5 py-3">
-      <span class="text-xs text-gray-500">${stateText}</span>
-      ${action}
-    </div>`;
-  }
-  // 追加复盘要求（2026-09-21 批次 135 · 裁定二「按推荐档落」）：支委会（支委层）可额外要求本场组织者
-  //   完成复盘 ⇒ 进本场活动的关闭判据（**只判到「交回」、不判到「确认」**）；**三会一课不适用**；
-  //   **不给组织者自行更新入口**（本块只渲染支委侧的「要求 / 撤回」与交回状态）。
-  //   本块的落点＝活动详情页——批次 132 给品牌认定做过同样的「不在支书台的支委也有落点」处理，同款。
-  const reviewRequest = reviewRequestOf(act);
-  const reviewRequestEligible = isReviewRequestEligibleActivity(act);
-  const actReview = loadActivityReviews().find(r => r.activityId === act.id) || null;
-  let reviewRequestCardHtml = '';
-  if (!readOnly && reviewRequestEligible && (isCommittee || reviewRequest)) {
-    const reqByName = reviewRequest && reviewRequest.by ? (getPersonById(reviewRequest.by)?.name || reviewRequest.by) : '';
-    const reqAt = reviewRequest && reviewRequest.at ? fmtLocalDate(reviewRequest.at) : '';
-    const returned = isReviewReturned(actReview);
-    const stateText = reviewRequest
-      ? `追加复盘（支委会要求）：已要求组织者完成复盘（${reqAt || '—'} · 发起人 ${esc(reqByName || '—')}）· 交回状态：${returned ? '已交回' : '尚未交回'}`
-      : '追加复盘（支委会要求）：本场未追加要求——支委会可额外要求组织者完成复盘（进关闭判据，只判到「交回」）';
-    const action = !reviewRequest
-      ? (isCommittee ? '<button id="review-request-btn" class="btn-outline text-xs px-3 py-1.5" style="cursor:pointer;">要求组织者复盘</button>' : '')
-      : ((isCommittee || reviewRequest.by === myId) ? '<button id="review-request-withdraw-btn" class="btn-outline text-xs px-3 py-1.5" style="cursor:pointer;">撤回要求</button>' : '');
-    reviewRequestCardHtml = `
-    <!-- 追加复盘要求（2026-09-21 批次 135 · 裁定二）：支委会额外要求组织者复盘 ⇒ 进活动关闭判据，
-         只判到「交回」不到「确认」；三会一课不适用；组织者仍走成员端「我的复盘」那张既有表单。 -->
-    <div class="flex items-center justify-between gap-3 rounded-xl border border-gray-100 bg-white px-5 py-3">
-      <span class="text-xs text-gray-500">${stateText}</span>
-      ${action}
-    </div>`;
-  }
-
-  // 转交组织者（SOP-G-2-② · 2026-10-01 批次 327 · 支书裁「乙：直接转交 ＋ 留痕」）：
-  //   母本 `:125` 要求「经支委会确定好接手的组织者并负责地完成工作交接后方可退出」；支书取**乙档**
-  //   （**直接转交 ＋ 留痕**，不走「先上会再转交」）＋ 可发起人取**丙档**（支书 / 副支书 / 组织委员 /
-  //   现任组织者本人）。留痕走 `AuthStore.syncProjectRoles` 既有审计（旧组织者 revoke ＋ 新人 grant）。
-  // A03：无组织者时**不渲染「转交组织者」**（转交写口要求先有现任组织者，必然失败）——
-  //   改为「指定组织者」，复用下方既有的活动工作组成员编辑（把一人设为组织者）。
+  // 管理动作卡（品牌认定 / 追加复盘 / 转交组织者）与判定见 activity-entry-manage.js::buildManageCards。
   const canInitiateTransfer = !readOnly && canTransferOrganizer('activity', act.id, myId);
-  let transferCardHtml = '';
-  if (canInitiateTransfer && organizerId) {
-    transferCardHtml = `
-    <!-- 转交组织者（2026-10-01 批次 327 · SOP-G-2-②）：选定接手人即生效；留痕在两处——
-         本场 assignments 主源 ＋ 既有角色变更审计（谁转给谁 / 何时）。 -->
-    <div class="flex items-center justify-between gap-3 rounded-xl border border-gray-100 bg-white px-5 py-3">
-      <span class="text-xs text-gray-500">转交组织者：选定接手人后立即生效（原组织者退出、新人接手）；更换会记入本场角色变更留痕</span>
-      <button id="organizer-transfer-btn" class="btn-outline text-xs px-3 py-1.5 flex-shrink-0" style="cursor:pointer;">转交组织者</button>
-    </div>`;
-  } else if (canInitiateTransfer && !organizerId && canEditMembers) {
-    transferCardHtml = `
-    <!-- A03：无组织者 → 走既有成员编辑指定（不提供必然失败的「转交」） -->
-    <div class="flex items-center justify-between gap-3 rounded-xl border border-gray-100 bg-white px-5 py-3">
-      <span class="text-xs text-gray-500">本场尚未指定组织者：在下方「活动工作组成员」把一人设为组织者即可</span>
-      <button id="organizer-designate-btn" class="btn-outline flex-shrink-0" style="cursor:pointer;">指定组织者</button>
-    </div>`;
-  }
 
   // 关闭后仍要给「已报名者」留出口：**已报者仍可取消**（本批择定）⇒ 报名区不能整块消失。
   // 只对「本人在册（已通过 / 待审核）」渲染报名区（不显示重填入口——重填必被关闭判据挡回，属假入口）。
@@ -430,80 +312,10 @@ async function renderActivity(id) {
   // 党委活动不承载报名 / 参与名单 / 考勤（spec PARTY_COMMITTEE_DESIGN §5.2）⇒ 原件不渲染报名区。
   const showSignupCard = !readOnly && !committeeActivity && !formalRoster && (canSignup || (signupClosed && !!myActiveSignup));
 
-  // 会议议程区（2026-09-06 点验修复①）：渲染条件放宽为「activity.agenda 存在且 length>0」——
-  // 此前议程只随线上异步表决区（voteConfig.mode==='async'）渲染，导致「支部党员大会」等
-  // 线下活动的议程在 activity.html 完全不显示。现两种形态：
-  //  ① 表决形态（async + 已登录 + 议程含 id 项）→ 保留现有逐条表决挂载（canVote 由固化
-  //     应到名单 voteConfig.voterIds 判定，名单外登录人由表决组件提示「仅应到表决人可表态」）；
-  //  ② 只读形态（线下活动 / async 但未登录或议程无 id 项）→ 只读议程列表，不渲染投票。
-  // 空议程不显示。
+  // 会议议程区（2026-09-06 点验修复①）：两种形态的判据与正文见 activity-entry-agenda.js::agendaSectionBody；
+  //   投票挂载与 canVote 判定仍在入口（尾部 binding）。
+  const { agendaList, isAsyncVote, html: agendaBodyHtml } = agendaSectionBody(act, { readOnly, currentUser });
   const canVote = !readOnly && isVoterOf(act, currentUser?.personId);
-  const agendaList = Array.isArray(act.agenda) ? act.agenda.filter(a => a && a.item) : [];
-  const voteAgenda = agendaList.filter(a => a && a.id && a.agendaStep !== 'discussion');
-  const isAsyncVote = !readOnly && !!currentUser && act.voteConfig?.mode === 'async' && voteAgenda.length > 0;
-  const agendaResultBadge = (r) => (r
-    ? badgeHtml(r === 'passed' ? '已通过' : '未通过', r === 'passed' ? 'success' : 'danger')
-    : '');
-  const agendaStepBadge = (a) => a.agendaStep === 'discussion'
-    ? badgeHtml('讨论项', 'info')
-    : (a.agendaStep === 'vote' ? badgeHtml('表决项', 'warning') : '');
-  const relatedDiscussionLabel = (a) => {
-    const discussion = a.discussionAgendaItemId ? agendaList.find((item) => item.id === a.discussionAgendaItemId) : null;
-    return discussion ? `对应讨论：${esc(discussion.item)}` : '';
-  };
-  // 批次 540 波次 4：议程区只出**正文**，分区标题由主体「议程」段的 H3 承担（避免同学段出现两个同名标题）。
-  let agendaBodyHtml = '';
-  if (isAsyncVote) {
-    agendaBodyHtml = `
-    <!-- 议程与表决（AV4.5：线上异步表决） -->
-    <div id="async-vote-section">
-      <p class="mb-3 flex items-center gap-2 flex-wrap text-xs text-gray-500">逐条表态
-        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium text-[var(--status-warning-text)] bg-amber-50">线上异步表决</span>
-      </p>
-      <div class="space-y-3">
-        ${agendaList.map((a, i) => `
-          <div class="card rounded-xl p-4">
-            <div class="flex items-start gap-2 text-sm">
-              <span class="text-xs text-gray-500 flex-shrink-0 w-5 pt-0.5">${i + 1}.</span>
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-sm font-medium text-gray-700">${esc(a.item)}</span>
-                  ${agendaStepBadge(a)}
-                  ${a.result ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium ${a.result === 'passed' ? 'text-green-700 bg-green-50' : 'text-red-700 bg-red-50'}">${a.result === 'passed' ? '已通过' : '未通过'}</span>` : ''}
-                </div>
-                ${a.host || relatedDiscussionLabel(a) ? `<div class="text-xs text-gray-500 mt-0.5">${a.host ? `（主持人：${esc(a.host)}）` : ''}${relatedDiscussionLabel(a) ? `${a.host ? ' · ' : ''}${relatedDiscussionLabel(a)}` : ''}</div>` : ''}
-              </div>
-            </div>
-            ${a.agendaStep === 'discussion'
-              ? `<div class="text-xs text-gray-500 mt-2">讨论过程项；表态与决议结果记录在关联表决项</div>`
-              : (a.id ? `<div class="vote-widget-slot" data-vote-item-id="${esc(a.id)}"></div>` : '<div class="text-[11px] text-gray-500 mt-2">该条无表决编号，仅作议程记录。</div>')}
-          </div>`).join('')}
-      </div>
-    </div>`;
-  } else if (agendaList.length > 0) {
-    // 只读议程列表（线下活动等非表决场景）：item + host + result 徽标；kinds 从略，不渲染投票
-    agendaBodyHtml = `
-    <!-- 会议议程（只读列表：线下活动 / async 未达表决挂载条件） -->
-    <div id="agenda-readonly-section">
-      <div class="space-y-3">
-        ${agendaList.map((a, i) => `
-          <div class="card rounded-xl p-4">
-            <div class="flex items-start gap-2 text-sm">
-              <span class="text-xs text-gray-500 flex-shrink-0 w-5 pt-0.5">${i + 1}.</span>
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-sm font-medium text-gray-700">${esc(a.item)}</span>
-                  ${agendaStepBadge(a)}
-                  ${agendaResultBadge(a.result)}
-                </div>
-                ${a.host || relatedDiscussionLabel(a) ? `<div class="text-xs text-gray-500 mt-0.5">${a.host ? `（主持人：${esc(a.host)}）` : ''}${relatedDiscussionLabel(a) ? `${a.host ? ' · ' : ''}${relatedDiscussionLabel(a)}` : ''}</div>` : ''}
-                ${a.agendaStep === 'discussion' ? '<div class="text-xs text-gray-500 mt-1">讨论过程项；表态与决议结果记录在关联表决项</div>' : ''}
-              </div>
-            </div>
-          </div>`).join('')}
-      </div>
-    </div>`;
-  }
 
   // ── 主体四段（批次 540 波次 4 · A 方案「对象头 + 事项轴」）：信息 → 参与 → 议程 → 收口 ──
   // 收口 stepper 读数（材料 / 考勤 / 复盘 / 归档）：全部复用既有只读数据源，不新造表、不新增接口。
@@ -581,21 +393,12 @@ async function renderActivity(id) {
   const participationPanelsHtml = participationViews.map((v) => (multiView
     ? `<div id="activity-participation-panel-${v.key}" role="tabpanel" aria-labelledby="activity-participation-tab-${v.key}" tabindex="0"${v.key === activeView ? '' : ' hidden'}>${v.html}</div>`
     : `<div>${v.html}</div>`)).join('');
-  // 管理动作（品牌认定 / 追加复盘 / 转交组织者 / 强调通知 / 关闭报名）收进页尾折叠。
-  const emphasisCardHtml = committeeCopy && canManageThisCopy && !archivedReadOnly ? `
-    <!-- 强调通知（批次 534 · Task 4）：本支部副本上由支书 / 副支书发送，受众＝支部内全体党员；
-         同一（支部, 党委活动）24 小时内最多一条（EMPHASIS_NOTICE_WINDOW_MS 单一源）。 -->
-    <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-100 bg-white px-5 py-3">
-      <span class="text-xs text-gray-500">强调通知：向本支部全体党员推送一条提醒；同一活动 24 小时内最多一条${emphasisMs > 0 ? ` · ${Math.ceil(emphasisMs / 3600000)} 小时后可再次发送` : ''}</span>
-      <button type="button" id="committee-emphasis-btn" class="btn-accent btn-sm flex-shrink-0"${emphasisMs > 0 ? ' disabled' : ''}>${emphasisMs > 0 ? `${Math.ceil(emphasisMs / 3600000)} 小时后可再次发送` : '发送强调通知'}</button>
-    </div>` : '';
-  const closeSignupCardHtml = canCloseSignup ? `
-    <!-- 报名管理（批次 123）：只对本场组织者 / 支书呈现，非组织者看不到该动作 -->
-    <div class="flex items-center justify-between gap-3 rounded-xl border border-gray-100 bg-white px-5 py-3">
-      <span class="text-xs text-gray-500">报名管理</span>
-      <button id="signup-close-btn" class="btn-outline text-xs px-3 py-1.5" style="cursor:pointer;">关闭报名</button>
-    </div>` : '';
-  const manageCards = [memberEditorCardHtml, brandCardHtml, reviewRequestCardHtml, transferCardHtml, emphasisCardHtml, closeSignupCardHtml].filter(Boolean);
+  // 管理动作（成员与分工 / 品牌认定 / 追加复盘 / 转交组织者 / 强调通知 / 关闭报名）收进页尾折叠。
+  const manageCards = buildManageCards(act, {
+    readOnly, isCommittee, myId, myRole, canEditMembers, organizerId, canInitiateTransfer,
+    formalRoster, canRevealMemberNames, memberEditorHtml, committeeCopy, canManageThisCopy,
+    archivedReadOnly, emphasisMs, canCloseSignup,
+  });
   const manageSectionHtml = manageCards.length ? `
     <!-- 管理动作（批次 540 波次 4）：主路径（参与 → 议程 → 收口）不被打断，管理项收进页尾折叠。 -->
     <details id="activity-manage-section" class="mt-4 border-t border-gray-100 pt-4">
@@ -994,4 +797,3 @@ async function renderActivity(id) {
 // ════════════════════════════════════════════════════════════════
 //  专班详情
 // ════════════════════════════════════════════════════════════════
-

@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 671（2026-11-30）· S4 第 7 批：`activity-entry.js` 998→800（切出 agenda / manage，达成 ≤800）
+
+- **为什么**：上一批把详情页入口瘦到 998，但 `renderActivity` 仍是 845 行单函数，议程两种形态与页尾管理动作卡混在主体装配里；拆出后议程呈现与「管理动作 / 汇报汇总 / 缺失态」各自独立，入口只留对象头与主体顺序。
+- **做法**：`activity-entry-agenda.js`（95）：`agendaSectionBody(act, { readOnly, currentUser })` 返回 `{ agendaList, isAsyncVote, html }`，含表决 / 只读两形态与 `agendaStepBadge` / `agendaResultBadge` / `relatedDiscussionLabel`；`activity-entry-manage.js`（188）：`buildManageCards(act, ctx)`（成员与分工 / 品牌认定 / 追加复盘 / 转交组织者 / 强调通知 / 关闭报名）、`buildReportsSummaryHtml(ctx)`、`missingActivityHtml(id, currentUser)`；入口删去对应块与只服务这些块的导入（`fmtLocalDate` / `brandProposalOf` / `reviewRequestOf` / `isReviewReturned` / `isReviewRequestEligibleActivity` / `renderReportInboxHtml` / `filterReportsByScope`）。
+- **拿不准（2 处）**：① 800 行恰在 E6 阈值上（`>800` 才入基线）⇒ 同批删除 `LARGE_FILE_BASELINE` 的 activity-entry 条目；② `canInitiateTransfer` 还被「下一步」行 `canTransfer` 消费，故仍留在入口计算并作为 ctx 传入 manage，不重复算。
+- **守卫读点 / 基线**：`activity-tone` A3 扫描面与白名单改签 agenda；`color-ratchet` 调色板状态文字 entry 3→agenda 2＋entry 1；`component-ratchet` 手拼徽章白名单加 agenda；`committee-adoption-ui` U5 强调卡改读 manage；`navigation` P5 汇报 H3/H4 改读 manage；`ui-first` F10 宿主 / 钩子双源匹配、manageCards 改判 `buildManageCards(`；`style-baseline` TEXT_XS 文件数 132→134；`style-ratchet` D6 含离档文件 113→115（处数不变）；`module-load` E6 删 activity-entry。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿**；`module-load` E1 **243/243** ＋ E2/E4/E6/E7 **7/7**（E4 活动详情页 52 个 API 响应 / 4xx 0）；`test:daily` **270 全绿**；真机（支书 2300010001）：act-1 对象头 / 参与 / 收口 / 管理动作（2 卡）齐全；act-8 议程只读 3 条正常；不存在 id 显示「活动不存在」；tf-001 专班详情完整，均 0 error。
+- **边界**：DOM id / 文案 / 写链一字不变；`data-adapter.js`（1736）仍待 S4 第 8 批；不 push（`D-935`）。
+
 ## 批次 670（2026-11-30）· S4 第 6 批：`settings-entry.js` 1701→117（切出 state / model / core / myws / branch / policy）＋ `activity-entry.js` 1508→998（部分拆分）
 
 - **为什么**：设置页把「登录态与模型 / 分组与面板装配 / 我的工作台 / 支部治理 / 支部制度参数」连成 1701 行；活动详情页把「页面上下文 / 对话框与工作分工等小件 / 专班分支 / 活动主体」连成 1508 行。拆开后改任一分区或任一类小件不必纵观整页，入口只留装配与 `init`。

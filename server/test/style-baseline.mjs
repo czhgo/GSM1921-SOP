@@ -589,7 +589,8 @@ export const SMALL_TEXT_BY_VALUE_BASELINE = {"text-[11px]":338,"text-[10px]":0};
  *  后续批次迁出正文段后**同批下调**本基线；不得为变绿上调。 */
 // 2026-11-29 批次 666–669（S4）：四个大文件拆为同目录模块 ⇒ text-xs 文件数
 //   116 → **127**（处数 1755 不动，纯切分；判红项仍是「处数 / 文件数上涨」，本处只按实况改准文件数）。
-export const TEXT_XS_BASELINE = { total: 1755, files: 132 };
+// 2026-11-30 批次 671（S4）：activity-entry 拆出 agenda / manage 两件 ⇒ 文件数 127 → **134**（处数不动）。
+export const TEXT_XS_BASELINE = { total: 1755, files: 134 };
 
 /** 「段落/导语档」基线（2026-09-27 文本档位统一批，给 `text-tier-guard.test.mjs` 消费）
  *  `文件 → { c: 处数, v: 出现档位（px） }`

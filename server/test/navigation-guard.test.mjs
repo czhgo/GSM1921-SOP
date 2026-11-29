@@ -375,13 +375,15 @@ await (async () => {
   
   test('P5 活动/专班详情 H3/H4 顺序合法：H4 不得先于 H3，汇报收件箱前先出 H3', () => {
     const src = read(join(SRC, 'entries/pages/activity-entry.js'));
+    // S4 批次 671：页尾汇报汇总（H3 + H4 卡头）随 buildReportsSummaryHtml 进 manage 模块（读点改准）。
+    const manage = read(join(SRC, 'entries/pages/activity-entry-manage.js'));
     const firstH3 = src.indexOf('<h3');
     const firstH4 = src.indexOf('<h4');
     assert.ok(firstH3 >= 0, 'activity-entry.js 未找到任何 H3：详情分区标题层级丢失');
     if (firstH4 >= 0) {
       assert.ok(firstH3 < firstH4, 'activity-entry.js 出现 H4 先于 H3（应先出分区 H3，再进卡头 H4）');
     }
-    assert.match(src, /renderCardHeader\(\{\s*title:\s*`汇报明细`[\s\S]{0,400}renderReportInboxHtml\(/,
+    assert.match(manage, /renderCardHeader\(\{\s*title:\s*`汇报明细`[\s\S]{0,400}renderReportInboxHtml\(/,
       '汇报收件箱（卡头 H4）前须先出 H3「汇报明细」，不得 H4 先于 H3');
     // 内部语：原始 act-* / tf-* 不再作为正文徽章；只允许出现在复制链接的 title 里。
     assert.doesNotMatch(src, /<span class="text-xs text-gray-500">\$\{(?:act|tf)\.id\}<\/span>/,

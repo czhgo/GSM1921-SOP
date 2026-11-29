@@ -85,7 +85,7 @@ related_files: [content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md, conte
 
 **证据**：审计分层沿用；`write-policy-matrix` 为写权限唯一机读源；多支部同实例设计稿落 `ARCHITECTURE_EVOLUTION §十`；契约类落 `content/04_web_design/contracts/`；测试分层由 `test-tier-registry.mjs` 单一源驱动四个 runner。
 **残项**：双数据适配器、活动内嵌数据、静态版本戳与行号守卫抬高跨层变更成本；壳层尺寸已收敛到单表（`DS_03 §12.7`，批次 613 复核），不再列为残项。
-**下一改进项**（`B-603-5`）：对象模型边界已收口（定义只在 `OBJECT_MODEL §2.1`，`PARTY_COMMITTEE_DESIGN §2.7` 只留指针）；**结构目标已定稿（批次 643 · `D-942`，`content/03_doc_system/STRUCTURE_TARGET.md`）**：S1a/S1b 前端归位 → S2 服务端纯判定抽取 → S3 语义路由拆域 ＋ gates 归组 → S4 超大文件拆分（批次 665–670 已拆 `constants` / `calendar-tab` / `taskforce-tab` / `todo` / `archive-tab` / `settings-entry`，`activity-entry` 部分拆至 998），验收为「≥800 行文件 30→≤12、`server/routes` ≤6k 行、反向依赖边只减不增」；余 `B-541-7`（`L-18`）组件出口散件在下次动到该组件域时同批收敛。判据：散件只减不增（`style-baseline` 只减不增基线）。复评触发：S1 起每批完成。
+**下一改进项**（`B-603-5`）：对象模型边界已收口（定义只在 `OBJECT_MODEL §2.1`，`PARTY_COMMITTEE_DESIGN §2.7` 只留指针）；**结构目标已定稿（批次 643 · `D-942`，`content/03_doc_system/STRUCTURE_TARGET.md`）**：S1a/S1b 前端归位 → S2 服务端纯判定抽取 → S3 语义路由拆域 ＋ gates 归组 → S4 超大文件拆分（批次 665–671 已拆 `constants` / `calendar-tab` / `taskforce-tab` / `todo` / `archive-tab` / `settings-entry` / `activity-entry`，后者 1508→800），验收为「≥800 行文件 30→≤12、`server/routes` ≤6k 行、反向依赖边只减不增」；余 `B-541-7`（`L-18`）组件出口散件在下次动到该组件域时同批收敛。判据：散件只减不增（`style-baseline` 只减不增基线）。复评触发：S1 起每批完成。
 
 ### 2.5 测试与发布质量 —— 70/100
 
@@ -265,7 +265,7 @@ related_files: [content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md, conte
 | 安全与权限 | §2.2 ＋ `write-policy-matrix` 163 条 ＋ `multi-branch-read-filter` 9 组 | 门名处理分支已收口（`write-policy-matrix` R2）；多支部读面逐口取证 ＋ 开关演练已收口（`evidence/2026-11-23/multi-branch-read-ports.md`）；余 CI run id（外部门） |
 | 最小三成本体验 | §2.3 ＋ 46 页签审计读数 ＋ `.ctx/evidence/2026-11-21/density-8pages.md` | 不设数字目标：调色板状态文字（291 处 / 56 文件）与手拼徽章（43 文件）逐文件不超基线、不出现新文件（`B-603-3`） |
 | 测试与发布质量 | §2.5 读数（daily 267 断言 / guards 915 断言）＋ `test-tier-registry.mjs` ＋ 批次 617 full 三通道绿 | EA 读数 ≡ registry 已收口（`evaluation-asset-guard::⑤`）；余 CI run id（外部门） |
-| 架构与可维护性 | §2.4 ＋ `D-888` 键级隔离 ＋ 三份契约 ＋ `STRUCTURE_TARGET.md`（批次 643） | 对象模型单一源已收口（同 2.1）；结构 S1–S3 已完成、S4 进行中（批次 665–670 已拆 6 个目标文件，余 `activity-entry` 余量 / `data-adapter`）；余 `B-541-7` 组件散件随改动收敛 |
+| 架构与可维护性 | §2.4 ＋ `D-888` 键级隔离 ＋ 三份契约 ＋ `STRUCTURE_TARGET.md`（批次 643） | 对象模型单一源已收口（同 2.1）；结构 S1–S3 已完成、S4 进行中（批次 665–671 已拆 7 个目标文件，余 `data-adapter`）；余 `B-541-7` 组件散件随改动收敛 |
 | 运行、部署与跨组织复用 | §2.6 ＋ 批次 527 换轨读数 ＋ `deploy/verify-linux.sh` 6/6 | `L-02` 真机三步 ＋ `deploy-verify` run id（外部门） |
 | 前端美学专项 | `D-893` ＋ `D-896`~`D-898` ＋ `card-consistency-guard` / `spacing-ratchet-guard` / 三份新守卫基线 | 不设数字目标；逐文件不超基线、不出现新文件；8 页读数复尺 |
 | 台账与投影 | `ACTIVE_CONTEXT §3` ＋ `REVIEW_QUEUE` ＋ `.ctx/TIMESTAMPS.md` | 已作废项不得在任何 open 列表复现（批次 580 `D-892` 对账结论） |

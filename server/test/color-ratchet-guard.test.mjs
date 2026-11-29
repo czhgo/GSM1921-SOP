@@ -1621,7 +1621,9 @@ await (async () => {
     'docs/src/components/record/taskforce-view.js': 3,
     'docs/src/components/ui/modal.js': 1,
     // 2026-11-29 批次 670（S4）：详情页拆件后按落点改签（main 3 ＋ widgets 3 ＋ taskforce 2）。
-    'docs/src/entries/pages/activity-entry.js': 3,
+    // 2026-11-30 批次 671（S4）：议程区拆件后调色板状态文字按落点改签（entry 3 → agenda 2 ＋ entry 1）。
+    'docs/src/entries/pages/activity-entry-agenda.js': 2,
+    'docs/src/entries/pages/activity-entry.js': 1,
     'docs/src/entries/pages/activity-entry-widgets.js': 3,
     'docs/src/entries/pages/activity-entry-taskforce.js': 2,
     'docs/src/entries/pages/activity-materials-entry.js': 8,
