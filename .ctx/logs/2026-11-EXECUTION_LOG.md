@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 669（2026-11-29）· S4 第 5 批：`archive-tab.js` 1536→335（切出 core / render / act / photo）
+
+- **为什么**：档案归档页把「共享常量与读口 / 卡片渲染 / 上传与推进写链 / 照片墙」连成 1536 行；拆开后按钮与写链、渲染、照片各自独立，改上传不再纵观全页。
+- **做法**：`archive-tab-core.js`（分段状态与样式 / 材料标准 / 归档记录读口 / 整页刷新回调，112）；`-render.js`（卡片与折叠区渲染，415）；`-act.js`（下载 / 推进弹窗 / 宣传材料上传 / 对外留痕，480）；`-photo.js`（照片墙与照片上传 / 标注，404）；主件只留 `renderContent` 装配与 335 行。`renderContent` 回指改注册回调 `setArchiveRefresh`；`_todoSegment` 双份收敛到 core 的 getter/setter。
+- **拿不准（3 处，真机回归发现并修复）**：① 首轮切分保留了主件 43–96 的常量与 helper（与 core 重复定义）⇒ 去重并改从 core 导入；② 自动导入扫描剥离了模板串，漏 `_renderTodoCard` 等 4 个渲染函数与 `_renderPhotoWallSection` ⇒ 补齐；③ 同族漏常量（`TODO_SEGMENTS` / `SEG_OFF_CLASSES` / `ARCHIVE_CATEGORY_STYLE` 等）与渲染里的 `esc` 别名 ⇒ 补齐（`escHtml as esc` 属原文件潜伏未定义，随搬迁修好）；act↔render 仅函数级互引（ESM 延迟环，无初始化期读取）。
+- **守卫读点 / 基线**：`module-load` E6 删 archive 1536；`style-baseline` hex `#999` → act、`PALETTE_TEXT` 20 → act 5 ＋ photo 3 ＋ render 7、手拼徽章 → render/photo、`TEXT_XS.files` 125→127、离档文件 107→109；`form-loop-registry` 3 处校验点与 expect 改签；activity-tone / archive-action / component-ratchet（DYNAMIC_BORDER / FOLD_HEAD / G10）/ object-route R7 / workbench 附件下载改读新件。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿**；`module-load` E1 **243/243** ＋ E6/E7 7/7；`test:daily` **270 全绿**；真机（宣传委员账号）「档案归档」渲染 40 条未归档 + 归档记录 + 照片墙，上传材料浮窗开合，控制台 0 error。
+- **边界**：DOM id / 文案 / 写链一字不变；不 push（`D-935`）。
+
 ## 批次 668（2026-11-29）· S4 第 4 批：`todo.js` 1772→19（切出 enums / core / store / derivers）
 
 - **为什么**：待办服务把「语义枚举 / 聚合缓存 / CRUD / 四个 Deriver + 种子」连成 1772 行，改任一写口都要纵观全文件；拆成纯出口 ＋ 四个模块，语义枚举单独成零依赖叶子，后续派生/存储可独立演进。

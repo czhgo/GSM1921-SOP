@@ -13,9 +13,12 @@ const read = (rel) => readFileSync(join(SRC, rel), 'utf8');
 
 test('宣传台档案归档：不再提供「归档活动」按钮与写链', () => {
   const src = read('entries/tabs/prop/archive-tab.js');
+  // S4 批次 669：只读归属文案随卡片渲染进 render 模块（读点改准，判据不变）。
+  const render = read('entries/tabs/prop/archive-tab-render.js');
   assert.doesNotMatch(src, /archive-activity-btn/, '不得保留归档活动按钮');
-  assert.doesNotMatch(src, /archiveActivity\(/, '不得直接调用归档活动写口');
-  assert.match(src, /活动归档由支书或本场组织者办理/, '只读区须写明归档归属');
+  assert.doesNotMatch(render, /archive-activity-btn/, '不得保留归档活动按钮');
+  assert.doesNotMatch(render, /archiveActivity\(/, '不得直接调用归档活动写口');
+  assert.match(render, /活动归档由支书或本场组织者办理/, '只读区须写明归档归属');
 });
 
 test('活动归档能力仍在支书 / 组织者侧（撤的是第二写口，不是能力）', () => {

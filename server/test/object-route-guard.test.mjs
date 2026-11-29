@@ -202,10 +202,12 @@ test('R7 可点节点可键盘：卡片/行带 role + tabindex + keydown（或�
   assert.match(archiveEntry, /role="button" tabindex="0"[^>]*data-archive-item/, '归档条目缺 role/tabindex');
   assert.match(archiveEntry, /addEventListener\('keydown'/, '归档条目缺 keydown');
 
-  const archiveTab = read('docs/src/entries/tabs/prop/archive-tab.js');
-  assert.match(archiveTab, /function _activityLinkHtml/, '档案行缺统一链接出口');
+  // S4 批次 669：统一链接出口在 core、档案行在 render（读点改准，判据不变）。
+  const archiveCore = read('docs/src/entries/tabs/prop/archive-tab-core.js');
+  const archiveTab = read('docs/src/entries/tabs/prop/archive-tab-render.js');
+  assert.match(archiveCore, /function _activityLinkHtml/, '档案行缺统一链接出口');
   // 2026-10-27 Task 9：下划线全站清零——档案行仍须有「颜色 hover + 主题色箭头」两条线索。
-  assert.match(archiveTab, /hover:text-accent/, '档案行缺颜色 hover 线索');
+  assert.match(archiveCore, /hover:text-accent/, '档案行缺颜色 hover 线索');
   assert.doesNotMatch(archiveTab, /hover:underline/, '档案行不得再用下划线');
   assert.match(archiveTab, /text-accent" aria-hidden="true">→/, '档案行缺箭头线索');
   assert.doesNotMatch(archiveTab, /style="text-decoration:none;color:inherit;"/, '档案行仍有「无下划线无色」的伪可点');

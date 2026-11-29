@@ -1652,7 +1652,10 @@ await (async () => {
     'docs/src/entries/tabs/party-committee/dispatch-tab.js': 3,
     'docs/src/entries/tabs/party-committee/party-config-tab.js': 3,
     'docs/src/entries/tabs/party-committee/review-tab.js': 1,
-    'docs/src/entries/tabs/prop/archive-tab.js': 20,
+    // 2026-11-29 批次 669（S4）：`archive-tab.js` 拆件后按落点改签（act 5 ＋ photo 3 ＋ render 7）。
+    'docs/src/entries/tabs/prop/archive-tab-act.js': 5,
+    'docs/src/entries/tabs/prop/archive-tab-photo.js': 3,
+    'docs/src/entries/tabs/prop/archive-tab-render.js': 7,
     'docs/src/entries/tabs/prop/tasks-tab.js': 8,
     'docs/src/entries/tabs/prop/weekly-tab.js': 5,
     'docs/src/entries/tabs/secretary/assign-tab.js': 5,

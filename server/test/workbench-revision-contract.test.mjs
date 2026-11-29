@@ -143,12 +143,14 @@ test('党委未选支部时支部管理只显示目录与汇总，选中后才�
 test('支部附件下载继承党委工作台所选支部，服务端下载不因缺少范围而误伤', async () => {
   const adapter = await read('../../docs/src/data/adapters/api-adapter.js');
   const inspector = await read('../../docs/src/components/record/inspector.js');
-  const archive = await read('../../docs/src/entries/tabs/prop/archive-tab.js');
+  // S4 批次 669：附件下载在 act、照片下载在 photo（读点改准，判据不变）。
+  const archive = await read('../../docs/src/entries/tabs/prop/archive-tab-act.js');
+  const archivePhoto = await read('../../docs/src/entries/tabs/prop/archive-tab-photo.js');
   const references = await read('../../docs/src/components/sections/references.js');
   assert.match(adapter, /export function withSelectedBranchScope\(path\)/);
   assert.match(inspector, /withSelectedBranchScope\(rec\.filePath\)/);
   assert.match(archive, /withSelectedBranchScope\(record\.filePath\)/);
-  assert.match(archive, /withSelectedBranchScope\(filePath\)/);
+  assert.match(archivePhoto, /withSelectedBranchScope\(filePath\)/);
   assert.match(references, /withSelectedBranchScope\(d\.filePath\)/);
 });
 

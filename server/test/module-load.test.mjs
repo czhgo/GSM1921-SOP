@@ -415,7 +415,6 @@ const LARGE_FILE_BASELINE = Object.freeze({
   'docs/src/entries/pages/about-entry.js': 1708,
   'docs/src/entries/pages/settings-entry.js': 1701,
   'docs/src/components/governance/wizard/org-setup-wizard.js': 1694,
-  'docs/src/entries/tabs/prop/archive-tab.js': 1536,
   'docs/src/components/record/inspector.js': 1512,
   'docs/src/entries/pages/activity-entry.js': 1508,
   'docs/src/entries/tabs/disc/attendance-tab.js': 1494,

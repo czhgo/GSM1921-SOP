@@ -255,7 +255,8 @@ export const HEX_BASELINE = {
       '#0e7490', '#10b981', '#3b82f6', '#475569', '#6b7280', '#ce1126', '#d1d5db',
       '#e5e7eb',
   ] },
-  'docs/src/entries/tabs/prop/archive-tab.js': { c: 1, v: [
+  // 2026-11-29 批次 669（S4）：`archive-tab.js` 拆件后 #999 随上传弹窗进 act（处数 / 值不变）。
+  'docs/src/entries/tabs/prop/archive-tab-act.js': { c: 1, v: [
       '#999',
   ] },
   // 2026-11-29 批次 666（S4）：`calendar-tab.js` 拆分，两处模板色随 WRITE_TEMPLATES 搬入 `calendar-tab-write-panel.js`
@@ -586,9 +587,9 @@ export const SMALL_TEXT_BY_VALUE_BASELINE = {"text-[11px]":338,"text-[10px]":0};
  *    的页签文字由 `text-xs` 改正文档 `.text-body-sm`（13px）⇒ 全站实测 **1755 处 / 116 文件**，
  *    同批下调（只降不升）。
  *  后续批次迁出正文段后**同批下调**本基线；不得为变绿上调。 */
-// 2026-11-29 批次 666 / 667（S4）：`calendar-tab.js` / `taskforce-tab.js` 拆为同目录模块 ⇒ text-xs 文件数
-//   116 → **125**（处数 1755 不动，纯切分；判红项仍是「处数 / 文件数上涨」，本处只按实况改准文件数）。
-export const TEXT_XS_BASELINE = { total: 1755, files: 125 };
+// 2026-11-29 批次 666–669（S4）：四个大文件拆为同目录模块 ⇒ text-xs 文件数
+//   116 → **127**（处数 1755 不动，纯切分；判红项仍是「处数 / 文件数上涨」，本处只按实况改准文件数）。
+export const TEXT_XS_BASELINE = { total: 1755, files: 127 };
 
 /** 「段落/导语档」基线（2026-09-27 文本档位统一批，给 `text-tier-guard.test.mjs` 消费）
  *  `文件 → { c: 处数, v: 出现档位（px） }`

@@ -87,7 +87,8 @@ const INFO_SCOPE_FILES = [
   'docs/src/components/governance/views/activity-progress.js',
   'docs/src/entries/pages/activity-entry.js',
   'docs/src/entries/pages/archive-entry.js',
-  'docs/src/entries/tabs/prop/archive-tab.js',
+  // S4 批次 669：材料文件图标的 data-tone="info" 随上传弹窗进 act 模块（白名单按落点改签）。
+  'docs/src/entries/tabs/prop/archive-tab-act.js',
   'docs/src/entries/tabs/prop/kanban-tab.js',
   'docs/src/entries/tabs/secretary/calendar-tab.js',
   'docs/src/entries/tabs/secretary/todo-tab.js',
@@ -133,7 +134,7 @@ const INFO_EXCEPTIONS = [
   { file: 'docs/src/components/record/inspector.js', snippet: 'data-tone="info">编辑信息', reason: '操作按钮信息态（非活动类别 / 生命周期）' },
   { file: 'docs/src/components/record/todo-tab-shell.js', snippet: "in_progress: 'info',", reason: '待办进行中（非活动状态）' },
   { file: 'docs/src/entries/tabs/secretary/todo-tab.js', snippet: "in_progress: 'info',", reason: '待办进行中（非活动状态）' },
-  { file: 'docs/src/entries/tabs/prop/archive-tab.js', snippet: 'data-tone="info"', reason: '归档材料文件图标标注（非活动类别 / 状态）' },
+  { file: 'docs/src/entries/tabs/prop/archive-tab-act.js', snippet: 'data-tone="info"', reason: '归档材料文件图标标注（非活动类别 / 状态）' },
   // 2026-11-21 批次 590（D-900）：支书裁定议程项 / 发起类徽章统一走 info 功能色；
   //   这些是「议程步 / 成员变更类别 / 专班发起」语义，不是活动类别色，登记为受控例外。
   { file: 'docs/src/components/record/inspector.js', snippet: "badgeHtml('讨论项', 'info')", reason: '议程步：讨论项（非活动类别）' },

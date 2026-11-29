@@ -54,7 +54,9 @@ await (async () => {
     // 2026-11-29 批次 667（S4）：`taskforce-tab.js` 拆件后手拼徽章按落点改签（blocks ＋ core）。
     'docs/src/entries/tabs/org/taskforce-tab-blocks.js',
     'docs/src/entries/tabs/org/taskforce-tab-core.js',
-    'docs/src/entries/tabs/prop/archive-tab.js',
+    // 2026-11-29 批次 669（S4）：`archive-tab.js` 拆件后手拼徽章按落点改签（render ＋ photo）。
+    'docs/src/entries/tabs/prop/archive-tab-render.js',
+    'docs/src/entries/tabs/prop/archive-tab-photo.js',
     'docs/src/entries/tabs/prop/tasks-tab.js',
     'docs/src/entries/tabs/prop/weekly-tab.js',
     'docs/src/entries/tabs/secretary/assign-tab.js',
@@ -972,7 +974,7 @@ await (async () => {
      */
     const DYNAMIC_BORDER = [
       {
-        rel: 'docs/src/entries/tabs/prop/archive-tab.js',
+        rel: 'docs/src/entries/tabs/prop/archive-tab-render.js',
         classMatch: /gallery-feature-btn/,
         mustContain: ['border-gray-200', 'border-sky-200'],
         reason: 'gallery-feature-btn 的颜色由 ${btnCls} 常量提供（两支均有 border-* 色类）',
@@ -1375,7 +1377,7 @@ await (async () => {
       reason: '折叠封装的唯一实现本身：模板就是 `<details>/<summary>`，不是第二次手写',
     },
     {
-      rel: 'docs/src/entries/tabs/prop/archive-tab.js',
+      rel: 'docs/src/entries/tabs/prop/archive-tab-render.js',
       reason: '「归档记录」一处历史 `<details id="archive-display-fold">`（行内展示折叠，非分区折叠头；'
         + 'archive-display-fold 另被深链守卫按 id 依赖，迁移需单批）',
     },
@@ -3515,7 +3517,8 @@ await (async () => {
     });
   
     test('G10 归档推进：不再自建 position:fixed / 380px 浮层，改走 openModal', () => {
-      const src = read('entries/tabs/prop/archive-tab.js');
+      // S4 批次 669：推进弹窗随 actions 进 archive-tab-act.js（读点改准，判据不变）。
+      const src = read('entries/tabs/prop/archive-tab-act.js');
       assert.doesNotMatch(src, /archive-advance-popover/, '不得再保留自建浮层 id');
       assert.doesNotMatch(src, /position:\s*fixed/, '归档推进不得自建 fixed 浮层（绕开 dialog 语义与焦点接管）');
       assert.doesNotMatch(src, /width:\s*380px/, '不得再固定 380px（390px 视口仅剩 2px 边距）');
