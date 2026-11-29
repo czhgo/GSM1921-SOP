@@ -93,10 +93,10 @@ test('W6 audit-tabs 的页面 URL 跟随 canonical 单一源（page-url.js），
  *   ② 写明不登记的行计数理由（`countSkip`，非空）。空 `count` 且无理由＝该页签从未被 D2 检查过，
  *   而报告里不会出现任何行——这是「看起来全绿、其实没查」的假绿。
  *   结构判据：`mode: 'total'` 必须给 `countSelector`（分页「共 N」不能靠数当页行）；
- *   规则数只增不减（当前基线 5，新增规则须同批上调基线）。
+ *   规则数只增不减（当前基线 11，新增规则须同批上调基线）。
  *   反例自证：删掉一条 `countSkip`、删掉规则里的 `collection` 都必须判红。
  */
-const D2_RULE_BASELINE = 5;
+const D2_RULE_BASELINE = 11;
 function d2DispositionIssues(endpoints) {
   const issues = [];
   for (const [key, ep] of Object.entries(endpoints)) {

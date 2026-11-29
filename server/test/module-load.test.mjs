@@ -432,7 +432,7 @@ const LARGE_FILE_BASELINE = Object.freeze({
   'server/routes/resources/gates/gates.js': 958,
   'docs/src/entries/tabs/secretary/group-progress-tab.js': 953,
   'docs/src/services/member/person.js': 938,
-  'server/scripts/audit/endpoint-map.mjs': 913,
+  'server/scripts/audit/endpoint-map.mjs': 907,
   'docs/src/components/ui/modal.js': 912,
   'docs/src/entries/pages/party-committee-meeting-entry.js': 897,
   'docs/src/services/activity/activity.js': 868,

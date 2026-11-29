@@ -23,7 +23,7 @@ related_files: [content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md, conte
 
 | 维度 | 得分 | 证据、风险与未完成项 |
 |------|------|---------------------|
-| 业务与数据正确性 | **78 / 100** | 46 页签 D1 读口全 2xx；换轨逐表行数与 sha256 一致（批次 527，契约 50 表）；应到口径单一源 `roster-eligibility.js`、待办读权限 `todo-read-policy.mjs`；议程分类两端同源；D2 处置 46/46（5 条对账规则 pass ＋ 41 条 `countSkip` 理由，`W7` 守）；C2 往返 **37 pass** / 12 destructive exception（有理由）。残项：D2 规则仅覆盖 5 个「单集合」页签。 |
+| 业务与数据正确性 | **78 / 100** | 46 页签 D1 读口全 2xx；换轨逐表行数与 sha256 一致（批次 527，契约 50 表）；应到口径单一源 `roster-eligibility.js`、待办读权限 `todo-read-policy.mjs`；议程分类两端同源；D2 处置 46/46（**11 条对账规则 pass** ＋ 35 条 `countSkip` 理由，`W7` 守；2026-11-30 全站 D 维复跑 P0/P1/P2 0）；C2 往返 **37 pass** / 12 destructive exception（有理由）。残项：无（D2 单集合覆盖十一类页签，余 35 个为派生 / 复合视图并逐条写理由）。 |
 | 安全与权限 | **80 / 100** | 矩阵 **163 条**（156 enforced / 5 self-service / 2 public / 0 known-risk），守卫断言运行期路由 ≡ 矩阵；会话 3 小时；production 单支部；public 门厅 fail-closed；`security-hardening` 8/8、`multi-branch-read-filter` 9 组、个人密码 21/21；多支部读面逐口取证 ＋ 开关演练 26/26（`evidence/2026-11-23/multi-branch-read-ports.md`）。残项：共享口令仅非生产回退。 |
 | 最小三成本体验（含前端与交互） | **75 / 100** | 46 页签 **P0 0 / P1 0 / P2 0 / exception 44**；F1–F8 全绿；跳转 fail-closed、活动详情四段、卡头单源、三份前端契约；页签 IA **A 40 / B 6 / C 0**；手机验收台把真人动作压到 3 次点击。残项：真人签收未完成、**14 个超 4 块页签均登记例外**、F-2 待裁（`P-5`）。 |
 | 测试与发布质量 | **70 / 100** | daily **32 文件 / 267 断言**；guards **81 文件 / 915 断言**（静态 `test()` 调用点口径）；四层 runner 由 registry 单一源驱动；CI run `45573630775`（daily / deploy-verify / install-linux 三 job success，push `f3c94848b`）。残项：full 刚恢复全绿（本批修掉 12 处夹具/守卫漂移，说明测试维护长期滞后）、nightly 四片 run `45528018581` 均止于 Playwright 安装步（环境类，断言未执行）、审计脚本不进 daily。 |
@@ -67,7 +67,7 @@ related_files: [content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md, conte
 
 **证据**：46 页签 D1 读口全 2xx / JSON 可解析 / ≤500KB；换轨逐表行数与 sha256 一致（批次 527；现行契约 50 表）；应到口径单一源 `docs/src/core/domain/roster-eligibility.js`（滞留保留身份、应到剔除；已转出前置剔除），报备 / 考勤 / 考察 / 复盘同源 import；待办行读权限单一源 `server/routes/resources/todo-read-policy.mjs`；议程「来源 → 类型 → 待议池」两端同源 import。
 **残项**：D2 仅 46 个页签中 5 个有可对账的「单集合」列表（其余 41 个为派生 / 分段 / 表单视图，已逐页签登记 `countSkip` 理由并由 `W7` 守）；C2 的 12 条 exception 均为 destructive 流程（无配方，已写理由）。
-**下一改进项**（`B-605-1` 已收口）：D2 处置完整性由 `workbench-audit-coverage::W7` 机检（有规则或写理由、total 规则带 `countSelector`、规则数只增不减）；C2 验收＝审计报告 `C2 pass > 0`（现值 **37**）。后续每新增「单集合」列表页签，须同批补规则并上调 `D2_RULE_BASELINE`。复评触发：任一页签新增列表 / 计数面。
+**下一改进项**（`B-605-1` 已收口）：D2 处置完整性由 `workbench-audit-coverage::W7` 机检（有规则或写理由、total 规则带 `countSelector`、规则数只增不减）；C2 验收＝审计报告 `C2 pass > 0`（现值 **37**）。后续每新增「单集合」列表页签，须同批补规则并上调 `D2_RULE_BASELINE`（当前 11）。复评触发：任一页签新增列表 / 计数面。
 
 ### 2.2 安全与权限 —— 80/100
 

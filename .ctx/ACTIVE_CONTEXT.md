@@ -25,7 +25,7 @@ status: active
 - **数据**：业务表 50 张；SQLite 宽表 `id + data(JSON)`；schema **v19**。source：`server/data/domain-contract.mjs`。
 - **权限**：写入口矩阵 **163 条**（156 enforced / 5 self-service / 2 public / **0 known-risk**）；守卫断言运行期写路由 ≡ 矩阵。source：`server/security/write-policy-matrix.mjs`。
 - **六维（`D-918` 重评＋`D-945` 校准）**：业务 **78** / 安全 **80** / 体验 **75** / 测试 **70** / 架构 **72** / 部署 **70**；只作诊断，不单独阻断合并（`D-894`）。
-- **审计**：46 页签 **P0 0 / P1 0 / P2 0 / exception 44**（**2026-11-29 全站复跑 224.7s**，维度 F/D/C/E/M 全跑；source：`.ctx/evidence/2026-11-29/tab-audit/summary.md`）；**无 P0/P1/P2 缺陷**；余项＝真人签收（外部门）＋ **14 个超 4 块页签**（均登记理由，`TAB_BLOCK_BASELINE`）。D2 处置 46/46（5 条规则 ＋ 41 条 `countSkip`）、C2 pass 37 / destructive 例外。
+- **审计**：46 页签 **P0 0 / P1 0 / P2 0 / exception 44**（**2026-11-29 全站复跑 224.7s**，维度 F/D/C/E/M 全跑；source：`.ctx/evidence/2026-11-29/tab-audit/summary.md`）；**无 P0/P1/P2 缺陷**；余项＝真人签收（外部门）＋ **14 个超 4 块页签**（均登记理由，`TAB_BLOCK_BASELINE`）。D2 处置 46/46（**11 条规则 pass ＋ 35 条 `countSkip`**；2026-11-30 D 维全站复跑 150.6s，P0/P1/P2 0；source：`.ctx/evidence/2026-11-30/tab-audit/summary.md`）、C2 pass 37 / destructive 例外。
 - **测试（四层）**：daily **32 文件 / 267 断言**；guards **81 文件 / 915 断言**（静态 `test()` 调用点口径，与 `test-tier-guard::T4` 同源）；`npm run probe:stage` 6 步断点探针。source：`server/test-tier-registry.mjs`。**guards 当前 0 红**（批次 641 清完 `B-639-2` 的 5 红）。
 - **换轨**：`preflight-cutover --strict` exit 0；契约 50 表；生产只走个人密码（`D-882`）。source：`deploy/CUTOVER_RUNBOOK.md`。
 - **分支 / CI**：当前在 `main`（已合并 `release/2026-11-launch` 88 条）；远端 main = `f3c94848b`；619–636 已推送（含脏乱繁专项七批 ＋ 五次收口）；CI run `45573630775`（daily / deploy-verify / install-linux 三 job success）@ `f3c94848b`；`P-7` 已按 `D-924` 恢复深链展开；**637 起不主动 push**（`D-935`）。
@@ -71,7 +71,7 @@ status: active
 
 ### 下一批任务
 
-1. **结构 S4 ✅**：批次 665–672 已完成 8/8 枚举目标（`constants` / `calendar-tab` / `taskforce-tab` / `todo` / `archive-tab` / `settings-entry` / `activity-entry` / `data-adapter`；后者 1736→364，拆 state / aux / sync / probe，门面再导出不变）。**下一批**：业务 D2 单集合对账规则 5→11（选六条页签，按真机 DOM 取证 `ui` / `collection` / `filter`）；E6 存量 30 条按棘轮只减不增。
+1. **结构 S4 ✅ ＋ 业务 D2 ✅**：批次 665–672 完成 8/8 枚举目标（`constants` / `calendar-tab` / `taskforce-tab` / `todo` / `archive-tab` / `settings-entry` / `activity-entry` / `data-adapter`；后者 1736→364，拆 state / aux / sync / probe，门面再导出不变）；批次 673 把 D2 对账规则 5→11（六个单集合页签真机 DOM 取证，D 维全站 46 页签 pass 11 / skip 0 / P0-P2 0）。E6 存量 30 条按棘轮只减不增；**本机已无待办内部批次，余项均归外部门（需支书本人或授权）**。
 2. **外部门 5 项（不阻断本机合并，需支书本人或授权）**：`L-02` systemd / useradd / cron / nginx 真机段；`M-01` 手机三任务（`npm run acceptance` → `/mobile`）；`/signoff` 签收；SMTP 第三方实投（需 `SMTP_*`）；nightly 四片重跑（run `45528018581` 均止于 Playwright 安装步，环境类）。
 3. **backlog（触发即做）**：`L-13`（余 8 条，F-2 已按 `D-932` 落地）、`L-14`·`L-15`（方案见 `WORKFLOW_BLOCK_CONTRACT §8.5`，形态已按 `D-933` 定稿）、`L-17`（`probe:scale` 未触发）、`L-18`（组件散件随改动收敛）。
 4. **已撤销**：`C-5`（`D-914`）——`text-xs` 是 DS_02 允许的「说明句」档，不设「全部上迁 13px」任务；新增由 `style-ratchet-guard::Q6` 的只减不增基线守住。

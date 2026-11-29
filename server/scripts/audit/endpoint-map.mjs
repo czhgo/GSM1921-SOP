@@ -260,8 +260,7 @@ export const ENDPOINT_MAP = {
       write('POST', '/api/v1/todos', 'todo-row', 'todo-create'),
     ],
     destructive: [],
-    count: [],
-    countSkip: '统计为报备批复派生（待批复 / 已批准 / 已驳回），无单一集合计数',
+    count: [{ ui: '#rq-list div[data-rq-id]', mode: 'rows', collection: 'reviewRequests', filter: "row.branchId === 'br-b1'" }],
   },
   'secretary.work-map': {
     source: SRC.secretaryWorkMap,
@@ -412,8 +411,7 @@ export const ENDPOINT_MAP = {
     destructive: [
       { flow: 'taskforce-dissolution', reason: '解散专班走语义端点并联动工作组状态；审计只验证写门，不真解散' },
     ],
-    count: [],
-    countSkip: '专班为卡片视图，无行计数列表',
+    count: [{ ui: '#tf-bucket-active [data-tf-id]', mode: 'rows', collection: 'taskforces', filter: "row.status === 'active'" }],
   },
   'org.member-flow': {
     source: SRC.orgMemberFlow,
@@ -430,8 +428,7 @@ export const ENDPOINT_MAP = {
     destructive: [
       { flow: 'member-transfer-out', reason: '转出停用账号，不在审计库执行真实转出' },
     ],
-    count: [],
-    countSkip: '成员流转表为按记录状态派生的流程视图，无单一集合计数',
+    count: [{ ui: '#flow-table-host tbody tr:not(.is-empty)', anchor: '#flow-table-host table', mode: 'rows', collection: 'memberFlows' }],
   },
 
   // ── 宣传台（5）─────────────────────────────────────────────────
@@ -680,8 +677,7 @@ export const ENDPOINT_MAP = {
     destructive: [
       { flow: 'activity-delete', reason: '活动删除会级联；审计只做创建→更新→回滚，不真删' },
     ],
-    count: [],
-    countSkip: '起草表单页，无行计数列表',
+    count: [{ ui: '#leader-activity-readonly-list .lf-count', countSelector: '#leader-activity-readonly-list .lf-count', collection: 'activities', mode: 'total', filter: "row.direction === 'top-down'" }],
   },
   'leader.attendance': {
     source: SRC.leaderAttendance,
@@ -849,8 +845,7 @@ export const ENDPOINT_MAP = {
       write('POST', '/api/v1/uploads', 'requireCommissioner', 'file-upload'),
     ],
     destructive: [],
-    count: [],
-    countSkip: '院级内容为发布态派生视图，无单一集合计数',
+    count: [{ ui: '[data-activity-row]', anchor: '#pc-content-activity-list', mode: 'rows', collection: 'committeeActivities', endpoint: 'GET /api/v1/committee/activities' }],
   },
   'party-committee.review': {
     source: SRC.partyReview,
@@ -861,8 +856,7 @@ export const ENDPOINT_MAP = {
       write('POST', '/api/v1/auth-audit', 'requireAuth', 'auth-audit-create'),
     ],
     destructive: [],
-    count: [],
-    countSkip: '支部上报为待批复派生视图，无单一集合计数',
+    count: [{ ui: '#pc-review-pending-host article[data-rq-card]', mode: 'rows', collection: 'reviewRequests', filter: "row.status === 'pending'" }],
   },
   'party-committee.branches': {
     source: SRC.partyBranches,

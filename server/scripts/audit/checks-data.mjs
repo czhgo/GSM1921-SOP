@@ -168,7 +168,7 @@ async function closeAuditPage(handle) {
   try { await handle.context?.close(); } catch { /* 忽略清理失败 */ }
 }
 
-async function uiCount(handle, ui, timeout) {
+async function uiCount(handle, ui, timeout, anchor) {
   const page = handle.page;
   if (String(ui).startsWith('text:')) {
     const pattern = String(ui).slice(5);
@@ -176,7 +176,10 @@ async function uiCount(handle, ui, timeout) {
     const match = new RegExp(pattern).exec(text);
     return match ? Number(match[1]) : null;
   }
-  await page.waitForSelector(ui, { timeout: timeout || 8000 });
+  // `anchor`：空集合是合法预期（选择器可命中 0 个），先等容器出现再计数——
+  //   既不为「0 行」判 skip，也保留「容器根本没渲染」的失败面（防选择器拼错误报 0）。
+  if (anchor) await page.waitForSelector(anchor, { timeout: timeout || 8000 });
+  else await page.waitForSelector(ui, { timeout: timeout || 8000 });
   return page.locator(ui).count();
 }
 
@@ -333,7 +336,7 @@ export async function runDataChecks(ctx) {
         const mode = rule.mode || (paged ? 'total' : 'rows');
         const ui = mode === 'total'
           ? await totalCount(handle, rule.countSelector, ctx.timeout).catch(() => null)
-          : await uiCount(handle, rule.ui, ctx.timeout).catch(() => null);
+          : await uiCount(handle, rule.ui, ctx.timeout, rule.anchor).catch(() => null);
         if (ui == null) {
           findings.push(finding(ctx, 'D2', 'P1', 'skip', `UI 计数不可读：${mode === 'total' ? (rule.countSelector || '.lf-count') : rule.ui}`, { rule, mode }));
           continue;

@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 673（2026-11-30）· 业务 D2 对账规则 5→11（六个单集合页签，逐页签对照真实 DOM）
+
+- **为什么**：`workbench-audit-coverage::W7` 只要求「有规则或写理由」，实际有规则的页签仅 5 个（党委小组 / 通知 / 名册 / 人才库 / 支部管理）；其余 41 个写 `countSkip`。支书口径「逐页签对照真实 DOM」要求把确有单一集合的列表页签补成真对账，避免「看起来全绿、其实没查」。
+- **做法**：新增 6 条规则并逐条用真实 DOM 取证——`secretary.report-up`（`#rq-list div[data-rq-id]` × `reviewRequests`，2）；`org.taskforce`（`#tf-bucket-active [data-tf-id]` × `taskforces status=active`，1）；`org.member-flow`（`#flow-table-host tbody tr:not(.is-empty)` × `memberFlows`，0）；`leader.write`（`#leader-activity-readonly-list .lf-count` × `activities direction=top-down`，21，total 模式）；`party-committee.gov-content`（`[data-activity-row]` × `GET /api/v1/committee/activities`，0）；`party-committee.review`（`#pc-review-pending-host article[data-rq-card]` × `reviewRequests status=pending`，2）。`D2_RULE_BASELINE` 5→11。
+- **拿不准（2 处）**：① 两个页签 seed 为空（成员流转 / 党委活动）⇒ 行选择器命中 0 个，`waitForSelector` 会把「空集合」判成「UI 计数不可读」；不放松判据，而在审计工具加可选 `anchor`（先等容器在位、再数行）⇒ 空集合可判 pass，容器没渲染仍 fail（防选择器拼错误报 0）。② `party-committee.gov-content` 计数走语义端点而非通用集合，规则同时写 `collection`（供 W7 结构判据）与 `endpoint`（运行期优先取 endpoint）。
+- **读数**：`audit-tabs --only D --all` **46 页签 · D2 pass 11 / skip 0 / fail 0 · P0 0 / P1 0 / P2 0 · 150.6s**（证据 `.ctx/evidence/2026-11-30/tab-audit/summary.md`）；`workbench-audit-coverage` **6/6**；`test:guards` 全绿；`test:daily` 270 全绿。
+- **边界**：只补对账规则与审计工具的可选 `anchor`，**不改产品界面、不改写链**；余 35 个页签仍为派生 / 复合视图（理由逐条保留）；不 push（`D-935`）。
+
 ## 批次 672（2026-11-30）· S4 第 8 批：`data-adapter.js` 1736→364（切出 state / aux / sync / probe，门面再导出不变）
 
 - **为什么**：数据层唯一门面把「数据源与适配器注册 / 事件总线 / 全量灌库 / 快照写穿与乐观锁 / 冲突与缺版本恢复 / 语义域装载 / 远端探测 / 只读演示判据」连成 1736 行；快照引擎的可变状态与 UI 错误态混在一处，改任一段都要纵观全文件，且行号漂移会顶偏 README-server 的取证引用。
