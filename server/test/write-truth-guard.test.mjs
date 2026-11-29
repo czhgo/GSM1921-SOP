@@ -92,7 +92,8 @@ test('A1 六个读口/种子口：api 形态有显式闸门，且闸门在种子
   assert.doesNotMatch(signupApiBranch, /SEED_SIGNUPS|_saveSignups/,
     'SignupStore.init：api 形态分支不得写 SEED_SIGNUPS 或 _saveSignups');
 
-  const todo = fnBody(read('docs/src/services/governance/todo.js'), 'export function seedTodos()');
+  // S4 批次 668：seedTodos 随种子表进 todo-derivers.js（读点改准，判据不变）。
+  const todo = fnBody(read('docs/src/services/governance/todo-derivers.js'), 'export function seedTodos()');
   const todoGate = todo.indexOf("getDataSource() === 'api'");
   const todoSeed = todo.indexOf('const seeds = SEED_TODOS');
   assert.ok(todoGate !== -1, 'seedTodos：缺少 api 形态闸门');

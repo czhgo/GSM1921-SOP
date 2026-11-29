@@ -410,7 +410,6 @@ const relRepoOf = (f) => relative(STRUCT_ROOT, f).replace(/\\/g, '/');
 /** 文件行数上限「只减不增」基线（批次 649 实测值；拆小后须同批下调 / 删除条目）。 */
 const LARGE_FILE_BASELINE = Object.freeze({
   'docs/src/data/adapters/mock-adapter.js': 2991,
-  'docs/src/services/governance/todo.js': 1772,
   'server/db.js': 1770,
   'docs/src/data/data-adapter.js': 1736,
   'docs/src/entries/pages/about-entry.js': 1708,

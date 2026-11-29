@@ -99,7 +99,8 @@ test('G2 十月两活动在册（act-36 党课 / act-37 红色徒步·纪念长�
 // ════════════════════════════════════════════════════════════════
 //  G3 种子待办无过去截止（SEED_TODOS）
 // ════════════════════════════════════════════════════════════════
-const TODO_SERVICE = 'docs/src/services/governance/todo.js';
+// S4 批次 668：种子表随拆件进 todo-derivers.js（读点改准，判据不变）。
+const TODO_SERVICE = 'docs/src/services/governance/todo-derivers.js';
 /**
  * 截止日下限＝**2026-10 宣传基线**（种子待办不得早于该日，否则静态演示会显示「已过期」待办）。
  * ⚠ 若要更严，可改为与最新活动日期（`activities.js` 中最大 `date`）比对——本守卫取固定基线即可。

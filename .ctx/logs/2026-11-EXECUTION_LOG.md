@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 668（2026-11-29）· S4 第 4 批：`todo.js` 1772→19（切出 enums / core / store / derivers）
+
+- **为什么**：待办服务把「语义枚举 / 聚合缓存 / CRUD / 四个 Deriver + 种子」连成 1772 行，改任一写口都要纵观全文件；拆成纯出口 ＋ 四个模块，语义枚举单独成零依赖叶子，后续派生/存储可独立演进。
+- **做法**：`todo-enums.js`（分类 / 业务域 / 状态 / 来源 / 行动 / 默认折叠，111，**零 import**）；`todo-core.js`（域推断 / 催办 / 持久化与聚合缓存 / 议程与组聚合，528）；`todo-store.js`（`TodoStore` ＋ 按域聚合，541）；`todo-derivers.js`（Notice / Institution / Lifecycle / Visitor 四个 Deriver ＋ SEED_TODOS ＋ 迁移，671）；`todo.js` 只做**显式再导出**（19 行，符号面与拆前逐字相同，内部 helper 不外泄）。
+- **拿不准（2 处，当场修复）**：① 首次拆分后 store/derivers 在模块初始化期读 core 的 const 踩 TDZ（既有「活动服务 ↔ todo 桶」循环被拆成跨文件）——`TodoStore._aggCacheStats` 改取值器；把枚举/标签下沉到零依赖 `todo-enums.js`，core 只再导出，derivers 直接从叶子取；② 自动生成的 store 导入漏了模板串里调用的 `_mergeFp`（扫描时字符串被剥离）⇒ 补导入。
+- **守卫读点**：`module-load` E6 删 todo 1772；`publicity-static-guard G3` 与 `write-truth-guard A1` 的种子读取目标改 `todo-derivers.js`（判据不变）。E1 覆盖 `services/**`，拆后 243/243。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿**；`module-load` E1 **243/243** ＋ E6/E7 7/7；`test:daily` **270 全绿**（含 todo 域 / 派生 / 跨角色安全 / 种子契约 10 条）。
+- **边界**：导出名与取值一字不变；不 push（`D-935`）。
+
 ## 批次 667（2026-11-29）· S4 第 3 批：`taskforce-tab.js` 1943→474（切出 core / drawer / blocks / cards / recruit）
 
 - **为什么**：专班管理页把「看板主屏」与「详情九块写链 / 招募表单 / 解散流程」混在一个文件里；拆开后主屏只留装配与看板，写链按「共享状态 / 抽屉编排 / 九块 / 卡片 / 招募」分层。
