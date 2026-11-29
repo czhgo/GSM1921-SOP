@@ -220,12 +220,12 @@ test('S4 旧界面名黑名单零命中（考勤总表 / 按人浏览 / 公邮�
 test('S5 数据五数：文档声明与代码实测一致（分口径，严禁互相代入）', () => {
   const dbSrc = read(join(ROOT, 'server', 'db.js'));
   const resSrc = read(join(ROOT, 'server', 'routes', 'resources', 'store.js'));
-  const daSrc = read(join(SRC, 'data', 'data-adapter.js'));
+  const daSrc = read(join(SRC, 'data', 'data-adapter-sync.js')); // S4 批次 672：快照 payload 随快照引擎进 sync 模块（读点改准）
   const domSrc = read(join(SRC, 'core', 'domain', 'domain.js'));
 
   const dbTables = (dbSrc.match(/const RESOURCE_TABLES = \[([\s\S]*?)\]/)[1].match(/'/g) || []).length / 2;
   const resNames = (resSrc.match(/const RESOURCE_TABLES = \{([\s\S]*?)\n\};/)[1].match(/^\s{2}\w+:/gm) || []).length;
-  const snapKeys = (daSrc.match(/_buildSnapshotPayload[\s\S]*?return \{([\s\S]*?)\n {2}\};/)[1].match(/^ {4}\w+:/gm) || []).length;
+  const snapKeys = (daSrc.match(/buildSnapshotPayload[\s\S]*?return \{([\s\S]*?)\n {2}\};/)[1].match(/^ {4}\w+:/gm) || []).length;
   const mockKeys = (domSrc.match(/export const mockDB = \{([\s\S]*?)\n\};/)[1].match(/^ {2}(\w+):/gm) || [])
     .map((s) => s.trim().replace(':', ''))
     .filter((k) => !k.startsWith('_')).length;

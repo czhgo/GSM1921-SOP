@@ -74,7 +74,12 @@ test('G2 业务代码不得引用 LEGACY_PERSON_ID_MAP（仅迁移文件）', ()
 
 test('G3 前端 legacy 映射只允许 data-adapter / mock-adapter 迁移路径引用', () => {
   const files = walkFiles(path.join(ROOT, 'docs/src'));
-  const allowed = new Set(['docs/src/data/data-adapter.js', 'docs/src/data/adapters/mock-adapter.js']);
+  // S4 批次 672：迁移入口随门面拆分进 data-adapter-state.js（data-adapter.js 只再导出）。
+  const allowed = new Set([
+    'docs/src/data/data-adapter.js',
+    'docs/src/data/data-adapter-state.js',
+    'docs/src/data/adapters/mock-adapter.js',
+  ]);
   const hits = files
     .filter((file) => !allowed.has(rel(file)))
     .filter((file) => !rel(file).endsWith('docs/src/data/seed/legacy-person-ids.js'))

@@ -105,8 +105,9 @@ test('A1 六个读口/种子口：api 形态有显式闸门，且闸门在种子
 
 test('A2 集合级单一源：SNAPSHOT_COVERED 与 _buildSnapshotPayload 逐键一致，local-only 标 temp', async () => {
   const reg = await import('../../docs/src/data/adapters/cache-registry.js?v=20261120a');
-  const adapterSrc = read('docs/src/data/data-adapter.js');
-  const payload = fnBody(adapterSrc, 'function _buildSnapshotPayload(mockDB)');
+  // S4 批次 672：快照 payload 构造随快照引擎进 data-adapter-sync.js（读点改准，判据不变）。
+  const adapterSrc = read('docs/src/data/data-adapter-sync.js');
+  const payload = fnBody(adapterSrc, 'function buildSnapshotPayload(mockDB)');
   const payloadKeys = [...payload.matchAll(/^ {4}(\w+):/gm)].map((m) => m[1]);
   assert.ok(payloadKeys.length >= 20, `快照 payload 键只解析到 ${payloadKeys.length} 个（抽取面失效）`);
   assert.deepEqual([...reg.SNAPSHOT_COVERED_COLLECTIONS].sort(), payloadKeys.sort(),
@@ -123,14 +124,15 @@ test('A2 集合级单一源：SNAPSHOT_COVERED 与 _buildSnapshotPayload 逐键�
 });
 
 test('A3 flush 必须按类别分流：语义端点 / 快照 / 本机 / 显式失败（无 agendaVotes 直通 resolve）', () => {
-  const src = read('docs/src/data/data-adapter.js');
-  const dirty = fnBody(src, 'function _collectDirty(mockDB)');
+  // S4 批次 672：脏集合判定与 flush 引擎随快照引擎进 data-adapter-sync.js（读点改准，判据不变）。
+  const src = read('docs/src/data/data-adapter-sync.js');
+  const dirty = fnBody(src, 'function collectDirty(mockDB)');
   assert.match(dirty, /SEMANTIC_SYNC_COLLECTIONS/, '_collectDirty 必须把语义写域纳入脏判定');
   assert.match(dirty, /LOCAL_ONLY_COLLECTIONS/, '_collectDirty 必须把只应本机域纳入脏判定');
 
-  const flush = fnBody(src, 'async function _flushSnapshot()');
-  assert.match(flush, /_flushSemanticCollections\(/, 'flush 必须把语义写域交给行级端点');
-  assert.match(flush, /_collectionError\(/, 'flush 必须能带 collection 名显式失败');
+  const flush = fnBody(src, 'async function flushSnapshotInternal()');
+  assert.match(flush, /flushSemanticCollections\(/, 'flush 必须把语义写域交给行级端点');
+  assert.match(flush, /collectionError\(/, 'flush 必须能带 collection 名显式失败');
   assert.match(flush, /recordOutboxFailure\(/, 'flush 失败必须进入 outbox');
   assert.match(flush, /deferred\?\.reject\(/, 'flush 失败必须结算失败（成功提示据此改报失败）');
   assert.match(flush, /throw e;/, 'flush 失败必须向上抛');
@@ -146,7 +148,8 @@ test('A4 outbox：持久键 / 重试 / 放弃三条路径在位', () => {
   for (const fn of ['recordOutboxFailure', 'listOutbox', 'clearOutbox', 'discardOutbox', 'retryOutbox', 'registerOutboxRetry']) {
     assert.match(pw, new RegExp(`export function ${fn}\\(|export async function ${fn}\\(`), `pending-writes 缺少 ${fn}`);
   }
-  assert.match(read('docs/src/data/data-adapter.js'), /registerOutboxRetry\(/, 'data-adapter 必须注册 outbox 重试钩子');
+  // S4 批次 672：outbox 重试钩子随快照引擎进 data-adapter-sync.js（读点改准，判据不变）。
+  assert.match(read('docs/src/data/data-adapter-sync.js'), /registerOutboxRetry\(/, 'data-adapter 必须注册 outbox 重试钩子');
 });
 
 // ── B 行为层：api 形态 flush（假适配器，无网络）──────────────────────────

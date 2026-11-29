@@ -479,7 +479,7 @@ dynamic_role:
 | docs/src/core/domain/misc.js | 2026-11-29 | — | [工程师]+[AI] | 批次 665（S4）自 `constants.js` 切出：独立小口径常量（零 import 叶子）。 |
 | docs/src/core/session/cross-page-state.js | 2026-09-29 | — | [工程师]+[AI] | 跨页状态（版本化 `CODE_VERSION`；`docs/ |
 | docs/src/data/adapters/data-loader.js | 2026-09-29 | — | [工程师]+[AI] | 数据加载 |
-| docs/src/data/data-adapter.js | 2026-11-17 | — | [工程师]+[AI] | **（现状）** 数据源切换与装配（mock / api 双 |
+| docs/src/data/data-adapter.js | 2026-11-30 | — | [工程师]+[AI] | 数据层唯一门面（mock / api 双数据源）；S4 批次 672 拆为 state / aux / sync / probe 四件后只留 init / persist / 运行时错误态与再导出（1736→364） |
 | docs/src/core/session/login-snapshot.js | 2026-09-29 | — | [工程师]+[AI] | 登录快照轻量读取（零依赖，静态页登录态感知壳用） |
 | docs/src/data/adapters/api-adapter.js | 2026-11-17 | — | [工程师]+[AI] | API REST 适配器；批次 504 直连写后推进版本基线 |
 | docs/src/data/adapters/mock-adapter.js | 2026-10-23 | — | [工程师]+[AI] | Mock 模式适配器；旧活动/专班种子幂等建立工作组映射，成 |

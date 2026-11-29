@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 672（2026-11-30）· S4 第 8 批：`data-adapter.js` 1736→364（切出 state / aux / sync / probe，门面再导出不变）
+
+- **为什么**：数据层唯一门面把「数据源与适配器注册 / 事件总线 / 全量灌库 / 快照写穿与乐观锁 / 冲突与缺版本恢复 / 语义域装载 / 远端探测 / 只读演示判据」连成 1736 行；快照引擎的可变状态与 UI 错误态混在一处，改任一段都要纵观全文件，且行号漂移会顶偏 README-server 的取证引用。
+- **做法**：`data-adapter-state.js` 191（数据源 / API 地址 / token / 适配器实例 / 行版本回调 / 事件总线 / BroadcastChannel）；`-aux.js` 152（语义域装载 / 工作组首页辅助装载 / 只读演示判据）；`-sync.js` 575（`_base` / `_versions` / `_cachedMockDB` / 防抖排程与 waiter / 增量快照 / 409+428 恢复 / 集合重拉 / outbox 重试钩子 / pagehide+online 兜底）；`-probe.js` 151（远端变更探测与开关）；门面只留 `init` / `persist` / `getRuntimeMode` / 错误态 / `hydrateDataSource` / 迁移入口与**全量再导出**（符号面与拆前逐字相同，81 个调用方路径不变）。
+- **拿不准（3 处）**：① 快照引擎状态跨 `init` / `persist` / `probe` 三向使用 ⇒ 全部收进 sync（探针经 `hasPendingWrite` / `getCachedMockDB` / `collectDirty` / `getCollectionVersions` 只读访问）；② 跨标签频道原在探测段创建，移入 state 并导出 `postDataChangedBroadcast` / `onDataChangedBroadcast`，避免 sync↔probe 环；③ `_isPartyStaffWithoutBranch` 原读 `window.location.search` 的 `branchId`（不是登录快照的 branchId），搬迁时逐字保留，未顺手「优化」。
+- **守卫读点 / 基线**：`module-load` E6 删 data-adapter 1736（存量 40→**30** 条）；`write-truth` A2/A3/A4 与 `pending-writes` W7/W8 的读点改到 sync（`buildSnapshotPayload` / `collectDirty` / `flushSnapshotInternal` / `scheduleSnapshot` / `flushSnapshotSync`）；`doc-consistency` S5 改读 sync；`identity-student-id` G3 迁移入口白名单加 `data-adapter-state.js`；`README-server.md` 4 处取证引用改指 `data-adapter-sync/-probe` 的现行符号（`doc-lifecycle R2` 绿）。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿**；`module-load` E1 **247/247**（4 个新模块）＋ E2/E4/E6/E7 **7/7**（E4 活动详情页 52 个 API 响应 / 4xx 0）；`write-truth` B1–B5 与 `pending-writes` 41/41；`multi-tab-sync` **6/6**（含断服静默与脏集合避让）；`test:daily` **270 全绿**。
+- **边界**：对外符号面与调用路径一字不变；快照 / 写链 / 探测行为零变化；不 push（`D-935`）；S4 枚举目标 8/8 完成，E6 存量余 30 条按棘轮只减不增。
+
 ## 批次 671（2026-11-30）· S4 第 7 批：`activity-entry.js` 998→800（切出 agenda / manage，达成 ≤800）
 
 - **为什么**：上一批把详情页入口瘦到 998，但 `renderActivity` 仍是 845 行单函数，议程两种形态与页尾管理动作卡混在主体装配里；拆出后议程呈现与「管理动作 / 汇报汇总 / 缺失态」各自独立，入口只留对象头与主体顺序。

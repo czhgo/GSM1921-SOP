@@ -411,7 +411,6 @@ const relRepoOf = (f) => relative(STRUCT_ROOT, f).replace(/\\/g, '/');
 const LARGE_FILE_BASELINE = Object.freeze({
   'docs/src/data/adapters/mock-adapter.js': 2991,
   'server/db.js': 1770,
-  'docs/src/data/data-adapter.js': 1736,
   'docs/src/entries/pages/about-entry.js': 1708,
   'docs/src/components/governance/wizard/org-setup-wizard.js': 1694,
   'docs/src/components/record/inspector.js': 1512,

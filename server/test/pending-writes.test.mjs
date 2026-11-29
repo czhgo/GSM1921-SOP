@@ -95,17 +95,20 @@ test('W7 持久化层必须登记：persist 分支与快照排程都要 trackWri
   assert.match(src, /import \{ trackWrite \} from '\.\.\/core\/session\/pending-writes\.js/, '等待点须静态可用（排程那一刻就要登记）');
   const persistFn = fnBody(src, 'export function persist()');
   assert.match(persistFn, /trackWrite\(/, 'mock 落库失败也须登记（不得只抛给调用点）');
-  const schedFn = fnBody(src, 'function _scheduleSnapshot()');
+  // S4 批次 672：快照排程随快照引擎进 data-adapter-sync.js（读点改准，判据不变）。
+  const syncSrc = read('docs/src/data/data-adapter-sync.js');
+  const schedFn = fnBody(syncSrc, 'export function scheduleSnapshot()');
   assert.match(schedFn, /trackWrite\(/, '**排程即登记**——否则成功提示会在「已排程、未 flush」的空窗里提前放行');
 });
 
 test('W8 快照失败必须能被等待方看见（不得只告警）', () => {
-  const fn = fnBody(read('docs/src/data/data-adapter.js'), 'async function _flushSnapshot()');
+  const syncSrc = read('docs/src/data/data-adapter-sync.js'); // S4 批次 672：快照引擎读点改准
+  const fn = fnBody(syncSrc, 'async function flushSnapshotInternal()');
   assert.match(fn, /deferred\?\.reject\(/, '失败须结算本次排程的 deferred');
   assert.match(fn, /throw e;/, '失败须向上抛（原实现「仅告警不抛出」＝等待方看不见）');
   // pagehide 同步冲刷由浏览器接管、本上下文无法再观测 ⇒ 必须结算排程，
   // 否则 deferred 永远挂着、settleWrites 会在它上面空等（真机表现为成功提示不出）
-  const syncFn = fnBody(read('docs/src/data/data-adapter.js'), 'function _flushSnapshotSync()');
+  const syncFn = fnBody(syncSrc, 'function flushSnapshotSync()');
   assert.match(syncFn, /_flushDeferred\?\.resolve\(\)/, 'pagehide 路径须结算排程，防悬挂');
 });
 
