@@ -2,13 +2,22 @@
 title: "2026年11月执行日志"
 type: execution_log
 role: "[工程师]+[AI]"
-last_updated: "2026-11-29"
+last_updated: "2026-11-30"
 status: active
 ---
 
 # 2026年11月执行日志
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
+
+## 批次 670（2026-11-30）· S4 第 6 批：`settings-entry.js` 1701→117（切出 state / model / core / myws / branch / policy）＋ `activity-entry.js` 1508→998（部分拆分）
+
+- **为什么**：设置页把「登录态与模型 / 分组与面板装配 / 我的工作台 / 支部治理 / 支部制度参数」连成 1701 行；活动详情页把「页面上下文 / 对话框与工作分工等小件 / 专班分支 / 活动主体」连成 1508 行。拆开后改任一分区或任一类小件不必纵观整页，入口只留装配与 `init`。
+- **做法**：`settings-entry-state.js`（`SETTINGS_STATE` 共享可变态，15）；`-model.js`（模型 / 分区元数据 / `shapeCardHtml`，195）；`-core.js`（分组与面板装配，150）；`-myws.js`（我的工作台，289）；`-branch.js`（支部治理，517）；`-policy.js`（支部制度参数，748）。活动侧切出 `activity-entry-context.js`（DOM 宿主与登录人快照，26）、`-widgets.js`（对话框 / 下一步 / 徽章 / 工作分工 / `_hydrateData`→后迁回入口，425）、`-taskforce.js`（专班分支，247）；主件余 `renderActivity` 等 998 行，**仍 >800，留在 E6 基线待续批**。
+- **拿不准（4 处，静态守卫 / 真机回归发现并修复）**：① 全局替换把 `let _participationView` 误写成 `let ACTIVITY_PAGE_STATE.participationView`，与既有 import 撞名 ⇒ ESM1 判红，删声明改只读写对象属性；② E2/E4 需入口源码出现装配调用 ⇒ `_hydrateData` 迁回 `activity-entry.js`（widgets 不再持有数据源初始化），两页恢复「经 hydrateDataSource」；③ `settings-entry-core.js` 调 `shapeCardHtml()` 但该函数随切分进了 model 且漏 import ⇒ 真机默认「外观」分区空白并抛 `ReferenceError`，补 import 后 PASS；④ `activity-entry-taskforce.js` 用 `statusBadge()` 漏 import ⇒ 补（同为模板串内调用，自动导入扫描的已知盲区）。
+- **守卫读点 / 基线**：`module-load` E6 删 settings 1701、`activity-entry` 改 998；`date-canon` 的 `slice(0,10)` 读点随 widgets 行距改 359→332；`activity-tone` / `copy-guard` / `color-ratchet` / `component-ratchet` / `style-baseline` / `style-ratchet` / `form-loop` / `frontend-foundations` / `navigation` / `ui-first` / `object-route` / `workbench` / `doc-consistency` / `README-server` 的读点按落点改签（同批）。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿**；`module-load` E1 **243/243** ＋ 7/7（E2 15 页经 hydrateDataSource、E4 真机 8 页 api、E6/E7 绿）；`test:daily` **270 全绿**；真机（组长账号 2400012345）设置页默认「外观」与「我的工作台」双向切换正常、控制台 0 error；活动详情 `act-1`（8月党小组会）与专班详情 `tf-001`（宣传专班第二期）均完整渲染、0 error。
+- **边界**：DOM id / 文案 / 写链一字不变；`activity-entry.js` 未达 ≤800，属**部分拆分**，下批续拆 `renderActivity`；不 push（`D-935`）。
 
 ## 批次 669（2026-11-29）· S4 第 5 批：`archive-tab.js` 1536→335（切出 core / render / act / photo）
 

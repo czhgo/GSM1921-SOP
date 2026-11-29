@@ -89,7 +89,7 @@ test('已结束专班的成员与授权历史只读，待办联动写入完成�
   const org = await read('../../docs/src/entries/tabs/org/taskforce-tab.js');
   // S4 批次 667：终态只读判据在 roles 写块（blocks）。
   const orgBlocks = await read('../../docs/src/entries/tabs/org/taskforce-tab-blocks.js');
-  const detail = await read('../../docs/src/entries/pages/activity-entry.js');
+  const detail = await read('../../docs/src/entries/pages/activity-entry-taskforce.js');
   // Phase 0 已把「终态」收敛为 domain.js 单一源（TASKFORCE_TERMINAL_STATUSES / isTaskforceTerminalStatus）；
   // 断言接受枚举等价实现，但仍要求「终态判定」只认这一单一源（内联三值列表为等价兜底）。
   const TERMINAL_CLOSED = /(?:isTaskforceTerminalStatus\(\w+\.status\)|TASKFORCE_TERMINAL_STATUSES\.includes\(\w+\.status\)|\[\s*'completed',\s*'archived',\s*'dissolved'\s*\]\.includes\(\w+\.status\))/;

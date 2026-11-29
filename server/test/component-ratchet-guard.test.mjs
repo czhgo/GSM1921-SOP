@@ -34,6 +34,8 @@ await (async () => {
     'docs/src/components/record/inspector.js',
     'docs/src/components/record/taskforce-view.js',
     'docs/src/entries/pages/activity-entry.js',
+    'docs/src/entries/pages/activity-entry-widgets.js',
+    'docs/src/entries/pages/activity-entry-taskforce.js',
     'docs/src/entries/pages/activity-materials-entry.js',
     'docs/src/entries/pages/messages-entry.js',
     'docs/src/entries/pages/notice-entry.js',

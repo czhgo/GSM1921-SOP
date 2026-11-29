@@ -522,18 +522,19 @@ await (async () => {
   
   test('D4 activity-entry.js：复盘不得再指向 tab=talent / tab=archive', () => {
     const src = read(ACTIVITY_ENTRY);
+    const widgets = read('docs/src/entries/pages/activity-entry-widgets.js');
     assert.doesNotMatch(src, /tab=talent/, '活动详情「复盘」仍指向 tab=talent（人才库不是复盘承载面）');
     assert.doesNotMatch(src, /tab=archive/, '活动详情「复盘」仍指向 tab=archive（归档不是复盘承载面）');
   
-    const map = /const reviewHrefOf\s*=\s*\{([\s\S]*?)\}\s*\[role\]/.exec(src)?.[1] || '';
-    assert.ok(map, 'activity-entry.js 缺少 reviewHrefOf 角色落点表');
+    const map = /const reviewHrefOf\s*=\s*\{([\s\S]*?)\}\s*\[role\]/.exec(widgets)?.[1] || '';
+    assert.ok(map, 'activity-entry-widgets.js 缺少 reviewHrefOf 角色落点表');
     assert.match(map, /'disc-commissioner':\s*'workspace\/disc\.html\?tab=review'/,
       '纪检委员的复盘落点应为 disc 工作台复盘页签');
     assert.match(map, /'participant':\s*'workspace\/visitor\.html\?tab=growth&section=review'/,
       '普通参与者的复盘落点应为成员台「我的成长 · 复盘子区」（2026-10-25 IA 62→45）');
-    assert.match(src, /label:\s*'复盘'[\s\S]{0,160}focusActivityId=/, '复盘入口应携带 focusActivityId 深链参数');
+    assert.match(widgets, /label:\s*'复盘'[\s\S]{0,160}focusActivityId=/, '复盘入口应携带 focusActivityId 深链参数');
   });
-  
+
   test('D5 detail-anchor.js：逐级展开父链 <details>，不可见时返回 false', () => {
     const src = read(DETAIL_ANCHOR);
   

@@ -284,9 +284,10 @@ test('F10 活动详情：对象头 + 事项轴，写口宿主与首屏块数守�
   assert.equal(named.length, sections.length,
     `活动详情有 ${sections.length - named.length} 个 <section> 缺可访问名称（aria-label / aria-labelledby）`);
 
-  // 5) 收口四步：材料 · 考勤 · 复盘 · 归档
+  // 5) 收口四步：材料 · 考勤 · 复盘 · 归档（S4 批次 670：stepper 进 widgets）
+  const widgetsSrc = readFileSync(join(ROOT, 'docs', 'src', 'entries', 'pages', 'activity-entry-widgets.js'), 'utf8');
   for (const step of ['材料', '考勤', '复盘', '归档']) {
-    assert.ok(src.includes(`label: '${step}'`), `收口 stepper 缺「${step}」步`);
+    assert.ok(widgetsSrc.includes(`label: '${step}'`), `收口 stepper 缺「${step}」步`);
   }
 
   // 6) 写口宿主与既有调用不得因重排丢失

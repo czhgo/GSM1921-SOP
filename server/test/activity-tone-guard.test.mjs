@@ -86,6 +86,8 @@ const INFO_SCOPE_FILES = [
   'docs/src/components/record/activity-view.js',
   'docs/src/components/governance/views/activity-progress.js',
   'docs/src/entries/pages/activity-entry.js',
+  // S4 批次 670：专班状态词表随 statusBadge 进 widgets（白名单按落点改签）。
+  'docs/src/entries/pages/activity-entry-widgets.js',
   'docs/src/entries/pages/archive-entry.js',
   // S4 批次 669：材料文件图标的 data-tone="info" 随上传弹窗进 act 模块（白名单按落点改签）。
   'docs/src/entries/tabs/prop/archive-tab-act.js',
@@ -101,7 +103,7 @@ const INFO_SCOPE_FILES = [
   'docs/src/components/record/report-inbox.js',
   'docs/src/entries/tabs/disc/makeup-tab.js',
   'docs/src/entries/tabs/leader/attendance-tab.js',
-  'docs/src/entries/pages/settings-entry.js',
+  'docs/src/entries/pages/settings-entry-policy.js',
 ];
 
 /**
@@ -122,13 +124,13 @@ const INFO_EXCEPTIONS = [
   { file: 'docs/src/entries/tabs/disc/makeup-tab.js', snippet: "badgeHtml('选修', 'info')", reason: '建议选修（补课方式）' },
   { file: 'docs/src/entries/tabs/leader/attendance-tab.js', snippet: "badgeHtml('建议', 'info')", reason: '建议选修（建议参加）' },
 
-  { file: 'docs/src/entries/pages/settings-entry.js', snippet: "· 本支部可调`, 'info'", reason: '配置标注（本支部可调）' },
-  { file: 'docs/src/entries/pages/settings-entry.js', snippet: "badgeHtml('支部制度参数', 'info')", reason: '配置标注（制度参数）' },
-  { file: 'docs/src/entries/pages/settings-entry.js', snippet: "可调`, 'info'", reason: '配置标注（角色可调）', count: 3 },
+  { file: 'docs/src/entries/pages/settings-entry-policy.js', snippet: "· 本支部可调`, 'info'", reason: '配置标注（本支部可调）' },
+  { file: 'docs/src/entries/pages/settings-entry-policy.js', snippet: "badgeHtml('支部制度参数', 'info')", reason: '配置标注（制度参数）' },
+  { file: 'docs/src/entries/pages/settings-entry-policy.js', snippet: "可调`, 'info'", reason: '配置标注（角色可调）', count: 3 },
 
   // 非活动类别 / 非活动生命周期：专班状态、归档材料分类、操作按钮信息态、待办状态
-  { file: 'docs/src/entries/pages/activity-entry.js', snippet: "['组建中', 'info']", reason: '专班状态（本页同函数内的非活动分支）' },
-  { file: 'docs/src/entries/pages/activity-entry.js', snippet: "['运行中', 'info']", reason: '专班状态（本页同函数内的非活动分支）' },
+  { file: 'docs/src/entries/pages/activity-entry-widgets.js', snippet: "['组建中', 'info']", reason: '专班状态（本页同函数内的非活动分支）' },
+  { file: 'docs/src/entries/pages/activity-entry-widgets.js', snippet: "['运行中', 'info']", reason: '专班状态（本页同函数内的非活动分支）' },
   { file: 'docs/src/entries/pages/archive-entry.js', snippet: "新闻稿: ['info', '新闻稿']", reason: '归档材料分类（非活动类别）' },
   { file: 'docs/src/entries/pages/archive-entry.js', snippet: "badgeHtml('专班', 'info')", reason: '专班标识（非活动类别）' },
   { file: 'docs/src/components/record/inspector.js', snippet: 'data-tone="info">编辑信息', reason: '操作按钮信息态（非活动类别 / 生命周期）' },

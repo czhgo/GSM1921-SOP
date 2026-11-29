@@ -1620,7 +1620,10 @@ await (async () => {
     'docs/src/components/record/report-inbox.js': 1,
     'docs/src/components/record/taskforce-view.js': 3,
     'docs/src/components/ui/modal.js': 1,
-    'docs/src/entries/pages/activity-entry.js': 9,
+    // 2026-11-29 批次 670（S4）：详情页拆件后按落点改签（main 3 ＋ widgets 3 ＋ taskforce 2）。
+    'docs/src/entries/pages/activity-entry.js': 3,
+    'docs/src/entries/pages/activity-entry-widgets.js': 3,
+    'docs/src/entries/pages/activity-entry-taskforce.js': 2,
     'docs/src/entries/pages/activity-materials-entry.js': 8,
     'docs/src/entries/pages/branch-config-entry.js': 1,
     'docs/src/entries/pages/login-entry.js': 1,

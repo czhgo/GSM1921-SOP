@@ -36,6 +36,8 @@ const CALENDAR_PANEL = read('docs/src/entries/tabs/secretary/calendar-tab-write-
 const CALENDAR_FORM = read('docs/src/entries/tabs/secretary/calendar-tab-write-form.js');
 const MEMBER_FLOW = read('docs/src/entries/tabs/org/member-flow-tab.js');
 const ACTIVITY = read('docs/src/entries/pages/activity-entry.js');
+// S4 批次 670：对话框 / 下一步 / 工作分工表单进 widgets（读点改准，判据不变）。
+const ACTIVITY_WIDGETS = read('docs/src/entries/pages/activity-entry-widgets.js');
 const PARTY_CONFIG = read('docs/src/entries/tabs/party-committee/party-config-tab.js');
 const API_ADAPTER = read('docs/src/data/adapters/api-adapter.js');
 
@@ -45,7 +47,7 @@ test('F1 label for/id：四个重点表单的 label 与控件 id 成对', () => 
       ['wp-title', 'wp-date', 'wp-time', 'wp-location', 'wp-host']],
     ['docs/src/entries/tabs/org/member-flow-tab.js', MEMBER_FLOW,
       ['flow-intake-name', 'flow-intake-student-id', 'flow-intake-enroll-year', 'flow-intake-party-group', 'flow-intake-text']],
-    ['docs/src/entries/pages/activity-entry.js', ACTIVITY,
+    ['docs/src/entries/pages/activity-entry-widgets.js', ACTIVITY_WIDGETS,
       ['wa-work-name', 'wa-ddl', 'wa-work-description', 'wa-status']],
   ];
   for (const [rel, src, ids] of forms) {
@@ -146,12 +148,12 @@ test('F6 表单按钮与浮窗退出：默认「保存」+ 150ms 淡出 + inert/
 });
 
 test('F7 活动详情：7 处原生对话框已全部改为 openModal', () => {
-  assert.doesNotMatch(ACTIVITY, /window\.(confirm|prompt|alert)\s*\(/,
+  assert.doesNotMatch(ACTIVITY_WIDGETS, /window\.(confirm|prompt|alert)\s*\(/,
     'activity-entry 不应再使用 window.confirm / prompt / alert');
-  assert.match(ACTIVITY, /_openConfirm\(\{/, '应使用 _openConfirm 二次确认');
-  assert.match(ACTIVITY, /_openNotePrompt\(\{/, '复盘要求应使用 _openNotePrompt');
-  assert.match(ACTIVITY, /openFormModal\(\{/, '复盘要求应走 openFormModal（字段声明式）');
-  assert.match(ACTIVITY, /请写明一句要求内容/, '空值应就地报错');
+  assert.match(ACTIVITY_WIDGETS, /_openConfirm\(\{/, '应使用 _openConfirm 二次确认');
+  assert.match(ACTIVITY_WIDGETS, /_openNotePrompt\(\{/, '复盘要求应使用 _openNotePrompt');
+  assert.match(ACTIVITY_WIDGETS, /openFormModal\(\{/, '复盘要求应走 openFormModal（字段声明式）');
+  assert.match(ACTIVITY_WIDGETS, /请写明一句要求内容/, '空值应就地报错');
 });
 
 // ════════════════════════════════════════════════════════════════

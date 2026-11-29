@@ -621,7 +621,7 @@ const RULINGS = join(ROOT, '.ctx', 'ACTIVE_RULINGS.md');
 const QUEUE = join(ROOT, '.ctx', 'REVIEW_QUEUE.md');
 const AGENDA_FORM = join(SRC, 'entries', 'tabs', 'secretary', 'agenda-form.js');
 // 2026-09-28（G2 残余）：独立页入口已按判据分入 entries/pages/（settings 属独立页）
-const SETTINGS_ENTRY = join(SRC, 'entries', 'pages', 'settings-entry.js');
+const SETTINGS_ENTRY = join(SRC, 'entries', 'pages', 'settings-entry-model.js');
 // 2026-09-28 批次 234：资源路由按内聚切分为 `server/routes/resources/` 目录 ——
 // 通用 CRUD 声明循环在 index.js（装配），资源名映射在 store.js（表访问原语）。
 const RESOURCES_ROUTE = join(ROOT, 'server', 'routes', 'resources', 'index.js');

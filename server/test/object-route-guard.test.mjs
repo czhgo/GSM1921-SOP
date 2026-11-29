@@ -131,6 +131,7 @@ test('R4 已归档/终态只读：resolveObjectRoute.readOnly 与 activity-entry
   assert.equal(archivedRoute.readOnly, true, '已归档必须 readOnly');
 
   const entry = read('docs/src/entries/pages/activity-entry.js');
+  const tfEntry = read('docs/src/entries/pages/activity-entry-taskforce.js');
   // 批次 536：readOnly 扩为「归档只读 ∨ 党委原件锁定」；两种写法都接受，但 archived ⇒ readOnly 必须成立。
   assert.match(entry, /act\.archived === true/, 'activity-entry 缺 archived 只读判定');
   assert.match(entry, /const readOnly = (?:act\.archived === true|archivedReadOnly \|\| committeeSourceLocked);/,
@@ -140,7 +141,7 @@ test('R4 已归档/终态只读：resolveObjectRoute.readOnly 与 activity-entry
   for (const gate of ['canSignup = !readOnly', 'canCloseSignup = !readOnly', 'canManageWork = !readOnly', 'canInitiateTransfer = !readOnly']) {
     assert.ok(entry.includes(gate), `activity-entry 写口未纳入只读门：${gate}`);
   }
-  assert.match(entry, /isTaskforceTerminalStatus\(tf\.status\)/, '专班终态必须与归档库同一 isTerminal 口径');
+  assert.match(tfEntry, /isTaskforceTerminalStatus\(tf\.status\)/, '专班终态必须与归档库同一 isTerminal 口径');
 });
 
 test('R5 生成点收口：docs/src 无裸详情 URL 生成，入口文件都走统一路由', () => {

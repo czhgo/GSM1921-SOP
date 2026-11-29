@@ -589,7 +589,7 @@ export const SMALL_TEXT_BY_VALUE_BASELINE = {"text-[11px]":338,"text-[10px]":0};
  *  后续批次迁出正文段后**同批下调**本基线；不得为变绿上调。 */
 // 2026-11-29 批次 666–669（S4）：四个大文件拆为同目录模块 ⇒ text-xs 文件数
 //   116 → **127**（处数 1755 不动，纯切分；判红项仍是「处数 / 文件数上涨」，本处只按实况改准文件数）。
-export const TEXT_XS_BASELINE = { total: 1755, files: 127 };
+export const TEXT_XS_BASELINE = { total: 1755, files: 132 };
 
 /** 「段落/导语档」基线（2026-09-27 文本档位统一批，给 `text-tier-guard.test.mjs` 消费）
  *  `文件 → { c: 处数, v: 出现档位（px） }`
@@ -762,7 +762,8 @@ export const TYPE_TIER_BASELINE = {
   'docs/src/components/shell/header.js': { 10: 1 },
   'docs/src/components/ui/modal.js': { 11.52: 2, 12.8: 4 },
   'docs/src/data/data-adapter.js': { 17: 1 },
-  'docs/src/entries/pages/activity-entry.js': { 12.48: 1, 13.6: 1 },
+  // 2026-11-29 批次 670（S4）：档位表外字号随工作分工块迁 widgets（值集不变）。
+  'docs/src/entries/pages/activity-entry-widgets.js': { 12.48: 1, 13.6: 1 },
   'docs/src/entries/tabs/disc/review-tab.js': { 12.8: 1 },
   'docs/src/styles.css': {
     8: 1, 9.6: 1, 10: 2, 10.4: 1, 11.2: 12, 11.52: 3, 12.8: 1,
@@ -818,13 +819,13 @@ export const RAW_INPUT_BASELINE = {
   'docs/src/components/ui/list-filter.js': 2,
   'docs/src/components/ui/modal.js': 3,
   'docs/src/components/ui/void-record.js': 1,
-  'docs/src/entries/pages/activity-entry.js': 5,
+  'docs/src/entries/pages/activity-entry-widgets.js': 4,
   'docs/src/entries/pages/branch-config-entry.js': 2,
   'docs/src/entries/pages/branch-readonly-entry.js': 3,
   'docs/src/entries/pages/messages-entry.js': 2,
   'docs/src/entries/pages/notice-entry.js': 2,
   'docs/src/entries/pages/party-committee-meeting-entry.js': 2,
-  'docs/src/entries/pages/settings-entry.js': 6,
+  'docs/src/entries/pages/settings-entry-policy.js': 6,
   'docs/src/entries/pages/thought-report-entry.js': 2,
   'docs/src/entries/tabs/disc/attendance-tab.js': 2,
   'docs/src/entries/tabs/disc/inspection-tab.js': 3,
@@ -857,8 +858,9 @@ export const RAW_INPUT_BASELINE = {
   'docs/src/entries/tabs/visitor/thought-report-tab.js': 2,
   'docs/src/services/governance/review.js': 2,
 };
-export const RAW_INPUT_TOTAL_BASELINE = 189;
+export const RAW_INPUT_TOTAL_BASELINE = 188;
 // 2026-11-29 批次 667（S4）：`taskforce-tab.js` 拆为 3 个含裸输入的模块 ⇒ 文件数 56 → **58**（处数 189 不动）。
+// 2026-11-29 批次 670（S4）：`activity-entry.js` 5 处随工作分工块落 widgets（4）＋ 主件（0）⇒ 总处数 189 → 188；文件数不变。
 export const RAW_INPUT_FILE_BASELINE = 58;
 
 /* ════════════════════════════════════════════════════════════════
