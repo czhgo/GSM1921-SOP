@@ -64,7 +64,8 @@ test('U2 详情页：院级 / 副本来源 / 采用 / 同步 / 强调通知 / �
 });
 
 test('U3 列表：支书台与成员台都有「院级」来源标识；成员台不得出现采用入口', () => {
-  const secretary = read('entries/tabs/secretary/calendar-tab.js');
+  // S4 批次 666：党委活动标识 / 采用入口随渲染后装饰切到 calendar-tab-tail.js（读点改准，判据不变）。
+  const secretary = read('entries/tabs/secretary/calendar-tab-tail.js');
   const visitor = read('entries/tabs/visitor/activities-tab.js');
   assert.ok(secretary.includes('院级'), '支书活动列表缺「院级」标识');
   assert.ok(secretary.includes('源自党委'), '支书活动列表缺「源自党委」标识');
@@ -102,7 +103,7 @@ test('U5 新增界面不引入裸 text-[13px]，新增块无硬编码 hex', () =
   assert.ok(emphasisCard.length > 100, '抽取口径失效：强调通知块为空');
   assert.ok(!HEX_RE.test(emphasisCard), '强调通知块不得写硬编码 hex');
 
-  const calendar = read('entries/tabs/secretary/calendar-tab.js');
+  const calendar = read('entries/tabs/secretary/calendar-tab-tail.js');
   assert.ok(!calendar.includes('text-[13px]'), '支书列表新增块不得写裸 text-[13px]');
   const calendarBlock = between(calendar, 'let _committeeMarkObserver = null;', 'function _watchCommitteeRows()');
   assert.ok(calendarBlock.length > 500, '抽取口径失效：支书列表院级块为空');
@@ -133,7 +134,7 @@ test('U6 采用统一二次确认：列表 strip 与详情页共用 modal.js::co
   assert.ok(entryBlock.indexOf('confirmAction(') < entryBlock.indexOf('adoptActivity('),
     '详情页须先确认后写入（确认在 adoptActivity 之前）');
 
-  const calendar = read('entries/tabs/secretary/calendar-tab.js');
+  const calendar = read('entries/tabs/secretary/calendar-tab-tail.js');
   const calendarBlock = after(calendar, 'data-committee-adopt');
   assert.ok(calendarBlock.length > 300, '抽取口径失效：支书列表采用入口块为空');
   assert.match(calendarBlock, /confirmAction\(/, '支书列表采用入口未走统一确认 confirmAction');
@@ -142,7 +143,7 @@ test('U6 采用统一二次确认：列表 strip 与详情页共用 modal.js::co
     '支书列表须先确认后写入（确认在 adoptActivity 之前）');
 
   // 两处都必须从 modal.js 具名导入同一确认函数（不允许各自复制弹窗）
-  for (const [name, src] of [['activity-entry.js', entry], ['calendar-tab.js', calendar]]) {
+  for (const [name, src] of [['activity-entry.js', entry], ['calendar-tab-tail.js', calendar]]) {
     assert.match(src, /import\s*\{[^}]*\bconfirmAction\b[^}]*\}\s*from\s*'[^']*components\/ui\/modal\.js/,
       `${name} 未从 components/ui/modal.js 导入 confirmAction（两处必须共用同一确认函数）`);
   }

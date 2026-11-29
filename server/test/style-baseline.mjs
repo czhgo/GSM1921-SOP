@@ -258,7 +258,9 @@ export const HEX_BASELINE = {
   'docs/src/entries/tabs/prop/archive-tab.js': { c: 1, v: [
       '#999',
   ] },
-  'docs/src/entries/tabs/secretary/calendar-tab.js': { c: 2, v: [
+  // 2026-11-29 批次 666（S4）：`calendar-tab.js` 拆分，两处模板色随 WRITE_TEMPLATES 搬入 `calendar-tab-write-panel.js`
+  //   ⇒ 条目改签（处数 / 值集一字不变；同日 H6 的色板例外不受影响）。
+  'docs/src/entries/tabs/secretary/calendar-tab-write-panel.js': { c: 2, v: [
       '#ce1126', '#ffd700',
   ] },
   'docs/src/entries/tabs/secretary/group-progress-tab.js': { c: 6, v: [
@@ -584,7 +586,9 @@ export const SMALL_TEXT_BY_VALUE_BASELINE = {"text-[11px]":338,"text-[10px]":0};
  *    的页签文字由 `text-xs` 改正文档 `.text-body-sm`（13px）⇒ 全站实测 **1755 处 / 116 文件**，
  *    同批下调（只降不升）。
  *  后续批次迁出正文段后**同批下调**本基线；不得为变绿上调。 */
-export const TEXT_XS_BASELINE = { total: 1755, files: 116 };
+// 2026-11-29 批次 666（S4）：`calendar-tab.js` 拆为 4 个同目录模块 ⇒ text-xs 文件数 116 → **120**
+//   （处数 1755 不动，纯切分；判红项仍是「处数 / 文件数上涨」，本处只按实况改准文件数）。
+export const TEXT_XS_BASELINE = { total: 1755, files: 120 };
 
 /** 「段落/导语档」基线（2026-09-27 文本档位统一批，给 `text-tier-guard.test.mjs` 消费）
  *  `文件 → { c: 处数, v: 出现档位（px） }`
@@ -835,7 +839,8 @@ export const RAW_INPUT_BASELINE = {
   'docs/src/entries/tabs/prop/tasks-tab.js': 4,
   'docs/src/entries/tabs/prop/weekly-tab.js': 4,
   'docs/src/entries/tabs/secretary/assign-tab.js': 1,
-  'docs/src/entries/tabs/secretary/calendar-tab.js': 2,
+  // 2026-11-29 批次 666（S4）：裸输入两处随写入表单搬入 `calendar-tab-write-panel.js`（处数不变）。
+  'docs/src/entries/tabs/secretary/calendar-tab-write-panel.js': 2,
   'docs/src/entries/tabs/secretary/feedback-tab.js': 7,
   'docs/src/entries/tabs/secretary/group-progress-tab.js': 4,
   'docs/src/entries/tabs/secretary/notification-tab.js': 8,

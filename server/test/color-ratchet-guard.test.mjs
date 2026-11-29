@@ -1652,7 +1652,9 @@ await (async () => {
     'docs/src/entries/tabs/prop/tasks-tab.js': 8,
     'docs/src/entries/tabs/prop/weekly-tab.js': 5,
     'docs/src/entries/tabs/secretary/assign-tab.js': 5,
-    'docs/src/entries/tabs/secretary/calendar-tab.js': 7,
+    // 2026-11-29 批次 666（S4）：`calendar-tab.js` 拆分后 7 处按落点改签（core 3 ＋ panel 4，总数不变）。
+    'docs/src/entries/tabs/secretary/calendar-tab-write-core.js': 3,
+    'docs/src/entries/tabs/secretary/calendar-tab-write-panel.js': 4,
     'docs/src/entries/tabs/secretary/feedback-tab.js': 4,
     'docs/src/entries/tabs/secretary/group-progress-tab.js': 2,
     'docs/src/entries/tabs/secretary/notification-tab.js': 13,

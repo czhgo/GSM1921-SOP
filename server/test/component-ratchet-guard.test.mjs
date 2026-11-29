@@ -3447,10 +3447,12 @@ await (async () => {
     });
   
     test('G5 写入活动：取消 / Esc / 遮罩都清 pendingAuth', () => {
-      const cal = read('entries/tabs/secretary/calendar-tab.js');
+      // S4 批次 666：浮窗渲染在 write-panel、重置态在 write-core（读点改准，判据不变）。
+      const cal = read('entries/tabs/secretary/calendar-tab-write-panel.js');
+      const core = read('entries/tabs/secretary/calendar-tab-write-core.js');
       const dt = read('services/activity/decision-tree.js');
       assert.match(cal, /onCancel:\s*_resetWriteState/, 'openModal 应挂 onCancel');
-      assert.match(cal, /function _resetWriteState\(\)\s*\{[\s\S]*?wp\.reset\(\)/, '_resetWriteState 应调用 wp.reset()');
+      assert.match(core, /function _resetWriteState\(\)\s*\{[\s\S]*?wp\.reset\(\)/, '_resetWriteState 应调用 wp.reset()');
       assert.match(cal, /case 'wp-cancel'[\s\S]*?_resetWriteState\(\)/, '取消按钮应清临时状态');
       const resetBody = dt.match(/reset\(\)\s*\{[\s\S]*?\n\s*\}/)?.[0] || '';
       assert.match(resetBody, /this\.pendingAuth\s*=\s*\[\]/, 'DecisionTreeState.reset 应清 pendingAuth');
@@ -3484,7 +3486,7 @@ await (async () => {
         'entries/tabs/org/member-flow-tab.js',
         'entries/tabs/visitor/attendance-tab.js',
         'entries/tabs/prop/archive-tab.js',
-        'entries/tabs/secretary/calendar-tab.js',
+        'entries/tabs/secretary/calendar-tab-write-panel.js',
       ];
       for (const file of callers) {
         assert.doesNotMatch(read(file), /settingsLink/, `${file} 不得再向浮窗传「设置」深链`);

@@ -31,6 +31,9 @@ const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 const MODAL = read('docs/src/components/ui/modal.js');
 const REVIEW_TAB = read('docs/src/entries/tabs/disc/review-tab.js');
 const CALENDAR_TAB = read('docs/src/entries/tabs/secretary/calendar-tab.js');
+// S4 批次 666：写入表单 / 提交逻辑切到同目录两个模块（读点随落点改准，判据不变）。
+const CALENDAR_PANEL = read('docs/src/entries/tabs/secretary/calendar-tab-write-panel.js');
+const CALENDAR_FORM = read('docs/src/entries/tabs/secretary/calendar-tab-write-form.js');
 const MEMBER_FLOW = read('docs/src/entries/tabs/org/member-flow-tab.js');
 const ACTIVITY = read('docs/src/entries/pages/activity-entry.js');
 const PARTY_CONFIG = read('docs/src/entries/tabs/party-committee/party-config-tab.js');
@@ -38,7 +41,7 @@ const API_ADAPTER = read('docs/src/data/adapters/api-adapter.js');
 
 test('F1 label for/id：四个重点表单的 label 与控件 id 成对', () => {
   const forms = [
-    ['docs/src/entries/tabs/secretary/calendar-tab.js', CALENDAR_TAB,
+    ['docs/src/entries/tabs/secretary/calendar-tab-write-panel.js', CALENDAR_PANEL,
       ['wp-title', 'wp-date', 'wp-time', 'wp-location', 'wp-host']],
     ['docs/src/entries/tabs/org/member-flow-tab.js', MEMBER_FLOW,
       ['flow-intake-name', 'flow-intake-student-id', 'flow-intake-enroll-year', 'flow-intake-party-group', 'flow-intake-text']],
@@ -117,7 +120,7 @@ test('F4 API / 调用点：服务端 body.error 优先，party-config / calendar
     'party-config-tab 不应把 HTTP 状态码显示到界面');
   assert.doesNotMatch(PARTY_CONFIG, /String\(e && e\.message/,
     'party-config-tab 不应把原始异常显示到界面');
-  assert.match(CALENDAR_TAB, /showToast\('error', describeWriteError\(err\)\)/,
+  assert.match(CALENDAR_FORM, /showToast\('error', describeWriteError\(err\)\)/,
     'calendar-tab 写入失败分支应走 describeWriteError');
 });
 

@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 666（2026-11-29）· S4 第 2 批：`calendar-tab.js` 2126→343（切出 core / form / panel / tail 四件）
+
+- **为什么**：`calendar-tab.js` 是 S4 清单里最大的前端 tab；写入浮窗（~1200 行）与「渲染后装饰」（~320 行）和日历主屏互不相干，切走后主文件只留日历 / 筛选 / 深链。
+- **做法**：机械逐行搬迁（不改任何逻辑）——`calendar-tab-write-core.js`（`wp` 编辑态 / 主题色与责任组解析 / 工作流块字段策略 / 议程行 HTML 与行内 helper / 浮窗容器与页脚 / 数据错误汇总，475）；`-write-form.js`（主题党日维度 / 表决配置 / `handleSubmitActivity`，503）；`-write-panel.js`（两步式浮窗渲染 ＋ 事件绑定 ＋ 动作路由，695）；`-tail.js`（议程材料提示 / 拟上会清单 / 右栏与日历装饰 / 党委条，375）。依赖方向：core ← form ← panel；core ← tail；calendar-tab 装配。两处跨模块回指改为**注册回调**（`setWriteActionHandler` / `setPageRefresh`），不建 ESM 环。
+- **拿不准（3 处，真机回归发现并修复）**：① `async function` 未被导出脚本的 `^function` 正则命中 ⇒ `_hydrateDraftDocs` / `handleSubmitActivity` 缺 export，页签与浮窗在模块链接期即失败；② `WRITE_MODAL_ID` 漏导出；③ `THEME_DAY_BLOCK_ID` / `THREE_MEETING_BLOCK_IDS` 私有但被 panel 使用 ⇒ 补导出与导入。修后静态「跨模块符号 ↔ 导出」核对为空、声明面 75→80（新增 5 个注册器 / 状态位，无丢失）。
+- **基线 / 守卫读点**（只改读点与按实况改设，判据不变）：`module-load` E6 删 calendar-tab 2126；`style-baseline` 的 hex / 裸输入两条目改签 panel（处数不变），`TEXT_XS_BASELINE.files` 116→120、`FILE_BASELINE` 99→102（处数不动，纯切分）；`PALETTE_TEXT_BASELINE` 7 → core 3 ＋ panel 4；`form-loop-registry` 8 处校验点 file/line 改准 ＋ expect 条目的 file 改签；committee-adoption / component-ratchet G5·G8 / frontend-foundations F1·F4 改读新件。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿**；`module-load` E1 **239/239** ＋ E6/E7 7/7；`test:daily` **270 全绿**；真机（review 档，支书账号）活动管理页签渲染、写入浮窗模板步 → 表单步（三会一课 36 个 `wp-*` 控件；主题党日出现 `#wp-host-group`）、取消关闭，控制台 **0** Uncaught/Reference/Syntax/导出错误。
+- **边界**：DOM id / 文案 / 校验顺序 / 写入链一字不变；不 push（`D-935`）。
+
 ## 批次 665（2026-11-29）· S4 第 1 批：`constants.js` 按域拆分（`theme.js` / `accent.js` / `misc.js`）
 
 - **为什么**：`core/domain/constants.js` 1203 行是 S4 清单里最先动的一个——它被全站 import 且要求双端可载，拆成「零依赖叶子 ＋ barrel」既不改任何调用点，也把主题色板 / 语义色表 / 小口径常量三块职责分开。

@@ -103,24 +103,24 @@ export const VALIDATION_SITES = [
   //   故本批只登记、不造数据（同 `components/governance/panels/resolution-followup-manager.js` 由「造出真机可达且自洽的前置」解锁的前例）。
   { file: SRC + 'components/governance/views/notice-view.js', line: 208, field: '通知标题（本组通知）', flow: 'service/本组通知发布', machine: false, msg: '请填写通知标题', reason: '【批次 91 新增 · 待解锁】入口是「发布本组通知」浮窗，只对**本人为该场活动组织者**的活动行出现（`services/activity/activity.js::isActivityOrganizer` 实时判）；演示库里该条件随赋权数据变化，7 个演示账号不保证命中 ⇒ 造不出稳定前置。**这不是「结构性不可达」**（只要有一条该账号为组织者的活动即达），属「缺稳定数据」，与 `machine:false` 白名单里「需先造复杂前置数据」同类。' },
   { file: SRC + 'components/governance/views/notice-view.js', line: 209, field: '通知内容（本组通知）', flow: 'service/本组通知发布', machine: false, msg: '请填写通知内容', reason: '同上：与本条同属一个浮窗（标题通过后才会走到内容这一格），入口条件相同（本人为该场组织者），本批只登记、不造数据。' },
-  { file: SRC + 'entries/tabs/secretary/calendar-tab.js', line: 1590, field: '活动名称', flow: 'secretary/写入活动', machine: true, msg: '请填写活动名称' },
-  { file: SRC + 'entries/tabs/secretary/calendar-tab.js', line: 1591, field: '日期', flow: 'secretary/写入活动', machine: true, msg: '请选择日期' },
-  { file: SRC + 'entries/tabs/secretary/calendar-tab.js', line: 1592, field: '活动地点', flow: 'secretary/写入活动', machine: true, msg: '请填写活动地点' },
+  { file: SRC + 'entries/tabs/secretary/calendar-tab-write-form.js', line: 282, field: '活动名称', flow: 'secretary/写入活动', machine: true, msg: '请填写活动名称' },
+  { file: SRC + 'entries/tabs/secretary/calendar-tab-write-form.js', line: 283, field: '日期', flow: 'secretary/写入活动', machine: true, msg: '请选择日期' },
+  { file: SRC + 'entries/tabs/secretary/calendar-tab-write-form.js', line: 284, field: '活动地点', flow: 'secretary/写入活动', machine: true, msg: '请填写活动地点' },
   // 2026-09-30 批次 303（支书裁「在写入的时候直接就可以进行赋权了…内嵌在 活动/专班 字段中的」）：
   //   「写入活动」表单内嵌**项目赋权**字段组（人选 → 项目角色 →「+ 加入名单」），新增 2 处校验点。
-  { file: SRC + 'entries/tabs/secretary/calendar-tab.js', line: 1337, field: '被赋权人', flow: 'secretary/写入活动·内嵌项目赋权', machine: true, msg: '请选择被赋权人' },
-  { file: SRC + 'entries/tabs/secretary/calendar-tab.js', line: 1338, field: '项目角色', flow: 'secretary/写入活动·内嵌项目赋权', machine: true, msg: '请选择项目角色' },
+  { file: SRC + 'entries/tabs/secretary/calendar-tab-write-panel.js', line: 563, field: '被赋权人', flow: 'secretary/写入活动·内嵌项目赋权', machine: true, msg: '请选择被赋权人' },
+  { file: SRC + 'entries/tabs/secretary/calendar-tab-write-panel.js', line: 564, field: '项目角色', flow: 'secretary/写入活动·内嵌项目赋权', machine: true, msg: '请选择项目角色' },
   // 批次 47-M（2026-09-16）：原 reason「前置交互复杂」**又一次是读起来复杂**——真机实测三段全可脚本化：
   //   ① 议程行**出厂即有一条**（模板选中后 `#wp-agenda-list` 内已有 `.wp-agenda-row`）；
   //   ② 「待讨论名单」只是行内一个 chip（`.wp-agenda-kind[data-kind="attendee-list"]`，点一下即亮）；
   //   ③ 多选人员走通用 `openPicker`（复用考察上传同一步骤）。三字段（名称/日期/地点）用 satisfy 顺序放行即可达。
-  { file: SRC + 'entries/tabs/secretary/calendar-tab.js', line: 1552, field: '目标阶段', flow: 'secretary/写入活动·议程待讨论名单', machine: true, msg: '待讨论名单请选择目标阶段' },
+  { file: SRC + 'entries/tabs/secretary/calendar-tab-write-form.js', line: 244, field: '目标阶段', flow: 'secretary/写入活动·议程待讨论名单', machine: true, msg: '待讨论名单请选择目标阶段' },
   // 2026-10-21 批次 502：跨组活动必须有唯一承办党小组；组织者跨组须留说明。
   // 批次 500（R5 审查增行）：本文件多处校验点随「页题 H2 / 文案收口」整体下移，行号同批改签。
-  { file: SRC + 'entries/tabs/secretary/calendar-tab.js', line: 121, field: '承办党小组', flow: 'secretary/写入活动·组织落点', machine: true, msg: '请选择承办党小组' },
+  { file: SRC + 'entries/tabs/secretary/calendar-tab-write-form.js', line: 298, field: '承办党小组', flow: 'secretary/写入活动·组织落点', machine: true, msg: '请选择承办党小组' },
   // ⚠ 只登记不机跑：要先在「人员配置」里选一位**他组**组织者，过 `confirmNudge` 对话框后才走到这格；
   //   空必填路径（本台账的真机形态）到不了，且对话框会污染同一会话的一次性应答器。
-  { file: SRC + 'entries/tabs/secretary/calendar-tab.js', line: 1634, field: '组织者跨组说明', flow: 'secretary/写入活动·组织落点', machine: false, msg: '请填写组织者跨组说明（将随活动留存）', reason: '【批次 499 新增 · 待解锁】同一浮窗内，但须先选**他组**组织者并通过 `confirmNudge` 软提示对话框；空必填路径不可达，机跑还会与「一次性 dialog 应答器」互相冒充（见本文件头部会话复用的说明）。本批只登记、不造前置。' },
+  { file: SRC + 'entries/tabs/secretary/calendar-tab-write-form.js', line: 326, field: '组织者跨组说明', flow: 'secretary/写入活动·组织落点', machine: false, msg: '请填写组织者跨组说明（将随活动留存）', reason: '【批次 499 新增 · 待解锁】同一浮窗内，但须先选**他组**组织者并通过 `confirmNudge` 软提示对话框；空必填路径不可达，机跑还会与「一次性 dialog 应答器」互相冒充（见本文件头部会话复用的说明）。本批只登记、不造前置。' },
   { file: SRC + 'entries/tabs/org/activity-calendar-tab.js', line: 140, field: '责任党小组（补选）', flow: 'org/活动日历·待补责任党小组', machine: false, msg: '请选择责任党小组', reason: '【批次 499 新增 · 待解锁】入口只对**缺责任组的存量活动**出现；v8 迁移已把能判定的历史活动补齐承办范围，演示库里没有稳定的「待补」行 ⇒ 造不出稳定前置。改动路径本身由 `activity-party-group-assignment` / `cross-group-activity-probe` 的 API 用例覆盖。' },
   { file: SRC + 'entries/tabs/secretary/report-up-tab.js', line: 140, field: '事项类型、标题与说明', flow: 'secretary/上报党委', machine: true, msg: '请填写事项类型、标题与说明' },
   // 2026-09-23（裁定乙）：支书台「赋权管理」按三个情景分块（情景② 活动 / 情景③ 专班各一套表单，
@@ -506,9 +506,9 @@ export const MACHINE_FLOWS = [
     ],
     submit: [{ click: '[data-action="wp-submit"]' }],
     expect: [
-      { file: SRC + 'entries/tabs/secretary/calendar-tab.js', field: '活动名称', msg: '请填写活动名称', carrier: '#wp-title', satisfy: { setValue: { selector: '#wp-title', value: '表单闭环普查活动' } } },
-      { file: SRC + 'entries/tabs/secretary/calendar-tab.js', field: '日期', msg: '请选择日期', carrier: '#wp-date', satisfy: { setValue: { selector: '#wp-date', value: '2026-10-31' } } },
-      { file: SRC + 'entries/tabs/secretary/calendar-tab.js', field: '活动地点', msg: '请填写活动地点', carrier: '#wp-location' },
+      { file: SRC + 'entries/tabs/secretary/calendar-tab-write-form.js', field: '活动名称', msg: '请填写活动名称', carrier: '#wp-title', satisfy: { setValue: { selector: '#wp-title', value: '表单闭环普查活动' } } },
+      { file: SRC + 'entries/tabs/secretary/calendar-tab-write-form.js', field: '日期', msg: '请选择日期', carrier: '#wp-date', satisfy: { setValue: { selector: '#wp-date', value: '2026-10-31' } } },
+      { file: SRC + 'entries/tabs/secretary/calendar-tab-write-form.js', field: '活动地点', msg: '请填写活动地点', carrier: '#wp-location' },
     ],
   },
   // 批次 500（B-499-1 收尾）：跨组活动必须有唯一责任党小组——把 `machine:true` 真正纳入真机闭环。
@@ -528,10 +528,10 @@ export const MACHINE_FLOWS = [
     ],
     submit: [{ click: '[data-action="wp-submit"]' }],
     expect: [
-      { file: SRC + 'entries/tabs/secretary/calendar-tab.js', field: '活动名称', msg: '请填写活动名称', carrier: '#wp-title', satisfy: { setValue: { selector: '#wp-title', value: '表单闭环普查·责任组' } } },
-      { file: SRC + 'entries/tabs/secretary/calendar-tab.js', field: '日期', msg: '请选择日期', carrier: '#wp-date', satisfy: { setValue: { selector: '#wp-date', value: '2026-10-31' } } },
-      { file: SRC + 'entries/tabs/secretary/calendar-tab.js', field: '活动地点', msg: '请填写活动地点', carrier: '#wp-location', satisfy: { setValue: { selector: '#wp-location', value: '第一会议室' } } },
-      { file: SRC + 'entries/tabs/secretary/calendar-tab.js', field: '承办党小组', msg: '请选择承办党小组', carrier: '#wp-host-group' },
+      { file: SRC + 'entries/tabs/secretary/calendar-tab-write-form.js', field: '活动名称', msg: '请填写活动名称', carrier: '#wp-title', satisfy: { setValue: { selector: '#wp-title', value: '表单闭环普查·责任组' } } },
+      { file: SRC + 'entries/tabs/secretary/calendar-tab-write-form.js', field: '日期', msg: '请选择日期', carrier: '#wp-date', satisfy: { setValue: { selector: '#wp-date', value: '2026-10-31' } } },
+      { file: SRC + 'entries/tabs/secretary/calendar-tab-write-form.js', field: '活动地点', msg: '请填写活动地点', carrier: '#wp-location', satisfy: { setValue: { selector: '#wp-location', value: '第一会议室' } } },
+      { file: SRC + 'entries/tabs/secretary/calendar-tab-write-form.js', field: '承办党小组', msg: '请选择承办党小组', carrier: '#wp-host-group' },
     ],
   },
   // 批次 323（2026-10-01）：`R-73` 第 ③ 缺的守卫（`validation-site-coverage::V1`）落成时，`form-loop-sweep::S2`
@@ -551,8 +551,8 @@ export const MACHINE_FLOWS = [
     ],
     submit: [{ click: '[data-action="wp-auth-add"]' }],
     expect: [
-      { file: SRC + 'entries/tabs/secretary/calendar-tab.js', field: '被赋权人', msg: '请选择被赋权人', carrier: '#wp-auth-slot .person-picker-trigger', satisfy: { openPicker: { trigger: '#wp-auth-slot .person-picker-trigger', count: 1 } } },
-      { file: SRC + 'entries/tabs/secretary/calendar-tab.js', field: '项目角色', msg: '请选择项目角色', carrier: 'input[name="wp-auth-role"]' },
+      { file: SRC + 'entries/tabs/secretary/calendar-tab-write-panel.js', field: '被赋权人', msg: '请选择被赋权人', carrier: '#wp-auth-slot .person-picker-trigger', satisfy: { openPicker: { trigger: '#wp-auth-slot .person-picker-trigger', count: 1 } } },
+      { file: SRC + 'entries/tabs/secretary/calendar-tab-write-panel.js', field: '项目角色', msg: '请选择项目角色', carrier: 'input[name="wp-auth-role"]' },
     ],
   },
   {
@@ -1569,7 +1569,7 @@ export const MACHINE_FLOWS = [
     ],
     submit: [{ click: '[data-action="wp-submit"]' }],
     expect: [
-      { file: SRC + 'entries/tabs/secretary/calendar-tab.js', field: '目标阶段', msg: '待讨论名单请选择目标阶段', carrier: '.wp-agenda-to' },
+      { file: SRC + 'entries/tabs/secretary/calendar-tab-write-form.js', field: '目标阶段', msg: '待讨论名单请选择目标阶段', carrier: '.wp-agenda-to' },
     ],
   },
   // 批次 47-Q（2026-09-16，支书裁定「**加过滤 + 种进同源**」）：**内部汇报簇**——一条种子改动解锁四处（以下公开面描述属历史，D-824 后入口已关闭）。
