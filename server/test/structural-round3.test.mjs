@@ -73,7 +73,10 @@ test('S1 待办窄屏：390 列表先于详情、未选中不渲染详情列，�
 });
 
 test('S2 专班卡：role=button / tabindex=0 / aria-label，Enter·Space 展开且不劫持卡内控件', () => {
-  const src = read(TASKFORCE_TAB);
+  // S4 批次 667：卡片标记与键盘同权处理同迁 taskforce-tab-cards.js；整卡点击入口仍由主模块注入。
+  const cardFile = 'docs/src/entries/tabs/org/taskforce-tab-cards.js';
+  const src = read(cardFile);
+  const main = read(TASKFORCE_TAB);
   const cardTag = (src.match(/<div class="kanban-card[^"]*"[^>]*>/) || [''])[0];
   assert.ok(cardTag, '未找到 .kanban-card 卡片标签');
   assert.match(cardTag, /role="button"/, '专班卡缺 role="button"');
@@ -84,9 +87,10 @@ test('S2 专班卡：role=button / tabindex=0 / aria-label，Enter·Space 展开
   assert.match(src, /host\.addEventListener\('keydown', \(e\) => \{[\s\S]*?if \(e\.target\.closest\('button,a,input,textarea,select'\)\) return;/,
     'keydown 缺卡内控件守卫');
   assert.match(src, /if \(e\.key !== 'Enter' && e\.key !== ' '\) return;/, 'keydown 未限定 Enter / Space');
-  assert.match(src, /_openTfDetail\(card\.dataset\.tfId, \{ accent, accentBorder \}, card\)/, '键盘展开未复用整卡点击入口');
+  assert.match(src, /onOpen\(card\.dataset\.tfId, card\)/, '键盘展开未复用整卡点击入口');
+  assert.match(main, /_openTfDetail\(tfId, \{ accent, accentBorder \}, card\)/, '键盘展开未复用详情入口');
   // 不再把已可聚焦的卡片降为 tabindex=-1（否则键盘 Tab 无法再次到达）。
-  assert.doesNotMatch(src, /triggerEl\.setAttribute\('tabindex', '-1'\)/, '卡片已 tabindex=0，不得在打开后降为 -1');
+  assert.doesNotMatch(src + main, /triggerEl\.setAttribute\('tabindex', '-1'\)/, '卡片已 tabindex=0，不得在打开后降为 -1');
 });
 
 test('S3 概况标题：work-overview 支持 title 参数（默认「工作概况」），六台按身份传值', () => {

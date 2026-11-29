@@ -1359,10 +1359,10 @@ await (async () => {
     // spec 原文的「160 处 / 20 文件」是早期抽样口径；本守卫按全量实测登记：
     //   2026-10-23 批次 505 实测 1056 处 / 99 文件（Task 6 只收敛触碰范围，未做全量替换）。
     // 棘轮：只降不升。
-    // 2026-11-29 批次 666（S4）：`calendar-tab.js` 拆为 4 个模块 ⇒ 含离档值的文件 99 → **102**
+    // 2026-11-29 批次 666 / 667（S4）：两个大 tab 拆件 ⇒ 含离档值的文件 99 → **107**
     //   （处数 1056 不动，纯切分；新增离档值仍由上面 total 判红）。
     const TOTAL_BASELINE = 1056;
-    const FILE_BASELINE = 102;
+    const FILE_BASELINE = 107;
     const walk = (dir, out = []) => {
       for (const n of readdirSync(dir)) {
         if (n === 'vendor') continue;

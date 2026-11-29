@@ -43,6 +43,8 @@ test('党委支部配置按分区导航只显示当前配置面板', async () =>
 
 test('组织委员专班页只提供专班工作组与报名总表；活动进展迁至活动日历', async () => {
   const source = await read('../../docs/src/entries/tabs/org/taskforce-tab.js');
+  // S4 批次 667：写块（考察 / 材料 / 任务闭合）随拆件进 blocks；主模块只留视图与清单壳。
+  const blocks = await read('../../docs/src/entries/tabs/org/taskforce-tab-blocks.js');
   // 2026-10-20 第三轮 IA 判例④：页签名「专班管理」由 D-442 锁定，但页内不得再出现「活动工作组」
   //   （活动属于「活动日历」页；活动进度 / 材料 / 收尾一并迁出）。
   assert.match(source, /data-view="workgroups"[^>]*>专班工作组/);
@@ -60,37 +62,42 @@ test('组织委员专班页只提供专班工作组与报名总表；活动进�
   assert.match(progress, /标记完成/, '活动收尾只能写「标记完成」');
   assert.doesNotMatch(progress, /已归档/, '不得再声称「已归档」（归档仍走材料 / 考勤闸门）');
   assert.doesNotMatch(progress, /确认完成/);
-  assert.match(source, /const inspectionHtml = tfSubs\.inspection\.length \? ins\.shellHtml : ''/);
-  assert.match(source, /if \(tfSubs\.inspection\.length\) \{[\s\S]*?renderFilteredList\(mount\.querySelector\('#tf-sub-host-inspection'\)/);
-  assert.match(source, /const closedOutputCount = outputs\.filter/);
-  assert.match(source, /全部任务与产出闭合后，才可以结束工作组/);
-  assert.match(source, /btn-dissolve-tf[\s\S]*?closureReady/);
+  assert.match(blocks, /const inspectionHtml = tfSubs\.inspection\.length \? ins\.shellHtml : ''/);
+  assert.match(blocks, /if \(tfSubs\.inspection\.length\) \{[\s\S]*?renderFilteredList\(mount\.querySelector\('#tf-sub-host-inspection'\)/);
+  assert.match(blocks, /const closedOutputCount = outputs\.filter/);
+  assert.match(blocks, /全部任务与产出闭合后，才可以结束工作组/);
+  assert.match(blocks, /btn-dissolve-tf[\s\S]*?closureReady/);
 });
 
 test('组织委员专班详情只保留共享工作组成员与授权编辑器；页底承接「项目赋权 · 专班」', async () => {
+  // S4 批次 667：成员与授权编辑器在 roles 写块（blocks）；赋权宿主与挂载在主模块；创建表单的初始权限在 recruit。
   const source = await read('../../docs/src/entries/tabs/org/taskforce-tab.js');
-  assert.match(source, /renderWorkgroupMemberEditor/);
-  assert.match(source, /bindWorkgroupMemberEditor/);
+  const blocks = await read('../../docs/src/entries/tabs/org/taskforce-tab-blocks.js');
+  const recruit = await read('../../docs/src/entries/tabs/org/taskforce-tab-recruit.js');
+  assert.match(blocks, /renderWorkgroupMemberEditor/);
+  assert.match(blocks, /bindWorkgroupMemberEditor/);
   // 2026-10-25 IA 62→45：支书台「活动管理」的项目赋权整卡已移出，**本位承接**专班赋权
   //   （实现单一源仍是 assign-tab.js::mountTaskforceProjectAuth，不复制表单）。原「不得出现」断言按新事实反转。
   assert.match(source, /mountTaskforceProjectAuth/, '专班管理须承接「项目赋权 · 专班」（本位）');
   assert.match(source, /id="tf-auth-host"/, '须有赋权宿主');
-  assert.doesNotMatch(source, /btn-save-tf-roles/);
-  assert.match(source, /btn-transfer-tf-org/, '组织者转交保留为单独的窄操作');
-  assert.match(source, /renderWorkgroupPermissionEditor\('taskforce-create'/, '创建专班时仍可初始分配成员权限');
+  assert.doesNotMatch(blocks, /btn-save-tf-roles/);
+  assert.match(blocks, /btn-transfer-tf-org/, '组织者转交保留为单独的窄操作');
+  assert.match(recruit, /renderWorkgroupPermissionEditor\('taskforce-create'/, '创建专班时仍可初始分配成员权限');
 });
 
 test('已结束专班的成员与授权历史只读，待办联动写入完成后才刷新', async () => {
   const org = await read('../../docs/src/entries/tabs/org/taskforce-tab.js');
+  // S4 批次 667：终态只读判据在 roles 写块（blocks）。
+  const orgBlocks = await read('../../docs/src/entries/tabs/org/taskforce-tab-blocks.js');
   const detail = await read('../../docs/src/entries/pages/activity-entry.js');
   // Phase 0 已把「终态」收敛为 domain.js 单一源（TASKFORCE_TERMINAL_STATUSES / isTaskforceTerminalStatus）；
   // 断言接受枚举等价实现，但仍要求「终态判定」只认这一单一源（内联三值列表为等价兜底）。
   const TERMINAL_CLOSED = /(?:isTaskforceTerminalStatus\(\w+\.status\)|TASKFORCE_TERMINAL_STATUSES\.includes\(\w+\.status\)|\[\s*'completed',\s*'archived',\s*'dissolved'\s*\]\.includes\(\w+\.status\))/;
   assert.match(org, /import \{[^}]*isTaskforceTerminalStatus[^}]*\} from '\.\.\/\.\.\/\.\.\/core\/domain\/domain\.js/, '终态判定须来自 domain.js 单一源');
-  assert.match(org, new RegExp(`const isClosedHistory = ${TERMINAL_CLOSED.source}`));
-  assert.match(org, /const canEdit = !isClosedHistory/);
-  assert.match(org, /_canTransfer && !isClosedHistory/);
-  assert.match(org, /await settleWrites\(\)[\s\S]*?window\.location\.reload\(\)/, '待办快照必须落库后再刷新');
+  assert.match(orgBlocks, new RegExp(`const isClosedHistory = ${TERMINAL_CLOSED.source}`));
+  assert.match(orgBlocks, /const canEdit = !isClosedHistory/);
+  assert.match(orgBlocks, /_canTransfer && !isClosedHistory/);
+  assert.match(orgBlocks, /await settleWrites\(\)[\s\S]*?window\.location\.reload\(\)/, '待办快照必须落库后再刷新');
   assert.match(detail, /import \{[^}]*isTaskforceTerminalStatus[^}]*\} from '\.\.\/\.\.\/core\/domain\/domain\.js/, '终态判定须来自 domain.js 单一源');
   assert.match(detail, new RegExp(`const isClosedTaskforce = ${TERMINAL_CLOSED.source}`));
   assert.match(detail, /canManageMembers = !!workgroup && !isClosedTaskforce/);
@@ -146,9 +153,8 @@ test('支部附件下载继承党委工作台所选支部，服务端下载不�
 });
 
 test('专班卡片人数只汇总组织者与深度参与者，不读历史普通参与人', async () => {
-  const source = await read('../../docs/src/entries/tabs/org/taskforce-tab.js');
-  // 锚点只锁函数名（形参随展示层演进，2026-10-23 批次 506 去掉了 statusColor）；
-  //   判据仍是「人数取 _tfAssignsOf(t)」——它只含组织者与深度参与者。
+  // S4 批次 667：卡片渲染随拆件进 cards。
+  const source = await read('../../docs/src/entries/tabs/org/taskforce-tab-cards.js');
   const cardStart = source.search(/function _renderTfCard\(t[,)]/);
   assert.ok(cardStart >= 0, '未找到 _renderTfCard（函数被改名 ⇒ 本判据需重新对齐）');
   assert.match(source.slice(cardStart, cardStart + 200), /const filled = _tfAssignsOf\(t\)\.length/);
@@ -198,7 +204,8 @@ test('工作组结束入口不再保留绕过任务与产出闭合校验的直�
 });
 
 test('专班招募创建走工作组语义 API，原始快照只承载后续可编辑字段', async () => {
-  const tab = await read('../../docs/src/entries/tabs/org/taskforce-tab.js');
+  // S4 批次 667：招募创建写链随拆件进 recruit。
+  const tab = await read('../../docs/src/entries/tabs/org/taskforce-tab-recruit.js');
   const service = await read('../../docs/src/services/activity/taskforce.js');
   assert.match(tab, /const created = await TaskForceRecordStore\.create\(record\)/);
   assert.match(service, /async create\(record\)[\s\S]*?getAdapter\(\)\.taskforces\.create\(payload\)/);

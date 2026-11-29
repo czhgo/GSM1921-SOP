@@ -1642,7 +1642,11 @@ await (async () => {
     'docs/src/entries/tabs/org/member-flow-tab.js': 11,
     'docs/src/entries/tabs/org/roster-tab.js': 1,
     'docs/src/entries/tabs/org/talent-tab.js': 2,
-    'docs/src/entries/tabs/org/taskforce-tab.js': 19,
+    // 2026-11-29 批次 667（S4）：`taskforce-tab.js` 拆分后按落点改签（core 2 ＋ blocks 3 ＋ cards 1 ＋ recruit 12）。
+    'docs/src/entries/tabs/org/taskforce-tab-core.js': 2,
+    'docs/src/entries/tabs/org/taskforce-tab-blocks.js': 3,
+    'docs/src/entries/tabs/org/taskforce-tab-cards.js': 1,
+    'docs/src/entries/tabs/org/taskforce-tab-recruit.js': 12,
     'docs/src/entries/tabs/party-committee/branches-tab.js': 4,
     'docs/src/entries/tabs/party-committee/content-tab.js': 2,
     'docs/src/entries/tabs/party-committee/dispatch-tab.js': 3,

@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 667（2026-11-29）· S4 第 3 批：`taskforce-tab.js` 1943→474（切出 core / drawer / blocks / cards / recruit）
+
+- **为什么**：专班管理页把「看板主屏」与「详情九块写链 / 招募表单 / 解散流程」混在一个文件里；拆开后主屏只留装配与看板，写链按「共享状态 / 抽屉编排 / 九块 / 卡片 / 招募」分层。
+- **做法**：`-core.js`（成员与贡献行 helper ＋ 抽屉定位态存取器，147）；`-drawer.js`（Esc / 打开 / 分块刷新，203）；`-blocks.js`（九个 `tf-sec-*` 写块 ＋ 考察材料 helper，774）；`-cards.js`（看板卡 ＋ 解散弹窗 ＋ 键盘同权绑定，226）；`-recruit.js`（发布招募 / 承办方补选，431）。`_tfOpenId` / `_tfDetailCtx` 由 drawer 写、blocks 读 ⇒ 收进 core 的 getter/setter（ESM 导入绑定只读，不可跨模块赋值）；补选后整页刷新改为注册回调 `setTaskforceRefresh`。
+- **拿不准（3 处，真机回归发现并修复）**：① drawer 的 import 块已含 `objectDetailHref`，脚本又追加一行 ⇒ 整页 `SyntaxError: Identifier 'objectDetailHref' has already been declared` 白屏；② 卡片 `role="button"` 与键盘处理分居两文件 ⇒ a11y / nested-actions 守卫判红；把 `bindTfCardClicks(host, onOpen)` 移入 cards，主模块只注入打开口；③ `_renderTfCard` 的 `export` 前缀被插桩切走（`export /**` 残留）⇒ 补回。
+- **守卫读点 / 基线**（只改读点或按实况改设）：`module-load` E6 删 taskforce 1943；`style-baseline` 裸输入 9 → blocks 3 / cards 2 / recruit 4、段落 11px → blocks、`TEXT_XS.files` 120→125、离档文件 102→107；`PALETTE_TEXT` 19 → core 2 / blocks 3 / cards 1 / recruit 12；`form-loop-registry` 13 处登记（发起专班 5 / 退回原因 / 贡献 / 材料 / 进度 / 复盘 / 补选）＋ expect 条目改签；`date-canon` slice10 条目改指 blocks:92；component-ratchet 手拼徽章 / nested-actions / 裸输入文件数；object-route / round1 / structural-round3 / workbench-revision / taskforce-history 改读新件。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿**；`module-load` E1 **239/239** ＋ E6/E7 7/7；`test:daily` **270 全绿**；真机（组织委员账号）看板 8 卡、详情抽屉开合、发布招募浮窗开合，控制台 0 error（仅 Tailwind CDN warn）。
+- **边界**：DOM id / 文案 / 校验顺序 / 写口一字不变；不 push（`D-935`）。
+
 ## 批次 666（2026-11-29）· S4 第 2 批：`calendar-tab.js` 2126→343（切出 core / form / panel / tail 四件）
 
 - **为什么**：`calendar-tab.js` 是 S4 清单里最大的前端 tab；写入浮窗（~1200 行）与「渲染后装饰」（~320 行）和日历主屏互不相干，切走后主文件只留日历 / 筛选 / 深链。

@@ -115,7 +115,7 @@ const SLICE10_BASELINE = Object.freeze({
   'docs/src/entries/tabs/org/talent-tab.js:113': '显示 ch.at（预备期提示）',
   'docs/src/entries/tabs/org/talent-tab.js:228': '显示 last.recordedAt（最近考察）',
   'docs/src/entries/tabs/org/talent-tab.js:229': '显示 last.recordedAt（最近考察）',
-  'docs/src/entries/tabs/org/taskforce-tab.js:708': '显示 completedAt（任务完成文案）',
+  'docs/src/entries/tabs/org/taskforce-tab-blocks.js:92': '显示 completedAt（任务完成文案）',
   'docs/src/entries/tabs/org/thought-review-tab.js:126': '显示 submittedAt（汇报卡副题）',
   'docs/src/entries/tabs/party-committee/content-tab.js:104': '日串归一化（内容日期列）',
   'docs/src/entries/tabs/party-committee/dispatch-tab.js:340': '显示 publishExpiresAt（公开到期）',

@@ -249,17 +249,17 @@ export const VALIDATION_SITES = [
   //   （新增 import / 挂载宿主 / 挂载调用），下列行号按新实况改准（S6：行号须落在文案那一行）。
   // 2026-10-02 批次 343（D 档写口纪律）：该文件 `.taskforce` 私有字段手术改走 `SignupStore.deleteBySource()` ⇒
   //   行号再整体下移/上移，同批按实况改准（S6 判据不变）。
-  { file: SRC + 'entries/tabs/org/taskforce-tab.js', line: 1846, field: '专班名称', flow: 'org/专班管理·发起专班', machine: true, msg: '请填写专班名称' },
-  { file: SRC + 'entries/tabs/org/taskforce-tab.js', line: 1847, field: '任务描述', flow: 'org/专班管理·发起专班', machine: true, msg: '请填写任务描述' },
-  { file: SRC + 'entries/tabs/org/taskforce-tab.js', line: 1848, field: '专班承办方', flow: 'org/专班管理·发起专班', machine: true, msg: '请选择专班承办方' },
-  { file: SRC + 'entries/tabs/org/taskforce-tab.js', line: 1849, field: '所需人数', flow: 'org/专班管理·发起专班', machine: true, msg: '请填写 1–50 之间的所需人数' },
-  { file: SRC + 'entries/tabs/org/taskforce-tab.js', line: 1850, field: '截止日期', flow: 'org/专班管理·发起专班', machine: true, msg: '请选择截止日期' },
-  { file: SRC + 'entries/tabs/org/taskforce-tab.js', line: 977, field: '退回原因', flow: 'org/专班·退回补料', machine: true, msg: '请填写退回原因' },
-  { file: SRC + 'entries/tabs/org/taskforce-tab.js', line: 1027, field: '贡献说明', flow: 'org/专班管理·代录贡献', machine: true, msg: '请填写贡献说明' },
-  { file: SRC + 'entries/tabs/org/taskforce-tab.js', line: 1029, field: '要代录的成员', flow: 'org/专班管理·代录贡献', machine: true, msg: '请选择要代录的成员' },
-  { file: SRC + 'entries/tabs/org/taskforce-tab.js', line: 1236, field: '材料名称', flow: 'org/专班管理·材料', machine: true, msg: '请填写材料名称' },
-  { file: SRC + 'entries/tabs/org/taskforce-tab.js', line: 1338, field: '进度说明', flow: 'org/专班管理·添加进度', machine: true, msg: '请填写进度说明' },
-  { file: SRC + 'entries/tabs/org/taskforce-tab.js', line: 1397, field: '专班复盘内容', flow: 'org/专班管理·提交复盘', machine: true, msg: '请填写专班复盘内容' },
+  { file: SRC + 'entries/tabs/org/taskforce-tab-recruit.js', line: 334, field: '专班名称', flow: 'org/专班管理·发起专班', machine: true, msg: '请填写专班名称' },
+  { file: SRC + 'entries/tabs/org/taskforce-tab-recruit.js', line: 335, field: '任务描述', flow: 'org/专班管理·发起专班', machine: true, msg: '请填写任务描述' },
+  { file: SRC + 'entries/tabs/org/taskforce-tab-recruit.js', line: 336, field: '专班承办方', flow: 'org/专班管理·发起专班', machine: true, msg: '请选择专班承办方' },
+  { file: SRC + 'entries/tabs/org/taskforce-tab-recruit.js', line: 337, field: '所需人数', flow: 'org/专班管理·发起专班', machine: true, msg: '请填写 1–50 之间的所需人数' },
+  { file: SRC + 'entries/tabs/org/taskforce-tab-recruit.js', line: 338, field: '截止日期', flow: 'org/专班管理·发起专班', machine: true, msg: '请选择截止日期' },
+  { file: SRC + 'entries/tabs/org/taskforce-tab-blocks.js', line: 361, field: '退回原因', flow: 'org/专班·退回补料', machine: true, msg: '请填写退回原因' },
+  { file: SRC + 'entries/tabs/org/taskforce-tab-blocks.js', line: 411, field: '贡献说明', flow: 'org/专班管理·代录贡献', machine: true, msg: '请填写贡献说明' },
+  { file: SRC + 'entries/tabs/org/taskforce-tab-blocks.js', line: 413, field: '要代录的成员', flow: 'org/专班管理·代录贡献', machine: true, msg: '请选择要代录的成员' },
+  { file: SRC + 'entries/tabs/org/taskforce-tab-blocks.js', line: 573, field: '材料名称', flow: 'org/专班管理·材料', machine: true, msg: '请填写材料名称' },
+  { file: SRC + 'entries/tabs/org/taskforce-tab-blocks.js', line: 675, field: '进度说明', flow: 'org/专班管理·添加进度', machine: true, msg: '请填写进度说明' },
+  { file: SRC + 'entries/tabs/org/taskforce-tab-blocks.js', line: 734, field: '专班复盘内容', flow: 'org/专班管理·提交复盘', machine: true, msg: '请填写专班复盘内容' },
 
   // ── 宣传委员台 ──
   { file: SRC + 'entries/tabs/prop/weekly-tab.js', line: 161, field: '归档期次名称', flow: 'prop/档案归档·新增期次', machine: true, msg: '请填写归档期次名称' },
@@ -460,7 +460,7 @@ export const VALIDATION_SITES = [
   { file: SRC + 'components/governance/panels/signup-panel.js', line: 248, field: '是否线下参加', flow: 'activity/报名·线下选择', machine: false, msg: '请先选择是否线下参加本次主题党日', reason: '【2026-10-18 补登记】该分支须先有可报名的主题党日并进入线下选择；随演示库活动状态变化，缺稳定前置，本批只登记不造数据。' },
   // ── 2026-11-11 批次 546（D-868/D-869）：专班承办方 + 支委提案 ──────────────
   //   三处新写字段级必填校验；按 `D-753` 不新增慢件，先登记为 machine:false。
-  { file: SRC + 'entries/tabs/org/taskforce-tab.js', line: 1614, field: '专班承办方', flow: 'org/专班管理·补选承办方', machine: false, msg: '请选择承办方', reason: '【批次 546 新立】补选承办方弹窗只在历史专班（`organizingScope` 为空）出现；演示库当前无此类行，缺稳定前置，本批只登记不造数据。' },
+  { file: SRC + 'entries/tabs/org/taskforce-tab-recruit.js', line: 287, field: '专班承办方', flow: 'org/专班管理·补选承办方', machine: false, msg: '请选择承办方', reason: '【批次 546 新立】补选承办方弹窗只在历史专班（`organizingScope` 为空）出现；演示库当前无此类行，缺稳定前置，本批只登记不造数据。' },
   { file: SRC + 'entries/tabs/leader/overview-tab.js', line: 111, field: '提案标题与事由', flow: 'leader/工作概况·新建支部提案', machine: false, msg: '请填写提案标题与事由', reason: '【批次 546 新立】按 `D-753` 不新增慢件；提交流程由 `committee-proposal-routes` 服务端用例覆盖。' },
   { file: SRC + 'entries/tabs/secretary/committee-meeting-tab.js', line: 398, field: '支委会会议', flow: 'secretary/支委会·排期提案', machine: false, msg: '暂无支委会会议，请先新建', reason: '【批次 546 新立】排期前置需存在支委会会议；演示库无会议时该分支才触发，缺稳定前置。' },
   { file: SRC + 'entries/tabs/secretary/committee-meeting-tab.js', line: 419, field: '排期会议', flow: 'secretary/支委会·排期提案', machine: false, msg: '请选择会议', reason: '【批次 546 新立】与上一条同一排期弹窗的字段级校验；按 `D-753` 不新增慢件。' },
@@ -989,11 +989,11 @@ export const MACHINE_FLOWS = [
     // 故派发 submit 事件直达应用层校验点（登记项即应用层 showToast）。
     submit: [{ dispatchSubmit: '#recruit-form' }],
     expect: [
-      { file: SRC + 'entries/tabs/org/taskforce-tab.js', field: '专班名称', msg: '请填写专班名称', carrier: '#rf-name', satisfy: { setValue: { selector: '#rf-name', value: '表单闭环普查专班' } } },
-      { file: SRC + 'entries/tabs/org/taskforce-tab.js', field: '任务描述', msg: '请填写任务描述', carrier: '#rf-task', satisfy: { setValue: { selector: '#rf-task', value: '普查用任务描述' } } },
-      { file: SRC + 'entries/tabs/org/taskforce-tab.js', field: '专班承办方', msg: '请选择专班承办方', carrier: '#rf-scope', satisfy: { selectValue: { selector: '#rf-scope', value: 'branch' } } },
-      { file: SRC + 'entries/tabs/org/taskforce-tab.js', field: '所需人数', msg: '请填写 1–50 之间的所需人数', carrier: '#rf-capacity', satisfy: { setValue: { selector: '#rf-capacity', value: '3' } } },
-      { file: SRC + 'entries/tabs/org/taskforce-tab.js', field: '截止日期', msg: '请选择截止日期', carrier: '#rf-deadline' },
+      { file: SRC + 'entries/tabs/org/taskforce-tab-recruit.js', field: '专班名称', msg: '请填写专班名称', carrier: '#rf-name', satisfy: { setValue: { selector: '#rf-name', value: '表单闭环普查专班' } } },
+      { file: SRC + 'entries/tabs/org/taskforce-tab-recruit.js', field: '任务描述', msg: '请填写任务描述', carrier: '#rf-task', satisfy: { setValue: { selector: '#rf-task', value: '普查用任务描述' } } },
+      { file: SRC + 'entries/tabs/org/taskforce-tab-recruit.js', field: '专班承办方', msg: '请选择专班承办方', carrier: '#rf-scope', satisfy: { selectValue: { selector: '#rf-scope', value: 'branch' } } },
+      { file: SRC + 'entries/tabs/org/taskforce-tab-recruit.js', field: '所需人数', msg: '请填写 1–50 之间的所需人数', carrier: '#rf-capacity', satisfy: { setValue: { selector: '#rf-capacity', value: '3' } } },
+      { file: SRC + 'entries/tabs/org/taskforce-tab-recruit.js', field: '截止日期', msg: '请选择截止日期', carrier: '#rf-deadline' },
     ],
   },
   {
@@ -1107,7 +1107,7 @@ export const MACHINE_FLOWS = [
     ],
     submit: [{ click: '.tf-contrib-verify-btn[data-decision="reject"]' }],
     expect: [
-      { file: SRC + 'entries/tabs/org/taskforce-tab.js', line: 962, field: '退回原因', msg: '请填写退回原因', carrier: '.tf-contrib-verify-btn[data-decision="reject"]' },
+      { file: SRC + 'entries/tabs/org/taskforce-tab-blocks.js', line: 361, field: '退回原因', msg: '请填写退回原因', carrier: '.tf-contrib-verify-btn[data-decision="reject"]' },
     ],
   },
   {
@@ -1199,8 +1199,8 @@ export const MACHINE_FLOWS = [
     ],
     submit: [{ click: '#btn-add-tf-contrib' }],
     expect: [
-      { file: SRC + 'entries/tabs/org/taskforce-tab.js', field: '贡献说明', msg: '请填写贡献说明', carrier: '#tf-contrib-desc', satisfy: { setValue: { selector: '#tf-contrib-desc', value: '代录：完成活动策划与执行排期' } } },
-      { file: SRC + 'entries/tabs/org/taskforce-tab.js', field: '要代录的成员', msg: '请选择要代录的成员', carrier: '#tf-contrib-picker .person-picker-trigger' },
+      { file: SRC + 'entries/tabs/org/taskforce-tab-blocks.js', field: '贡献说明', msg: '请填写贡献说明', carrier: '#tf-contrib-desc', satisfy: { setValue: { selector: '#tf-contrib-desc', value: '代录：完成活动策划与执行排期' } } },
+      { file: SRC + 'entries/tabs/org/taskforce-tab-blocks.js', field: '要代录的成员', msg: '请选择要代录的成员', carrier: '#tf-contrib-picker .person-picker-trigger' },
     ],
   },
   {
@@ -1215,7 +1215,7 @@ export const MACHINE_FLOWS = [
     ],
     submit: [{ click: '#btn-add-tf-progress' }],
     expect: [
-      { file: SRC + 'entries/tabs/org/taskforce-tab.js', field: '进度说明', msg: '请填写进度说明', carrier: '#tf-progress-note' },
+      { file: SRC + 'entries/tabs/org/taskforce-tab-blocks.js', field: '进度说明', msg: '请填写进度说明', carrier: '#tf-progress-note' },
     ],
   },
   {
@@ -1230,7 +1230,7 @@ export const MACHINE_FLOWS = [
     ],
     submit: [{ click: '#btn-submit-tf-review' }],
     expect: [
-      { file: SRC + 'entries/tabs/org/taskforce-tab.js', field: '专班复盘内容', msg: '请填写专班复盘内容', carrier: '#tf-review-content' },
+      { file: SRC + 'entries/tabs/org/taskforce-tab-blocks.js', field: '专班复盘内容', msg: '请填写专班复盘内容', carrier: '#tf-review-content' },
     ],
   },
   {
@@ -1249,7 +1249,7 @@ export const MACHINE_FLOWS = [
     ],
     submit: [{ click: '.record-save-btn' }],
     expect: [
-      { file: SRC + 'entries/tabs/org/taskforce-tab.js', field: '材料名称', msg: '请填写材料名称', carrier: '.record-form-shell .f-name' },
+      { file: SRC + 'entries/tabs/org/taskforce-tab-blocks.js', field: '材料名称', msg: '请填写材料名称', carrier: '.record-form-shell .f-name' },
     ],
   },
   {

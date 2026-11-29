@@ -51,7 +51,9 @@ await (async () => {
     'docs/src/entries/tabs/org/inspection-tab.js',
     'docs/src/entries/tabs/org/member-flow-tab.js',
     'docs/src/entries/tabs/org/talent-tab.js',
-    'docs/src/entries/tabs/org/taskforce-tab.js',
+    // 2026-11-29 批次 667（S4）：`taskforce-tab.js` 拆件后手拼徽章按落点改签（blocks ＋ core）。
+    'docs/src/entries/tabs/org/taskforce-tab-blocks.js',
+    'docs/src/entries/tabs/org/taskforce-tab-core.js',
     'docs/src/entries/tabs/prop/archive-tab.js',
     'docs/src/entries/tabs/prop/tasks-tab.js',
     'docs/src/entries/tabs/prop/weekly-tab.js',
@@ -3887,7 +3889,8 @@ await (async () => {
     }],
     // 2026-11-11 批次 546（D-868）：专班卡整卡可点 +「补选承办方」按钮；
     //   按钮 stopPropagation，卡只在 e.target 命中卡本身时打开详情。
-    ['docs/src/entries/tabs/org/taskforce-tab.js', {
+    //   2026-11-29 批次 667：卡片标记与 `bindTfCardClicks` 同迁 `taskforce-tab-cards.js`。
+    ['docs/src/entries/tabs/org/taskforce-tab-cards.js', {
       runtimeHits: 1,
       defectSet: false,
       reason: '专班卡整卡可点 + 「补选承办方」按钮；按钮 stopPropagation，卡 keydown 跳过内层控件',

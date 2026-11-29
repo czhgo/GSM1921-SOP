@@ -586,9 +586,9 @@ export const SMALL_TEXT_BY_VALUE_BASELINE = {"text-[11px]":338,"text-[10px]":0};
  *    的页签文字由 `text-xs` 改正文档 `.text-body-sm`（13px）⇒ 全站实测 **1755 处 / 116 文件**，
  *    同批下调（只降不升）。
  *  后续批次迁出正文段后**同批下调**本基线；不得为变绿上调。 */
-// 2026-11-29 批次 666（S4）：`calendar-tab.js` 拆为 4 个同目录模块 ⇒ text-xs 文件数 116 → **120**
-//   （处数 1755 不动，纯切分；判红项仍是「处数 / 文件数上涨」，本处只按实况改准文件数）。
-export const TEXT_XS_BASELINE = { total: 1755, files: 120 };
+// 2026-11-29 批次 666 / 667（S4）：`calendar-tab.js` / `taskforce-tab.js` 拆为同目录模块 ⇒ text-xs 文件数
+//   116 → **125**（处数 1755 不动，纯切分；判红项仍是「处数 / 文件数上涨」，本处只按实况改准文件数）。
+export const TEXT_XS_BASELINE = { total: 1755, files: 125 };
 
 /** 「段落/导语档」基线（2026-09-27 文本档位统一批，给 `text-tier-guard.test.mjs` 消费）
  *  `文件 → { c: 处数, v: 出现档位（px） }`
@@ -608,7 +608,8 @@ export const TEXT_XS_BASELINE = { total: 1755, files: 120 };
  *  ⚠ 收基线＝删条目 / 减 c；不得为变绿补条目。 */
 export const P_TEXT_TIER_BASELINE = {
   'docs/src/components/governance/pickers/person-edit-modal.js': { c: 2, v: [11] },
-  'docs/src/entries/tabs/org/taskforce-tab.js': { c: 4, v: [11] },
+  // 2026-11-29 批次 667（S4）：`taskforce-tab.js` 拆件后 4 处段落 11px 随写块迁入 blocks（c 不变）。
+  'docs/src/entries/tabs/org/taskforce-tab-blocks.js': { c: 4, v: [11] },
 };
 
 /** 段落/导语档规模（非空转下限；防台账被悄悄删空 ⇒ 与 P_TEXT_TIER_BASELINE 同批收基线）
@@ -833,7 +834,10 @@ export const RAW_INPUT_BASELINE = {
   'docs/src/entries/tabs/org/inspection-tab.js': 2,
   'docs/src/entries/tabs/org/member-flow-tab.js': 9,
   'docs/src/entries/tabs/org/roster-tab.js': 1,
-  'docs/src/entries/tabs/org/taskforce-tab.js': 9,
+  // 2026-11-29 批次 667（S4）：`taskforce-tab.js` 拆分后 9 处裸输入按落点改签（blocks 3 ＋ cards 2 ＋ recruit 4）。
+  'docs/src/entries/tabs/org/taskforce-tab-blocks.js': 3,
+  'docs/src/entries/tabs/org/taskforce-tab-cards.js': 2,
+  'docs/src/entries/tabs/org/taskforce-tab-recruit.js': 4,
   'docs/src/entries/tabs/party-committee/branches-tab.js': 2,
   'docs/src/entries/tabs/party-committee/review-tab.js': 1,
   'docs/src/entries/tabs/prop/tasks-tab.js': 4,
@@ -853,7 +857,8 @@ export const RAW_INPUT_BASELINE = {
   'docs/src/services/governance/review.js': 2,
 };
 export const RAW_INPUT_TOTAL_BASELINE = 189;
-export const RAW_INPUT_FILE_BASELINE = 56;
+// 2026-11-29 批次 667（S4）：`taskforce-tab.js` 拆为 3 个含裸输入的模块 ⇒ 文件数 56 → **58**（处数 189 不动）。
+export const RAW_INPUT_FILE_BASELINE = 58;
 
 /* ════════════════════════════════════════════════════════════════
    页签顶层区块数基线（2026-11-01 · spec consolidate-tab-density-and-filter-bars Task 1）

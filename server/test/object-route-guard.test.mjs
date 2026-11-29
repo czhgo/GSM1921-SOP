@@ -231,8 +231,10 @@ test('R8 同一页只有一个完整详情落点：弹窗/预览保留并补「�
   assert.match(projects, /renderTaskforceDetailPanel/, '成员台专班卡应复用唯一详情渲染器');
   assert.doesNotMatch(projects, /function _renderTfDetail/, '成员台不得复制第二套专班详情渲染');
 
+  // S4 批次 667：`entry: 'owner-workspace'` / 「打开完整页」随右栏装饰进 drawer；`?taskforceId=` 定位留主模块。
   const orgTab = read('docs/src/entries/tabs/org/taskforce-tab.js');
-  assert.match(orgTab, /entry: 'owner-workspace'/, '组织台专班面板应走 owner-workspace（locate）');
-  assert.match(orgTab, /打开完整页/, '组织台专班面板缺「打开完整页」');
+  const orgDrawer = read('docs/src/entries/tabs/org/taskforce-tab-drawer.js');
+  assert.match(orgDrawer, /entry: 'owner-workspace'/, '组织台专班面板应走 owner-workspace（locate）');
+  assert.match(orgDrawer, /打开完整页/, '组织台专班面板缺「打开完整页」');
   assert.match(orgTab, /未找到该专班/, '组织台 ?taskforceId= 定位失败必须有可见提示');
 });

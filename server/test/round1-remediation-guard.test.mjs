@@ -37,9 +37,12 @@ test('R1 U-04 纪检考勤：无 window.prompt · 会议 label 关联 · 视图 
 
 test('R2 U-05 专班管理：招募浮窗走通用 modal · 视图 aria-pressed · 折叠 aria-expanded', () => {
   const src = read('docs/src/entries/tabs/org/taskforce-tab.js');
-  assert.match(src, /id: 'recruit-form-modal'/, '招募浮窗应走 openModal 且 id=recruit-form-modal');
-  assert.match(src, /closeModal\('recruit-form-modal'\)/, '关闭应走 closeModal（统一注销 Esc / 还原 inert）');
-  assert.ok(!/recruit-form-overlay/.test(src), '手写 overlay 应已撤除（回退即丢 dialog 语义）');
+  // S4 批次 667：招募浮窗实现切到 recruit 模块（读点改准，判据不变）。
+  const recruit = read('docs/src/entries/tabs/org/taskforce-tab-recruit.js');
+  assert.match(recruit, /id: 'recruit-form-modal'/, '招募浮窗应走 openModal 且 id=recruit-form-modal');
+  assert.match(recruit, /closeModal\('recruit-form-modal'\)/, '关闭应走 closeModal（统一注销 Esc / 还原 inert）');
+  assert.ok(!/recruit-form-overlay/.test(src) && !/recruit-form-overlay/.test(recruit),
+    '手写 overlay 应已撤除（回退即丢 dialog 语义）');
   // 2026-10-20 第三轮 IA 判例④：活动工作组已迁回组织台「活动日历」页，专班页只剩两个视图。
   for (const view of ['workgroups', 'matrix']) {
     assert.match(src, new RegExp(`data-view="${view}" aria-pressed=`), `视图钮「${view}」缺少初始 aria-pressed`);
@@ -47,9 +50,9 @@ test('R2 U-05 专班管理：招募浮窗走通用 modal · 视图 aria-pressed 
   assert.doesNotMatch(src, /data-view="activities"/, '专班页不得回潮「活动工作组」视图（活动已迁至活动日历页）');
   assert.match(src, /setAttribute\('aria-pressed', on \? 'true' : 'false'\)/, '视图切换未同步 aria-pressed');
   // 2026-10-21 R3-27：招募通知由「展开器」改为紧凑勾选（勾选即展开，与活动表单同款）。
-  assert.match(src, /id="rf-notice-check"[^>]*type="checkbox"/, '「同时发布通知」须为紧凑勾选框');
-  assert.match(src, /noticeCheck\?\.addEventListener\('change'/, '勾选状态须控制通知字段显隐');
-  assert.match(src, /id="rf-notice-body"/, '通知字段容器须保留');
+  assert.match(recruit, /id="rf-notice-check"[^>]*type="checkbox"/, '「同时发布通知」须为紧凑勾选框');
+  assert.match(recruit, /noticeCheck\?\.addEventListener\('change'/, '勾选状态须控制通知字段显隐');
+  assert.match(recruit, /id="rf-notice-body"/, '通知字段容器须保留');
   // 焦点接管必须落在正文首个字段，而不是右上角 ×（2026-10-19 真机复核修正）
   const modal = read('docs/src/components/ui/modal.js');
   assert.match(modal, /const body = panel\.querySelector\('\.modal-body'\)/,
