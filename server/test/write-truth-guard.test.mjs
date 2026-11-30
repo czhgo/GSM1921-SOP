@@ -54,7 +54,8 @@ function withoutComments(src) {
 test('A1 六个读口/种子口：api 形态有显式闸门，且闸门在种子常量之前', () => {
   const cases = [
     {
-      file: 'docs/src/services/activity/activity.js',
+      // S4 批次 676：活动主读口切到 activity-read.js（activity.js 再导出）⇒ 读点随落点改签。
+      file: 'docs/src/services/activity/activity-read.js',
       decl: 'export function loadActivities()',
       seed: 'ACTIVITIES',
     },

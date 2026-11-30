@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 676（2026-11-30）· S4 第 11 批：activity.js 867→760（读口与宣传/外出两段切出）
+
+- **为什么**：活动服务是「读口 ＋ 组织者判定 ＋ 外出提醒 ＋ 宣传初稿写口 ＋ 我的任务 ＋ 品牌认定 ＋ 评审门」多责合体；674–675 把 tab 与入口收口后，服务层最大件仍 867 行，本批按「读 / 宣传」两个既有边界切分。
+- **做法**：`activity-read.js` 27（`loadActivities` / `findActivityById`：mockDB 优先 ＋ api 空态 ＋ init 态不回落种子）；`activity-publicity.js` 103（`OUTDOOR_CHECKLIST` / `isOutdoorActivity` / `PUBLICITY_DRAFT_*` / `publicityDraftStatusOf` / `listPublicityDrafts` / `setPublicityDraftStatus` 单一写口）；`activity.js` 保留组织者判定 / 我的任务 / 品牌认定 / 评审门，并对两组符号**再导出**（全站 import 路径不变）。
+- **拿不准（1 处）**：`listPublicityDrafts` 依赖 `loadActivities`，若留在 activity.js 会形成 activity ↔ publicity 环；故把主读口独立成 `activity-read.js`，publicity 只依赖读口叶子，activity 反向 import 再导出，无环。
+- **守卫读点**：`write-truth` A1 的读口断言改指 `activity-read.js`（`export function loadActivities()` ＋ api 闸门 ＋ 种子回退顺序不变）；`module-load` E6 删 activity 条目（25→24）。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿（279.1s）**；`module-load` E1 **251/251** ＋ E2/E4/E6/E7 全绿（E4 8 页真机装配 / 4xx 0）；`esm-parse` 2/2；`write-truth`/`perf`/`reset-tier` 定向 **45/45**；`test:daily` **270 全绿（203.2s）**；真机活动详情页 PASS（`activity.html?id=act-1` 标题「8月党小组会」与应到/收口区正常，`activity-read.js` 已加载，控制台 0 error）。
+- **边界**：导出符号面与调用路径一字不变；读口径 / 写口 / 权限门零变化；E6 余 24 条（docs/src 20 ＋ server 4，含冻结件 2）；不 push（`D-935`）。
+
 ## 批次 675（2026-11-30）· S4 第 10 批：taskforce / party-committee-meeting-entry 拆到 ≤800
 
 - **为什么**：674 已把三个近阈值文件收口，E6 余 27 条；本批继续按数值目标拿两个刚过线的文件（805 / 897），分别落在服务层与独立页入口，避免结构债只在 tab 域消化。
