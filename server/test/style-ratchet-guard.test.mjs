@@ -1363,8 +1363,9 @@ await (async () => {
     //   （处数 1056 不动，纯切分；新增离档值仍由上面 total 判红）。
     // 2026-11-30 批次 671（S4）：activity-entry 拆出 agenda / manage ⇒ 文件 113 → **115**（处数不动）。
     // 2026-11-30 批次 674（S4）：group-progress-tab 拆出 reports / ledger-cells（两件含离档值）⇒ 文件 115 → **117**（处数不动）。
+    // 2026-11-30 批次 675（S4）：party-committee-meeting-entry 拆出 sections（含离档值）⇒ 文件 117 → **118**（处数不动）。
     const TOTAL_BASELINE = 1056;
-    const FILE_BASELINE = 117;
+    const FILE_BASELINE = 118;
     const walk = (dir, out = []) => {
       for (const n of readdirSync(dir)) {
         if (n === 'vendor') continue;

@@ -38,7 +38,7 @@ const SECRETARY_LITERAL_BASELINE = Object.freeze({
   'docs/src/core/domain/deputy-capability.js': 1,
   'docs/src/core/domain/constants.js': 1,
   'docs/src/components/governance/wizard/org-setup-wizard.js': 1,
-  'docs/src/entries/pages/party-committee-meeting-entry.js': 1,
+  // 2026-11-30 批次 675（S4）：会议页 `=== 'secretary'` 随区段切出并改用 SECRETARY_AND_DEPUTY_ROLES ⇒ 删条目（0）。
   'docs/src/services/branch/branch.js': 2,
   'docs/src/components/record/inspector.js': 2,
   'docs/src/data/mock/branches.js': 1,

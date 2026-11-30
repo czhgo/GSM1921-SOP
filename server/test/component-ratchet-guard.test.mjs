@@ -41,6 +41,8 @@ await (async () => {
     'docs/src/entries/pages/messages-entry.js',
     'docs/src/entries/pages/notice-entry.js',
     'docs/src/entries/pages/party-committee-meeting-entry.js',
+    // 2026-11-30 批次 675（S4）：议程区段切出 ⇒ 手拼徽章按落点改签至 sections。
+    'docs/src/entries/pages/party-committee-meeting-sections.js',
     'docs/src/entries/pages/person-entry.js',
     'docs/src/entries/pages/thought-report-entry.js',
     'docs/src/entries/tabs/disc/inspection-tab.js',

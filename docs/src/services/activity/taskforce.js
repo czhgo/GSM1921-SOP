@@ -8,7 +8,6 @@
 import {
   mockDB, TaskforceStatus, TASKFORCE_TERMINAL_STATUSES, TASKFORCE_PRE_OPEN_STATUSES,
   TASKFORCE_DIRECT_TRANSITIONS, WorkgroupStatus, workgroupStatusForTaskforce,
-  TASK_TERMINAL_STATUSES, OUTPUT_TERMINAL_STATUSES,
 } from '../../core/domain/domain.js?v=20261120a';
 import { getAdapter, getDataSource, notifyDataChanged, persist, refreshRemoteCollections } from '../../data/data-adapter.js?v=20261120a';
 import { bumpToken } from '../../core/base/version-token.js?v=20261120a'; // P0 域缓存失效（spec §二.3）
@@ -27,6 +26,10 @@ import { AuthStore } from '../core/auth.js?v=20261120a';
 import { DEFAULT_BRANCH_ID, BRANCH_COMMISSION_ROLES } from '../../core/domain/constants.js?v=20261120a'; // 支委层应到名单单一源（勿手写）
 import { generateId } from '../../core/base/id.js?v=20261120a';
 import { todayLocal } from '../../core/base/utils.js?v=20261120a';
+// 记录存取与治理判定（S4 批次 675 自本文件切出）
+import {
+  loadTaskForces, saveTaskForces, isApprovedDissolution, mockTaskforceClosureReady,
+} from './taskforce-storage.js?v=20261120a';
 
 // 附录⑩ B批（S3 专班生命周期 · 支书裁定 2026-09-06）：
 //   治理按事项判定：仅制度或议程明确要求的发起/解散事项进入支委会表决；其余按业务流程办理并留痕。
@@ -38,56 +41,11 @@ import { todayLocal } from '../../core/base/utils.js?v=20261120a';
 const TASKFORCE_STORAGE_KEY = 'workflowos_taskforces_v1';
 const COMMITTEE_DISSOLUTION_WRITE = Symbol('committee-dissolution-write');
 
-function _mockTaskforceClosureReady(taskforce) {
-  const workgroupId = taskforce?.workgroupId || `wg-taskforce-${taskforce?.id}`;
-  const tasks = (Array.isArray(mockDB.workgroupTasks) ? mockDB.workgroupTasks : [])
-    .filter((task) => task.workgroupId === workgroupId);
-  const outputs = (Array.isArray(mockDB.workgroupOutputs) ? mockDB.workgroupOutputs : [])
-    .filter((output) => output.workgroupId === workgroupId);
-  return tasks.length > 0
-    && tasks.every((task) => TASK_TERMINAL_STATUSES.includes(task.status))
-    && outputs.every((output) => OUTPUT_TERMINAL_STATUSES.includes(output.status));
-}
-
-function _isApprovedDissolution(current, updated) {
-  const previousDecisions = Array.isArray(current?.committeeDecision) ? current.committeeDecision : [];
-  const nextDecisions = Array.isArray(updated?.committeeDecision) ? updated.committeeDecision : [];
-  const decision = nextDecisions.at(-1);
-  return current?.status === TaskforceStatus.ACTIVE
-    && current.committeeRequest?.kind === 'dissolve'
-    && current.committeeRequest?.status === 'pending'
-    && updated?.status === TaskforceStatus.DISSOLVED
-    && updated.committeeRequest === null
-    && nextDecisions.length === previousDecisions.length + 1
-    && decision?.kind === 'dissolve'
-    && decision?.decision === 'approved'
-    && !!decision?.decisionRef;
-}
-
-function _loadTaskForces() {
-  try {
-    return [...mockDB.taskforces];
-  } catch (e) {
-    console.warn('[TaskForceRecordStore] 加载失败：', e);
-    return [];
-  }
-}
-
-function _saveTaskForces(records) {
-  try {
-    mockDB.taskforces = [...records];
-    bumpToken('taskforce'); // P0：专班写口统一 bump（add/update/remove/表决落果/贡献核验等均经本函数）
-    persist();
-  } catch (e) {
-    console.warn('[TaskForceRecordStore] 保存失败：', e);
-  }
-}
-
 export const TaskForceRecordStore = {
   _records: [],
 
   init() {
-    const persisted = _loadTaskForces();
+    const persisted = loadTaskForces();
     if (persisted.length > 0) {
       this._records = persisted;
     } else if (getDataSource() === 'api') {
@@ -95,11 +53,11 @@ export const TaskForceRecordStore = {
       this._records = [];
     } else if (isInitStateActive()) {
       // C2 修复（2026-09-08）：init 态下「无持久化专班 = 合法空支部态」——不兜底演示种子
-      //（否则 MOCK_TASKFORCES 会经 _saveTaskForces 重新写回 mockDB/持久层）。
+      //（否则 MOCK_TASKFORCES 会经 saveTaskForces 重新写回 mockDB/持久层）。
       this._records = [];
     } else {
       this._records = [...MOCK_TASKFORCES];
-      _saveTaskForces(this._records);
+      saveTaskForces(this._records);
     }
 
     const migrationResult = this.migrateFromLegacy();
@@ -140,7 +98,7 @@ export const TaskForceRecordStore = {
       status: record.status || TaskforceStatus.RECRUITING,
     };
     this._records = [...this._records, newRecord];
-    _saveTaskForces(this._records);
+    saveTaskForces(this._records);
     // 派生赋权待办给组织委员（最小三成本原则·阶段1C-3）
     // T-190：招募时已内联选初始成员（members 非空）则不再派生；未选人保留待办兜底
     // 使用 dynamic import 避免与 todo.js 的潜在循环依赖
@@ -198,8 +156,8 @@ export const TaskForceRecordStore = {
     const updated = { ...current, ...patch };
     if (TASKFORCE_TERMINAL_STATUSES.includes(updated.status) && updated.status !== current.status) {
       const approvedDissolution = writePermit === COMMITTEE_DISSOLUTION_WRITE
-        && _isApprovedDissolution(current, updated)
-        && (getDataSource() !== 'mock' || _mockTaskforceClosureReady(current));
+        && isApprovedDissolution(current, updated)
+        && (getDataSource() !== 'mock' || mockTaskforceClosureReady(current));
       if (!approvedDissolution) return null;
     }
     // 工作组状态随专班状态同源更新（draft/pending_review/recruiting/active/terminal 全部映射），
@@ -217,7 +175,7 @@ export const TaskForceRecordStore = {
       updated,
       ...this._records.slice(idx + 1),
     ];
-    _saveTaskForces(this._records);
+    saveTaskForces(this._records);
     return updated;
   },
 
@@ -318,7 +276,7 @@ export const TaskForceRecordStore = {
     const prev = this._records.length;
     this._records = this._records.filter(r => r.id !== id);
     if (this._records.length === prev) return false;
-    _saveTaskForces(this._records);
+    saveTaskForces(this._records);
     return true;
   },
 
@@ -334,7 +292,7 @@ export const TaskForceRecordStore = {
       { ...this._records[idx], deletedAt: new Date().toISOString(), deletedBy: by || null },
       ...this._records.slice(idx + 1),
     ];
-    _saveTaskForces(this._records);
+    saveTaskForces(this._records);
     return true;
   },
 

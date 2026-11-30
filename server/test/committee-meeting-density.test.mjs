@@ -14,7 +14,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const FILE = join(ROOT, 'docs', 'src', 'entries', 'pages', 'party-committee-meeting-entry.js');
-const RAW = readFileSync(FILE, 'utf8');
+// S4 批次 675：议程区段切到 party-committee-meeting-sections.js（M3/M4 的行动作组随之搬移）⇒ 两件合并扫描。
+const SECTIONS = join(ROOT, 'docs', 'src', 'entries', 'pages', 'party-committee-meeting-sections.js');
+const RAW = readFileSync(FILE, 'utf8') + '\n' + readFileSync(SECTIONS, 'utf8');
 
 /** 剥注释（与 copy-length-guard 同口径；CRLF 先归一） */
 function stripComments(src) {

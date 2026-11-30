@@ -1630,7 +1630,9 @@ await (async () => {
     'docs/src/entries/pages/branch-config-entry.js': 1,
     'docs/src/entries/pages/login-entry.js': 1,
     'docs/src/entries/pages/messages-entry.js': 1,
-    'docs/src/entries/pages/party-committee-meeting-entry.js': 3,
+    // 2026-11-30 批次 675（S4）：议程区段切出 ⇒ 调色板状态文字按落点改签（entry 3→1 ＋ sections 2，总数不变）。
+    'docs/src/entries/pages/party-committee-meeting-entry.js': 1,
+    'docs/src/entries/pages/party-committee-meeting-sections.js': 2,
     'docs/src/entries/pages/person-entry.js': 1,
     'docs/src/entries/tabs/disc/attendance-tab.js': 18,
     'docs/src/entries/tabs/disc/inspection-tab.js': 12,

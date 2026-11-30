@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 675（2026-11-30）· S4 第 10 批：taskforce / party-committee-meeting-entry 拆到 ≤800
+
+- **为什么**：674 已把三个近阈值文件收口，E6 余 27 条；本批继续按数值目标拿两个刚过线的文件（805 / 897），分别落在服务层与独立页入口，避免结构债只在 tab 域消化。
+- **做法**：`services/activity/taskforce.js` 804→**762**，切出 `taskforce-storage.js` 56（`loadTaskForces` / `saveTaskForces` / `isApprovedDissolution` / `mockTaskforceClosureReady`；写权限门 `COMMITTEE_DISSOLUTION_WRITE` 仍留入口，不外扩）；`entries/pages/party-committee-meeting-entry.js` 896→**683**，切出 `party-committee-meeting-sections.js` 236（`CANDIDATE_REF_KIND` / `isCommitteeMember` / `extractSectionHtml` / `agendaSectionHtml` / `summarySectionHtml` / `resultMapOf` ＋ 内部类型徽章与纪要行），入口反向 import 六个符号保单一源。
+- **拿不准（2 处）**：① 会议页的 `isCommitteeMember` / `isSecretaryOrDeputy` 被区段渲染与页面装配共用 ⇒ 随区段一块搬出、入口反向 import，不在两处各写一份判据；② `agendaSourceOf` 与两个类型徽章函数只被 moved 区段使用 ⇒ 一并搬出，入口不再保留「半套」。
+- **观察（未改码）**：真机发现专班状态胶囊显示「undefined」——`components/record/taskforce-view.js` 两处把 `t.status` 字符串传给期望对象的 `statusText`（既有文案缺陷，非本批拆分引入）；按 `H40.4` 须支书授权才能改，已登记 `P-10`。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿（280.4s）**；`module-load` E1 **249/249** ＋ E2/E4/E6/E7 全绿（E4 8 页真机装配 / 4xx 0）；`esm-parse` 2/2；`test:daily` **270 全绿（202.3s）**；真机两页 PASS——支委会会议页五步条与议程区正常、`party-committee-meeting-sections.js` 在 resource timing 中出现；专班清单 8 行 ＋ 下钻详情正常，`taskforce-storage.js` 切出未破链。
+- **边界**：零行为变化（DOM 钩子 / 写口 / 权限门一字未动）；E6 余 25 条（docs/src 21 ＋ server 4，含冻结件 2）；不 push（`D-935`）。
+
 ## 批次 674（2026-11-30）· S4 第 9 批：三个近阈值文件拆到 ≤800（workspace-shell / content-tab / group-progress-tab）
 
 - **为什么**：S4 枚举 8/8 已收口，但数值目标「≥800 行文件 30→≤12」仍差一截；本批挑三个刚过阈值的文件（848 / 837 / 953），把「只拆名单内文件」推进为「按数值目标续拆」，不把枚举完成当成结构目标完成。

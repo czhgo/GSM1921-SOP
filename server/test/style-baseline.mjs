@@ -611,7 +611,8 @@ export const SMALL_TEXT_BY_VALUE_BASELINE = {"text-[11px]":338,"text-[10px]":0};
 // 2026-11-30 批次 671（S4）：activity-entry 拆出 agenda / manage 两件 ⇒ 文件数 127 → **134**（处数不动）。
 // 2026-11-30 批次 674（S4）：workspace-shell / content-tab / group-progress-tab 拆出 3 个新模块
 //   （transfer / content-tab-docs / group-progress-reports ＋ ledger-cells 中含 text-xs 的 3 件）⇒ 文件数 134 → **137**（处数不动）。
-export const TEXT_XS_BASELINE = { total: 1755, files: 137 };
+// 2026-11-30 批次 675（S4）：party-committee-meeting-entry 拆出 sections（含 text-xs）⇒ 文件数 137 → **138**（处数不动）。
+export const TEXT_XS_BASELINE = { total: 1755, files: 138 };
 
 /** 「段落/导语档」基线（2026-09-27 文本档位统一批，给 `text-tier-guard.test.mjs` 消费）
  *  `文件 → { c: 处数, v: 出现档位（px） }`

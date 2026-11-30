@@ -354,6 +354,7 @@ status: active
 
 | ID | 问题 | 选项 | 推荐 | 影响 |
 |---|---|---|---|---|
+| P-10 | 专班状态胶囊显示「undefined」：`components/record/taskforce-view.js` 两处把 `t.status` 字符串传给期望对象的 `statusText`（`H40.4` 下须授权才能改） | ① 授权修复（两处改传对象，并补一条文案回归判据）；② 暂不修，仅登记 | ① | 仅专班卡 / 详情头文案异常，不影响数据与写口；修复属 UI 改动 |
 
 
 
