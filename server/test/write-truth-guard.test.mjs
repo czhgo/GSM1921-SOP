@@ -60,7 +60,8 @@ test('A1 六个读口/种子口：api 形态有显式闸门，且闸门在种子
       seed: 'ACTIVITIES',
     },
     {
-      file: 'docs/src/services/activity/attendance.js',
+      // S4 批次 677：考勤整表存取切到 attendance-store.js（attendance.js 再导出）⇒ 读点随落点改签。
+      file: 'docs/src/services/activity/attendance-store.js',
       decl: 'export function loadAttendanceRecords()',
       seed: 'ATTENDANCE_RECORDS',
     },

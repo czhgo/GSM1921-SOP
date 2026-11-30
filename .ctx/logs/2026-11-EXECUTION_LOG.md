@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 677（2026-11-30）· S4 第 12 批：attendance.js 1002→758（整表存取与申诉两段切出）
+
+- **为什么**：考勤服务把「整表读写 / 确认门 / 会议考勤 / 在线参会 / 申诉队列 / 打回回退 / 统计」连成 1002 行；677 按「存取 / 申诉」两个既有边界切分，让确认门与统计留在主件。
+- **做法**：`attendance-store.js` 40（`loadAttendanceRecords` / `loadActiveAttendanceRecords` / `loadAttendanceRosterSnapshots` / `saveAttendanceRecords`：mockDB 优先 ＋ api 空态 ＋ init 态不回落种子）；`attendance-appeals.js` 232（申诉队列读写 ＋ 打回 / 重新确认 / 组织者闭环，含双形态持久与原注释）；`attendance.js` 保留确认门 / 会议考勤 / 在线参会 / 统计，并对两组符号**再导出**（全站 import 路径不变）。
+- **拿不准（1 处）**：申诉写口要读写考勤整表，若都留在 attendance.js 会形成 attendance ↔ appeals 环；故把整表存取独立成 `attendance-store.js`，appeals 只依赖 store，attendance 反向 import 再导出，无环。
+- **守卫读点**：`write-truth` A1 的考勤读口改指 `attendance-store.js`（api 闸门在种子回退之前）；`module-load` E6 删 attendance 条目（24→23）。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿（281.1s）**；`module-load` E1 **253/253** ＋ E2/E4/E6/E7 全绿（E4 8 页真机装配 / 4xx 0）；`esm-parse` 2/2；考勤相关定向（attendance-batch / roster-union / handoff-state / meeting-rules / perf / policy-config / roster-denominator / write-truth）**94/94**；`test:daily` **270 全绿（203.5s）**；真机纪检台「考勤管理」PASS——矩阵 11×7 与明细 21 行完整、`打回` 按钮可用、「出勤申诉（待核实）」在场，控制台 0 error。
+- **边界**：导出符号面与调用路径一字不变；确认门 / 写口 / 权限门零变化；E6 余 23 条（docs/src 19 ＋ server 4，含冻结件 2）；不 push（`D-935`）。
+
 ## 批次 676（2026-11-30）· S4 第 11 批：activity.js 867→760（读口与宣传/外出两段切出）
 
 - **为什么**：活动服务是「读口 ＋ 组织者判定 ＋ 外出提醒 ＋ 宣传初稿写口 ＋ 我的任务 ＋ 品牌认定 ＋ 评审门」多责合体；674–675 把 tab 与入口收口后，服务层最大件仍 867 行，本批按「读 / 宣传」两个既有边界切分。
