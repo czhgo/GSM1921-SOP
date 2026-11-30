@@ -1362,8 +1362,9 @@ await (async () => {
     // 2026-11-29 批次 666 / 667（S4）：两个大 tab 拆件 ⇒ 含离档值的文件 99 → **107**
     //   （处数 1056 不动，纯切分；新增离档值仍由上面 total 判红）。
     // 2026-11-30 批次 671（S4）：activity-entry 拆出 agenda / manage ⇒ 文件 113 → **115**（处数不动）。
+    // 2026-11-30 批次 674（S4）：group-progress-tab 拆出 reports / ledger-cells（两件含离档值）⇒ 文件 115 → **117**（处数不动）。
     const TOTAL_BASELINE = 1056;
-    const FILE_BASELINE = 115;
+    const FILE_BASELINE = 117;
     const walk = (dir, out = []) => {
       for (const n of readdirSync(dir)) {
         if (n === 'vendor') continue;
@@ -1685,7 +1686,8 @@ await (async () => {
     // 2026-11-10 批次 540：活动台账改由 `renderDataTable` 渲染 ⇒ 卡式行由 `responsive: true` 传给组件
     //   （`<table data-responsive="cards">` 由引擎产出），td 的 `data-label` 仍由本页行模板提供。
     assert.match(GROUP, /responsive:\s*true/, '活动台账须声明卡式行（responsive: true 交给 data-table）');
-    const groupChunk = slice(GROUP, 'function _ledgerRowHtml', 'function _reviewDetailRowHtml');
+    // S4 批次 674：复盘详情插行切到 group-progress-ledger-cells.js，本文件 `_ledgerRowHtml` 之后已是重试函数 ⇒ 片段终点改签。
+    const groupChunk = slice(GROUP, 'function _ledgerRowHtml', 'async function _onReportsRetry');
     assert.deepEqual(missingLabels(groupChunk), [], '活动台账存在未带 data-label 的数据 td');
     const groupLabels = labelsOf(groupChunk);
     for (const label of ['日期', '活动', '复盘状态', '应到·实到']) {

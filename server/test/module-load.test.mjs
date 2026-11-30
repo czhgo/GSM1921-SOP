@@ -430,14 +430,11 @@ const LARGE_FILE_BASELINE = Object.freeze({
   'docs/src/services/core/auth.js': 1046,
   'docs/src/services/activity/attendance.js': 1003,
   'server/routes/resources/gates/gates.js': 958,
-  'docs/src/entries/tabs/secretary/group-progress-tab.js': 953,
   'docs/src/services/member/person.js': 938,
   'server/scripts/audit/endpoint-map.mjs': 907,
   'docs/src/components/ui/modal.js': 912,
   'docs/src/entries/pages/party-committee-meeting-entry.js': 897,
   'docs/src/services/activity/activity.js': 868,
-  'docs/src/components/shell/workspace-shell.js': 848,
-  'docs/src/entries/tabs/party-committee/content-tab.js': 837,
   'docs/src/services/activity/taskforce.js': 805,
 });
 

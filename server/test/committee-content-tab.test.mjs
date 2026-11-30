@@ -21,6 +21,8 @@ const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 
 const CAPABILITY = 'docs/src/capabilities/party-committee-workspace.js';
 const TAB = 'docs/src/entries/tabs/party-committee/content-tab.js';
+// S4 批次 674：院级资料子视图切到 content-tab-docs.js（表单控件随块搬移，T4 两件合并校验）。
+const DOCS_TAB = 'docs/src/entries/tabs/party-committee/content-tab-docs.js';
 const DISPATCH = 'docs/src/entries/tabs/party-committee/dispatch-tab.js';
 const ADAPTER = 'docs/src/data/adapters/api-adapter.js';
 
@@ -48,12 +50,15 @@ test('T3 两个子视图：活动 / 资料 与 ?subview= 协议', () => {
 });
 
 test('T4 表单控件只经 forms.js 具名导出', () => {
-  const src = read(TAB);
-  const importLine = src.match(/import\s*\{([^}]*)\}\s*from\s*'[^']*components\/ui\/forms\.js[^']*'/);
-  assert.ok(importLine, 'content-tab.js 未从 components/ui/forms.js 具名导入');
-  const names = importLine[1].split(',').map((item) => item.trim()).filter(Boolean);
+  const names = [];
+  for (const rel of [TAB, DOCS_TAB]) {
+    const src = read(rel);
+    const importLine = src.match(/import\s*\{([^}]*)\}\s*from\s*'[^']*components\/ui\/forms\.js[^']*'/);
+    assert.ok(importLine, `${rel} 未从 components/ui/forms.js 具名导入`);
+    names.push(...importLine[1].split(',').map((item) => item.trim()).filter(Boolean));
+  }
   for (const name of ['textField', 'textareaField', 'selectField', 'dateField', 'fileField']) {
-    assert.ok(names.includes(name), `forms.js 导入缺 ${name}`);
+    assert.ok(names.includes(name), `forms.js 导入缺 ${name}（content-tab.js ＋ content-tab-docs.js 合计）`);
   }
 });
 

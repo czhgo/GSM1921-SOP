@@ -180,7 +180,8 @@ test('F8 可点容器键盘可达：非原生容器必须 role=button + tabindex
     //   （summary 由组件统一产出，故对组件文件校验）。
     ['docs/src/entries/tabs/visitor/review-tab.js', ['review-toggle']],
     ['docs/src/entries/tabs/leader/review-tab.js', ['review-toggle']],
-    ['docs/src/entries/tabs/secretary/group-progress-tab.js', ['gp-review-toggle']],
+    // S4 批次 674：复盘展开开关随数据格切到 group-progress-ledger-cells.js。
+    ['docs/src/entries/tabs/secretary/group-progress-ledger-cells.js', ['gp-review-toggle']],
     ['docs/src/components/ui/disclosure.js', ['disclosure__summary']],
   ];
   const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

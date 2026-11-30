@@ -214,7 +214,9 @@ test('U12 卡片边界：党小组主从双栏两卡，活动台账单表不套�
   assert.match(src, /function _groupDetailHtml/, '缺右栏组详情');
   assert.ok(!src.includes('_progressSectionHtml'), '进展区折叠壳已撤（右栏直接呈现）');
   assert.doesNotMatch(src, /(^|\n)\s*<section\b/, '不得回退到无名称 section 分区');
-  const order = ['_ledgerSectionHtml', '_reportsSectionHtml', '_historySectionHtml'];
+  // S4 批次 674：汇报 / 变更记录两段切到 group-progress-reports.js，本文件只留调用点；
+  //   故按模板调用 `${fn(` 定位阅读顺序（导入行 / 函数定义不会命中）。
+  const order = ['${_ledgerSectionHtml(', '${reportsSectionHtml(', '${historySectionHtml('];
   const positions = order.map((fn) => src.indexOf(fn));
   assert.ok(positions.every((p) => p >= 0), `右栏三段缺一：${order.join(' / ')}`);
   assert.deepEqual([...positions].sort((a, b) => a - b), positions,

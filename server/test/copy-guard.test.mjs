@@ -223,8 +223,8 @@ await (async () => {
     'docs/src/components/ui/modal.js': [
       { text: '>（也就是还没有完成赋权）。<', why: '权限说明句里的「还没有」，是叙述不是空态' },
     ],
-    'docs/src/entries/tabs/secretary/group-progress-tab.js': [
-      { text: '>（本组暂无组长，「请组长关注」不可用）<', why: '行内状态括号注（说明按钮为何不可用），不是空态区域' },
+    'docs/src/entries/tabs/secretary/group-progress-reports.js': [
+      { text: '>（本组暂无组长，「请组长关注」不可用）<', why: '行内状态括号注（说明按钮为何不可用），不是空态区域；S4 批次 674 自 group-progress-tab.js 切出' },
     ],
   };
 

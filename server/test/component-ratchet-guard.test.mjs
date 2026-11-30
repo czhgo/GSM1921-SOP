@@ -65,6 +65,9 @@ await (async () => {
     'docs/src/entries/tabs/secretary/assign-tab.js',
     'docs/src/entries/tabs/secretary/feedback-tab.js',
     'docs/src/entries/tabs/secretary/group-progress-tab.js',
+    // 2026-11-30 批次 674（S4）：`group-progress-tab.js` 拆件后手拼徽章按落点改签（reports ＋ ledger-cells）。
+    'docs/src/entries/tabs/secretary/group-progress-reports.js',
+    'docs/src/entries/tabs/secretary/group-progress-ledger-cells.js',
     'docs/src/entries/tabs/secretary/notification-tab.js',
     'docs/src/entries/tabs/secretary/report-up-tab.js',
     'docs/src/entries/tabs/secretary/todo-tab.js',

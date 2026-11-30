@@ -47,11 +47,7 @@ import { IssueStore } from '../../../services/governance/issues.js?v=20261120a';
 import { loadActivities } from '../../../services/activity/activity.js?v=20261120a';
 import { loadActivityReviews } from '../../../services/governance/review.js?v=20261120a';
 import { loadAttendanceRecords } from '../../../services/activity/attendance.js?v=20261120a';
-import { AttendanceStatus, ReviewStatus, REVIEW_STATUS_LABELS } from '../../../core/domain/domain.js?v=20261120a';
-import { getMeetingRosterIds } from '../../../services/member/roster.js?v=20261120a';
 import { showToast, escHtml as esc, getBasePath, todayLocal } from '../../../core/base/utils.js?v=20261120a';
-// 统一检索引擎（2026-09-13 表格统一化批次 A）：组员汇报（按人）接入关键词 + 分面
-import { renderFilteredList, personKeyword, personFacets, roleLabelOf } from '../../../components/ui/list-filter.js?v=20261120a';
 // 活动类型胶囊（批次 301）：变体判据＝单一源 `activityTypeBadgeVariant`（三会一课＝brand 红 / 主题党日＝gold 金），
 //   渲染唯一源＝`components/ui/badge.js`；**不在本文件手写色值**（支书 2026-09-30：颜色是最好的信息展示方式）。
 import { activityTypeBadgeVariant, DEFAULT_BRANCH_ID } from '../../../core/domain/constants.js?v=20261120a';
@@ -67,8 +63,7 @@ import {
 } from '../../../services/member/party-group.js?v=20261120a';
 import {
   listPartyGroups, countOpenReportsByGroup,
-  groupActivitiesOf, GROUP_REVIEW_TONE, groupLeadershipOf,
-  groupReportRowsOf, reportRowStateOf,
+  groupActivitiesOf, groupLeadershipOf,
 } from '../../../services/member/group-view.js?v=20261120a';
 // 赋权分块（2026-09-25 支书裁「全按对象归位」）：情景①a（设党小组组长 / 副组长）由本 tab 左栏行内 /
 //   右栏头部「设 / 改组长」开同一面板（2026-10-04 批次 373 去冗余：撤独立「组长指派」块）；
@@ -79,6 +74,15 @@ import {
 import { mountLeaderAssign, openLeaderAssignPanel } from './assign-tab.js?v=20261120a';
 // Task 6：组员进展是跨对象聚合面 ⇒ 活动行直达完整详情页（direct）。
 import { objectDetailHref } from '../../../core/domain/object-route.js?v=20261120a';
+// 组员汇报 / 变更记录 / 复盘详情（S4 批次 674 自本文件切出）
+import {
+  reportsSectionHtml, reportsLoadingHtml, renderReportsError, renderReportsList,
+  historySectionHtml,
+} from './group-progress-reports.js?v=20261120a';
+// 活动台账数据格 / 复盘详情插行（S4 批次 674 自本文件切出）
+import {
+  reviewDetailRowHtml, reviewStatusCellHtml, attendanceCellHtml,
+} from './group-progress-ledger-cells.js?v=20261120a';
 
 // R2-17：缺省支部单一源 = core/domain/constants.js::DEFAULT_BRANCH_ID。
 
@@ -151,7 +155,7 @@ function _renderAll(container) {
   if (group) {
     _mountLedger(container, group, members, branchId, activities, reviews, attRecords); // 活动台账（表格单一出口）
     // 汇报区唯一异步源：已缓存则先同步渲一行，未载以加载行占位后再增量填充
-    if (_issuesLoaded) _renderReportsList(container.querySelector('#gp-reports'), group, issues, leaderAssign);
+    if (_issuesLoaded) renderReportsList(container.querySelector('#gp-reports'), group, issues, leaderAssign, _groupLeaderIdsOf);
     _fillReports(container, group, members);
   }
 }
@@ -410,8 +414,8 @@ function _groupDetailHtml(group, groupId, canManage, members, activities, histor
       </div>
       <div id="gp-leader-assign-host"></div>
       ${_ledgerSectionHtml(group, members, activities)}
-      ${_reportsSectionHtml(hasLeader)}
-      ${_historySectionHtml(history)}
+      ${reportsSectionHtml(hasLeader, _issuesLoaded)}
+      ${historySectionHtml(history, _historyOpen)}
     </div>`;
 }
 
@@ -493,7 +497,7 @@ function _mountLedger(container, group, members, branchId, activities, reviews, 
 /** 单行（含展开详情插行）：主值 13/500/neutral-800；次值 12/400/neutral-500；空值「—」neutral-400 */
 function _ledgerRowHtml(act, rev, group, branchId, attRecords, today) {
   const href = `./${objectDetailHref('activity', act.id, { entry: 'workspace-aggregate' })}`;
-  const detail = _expandedReviewId === act.id && rev ? _reviewDetailRowHtml(rev, act.id) : '';
+  const detail = _expandedReviewId === act.id && rev ? reviewDetailRowHtml(rev, act.id) : '';
   return `
     <tr>
       <td data-label="日期" class="font-medium text-gray-800 whitespace-nowrap">${act.date ? esc(act.date) : '<span class="text-xs text-gray-500">—</span>'}</td>
@@ -503,151 +507,20 @@ function _ledgerRowHtml(act, rev, group, branchId, attRecords, today) {
           <a href="${href}" class="font-medium text-gray-800 min-w-0 truncate hover:text-[var(--app-accent-soft-text)] transition-colors" title="查看活动详情">${esc(act.title || '未命名')}</a>
         </span>
       </td>
-      <td data-label="复盘状态">${_reviewStatusCellHtml(act, rev, today)}</td>
-      <td data-label="应到·实到" class="is-numeric">${_attendanceCellHtml(act, group, branchId, attRecords, today)}</td>
+      <td data-label="复盘状态">${reviewStatusCellHtml(act, rev, today, _expandedReviewId)}</td>
+      <td data-label="应到·实到" class="is-numeric">${attendanceCellHtml(act, group, branchId, attRecords, today)}</td>
     </tr>
     ${detail}`;
-}
-
-/** 展开详情插行（契约 §三）：`height:auto` + colspan 占满全行，不与数据格混排 */
-function _reviewDetailRowHtml(rev, actId) {
-  return `<tr class="dt-detail"><td colspan="4" id="gp-review-detail-${esc(actId)}">${_reviewDetailHtml(rev)}</td></tr>`;
-}
-
-/** 复盘状态格：状态徽标；已复盘可展开复盘详情（沿用既有 `_reviewDetailHtml`，不新增口径）
- *  2026-11-04 Task 3.8：活动日期晚于今天 ⇒ 标「未开始 · 未到日期」，不再把「未提交」当成已逾期缺口。
- *  2026-11-10 批次 540：展开改**插行**（见 `_reviewDetailRowHtml`）⇒ 开关仍是原生 `<details>` / `<summary>`，
- *    但**详情不再放在 details 内**：details 只承担开关语义，明细由 colspan 插行渲染（契约 §三）。 */
-function _reviewStatusCellHtml(act, rev, today = todayLocal()) {
-  if (act.date && today && act.date > today) {
-    return '<span class="text-xs px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-600 shrink-0 whitespace-nowrap">未开始 · 未到日期</span>';
-  }
-  const status = rev?.reviewStatus || ReviewStatus.NOT_SUBMITTED;
-  const label = REVIEW_STATUS_LABELS[status] || '未提交';
-  const tone = GROUP_REVIEW_TONE[status] || 'neutral';
-  const badge = badgeHtml(`${label}${status === ReviewStatus.REJECTED ? ' · 需修改' : ''}`, tone);
-  const expandable = !!rev && status !== ReviewStatus.NOT_SUBMITTED && status !== ReviewStatus.REJECTED;
-  if (!expandable) return badge;
-  const isExpanded = _expandedReviewId === act.id;
-  // 开关＝原生 `<details>` / `<summary>`（可聚焦、与页内其它折叠同一原语）；**详情不放在 details 内**——
-  //   详情由 `_reviewDetailRowHtml` 以 colspan 插行渲染，避免把明细塞进数据格（契约 §三）。
-  return `<details class="gp-review-toggle gp-review-item" data-act-id="${esc(act.id)}"${isExpanded ? ' open' : ''}>
-      <summary class="inline-flex items-center gap-1.5">
-        ${badge}<span class="text-xs text-gray-500">${isExpanded ? '收起' : '详情'}</span>
-      </summary>
-    </details>`;
-}
-
-/** 应到·实到：仅「党小组会」有；其余活动为「—」。口径同既有（roster 组口径应到 + attendance 实到）
- *  2026-11-10 批次 540 灰字分层：有值＝主值档（13 / 500 / neutral-800）；空值「—」＝neutral-400。 */
-function _attendanceCellHtml(act, group, branchId, attRecords, today) {
-  if (act.type !== '党小组会' || !act.date || act.date > today) return '<span class="text-xs text-gray-500">—</span>';
-  const expected = getMeetingRosterIds({ type: '党小组会', groupId: group.groupName, branchId }).length;
-  const recs = (attRecords || []).filter(r => r.activityId === act.id);
-  const num = (v) => `<span class="font-medium text-gray-800 tabular-nums">${v}</span>`;
-  if (!recs.length) return `<span class="tabular-nums">应到 ${num(expected)} · 实到 <span class="text-xs text-gray-500">—</span></span>`;
-  const present = recs.filter(r => r.status === AttendanceStatus.PRESENT || r.status === AttendanceStatus.MADE_UP).length;
-  return `<span class="tabular-nums">应到 ${num(expected)} · 实到 ${num(present)}</span>`;
-}
-
-// ── ⑤ 组员汇报（待答复；汇报区首拉异步填充后增量刷新） ───────────
-function _reportsSectionHtml(hasLeader) {
-  // 已载：空宿主交由统一检索引擎渲染；未载：轻量加载行占位
-  const inner = _issuesLoaded ? '' : _reportsLoadingHtml();
-  const leaderNote = hasLeader ? '' : '<span class="text-xs text-gray-500">（本组暂无组长，「请组长关注」不可用）</span>';
-  return `
-    <div class="pt-3 mt-3 border-t border-gray-100">
-      <div class="flex items-center justify-between gap-2 mb-1">
-        <h4 class="font-title-cn text-sm font-bold text-gray-700">组员汇报（待答复）</h4>
-      </div>
-      <details class="gp-fold">
-        <summary class="text-xs text-gray-500 cursor-pointer">展开 ▾</summary>
-        <p class="text-xs text-gray-500 mt-1.5 mb-2.5">对待答复行可「请组长关注」。 ${leaderNote}</p>
-        <div id="gp-reports" class="space-y-1.5">${inner}</div>
-      </details>
-    </div>`;
-}
-
-function _reportsLoadingHtml() {
-  return `
-    <div class="flex items-center gap-1.5 text-xs rounded-lg bg-gray-100 px-3 py-1.5 w-fit" style="color:var(--neutral-400);">
-      <span class="inline-block w-3 h-3 rounded-full animate-spin" style="border:2px solid var(--neutral-200);border-top-color:var(--neutral-400);"></span>
-      加载汇报…
-    </div>`;
-}
-
-/** 汇报加载失败：可见错误 ＋ 重试（不静默置空） */
-function _renderReportsError(container) {
-  const listEl = container.querySelector('#gp-reports');
-  if (!listEl) return;
-  listEl.innerHTML = `
-    <div class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-amber-50 border border-amber-100">
-      <span class="text-xs text-[var(--status-warning-text)]">组员汇报加载失败</span>
-      <button type="button" class="gp-reports-retry btn-outline btn-sm">重试</button>
-    </div>`;
 }
 
 /** 重试汇报加载（先还原加载行，再走同一 _fillReports 通道） */
 async function _onReportsRetry(container) {
   const listEl = container.querySelector('#gp-reports');
-  if (listEl) listEl.innerHTML = _reportsLoadingHtml();
+  if (listEl) listEl.innerHTML = reportsLoadingHtml();
   const members = PersonStore.getMembers();
   const group = listPartyGroups({ members, branchId: _branchId() })
     .find(x => x.groupName === _selectedGroup);
   if (group) await _fillReports(container, group, members);
-}
-
-// 组员相关汇报行集合 / 行状态 / 色点 —— 2026-10-04 批次 373 判据**上移** `services/member/group-view.js`
-//   （`groupReportRowsOf` / `reportRowStateOf` / `REPORT_DOT_COLOR`）⇒ 支书台「跨组进展」与组长台「其他组」复用同一份。
-
-/** 汇报行是否可「请组长关注」（组长存在 + open + 非组长自身发起 + 组长尚未答复） */
-function _canAskLeader(issue, leaderIds) {
-  if (!leaderIds.length || issue.status !== 'open' || leaderIds.includes(issue.submittedBy)) return false;
-  return !(issue.comments || []).some(c => !c.hidden && c.kind === 'reply' && c.authorRole === 'leader');
-}
-
-/** 组员汇报（待答复）列表（统一检索引擎：关键词 + 分面；每组 ≤8 行 → 引擎自动不渲染检索条） */
-function _renderReportsList(hostEl, group, allIssues, leaderAssign) {
-  if (!hostEl) return;
-  const leaderIds = _groupLeaderIdsOf(leaderAssign, group.groupName);
-  renderFilteredList(hostEl, {
-    stateKey: `secretary-group-progress-reports-${group.groupName}`,
-    rows: groupReportRowsOf(allIssues, group),
-    keyword: personKeyword(),
-    facets: personFacets({ roleLabel: roleLabelOf }),
-    countUnit: '人',
-    listClass: 'space-y-1.5',
-    emptyMessage: '暂无本组组员汇报，组员汇报答复在组长台完成',
-    rowHtml: (r) => {
-      const st = reportRowStateOf(r);
-      const submitterName = getPersonName(r.submittedBy) || '匿名';
-      const askBtn = _canAskLeader(r, leaderIds)
-        ? `<button type="button" class="btn-accent-soft btn-sm gp-ask-leader shrink-0"
-             data-note="${esc(`本组组员汇报待跟进：${submitterName} · ${r.title}`)}">请组长关注</button>`
-        : '';
-      return `
-      <div class="flex items-center gap-2.5 px-3 py-2 rounded-lg">
-        ${_reportDot(r)}
-        <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-2 min-w-0">
-            <a href="${getBasePath()}person.html?id=${encodeURIComponent(r.submittedBy)}" class="text-sm font-medium text-gray-800 shrink-0 hover:text-[var(--app-accent-soft-text)] transition-colors" title="查看完整档案">${esc(submitterName)}</a>
-            <span class="text-xs text-gray-600 flex-1 min-w-0 truncate">${esc(r.title)}</span>
-          </div>
-          <div class="text-xs text-gray-500">${esc(r.submittedAt || '')}${r.requestedBy ? ' · ' + esc(getPersonName(r.requestedBy)) + ' 请汇报' : ''}</div>
-        </div>
-        ${badgeHtml(st.label, st.tone)}
-        ${askBtn}
-      </div>`;
-    },
-  });
-}
-
-/** 类别色点（progress/blocked/ask，同汇报收件箱）——**留本文件**（色值为既有硬编码存量，随本文件在 `hex-hardcode-guard` 基线内；
- *  `group-view.js` 属纯逻辑域、**不引入色值**）。 */
-function _reportDot(issue) {
-  const color = issue.reportCategory === 'blocked' ? '#EF4444'
-    : issue.reportCategory === 'ask' ? '#F59E0B' : '#16A34A';
-  return `<span class="w-2 h-2 rounded-full flex-shrink-0 mt-1.5" style="background:${color};"></span>`;
 }
 
 /** issues 首拉/增量刷新：组徽标 + 汇报行（幂等；DOM 已同步渲染则内容相同）。
@@ -659,7 +532,7 @@ async function _fillReports(container, group, members) {
     await IssueStore.loadAll();
     issues = IssueStore.getAll();
   } catch (_) {
-    _renderReportsError(container);
+    renderReportsError(container);
     return;
   }
   if (_selectedGroup !== groupName) return; // 异步返回时组已切换：不覆盖当前组
@@ -680,58 +553,7 @@ async function _fillReports(container, group, members) {
 
   const listEl = container.querySelector('#gp-reports');
   if (!listEl) return;
-  _renderReportsList(listEl, curGroup, issues, _leaderAssignMap(branchId));
-}
-
-// ── ⑥ 变更记录（右栏底部文字链接，原地展开） ──────────────────
-function _historySectionHtml(history) {
-  const rows = history.slice(0, 10);
-  return `
-    <div class="pt-3 mt-3 border-t border-gray-100">
-      <details class="gp-history" id="gp-history"${_historyOpen ? ' open' : ''}>
-        <summary class="gp-history-toggle text-xs text-gray-500 hover:text-[var(--app-accent-soft-text)] transition-colors" id="gp-history-toggle">变更记录（${history.length}）</summary>
-        <div class="mt-2 divide-y divide-gray-50">
-          ${rows.length
-            ? rows.map(_historyRowHtml).join('')
-            : `<div class="py-1.5">${emptyStateHtml({ variant: 'inline', text: '暂无组级变更' })}</div>`}
-        </div>
-      </details>
-    </div>`;
-}
-
-function _historyRowHtml(h) {
-  const at = String(h.at || '').slice(0, 16).replace('T', ' ');
-  const who = h.by ? getPersonName(h.by) : '';
-  const what = h.action === 'rename'
-    ? `改名：「${String(h.from || '')}」→「${String(h.to || '')}」`
-    : h.action === 'dissolve' ? `解散${h.note ? `（${h.note}）` : ''}`
-      : h.action === 'create' ? '新增党小组' : String(h.action || '变更');
-  return `
-    <div class="flex items-center gap-2.5 py-1.5">
-      <span class="text-xs text-gray-500 w-32 shrink-0 tabular-nums">${esc(at)}</span>
-      <span class="text-xs px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-600 shrink-0">${esc(h.groupName)}</span>
-      <span class="text-xs text-gray-700 flex-1 min-w-0 truncate">${esc(what)}</span>
-      <span class="text-xs text-gray-500 shrink-0">${esc(who || '—')}</span>
-    </div>`;
-}
-
-/** 已复盘展开详情（只读：复盘正文/提出的真问题/纪检批注/时间） */
-function _reviewDetailHtml(rev) {
-  const issues = Array.isArray(rev.issues) ? rev.issues : [];
-  return `
-    <div class="mt-3 pt-3 border-t border-gray-100">
-      <div class="text-xs text-gray-600 p-2 bg-gray-50 rounded-lg border border-gray-100 whitespace-pre-wrap">${esc(rev.reviewContent || '')}</div>
-      ${issues.length ? `<div class="mt-2 p-2 rounded-lg border border-amber-100 bg-amber-50">
-        <div class="text-xs text-[var(--status-warning-text)] font-bold mb-1">提出的真问题（${issues.length}）</div>
-        <ul class="space-y-0.5">${issues.map(i => `<li class="text-xs text-[var(--status-warning-text)]">· ${esc(i)}</li>`).join('')}</ul>
-      </div>` : ''}
-      ${rev.submittedAt ? `<div class="text-xs text-gray-500 mt-1">提交时间：${esc(String(rev.submittedAt).slice(0, 16).replace('T', ' '))}</div>` : ''}
-      ${rev.annotation ? `
-        <div class="mt-2 p-2 rounded-lg bg-blue-50 border border-blue-100">
-          <div class="text-xs text-blue-500 font-bold mb-1">纪检委员批注</div>
-          <div class="text-xs text-blue-700 whitespace-pre-wrap">${esc(rev.annotation)}</div>
-        </div>` : ''}
-    </div>`;
+  renderReportsList(listEl, curGroup, issues, _leaderAssignMap(branchId), _groupLeaderIdsOf);
 }
 
 // ════════════════════════════════════════════════════════════════

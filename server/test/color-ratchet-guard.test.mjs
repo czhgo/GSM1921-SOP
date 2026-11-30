@@ -1668,7 +1668,8 @@ await (async () => {
     'docs/src/entries/tabs/secretary/calendar-tab-write-core.js': 3,
     'docs/src/entries/tabs/secretary/calendar-tab-write-panel.js': 4,
     'docs/src/entries/tabs/secretary/feedback-tab.js': 4,
-    'docs/src/entries/tabs/secretary/group-progress-tab.js': 2,
+    // 2026-11-30 批次 674（S4）：`group-progress-tab.js` 汇报区块切出 ⇒ 两处按落点改签至 reports。
+    'docs/src/entries/tabs/secretary/group-progress-reports.js': 2,
     'docs/src/entries/tabs/secretary/notification-tab.js': 13,
     'docs/src/entries/tabs/secretary/report-up-tab.js': 4,
     'docs/src/entries/tabs/secretary/todo-tab.js': 3,

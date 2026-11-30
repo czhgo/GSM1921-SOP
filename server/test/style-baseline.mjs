@@ -264,8 +264,12 @@ export const HEX_BASELINE = {
   'docs/src/entries/tabs/secretary/calendar-tab-write-panel.js': { c: 2, v: [
       '#ce1126', '#ffd700',
   ] },
-  'docs/src/entries/tabs/secretary/group-progress-tab.js': { c: 6, v: [
-      '#16a34a', '#ce1126', '#ef4444', '#f59e0b',
+  // 2026-11-30 批次 674（S4）：汇报区块切出后，类目色点随块入 reports；旧条目 c 6→1（余 #ce1126 的 accentColor）。
+  'docs/src/entries/tabs/secretary/group-progress-tab.js': { c: 1, v: [
+      '#ce1126',
+  ] },
+  'docs/src/entries/tabs/secretary/group-progress-reports.js': { c: 3, v: [
+      '#16a34a', '#ef4444', '#f59e0b',
   ] },
   'docs/src/entries/tabs/secretary/notification-tab.js': { c: 1, v: [
       '#ce1126',
@@ -332,7 +336,9 @@ export const HEX_BASELINE = {
 //   H4 的缩减读数以「上一批基线」为参照，不再固定盯 2025 起点。
 //   H3 的防呆下限随实况下沉（文件 47→45、处数 1400→800）；**不是放宽**——真正的判红项是
 //   H1（新增值）/ H2（处数上涨）/ 僵尸登记，本下限只防「台账被悄悄删空」。
-export const HEX_TOTAL_BASELINE = 814;
+// 2026-11-30 批次 674（S4）：`group-progress-tab.js` 的「组员汇报」区块切出，3 处类目色点随块搬入
+//   `group-progress-reports.js` ⇒ 全站处数 814 → **812**（旧条目 c 6→1、新文件 c 3），逐值对照见 `HEX_MOVE_LEDGER`。
+export const HEX_TOTAL_BASELINE = 812;
 // 93 → 92（2026-09-25）：`docs/settings.html` 整体重做后其硬编码 hex 清零 ⇒ 该条目按收基线纪律删除，
 //   条目数随之 −1（H3 要求「基线条目数 ＝ 声明文件数」，两处必须同步动）。
 //   `HEX_TOTAL_BASELINE` **有意保持 2025**：它是「存量起点」，H4 会据此显示 ↓15 的缩减进度（该文件真少了 15 处）。
@@ -424,7 +430,10 @@ export const HEX_TOTAL_BASELINE = 814;
 //   ⇒ 该文件 hex 清零，按收基线纪律删条目，文件数 43 → **42**（与实况同值；H3 防呆下限同步下沉）。
 // 2026-11-29 批次 665：constants.js 拆分出 theme.js / accent.js（constants 仍有残留 hex，条目保留）
 //   ⇒ 文件条目 41 → **43**（与实况同值；处数 / 值数不变，逐值对照见 HEX_MOVE_LEDGER）。
-export const HEX_FILE_BASELINE = 43;
+// 2026-11-30 批次 674：`group-progress-tab.js` 汇报区块切出 ⇒ 旧条目保留（c 6→1，#ce1126）＋
+//   新文件 `group-progress-reports.js` 登记（c 3）⇒ 文件条目 43 → **44**（H3「条目数 ＝ 声明文件数」同步；
+//   处数 814→812、值数不变，逐值对照见 HEX_MOVE_LEDGER）。
+export const HEX_FILE_BASELINE = 44;
 export const HEX_VALUE_BASELINE = 302;
 
 /** 搬移例外台账（**人工填写**；守卫**不自动放宽**）——2026-09-25 支书裁定「开搬移例外」。
@@ -530,6 +539,16 @@ export const HEX_MOVE_LEDGER = [
     ],
     reason: '2026-11-29 批次 665（S4 第 1 批）：constants.js 1203 → 773 行，主题色板与 _C 语义色表整块切到同目录 theme.js / accent.js，值逐字不变、导入面由 constants.js `export *` 兜住；constants 仍保留的 #fef2f2 / #ffd700 不在本条目 values 内（未搬移）。',
   },
+  {
+    id: 'secretary/group-progress-tab.js → group-progress-reports.js（S4 批次 674：汇报区块切出，类目色点随块搬移）',
+    from: 'docs/src/entries/tabs/secretary/group-progress-tab.js',
+    to: ['docs/src/entries/tabs/secretary/group-progress-reports.js'],
+    values: ['#16a34a', '#ef4444', '#f59e0b'],
+    fromValues: ['#16a34a', '#ef4444', '#f59e0b'],
+    reason: '2026-11-30 批次 674（S4 第 9 批）：group-progress-tab.js 953 → 773 行，'
+      + '「组员汇报（待答复）」区块（含 progress/blocked/ask 三类目色点）整块切到同目录 group-progress-reports.js，'
+      + '值逐字不变、观感零变化；group-progress-tab.js 仍保留的 #ce1126（accentColor）不在本条目 values 内。',
+  },
 ];
 
 
@@ -590,7 +609,9 @@ export const SMALL_TEXT_BY_VALUE_BASELINE = {"text-[11px]":338,"text-[10px]":0};
 // 2026-11-29 批次 666–669（S4）：四个大文件拆为同目录模块 ⇒ text-xs 文件数
 //   116 → **127**（处数 1755 不动，纯切分；判红项仍是「处数 / 文件数上涨」，本处只按实况改准文件数）。
 // 2026-11-30 批次 671（S4）：activity-entry 拆出 agenda / manage 两件 ⇒ 文件数 127 → **134**（处数不动）。
-export const TEXT_XS_BASELINE = { total: 1755, files: 134 };
+// 2026-11-30 批次 674（S4）：workspace-shell / content-tab / group-progress-tab 拆出 3 个新模块
+//   （transfer / content-tab-docs / group-progress-reports ＋ ledger-cells 中含 text-xs 的 3 件）⇒ 文件数 134 → **137**（处数不动）。
+export const TEXT_XS_BASELINE = { total: 1755, files: 137 };
 
 /** 「段落/导语档」基线（2026-09-27 文本档位统一批，给 `text-tier-guard.test.mjs` 消费）
  *  `文件 → { c: 处数, v: 出现档位（px） }`

@@ -285,9 +285,11 @@ test('T4 手写 <table class="data-table"> 逐文件只减不增', () => {
 //  T4b 首个采用页：展开详情走 colspan 插行（契约 §三）
 // ════════════════════════════════════════════════════════════════
 test('T4b 党小组活动台账：详情为 colspan 插行 + 开关是原生 details/summary', () => {
-  const src = read(join(SRC, 'entries', 'tabs', 'secretary', 'group-progress-tab.js'));
+  // S4 批次 674：数据格与插行切到 group-progress-ledger-cells.js（台账外壳仍在 group-progress-tab.js）⇒ 两件合并校验。
+  const src = read(join(SRC, 'entries', 'tabs', 'secretary', 'group-progress-tab.js'))
+    + '\n' + read(join(SRC, 'entries', 'tabs', 'secretary', 'group-progress-ledger-cells.js'));
   assert.match(src, /<tr class="dt-detail"><td colspan="\d+"/, '展开详情须以 colspan 插行渲染');
-  assert.match(src, /_reviewDetailRowHtml/, '缺插行渲染函数');
+  assert.match(src, /reviewDetailRowHtml/, '缺插行渲染函数');
   assert.match(src, /<details class="gp-review-toggle/, '展开开关须为原生 details（可聚焦）');
   assert.doesNotMatch(src, /<details[^>]*gp-review-toggle[\s\S]{0,200}_reviewDetailHtml\(rev\)[\s\S]{0,20}<\/details>/,
     '详情不得再塞回数据格内的 details');

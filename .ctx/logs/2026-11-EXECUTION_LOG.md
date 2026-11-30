@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 674（2026-11-30）· S4 第 9 批：三个近阈值文件拆到 ≤800（workspace-shell / content-tab / group-progress-tab）
+
+- **为什么**：S4 枚举 8/8 已收口，但数值目标「≥800 行文件 30→≤12」仍差一截；本批挑三个刚过阈值的文件（848 / 837 / 953），把「只拆名单内文件」推进为「按数值目标续拆」，不把枚举完成当成结构目标完成。
+- **做法**：`components/shell/workspace-shell.js` 848→**761**，切出 `workspace-shell-transfer.js` 85（能力未开放提示 `renderCapabilityDenied` ＋ 页签转移 `applyTabTransfer`，纯函数、无反向依赖）；`entries/tabs/party-committee/content-tab.js` 837→**730**，切出 `content-tab-docs.js` 121（院级资料子视图；`PUBLISH_LABELS` 定义在新件、主件反向引用保单一源）；`entries/tabs/secretary/group-progress-tab.js` 953→**773**，切出 `group-progress-reports.js` 146（汇报 / 变更记录 / 复盘详情）与 `group-progress-ledger-cells.js` 59（复盘状态格 / 应到实到格 / colspan 插行）。
+- **拿不准（2 处）**：① 台账展开态（`_expandedReviewId` / `_ledgerAll`）仍留在入口，cells 只收渲染、展开态由调用点传入，避免跨模块可变状态；② `renderReportsList` 依赖统一检索引擎四函数与 `groupReportRowsOf`，随块整体搬入 reports，入口只留调用，未保留「半套」。
+- **守卫改签（同批；落点变、判据不变）**：`date-canon` D1c 两条改签（content-tab-docs:38 / group-progress-reports:99）；`copy-guard` 空态白名单改指 reports（「本组暂无组长」是行内状态注、非空态）；`ui-phase2` U12 改用模板调用 `${fn(` 定位三段顺序（导入行不再误命中）；`committee-content-tab` T4 合并两件核 `fileField`；`table-contract` T4b 合并 cells 核 colspan 插行；`style-ratchet` C3 片段终点改 `async function _onReportsRetry`；`frontend-foundations` F8 改读 cells；颜色 / 徽章 / text-xs / 离档值四处按文件基线**改签**（E6 30→27，hex 814→812 / 文件 43→44，text-xs 文件 134→137，离档文件 115→117，手拼徽章 +2 件），逐值对照入 `HEX_MOVE_LEDGER`。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿（370.6s）**；`module-load` E1 **248/248** ＋ E2/E4/E6/E7 全绿（E4 8 页真机装配 / 4xx 0）；`esm-parse` 2/2；`test:daily` **270 全绿（236.1s）**；真机两页 PASS——党委台「院级内容 · 资料」子视图双向切换正常（空态 ＋ 上传表单在场，控制台 0 error），支书台「党小组」右栏台账 21 场 / 汇报 1 条 / 变更记录展开 / 切组重渲染正常（控制台 0 error）。
+- **边界**：零行为变化（DOM 钩子与写口一字未动）；E6 余 27 条 ＝ docs/src 23（含冻结件 `mock-adapter` / `about-entry` 2）＋ server 4；不 push（`D-935`）。
+
 ## 批次 673（2026-11-30）· 业务 D2 对账规则 5→11（六个单集合页签，逐页签对照真实 DOM）
 
 - **为什么**：`workbench-audit-coverage::W7` 只要求「有规则或写理由」，实际有规则的页签仅 5 个（党委小组 / 通知 / 名册 / 人才库 / 支部管理）；其余 41 个写 `countSkip`。支书口径「逐页签对照真实 DOM」要求把确有单一集合的列表页签补成真对账，避免「看起来全绿、其实没查」。
