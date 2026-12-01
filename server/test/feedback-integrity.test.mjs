@@ -204,7 +204,10 @@ test('F4b activity-materials：归档用动作作用域，失败文案走 descri
 });
 
 test('F4c issues.approveDraft：写入必须 trackWrite，不得只 console.warn', () => {
-  const src = read('docs/src/services/governance/issues.js');
+  // S4 批次 684：approveDraft 切到 issues-store-a.js ⇒ 读点拼接（判据不变）。
+  const src = read('docs/src/services/governance/issues.js')
+    + '\n' + read('docs/src/services/governance/issues-store-a.js')
+    + '\n' + read('docs/src/services/governance/issues-helpers.js');
   assert.match(src, /const write = getAdapter\(\)\.issues\.create\(/, '草稿通过的服务端写入须持有 promise');
   assert.match(src, /trackWrite\(write\)/, '该 promise 必须登记进等待点（调用方的成功提示据此改判）');
   assert.doesNotMatch(src, /\.catch\(\(e\) => console\.warn\('\[IssueStore\] 草稿通过写入服务端失败/,

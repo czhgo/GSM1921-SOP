@@ -18,6 +18,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SRC_DIR = join(ROOT, 'docs', 'src');
 const ISSUES_JSON = join(ROOT, 'docs', 'data', 'issues.json');
 const read = (f) => readFileSync(f, 'utf8');
+// S4 批次 684：issues.js 已分 helpers / notify / store-a / store-b ⇒ 静态断言读合源。
+const readIssues = () => ['issues.js', 'issues-helpers.js', 'issues-notify.js', 'issues-store-a.js', 'issues-store-b.js', 'issues-state.js']
+  .map((f) => read(join(SRC_DIR, 'services', 'governance', f))).join('\n');
 
 // ── localStorage / sessionStorage 内存桩（登录态与 issue 缓存均惰性访问）──
 const _store = new Map();
@@ -76,7 +79,7 @@ test('S1 docs/data/issues.json 存量 4 条 issue 均逐条携带 branchId（支
 });
 
 test('S2 写入口径锁定：前端 submitIssue/approveDraft 与服务端 POST/seed 均写 branchId', () => {
-  const issues = read(join(SRC_DIR, 'services', 'governance', 'issues.js'));
+  const issues = readIssues();
   assert.match(issues, /const branchId = _writeBranchId\(\);/, 'submitIssue 须按 _writeBranchId 落 branchId');
   assert.match(issues, /branchId:\s*d\.payload\.branchId \|\| _writeBranchId\(\)/,
     'approveDraft 新建 issue 须补 branchId（草稿优先，存量缺省口径兜底）');
@@ -94,7 +97,7 @@ test('S2 写入口径锁定：前端 submitIssue/approveDraft 与服务端 POST/
 });
 
 test('S3 读取过滤单一源：issues.js 经 branch.js 的 withinBranch 收敛（勿另写第二套支部口径）', () => {
-  const issues = read(join(SRC_DIR, 'services', 'governance', 'issues.js'));
+  const issues = readIssues();
   assert.match(issues, /import \{ withinBranch, getBranchIdOfPerson \} from '(\.\.\/)+branch\/branch\.js\?v=\d{8}[a-z]'/,
     '须 import branch.js 单一源（withinBranch/getBranchIdOfPerson）——2026-09-28 目录分层后 issues.js 在 services/governance/、branch.js 在 services/branch/，相对路径为 ../branch/branch.js');
   assert.match(issues, /function _withinViewerBranch\(list\) \{\s*if \(!_hasBranchFeedbackAccess\(\)\) return \[\];\s*return withinBranch\(list \|\| \[\], _viewerId\(\)\);/,
@@ -107,7 +110,7 @@ test('S3 读取过滤单一源：issues.js 经 branch.js 的 withinBranch 收敛
 });
 
 test('S4 成员参与接线：getMyIssues 出口 + 我的处置 tab「我提交/参与的反馈」区', () => {
-  const issues = read(join(SRC_DIR, 'services', 'governance', 'issues.js'));
+  const issues = readIssues();
   // G1 第③项（2026-09-28）：「我的处置」视图层自服务层迁出（服务层不产 UI）——
   // 渲染相关断言改读组件 components/feedback/issue-dispatch-view.js；数据出口断言仍读服务层。
   const view = read(join(SRC_DIR, 'components', 'feedback', 'issue-dispatch-view.js'));

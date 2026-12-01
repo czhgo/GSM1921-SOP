@@ -344,7 +344,10 @@ test('API ⑦tokenHash 不可反查：确定性派生、不含 personId / 原始
 //  ⑧ 自认契约不变（结构层）：`getMyIssues` 第 ③ 条仍按本机随机令牌哈希自认
 // ═══════════════════════════════════════════════════════════════════════════
 test('API ⑧自认契约不变：getMyIssues 第 ③ 条（本机令牌哈希自认）+ 读路径只读取令牌', async () => {
-  const src = readFileSync(join(import.meta.dirname, '..', '..', 'docs', 'src', 'services', 'governance', 'issues.js'), 'utf8');
+  // S4 批次 684：getMyIssues 切到 issues-store-b.js ⇒ 读点拼接（判据不变）。
+  const src = ['issues.js', 'issues-helpers.js', 'issues-notify.js', 'issues-store-a.js', 'issues-store-b.js', 'issues-state.js']
+    .map((f) => readFileSync(join(import.meta.dirname, '..', '..', 'docs', 'src', 'services', 'governance', f), 'utf8'))
+    .join('\n');
   const fn = src.slice(src.indexOf('getMyIssues(userId)'));
   const body = fn.slice(0, fn.indexOf('\n  },'));
   assert.match(body, /hashSubmitterToken\(/, 'getMyIssues 须按本机令牌哈希自认（改裁后仍保留）');

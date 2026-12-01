@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 684（2026-12-02）· S4 第 19 批：issues.js 1370→106（helpers ＋ notify ＋ 两片 IssueStore）
+
+- **为什么**：`services/governance/issues.js` 1370 行＝净化 / 视图判定工具 ＋ 43 个 IssueStore 方法 ＋ 未读通知编排；按「工具 ↔ 存储 ↔ 通知」三个既有边界切。
+- **做法**：`issues-helpers.js` 328（工具 / 常量 / `REPORT_CATEGORIES` / `UNREAD_KEY_PREFIX`），`issues-notify.js` 97（逐人未读与服务端同步），`issues-store-a.js` 600（loadAll…submitReport）＋ `-store-b.js` 308（requestReport…clearCache），入口 106 行按序合并 `IssueStore` 并 `export *` 保符号面；缓存状态收进 `issues-state.js`（`issueCache.value`，替换原模块级 `let _issuesCache`）。
+- **拿不准（3 处）**：① 首版片段漏 import `todayLocal/generateId/hashSubmitterToken/trackWrite/getAdapter` 等原顶部依赖（运行期 ReferenceError）；② `_issuesCache` 是跨方法共享的可变状态，两片各自持有会失同步 ⇒ 收进 `issues-state` 共享对象；③ notify 块另需 `mockDB` 与 `UNREAD_KEY_PREFIX`（移动到 helpers）。
+- **守卫读点**：`issue-branch` S2/S3/S4、`issue-anonymity` API⑧、`pending-writes` W9、`feedback-integrity` F4c 的 issues.js 读点改为「合源」拼接（判据不变）；`module-load` E6 删 issues 条目（14→13）。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿（248.0s）**；`test:daily` **270 全绿（132.5s）**；`module-load` 7/7（E4 8 页真机装配 4xx 0）；反馈域定向（7 个 issue 测试 ＋ pending-writes ＋ feedback-integrity ＋ agenda-classify）**75/75**。
+- **边界**：导出符号零缺失（HEAD 11 个公开名全在）；IssueStore 43 个方法齐备；E6 余 13 条（docs/src 10 ＋ server 3，含冻结件 2，距 ≤12 还差 1 件）；不 push（`D-935`）。
+
 ## 批次 683（2026-12-02）· S4 第 18 批：api-adapter 1385→101（底座 ＋ 两片资源）
 
 - **为什么**：`api-adapter.js` 是 1385 行单体——HTTP 底座（超时 / 重试 / 冲突 / 读写请求 / 水合窗口）＋ 52 个资源分组方法全放在一个对象里；按「底座 ↔ 资源分组」的既有边界切。
