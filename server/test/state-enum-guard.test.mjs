@@ -244,7 +244,8 @@ test('G8 派生器单源：deriveActivityStatus / deriveMeetingStatus 必须导�
 
 test('G9 消息种类单一源：notice.js 导出 kindOf，kind 判定只认三种身份，规范化含 archivedBy（批次 510 · SD-602）', () => {
   const rel = 'docs/src/services/governance/notice.js';
-  const source = read(rel);
+  // S4 批次 680：kindOf / _normalizeNotice 随受众判定切到 notice-access.js ⇒ 读点拼接两件（判据不变）。
+  const source = read(rel) + '\n' + read('docs/src/services/governance/notice-access.js');
   assert.ok(source.length > 1000,
     `${rel} 只读到 ${source.length} 字符（下限 1000）：读取面被写坏，本条会变恒真`);
 

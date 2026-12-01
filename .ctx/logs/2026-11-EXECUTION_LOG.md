@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 680（2026-12-01）· S4 第 15 批：notice.js 1131→755 ＋ endpoint-map 907→51
+
+- **为什么**：两件都把「判定 / 数据表」与「存储 / 装配」连在一处——`notice.js` 混合受众判定与 NoticeStore 存储，`endpoint-map.mjs` 是 770 行纯数据紧跟入口常量；按既有边界切，不动判据与数据。
+- **做法**：`notice-access.js` 405（`kindOf` / 行归一化 / 逐人已读投影 / `_audience*` / `NoticePermission` / `canReadNotice`），`notice.js` 保留 NoticeStore 与私信写口并对迁出符号**再导出**（全站 import 路径与符号面不变）；`endpoint-map` 拆 `base` 111（R / read / write / SRC）＋ `part-a` 404（支书 / 组织 / 宣传）＋ `part-b` 374（纪检 / 组长 / 成员 / 党委），入口按原序合并。
+- **拿不准（2 处）**：① `_loadNotices` / `_saveNotices` 落在受众切块内，随迁后入口缺引用（首跑 notice 域测试报 `_loadNotices is not defined`）⇒ 同批补 import；② `_archivedByOf` 属同一批切出但首版漏 import（N 系测试报红）⇒ 补齐后 43 条通知域回归全绿。两处均属切分引用面清点遗漏，不改行为。
+- **守卫读点**：`state-enum` G9 与 `ux-guard` ④ 的 notice.js 读点改为「notice.js ＋ notice-access.js」拼接（`kindOf` / `_normalizeNotice` / 受众门字面量随落点移动，判据不变）；`module-load` E6 删 notice 与 endpoint-map 两条（21→19）。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿（204.3s）**；`test:daily` **270 全绿（122.8s）**；`module-load` 7/7（E4 8 页真机装配，通知页 / 消息中心各 51 个 API 响应 / 4xx 0）；通知域定向（notice-audience / failclosed / message / cross-role / api-parity / multi-branch / state-enum / ux）**43/43**；`endpoint-map` 拆分前后 `ENDPOINT_MAP` JSON **逐字相等（46204 字符，键序一致）**。
+- **边界**：导出符号面与调用路径零变化；端点点位 / 写门 / 受众判据零变化；E6 余 19 条（docs/src 16 ＋ server 3，含冻结件 2）；不 push（`D-935`）。
+
 ## 批次 679（2026-12-01）· S4 第 14 批：modal.js 912→702（表单浮窗切出）
 
 - **为什么**：`components/ui/modal.js` 把「模态底座（打开 / 关闭 / 焦点 / 取消 / busy / 确认类）」与「表单浮窗 `openFormModal`（字段转表单 → 提交 / 错误 / 忙态）」连成 912 行（E6 口径）；后者是独立边界，本批整块切出。

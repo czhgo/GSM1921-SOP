@@ -425,11 +425,9 @@ const LARGE_FILE_BASELINE = Object.freeze({
   'docs/src/services/branch/branch.js': 1163,
   'docs/src/components/governance/views/work-overview.js': 1158,
   'docs/src/components/shell/tab-bar.js': 1135,
-  'docs/src/services/governance/notice.js': 1131,
   'docs/src/components/sections/references.js': 1119,
   'docs/src/services/core/auth.js': 1046,
   'server/routes/resources/gates/gates.js': 958,
-  'server/scripts/audit/endpoint-map.mjs': 907,
 });
 
 test('E6 文件行数上限：源文件 >800 行进只减不增基线（新超限 / 超基线即红）', () => {
