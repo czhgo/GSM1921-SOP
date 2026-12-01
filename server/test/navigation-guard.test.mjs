@@ -600,7 +600,9 @@ await (async () => {
   
   const TEMPLATES = read('docs/src/core/domain/system-notice-templates.js');
   const REVIEW_TAB = read('docs/src/entries/tabs/party-committee/review-tab.js');
-  const TODO_SHELL = read('docs/src/components/record/todo-tab-shell.js');
+  // S4 批次 681：催办控制器切到 todo-tab-realtime.js ⇒ 读点拼接两件（判据不变）。
+  const TODO_SHELL = read('docs/src/components/record/todo-tab-shell.js')
+    + '\n' + read('docs/src/components/record/todo-tab-realtime.js');
   const NOTICE_SVC = read('docs/src/services/governance/notice.js');
   const NOTICE_VIEW = read('docs/src/components/governance/views/notice-view.js');
   const NOTICE_ENTRY = read('docs/src/entries/pages/notice-entry.js');

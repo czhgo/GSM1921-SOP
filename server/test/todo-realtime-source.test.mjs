@@ -258,7 +258,9 @@ test('⑥ computeAggregates({skipActionKeys})：服务端已接管键不派生�
 
 test('⑦ 接线守卫：支书 / 组织两台的 createTodoTab 均传 decorateServerGroups，且壳内不再无条件合并客户端组', () => {
   const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
-  const shell = read('docs/src/components/record/todo-tab-shell.js');
+  // S4 批次 681：collectRealtimeGroups 切到 todo-tab-realtime.js ⇒ 读点拼接两件（判据不变）。
+  const shell = read('docs/src/components/record/todo-tab-shell.js')
+    + '\n' + read('docs/src/components/record/todo-tab-realtime.js');
   assert.match(shell, /export async function collectRealtimeGroups\(/, '壳应导出可测的收集函数');
   assert.match(shell, /skipActionKeys: SERVER_OWNED_ACTION_KEYS/, '壳应以 skipActionKeys 告知各台不再派生已接管键');
   assert.doesNotMatch(shell, /\[\.\.\.serverGroups, \.\.\.clientGroups\]/, '不得再无条件「服务端在前 + 客户端全量」合并');

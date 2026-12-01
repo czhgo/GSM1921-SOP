@@ -613,7 +613,8 @@ export const SMALL_TEXT_BY_VALUE_BASELINE = {"text-[11px]":338,"text-[10px]":0};
 //   （transfer / content-tab-docs / group-progress-reports ＋ ledger-cells 中含 text-xs 的 3 件）⇒ 文件数 134 → **137**（处数不动）。
 // 2026-11-30 批次 675（S4）：party-committee-meeting-entry 拆出 sections（含 text-xs）⇒ 文件数 137 → **138**（处数不动）。
 // 2026-12-01 批次 679（S4）：modal 拆出 modal-form（错误行含 text-xs，modal.js 仍留 nudge 按钮）⇒ 文件数 138 → **139**（处数不动）。
-export const TEXT_XS_BASELINE = { total: 1755, files: 139 };
+// 2026-12-01 批次 681（S4）：todo-tab-shell 拆出 realtime（作废原因 textarea 含 text-xs）⇒ 文件数 139 → **140**（处数不动）。
+export const TEXT_XS_BASELINE = { total: 1755, files: 140 };
 
 /** 「段落/导语档」基线（2026-09-27 文本档位统一批，给 `text-tier-guard.test.mjs` 消费）
  *  `文件 → { c: 处数, v: 出现档位（px） }`
@@ -838,7 +839,8 @@ export const RAW_INPUT_BASELINE = {
   'docs/src/components/record/report-entry.js': 2,
   'docs/src/components/record/report-inbox.js': 1,
   'docs/src/components/record/taskforce-view.js': 5,
-  'docs/src/components/record/todo-tab-shell.js': 1,
+  // 2026-12-01 批次 681（S4）：作废原因 textarea 随催办控制器切到 todo-tab-realtime.js ⇒ 条目随落点改签（1 处不变）。
+  'docs/src/components/record/todo-tab-realtime.js': 1,
   'docs/src/components/sections/references.js': 9,
   'docs/src/components/ui/list-filter.js': 2,
   // 2026-12-01 批次 679（S4）：`openFormModal` 切到 modal-form.js ⇒ 裸输入条目随落点改签（3 处不变）。

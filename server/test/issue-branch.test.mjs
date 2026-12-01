@@ -138,7 +138,9 @@ test('S5 组长/成员「我的处置」：两段结构、打开行才标已读�
   assert.match(view, /\.\/help\.html#card-dom39-my-dispatch/, '令牌说明的完整口径须指向 help');
   // 2026-11-25 批次 635（`D-931`）：五台的 `my-dispatch-tab.js` 已随「我的处置」IA 收编删除，
   //   现行消费端是 `components/record/todo-tab-shell.js`（承接页待办），选项透传改在这里断言。
-  const shell = read(join(SRC_DIR, 'components', 'record', 'todo-tab-shell.js'));
+  // S4 批次 681：反馈区（renderMyDispatchTab / bindMyDispatchEvents）切到 todo-tab-realtime.js ⇒ 读点拼接两件。
+  const shell = read(join(SRC_DIR, 'components', 'record', 'todo-tab-shell.js'))
+    + '\n' + read(join(SRC_DIR, 'components', 'record', 'todo-tab-realtime.js'));
   assert.match(shell, /renderMyDispatchTab\(cfg\.roleKey, uid, \{ \.\.\.cfg\.opts, embedded: true \}\)/, '承接页须把选项传入渲染入口');
   assert.match(shell, /bindMyDispatchEvents\(host, cfg\.roleKey, uid, cfg\.opts\)/, '承接页须把选项传入事件绑定');
 });

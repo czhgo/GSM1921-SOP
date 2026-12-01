@@ -801,7 +801,9 @@ await (async () => {
   const CSS_BARE = CSS.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '));
   const TAB_BAR = readFileSync(join(SRC, 'components', 'shell', 'tab-bar.js'), 'utf8');
   const TODAY = readFileSync(join(SRC, 'entries', 'tabs', 'today', 'today-tab.js'), 'utf8');
-  const TODO_SHELL = readFileSync(join(SRC, 'components', 'record', 'todo-tab-shell.js'), 'utf8');
+  // S4 批次 681：待办摘要 / 催办控制器切到 todo-tab-realtime.js ⇒ 读点拼接两件（判据不变）。
+  const TODO_SHELL = readFileSync(join(SRC, 'components', 'record', 'todo-tab-shell.js'), 'utf8')
+    + '\n' + readFileSync(join(SRC, 'components', 'record', 'todo-tab-realtime.js'), 'utf8');
   const WORK_OVERVIEW = readFileSync(join(SRC, 'components', 'governance', 'views', 'work-overview.js'), 'utf8');
   const STATS = readFileSync(join(SRC, 'components', 'dashboard', 'stats.js'), 'utf8');
   const LIST_ROW = readFileSync(join(SRC, 'components', 'ui', 'list-row.js'), 'utf8');

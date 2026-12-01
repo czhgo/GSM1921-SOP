@@ -347,7 +347,9 @@ test('五台不再注册「我的处置」；承接页待办存在且复用 issu
     assert.ok(!ids.includes('my-dispatch'), `${file} 仍注册已撤页签 my-dispatch（应并入待办「我经办的反馈」）`);
     assert.ok(ids.includes('todo'), `${file} 缺待办承接页 todo`);
   }
-  const shell = await read('../../docs/src/components/record/todo-tab-shell.js');
+  // S4 批次 681：反馈区（?filter=dispatch 滚动 / issue-dispatch-view 挂载）切到 todo-tab-realtime.js ⇒ 读点拼接两件。
+  const shell = await read('../../docs/src/components/record/todo-tab-shell.js')
+    + '\n' + await read('../../docs/src/components/record/todo-tab-realtime.js');
   assert.match(shell, /issue-dispatch-view/, '待办壳须复用 issue-dispatch-view（我经办的反馈区）');
   assert.match(shell, /filter === 'dispatch'/, '旧深链 ?filter=dispatch 须滚到该区');
   const dispatch = await read('../../docs/src/components/feedback/issue-dispatch-view.js');

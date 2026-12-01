@@ -15,7 +15,9 @@ import { join } from 'node:path';
 const ROOT = join(import.meta.dirname, '..', '..');
 const SHELL = join(ROOT, 'docs', 'src', 'components', 'record', 'todo-tab-shell.js');
 const GROUPS = join(ROOT, 'server', 'routes', 'todo-groups.js');
-const SRC = readFileSync(SHELL, 'utf8');
+// S4 批次 681：collectRealtimeGroups（ok 分支 / 兜底自增 / skipActionKeys）切到 todo-tab-realtime.js ⇒ 读点拼接两件。
+const SRC = readFileSync(SHELL, 'utf8') + '\n'
+  + readFileSync(join(ROOT, 'docs', 'src', 'components', 'record', 'todo-tab-realtime.js'), 'utf8');
 
 /** 返回判据问题清单（守卫与反例共用同一判据）。 */
 export function instrumentProblems(src) {

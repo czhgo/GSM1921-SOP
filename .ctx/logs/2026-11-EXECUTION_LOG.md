@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 681（2026-12-01）· S4 第 16 批：branch.js 1163→664 ＋ todo-tab-shell 1214→716
+
+- **为什么**：`branch.js` 把「支部读口 / 模块与策略启停 / 策略覆盖读写」与「建档 / 归属 / header」连成 1163 行；`todo-tab-shell.js` 把「实时组组合键 / 反馈区 / 催办控制器」与 `createTodoTab` 主壳连成 1214 行。两件都按既有边界切，不动判据与行为。
+- **做法**：`branch-policy.js` 534（读口 / 策略启停 / 覆盖读写 / 回滚），`branch.js` 保留建档 / 归属 / header 并对迁出符号再导出；`todo-tab-realtime.js` 553（`_COMBO_LEN_KEYS` / 实时组收集 / 摘要与反馈区 / 催办控制器），壳保留 `createTodoTab` 并再导出 `collectRealtimeGroups` / `createUrgeController` / `SERVER_OWNED_ACTION_KEYS` / `deriveFallbackCount`。
+- **拿不准（2 处）**：① 两个切块内的 `async function` 首版未导出（入口 import 报 `does not provide an export named`）⇒ 补 `export async function`；② `branch-policy` 首版连带复制了 `PEOPLE` 导入（迁出块并未使用）⇒ 删除该导入，`mock-import` 白名单不动。
+- **守卫读点 / 基线**：`state-enum` / `ux-guard` / `component-ratchet` / `issue-branch` / `navigation` / `workbench-revision-contract` / `todo-derive-instrument` / `todo-realtime-source` 的壳读点一律改为「shell ＋ realtime」或「branch.js ＋ branch-policy.js」拼接；`form-loop-registry` 作废原因校验点改指 `todo-tab-realtime.js:402`；`deputy-policy` 的 `=== 'secretary'` 基线 branch.js 2→1 ＋ 新增 branch-policy 1（总数不变）；裸输入基线条目随落点改签（1 处）；text-xs 文件数按实况 139→140（处数 1755 不动）；`module-load` E6 删 branch / todo-tab-shell 两条（19→17）。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿（214.8s）**；`test:daily` **270 全绿（135.4s）**；`module-load` 7/7（E4 8 页真机装配各 51–52 个 API 响应 / 4xx 0）；支部域定向 54/54、待办壳相关守卫 407/407。
+- **边界**：导出符号面零缺失（branch 缺 0 名；todo 壳 4 个导出名补齐）；E6 余 17 条（docs/src 14 ＋ server 3，含冻结件 2）；不 push（`D-935`）。
+
 ## 批次 680（2026-12-01）· S4 第 15 批：notice.js 1131→755 ＋ endpoint-map 907→51
 
 - **为什么**：两件都把「判定 / 数据表」与「存储 / 装配」连在一处——`notice.js` 混合受众判定与 NoticeStore 存储，`endpoint-map.mjs` 是 770 行纯数据紧跟入口常量；按既有边界切，不动判据与数据。
