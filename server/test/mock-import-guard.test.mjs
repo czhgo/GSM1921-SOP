@@ -26,7 +26,8 @@ const WHITELIST = new Map([
   ['docs/src/services/branch/org-base-data-preview.js', '组织基础数据预览：由 mock 种子派生的只读样例'],
   ['docs/src/services/core/auth.js', 'mock 登录账号种子；api 形态走 /auth/login'],
   ['docs/src/services/core/roles.js', '角色枚举种子；角色键本体在 core/domain/constants.js'],
-  ['docs/src/services/member/person.js', 'PersonStore 的 mock 形态名册源；api 形态读服务端缓存'],
+  // 2026-11-30 批次 678（S4）：PEOPLE 基底随覆盖层切到 person-overlay.js（person.js 再导出）⇒ 白名单条目改签。
+  ['docs/src/services/member/person-overlay.js', 'PersonStore 的 mock 形态名册源（覆盖层合并基底）；api 形态读服务端缓存'],
   ['docs/src/components/sections/references.js', '帮助页静态人员引用（非运行时权限 / 可见性）'],
 ]);
 

@@ -128,7 +128,7 @@ const SLICE10_BASELINE = Object.freeze({
   'docs/src/services/member/member-flow.js:147': '显示 at（变更记录日期）',
   'docs/src/services/member/member-flow.js:224': 'at 取日（缺省值）',
   'docs/src/services/member/party-group.js:120': '显示 at（党小组记录日期）',
-  'docs/src/services/member/person.js:289': 'entryDate 等取日（成员入册日）',
+  'docs/src/services/member/person.js:290': 'entryDate 等取日（成员入册日；S4 批次 678 拆出覆盖层后行号下移）',
 });
 
 /** 应用面文件清单（`docs/src/**`；跳过 `mock/` 种子语料，其余与 D1 同口径） */

@@ -2,13 +2,23 @@
 title: "2026年11月执行日志"
 type: execution_log
 role: "[工程师]+[AI]"
-last_updated: "2026-11-30"
+last_updated: "2026-12-01"
 status: active
 ---
 
 # 2026年11月执行日志
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
+
+## 批次 678（2026-12-01）· S4 第 13 批：person.js 937→700（覆盖层与 mock 写口切出）
+
+- **为什么**：成员服务把「PersonStore 门面 / 覆盖层合并 / 字段净化 / mock 保存与移除 / 整支部替换 / 引用守卫 / api 写链 / 账号改名」连成 937 行；本批按「覆盖层与 mock 写口」一个既有边界切出，门面与 `liveMembers` 留入口。
+- **做法**：`person-overlay.js` 249（`MEMBER_OVERLAY_KEY` / 覆盖层读写 / `applyMemberOverlay` / `findRemovedRecord` / `cleanMemberRecord` / `baseMemberRecords` / `getBaseMemberRecords` / `mockSaveMember` / `mockRemoveMember` / `branchHasHistory` / `mockReplaceBranchMembers`）；`person.js` 保留 PersonStore、`liveMembers`、引用守卫、api 写链与账号改名，并对覆盖层符号**再导出**（全站 import 路径不变）。
+- **拿不准（1 处）**：`mockReplaceBranchMembers` 原直接用 `PEOPLE` 重建视图；若留在入口会把 PEOPLE 导入留在两处、白名单要 +1。故随覆盖层整块搬入 overlay（PEOPLE 唯一导入点），入口只 import 函数。
+- **守卫读点 / 校准**：`mock-import-guard` 白名单条目改指 `person-overlay.js`（PEOPLE 导入点，白名单条数不变）；`date-canon` D1c 行号改签（person.js 289→290）；`person-consistency` S4 的 RESIDENCE 定义点按批次 665 的实际落点校准为 `core/domain/misc.js`（判据「只允许一处定义」不变，属陈旧断言修正）；`module-load` E6 删 person 条目（23→22）。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿（267.3s）**；`module-load` E1 **254/254** ＋ E2/E4/E6/E7 全绿（E4 8 页真机装配含「个人总表 /person.html?id=2400012345」51 个 API 响应 / 4xx 0）；`esm-parse` 2/2；人员相关定向（person-consistency / member-persist / member-roster-api-read / self-profile / mock-import / base-data-preview / roster / branch-affiliation / handoff-state）**80/80**；`test:daily` **270 全绿（126.3s）**。
+- **边界**：导出符号面与调用路径一字不变；读链 / 写口 / 引用守卫零变化；E6 余 22 条（docs/src 18 ＋ server 4，含冻结件 2）；不 push（`D-935`）。另：工作区 `NUMBERING_REGISTRY.md` 出现重复 BOM（外部编辑产物，非本批改动），已按编码修复为单 BOM、内容零改动，未纳入本批提交。
+- **真机说明**：本批浏览器验收子代理实例与宿主回环隔离（`ERR_CONNECTION_REFUSED`，宿主 200），改以 `module-load E4` 的真机装配读数取证；不把未进入页面计为通过。
 
 ## 批次 677（2026-11-30）· S4 第 12 批：attendance.js 1002→758（整表存取与申诉两段切出）
 

@@ -3,7 +3,7 @@ title: "工程化评估与改造行动线"
 type: audit_report
 role: "[工程师]+[AI]"
 created: 2026-09-03
-last_updated: "2026-11-30"
+last_updated: "2026-12-01"
 status: active
 layer: reference
 related_files: [content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md, content/04_web_design/contracts/WORKFLOW_BLOCK_CONTRACT.md, content/04_web_design/contracts/PARTY_COMMITTEE_DESIGN.md, content/04_web_design/module/SOP_WEBSITE_GUIDE.md, content/04_web_design/deploy/DEPLOYMENT_GUIDE.md, .ctx/REVIEW_QUEUE.md, CLAUDE.md, content/03_doc_system/DOC_MAP.md, content/insights/README.md, content/insights/工程与AI协作的全栈实践.md, server/README.md, docs/help.html]
@@ -85,7 +85,7 @@ related_files: [content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md, conte
 
 **证据**：审计分层沿用；`write-policy-matrix` 为写权限唯一机读源；多支部同实例设计稿落 `ARCHITECTURE_EVOLUTION §十`；契约类落 `content/04_web_design/contracts/`；测试分层由 `test-tier-registry.mjs` 单一源驱动四个 runner。
 **残项**：双数据适配器、活动内嵌数据、静态版本戳与行号守卫抬高跨层变更成本；壳层尺寸已收敛到单表（`DS_03 §12.7`，批次 613 复核），不再列为残项。
-**下一改进项**（`B-603-5`）：对象模型边界已收口（定义只在 `OBJECT_MODEL §2.1`，`PARTY_COMMITTEE_DESIGN §2.7` 只留指针）；**结构目标已定稿（批次 643 · `D-942`，`content/03_doc_system/STRUCTURE_TARGET.md`）**：S1a/S1b 前端归位 → S2 服务端纯判定抽取 → S3 语义路由拆域 ＋ gates 归组 → S4 超大文件拆分（批次 665–672 已拆 8 个目标文件：`constants` / `calendar-tab` / `taskforce-tab` / `todo` / `archive-tab` / `settings-entry` / `activity-entry` / `data-adapter`），验收为「≥800 行文件 30→≤12、`server/routes` ≤6k 行、反向依赖边只减不增」；批次 674–677 起按数值目标续拆近阈值文件（E6 存量 30→**23**，含 2 冻结件）；余 `B-541-7`（`L-18`）组件出口散件在下次动到该组件域时同批收敛。判据：散件只减不增（`style-baseline` 只减不增基线）。复评触发：S1 起每批完成。
+**下一改进项**（`B-603-5`）：对象模型边界已收口（定义只在 `OBJECT_MODEL §2.1`，`PARTY_COMMITTEE_DESIGN §2.7` 只留指针）；**结构目标已定稿（批次 643 · `D-942`，`content/03_doc_system/STRUCTURE_TARGET.md`）**：S1a/S1b 前端归位 → S2 服务端纯判定抽取 → S3 语义路由拆域 ＋ gates 归组 → S4 超大文件拆分（批次 665–672 已拆 8 个目标文件：`constants` / `calendar-tab` / `taskforce-tab` / `todo` / `archive-tab` / `settings-entry` / `activity-entry` / `data-adapter`），验收为「≥800 行文件 30→≤12、`server/routes` ≤6k 行、反向依赖边只减不增」；批次 674–678 起按数值目标续拆近阈值文件（E6 存量 30→**22**，含 2 冻结件）；余 `B-541-7`（`L-18`）组件出口散件在下次动到该组件域时同批收敛。判据：散件只减不增（`style-baseline` 只减不增基线）。复评触发：S1 起每批完成。
 
 ### 2.5 测试与发布质量 —— 70/100
 

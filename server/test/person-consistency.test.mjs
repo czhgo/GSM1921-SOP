@@ -322,8 +322,10 @@ test('S4 RESIDENCE 单一源：全站只允许 core/domain/constants.js 一处�
       if (/^\s*export\s+const\s+RESIDENCE\s*=/.test(line)) defs.push(rel);
     });
   }
-  assert.deepEqual(defs, ['core/domain/constants.js'],
-    'RESIDENCE 只允许在 core/domain/constants.js 定义一次；roster.js / org-base-data-preview.js 等一律 import 该单一源'
+  // 2026-11-30 批次 678：批次 665（S4）把 RESIDENCE 定义随小口径常量切到 `core/domain/misc.js`
+  //   （constants.js 再导出保导入面）⇒ 定义点断言随落点改准；「只允许一处定义」判据不变。
+  assert.deepEqual(defs, ['core/domain/misc.js'],
+    'RESIDENCE 只允许在 core/domain/misc.js 定义一次（constants.js 再导出）；roster.js / org-base-data-preview.js 等一律 import 该单一源'
     + '（防循环依赖说明见 constants.js 该常量注释）');
   // 两个原定义点必须仍在消费（防「守卫绿了但模块不认这个枚举」的假绿）
   for (const rel of ['services/member/roster.js', 'services/branch/org-base-data-preview.js']) {
