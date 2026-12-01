@@ -55,7 +55,9 @@ export const BRANCH_FALLBACK_BASELINE = Object.freeze({
   'server/routes/resources/semantic-committee-multidomain.js': 2,
   'server/routes/resources/semantic-handoffs.js': 1,
   'server/routes/resources/gates/signup-write-guard.js': 1,
-  'server/routes/resources/workgroup-routes.js': 23,
+  // 2026-12-01 批次 682（S4）：写门谓词切到 workgroup-policy.js ⇒ 23 处按落点拆分（10 ＋ 13，总数不变）。
+  'server/routes/resources/workgroup-routes.js': 10,
+  'server/routes/resources/workgroup-policy.js': 13,
 });
 
 /** 扫描面：`server/routes/**` 全部 `.js`（递归；跳过 node_modules 与测试目录） */

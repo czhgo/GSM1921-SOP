@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 682（2026-12-01）· S4 第 17 批：workgroup-routes 1279→670 ＋ tab-bar 1135→781
+
+- **为什么**：`workgroup-routes.js` 前半是 620 行写门谓词（角色集 / 行读取 / 状态闭包），后半才是路由注册；`tab-bar.js` 前半是加载骨架 / 失败卡 / 路由进度，后半才是页签渲染。两件都按「判定 / 基础设施 ↔ 注册 / 渲染」的既有边界切。
+- **做法**：`workgroup-policy.js` 651（单向：routes 引入 policy，policy 不引 routes；21 个被入口引用的符号显式 import，`export *` 保符号面）；`tab-bar-progress.js` 355（骨架 / 错误卡 / 路由进度 ＋ 设计口径注释一并搬迁），`tab-bar.js` 781 只留 `renderTabBar` 并再导出骨架类符号。
+- **拿不准（2 处）**：① `_paintSkeleton` 原直接改模块级 `_skeletonVariant`，切出后入口不持有该状态 ⇒ 新增 `skeletonHtmlFor(el)` 出口，改写在内部完成并复位（行为不变）；② 切分才发现 `MEMBER_ROLES` / `SECRETARY` / `COMMITTEE` 仍被入口 handler 引用（首版漏 import，API 500）⇒ 补齐后工作组 API 全绿。
+- **守卫读点 / 基线**：写门矩阵 evidence 的 10 处行号按新文件重定位、`activityOperationAllowed` / `attendanceWriteDeny` 改指 `workgroup-policy.js`；`branch-resolve` 回落基线 workgroup-routes 23→10 ＋ policy 13（总数不变）；`object-model` / `copy-guard` / `loading-experience` / `runtime-tab-lifecycle` / `round3-4-batch1` 读点一律拼接新件；hex 基线 tab-bar（2 处）按落点替换为 `tab-bar-progress`（文件数 44 与处数口径不变）；`module-load` E6 删 workgroup-routes / tab-bar 两条（17→15）。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿（204.8s）**；`test:daily` **270 全绿（132.3s）**；`module-load` 7/7（E4 8 页真机装配各 51–52 个 API 响应 / 4xx 0）；工作组 API / 写门证据 / 加载体验定向 **299/299**。
+- **边界**：导出符号面零缺失；写门判据与路由路径零变化；E6 余 15 条（docs/src 12 ＋ server 3，含冻结件 2）；不 push（`D-935`）。
+
 ## 批次 681（2026-12-01）· S4 第 16 批：branch.js 1163→664 ＋ todo-tab-shell 1214→716
 
 - **为什么**：`branch.js` 把「支部读口 / 模块与策略启停 / 策略覆盖读写」与「建档 / 归属 / header」连成 1163 行；`todo-tab-shell.js` 把「实时组组合键 / 反馈区 / 催办控制器」与 `createTodoTab` 主壳连成 1214 行。两件都按既有边界切，不动判据与行为。

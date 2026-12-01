@@ -16,7 +16,9 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
 const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 
-const TAB_BAR = read('docs/src/components/shell/tab-bar.js');
+// S4 批次 682：错误卡 / 骨架切到 tab-bar-progress.js ⇒ 读点拼接两件（判据不变）。
+const TAB_BAR = read('docs/src/components/shell/tab-bar.js')
+  + '\n' + read('docs/src/components/shell/tab-bar-progress.js');
 const HEADER = read('docs/src/components/shell/header.js');
 const MATERIALS = read('docs/src/entries/pages/activity-materials-entry.js');
 const TODAY = read('docs/src/entries/tabs/today/today-tab.js');

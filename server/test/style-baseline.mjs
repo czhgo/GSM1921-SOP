@@ -175,7 +175,9 @@ export const HEX_BASELINE = {
   'docs/src/components/shell/header.js': { c: 2, v: [
       '#fff', '#ffffff',
   ] },
-  'docs/src/components/shell/tab-bar.js': { c: 2, v: [
+  // 2026-12-01 批次 682（S4）：FALLBACK_ACCENT 与色板说明随加载骨架切到 tab-bar-progress.js
+  //   ⇒ tab-bar.js 清零（删条）、tab-bar-progress.js 登记（2 处），条目总数不变。
+  'docs/src/components/shell/tab-bar-progress.js': { c: 2, v: [
       '#b91c1c', '#ffd700',
   ] },
   'docs/src/components/ui/relation-matrix.js': { c: 2, v: [
@@ -433,6 +435,8 @@ export const HEX_TOTAL_BASELINE = 812;
 // 2026-11-30 批次 674：`group-progress-tab.js` 汇报区块切出 ⇒ 旧条目保留（c 6→1，#ce1126）＋
 //   新文件 `group-progress-reports.js` 登记（c 3）⇒ 文件条目 43 → **44**（H3「条目数 ＝ 声明文件数」同步；
 //   处数 814→812、值数不变，逐值对照见 HEX_MOVE_LEDGER）。
+// 2026-12-01 批次 682（S4）：`tab-bar.js` 的 FALLBACK_ACCENT 与色板说明随骨架切到 `tab-bar-progress.js`
+//   ⇒ 条目按落点替换（tab-bar 删、progress 增），文件条目仍 **44**（处数 812 与值数 302 不变）。
 export const HEX_FILE_BASELINE = 44;
 export const HEX_VALUE_BASELINE = 302;
 

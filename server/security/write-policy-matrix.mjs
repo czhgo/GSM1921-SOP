@@ -72,7 +72,7 @@ const RESOURCE_META = {
       PATCH: ['assignments（须走 /workgroups/:id/members）', 'organizingScope/hostGroupId（创建后不可修改）', 'voteConfig（无记名强制）'],
       DELETE: [],
     },
-    evidence: 'server/routes/resources/gates/gates.js::_assertActivityWrite + assertCommitteeMeetingWrite; server/routes/resources/workgroup-routes.js::activityOperationAllowed; server/test/permission-gate.test.mjs; server/test/committee-meeting-gate.test.mjs',
+    evidence: 'server/routes/resources/gates/gates.js::_assertActivityWrite + assertCommitteeMeetingWrite; server/routes/resources/workgroup-policy.js::activityOperationAllowed; server/test/permission-gate.test.mjs; server/test/committee-meeting-gate.test.mjs',
   },
   attendances: {
     roleGate: {
@@ -87,7 +87,7 @@ const RESOURCE_META = {
       DELETE: [],
     },
     status: { POST: 'enforced', PATCH: 'enforced', DELETE: 'enforced' },
-    evidence: 'server/routes/resources/gates/gates.js::attendance-row/_attendanceDeleteAllowed（读旧行判定）; server/routes/resources/workgroup-routes.js::attendanceWriteDeny/attendanceConfirmDeny; server/test/write-policy-gaps.test.mjs; server/test/r3-data-permission-regression.test.mjs',
+    evidence: 'server/routes/resources/gates/gates.js::attendance-row/_attendanceDeleteAllowed（读旧行判定）; server/routes/resources/workgroup-policy.js::attendanceWriteDeny/attendanceConfirmDeny; server/test/write-policy-gaps.test.mjs; server/test/r3-data-permission-regression.test.mjs',
   },
   taskforces: {
     roleGate: {
@@ -444,7 +444,7 @@ const NON_RESOURCE_ROWS = [
     method: 'POST', path: '/api/v1/activities/:id/archive', resource: 'activities',
     middleware: 'requireAuth', roleGate: 'activityOperationAllowed(activity.edit)', ownership: 'organizer',
     fieldLocks: ['archived/archivedAt（服务端会话）'],
-    evidence: 'server/routes/resources/index.js::createResourcesRouter; server/routes/resources/workgroup-routes.js::activityOperationAllowed', status: 'enforced',
+    evidence: 'server/routes/resources/index.js::createResourcesRouter; server/routes/resources/workgroup-policy.js::activityOperationAllowed', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/activities/:id/brand', resource: 'activities',
@@ -494,67 +494,67 @@ const NON_RESOURCE_ROWS = [
     method: 'PUT', path: '/api/v1/workgroups/:id/members', resource: 'workgroupMembers',
     middleware: 'requireAuth', roleGate: 'canManageWorkgroup', ownership: 'organizer',
     fieldLocks: ['成员操作者/审计字段（服务端生成）'],
-    evidence: 'server/routes/resources/workgroup-routes.js#L584-L588; server/test/workgroup-member-semantics.test.mjs', status: 'enforced',
+    evidence: 'server/routes/resources/workgroup-routes.js#L75-L79; server/test/workgroup-member-semantics.test.mjs', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/workgroups/:id/members', resource: 'workgroupMembers',
     middleware: 'requireAuth', roleGate: 'canManageWorkgroup ∪ workgroup.members.manage', ownership: 'organizer',
     fieldLocks: ['createdBy/updatedBy（服务端会话）'],
-    evidence: 'server/routes/resources/workgroup-routes.js#L735-L739', status: 'enforced',
+    evidence: 'server/routes/resources/workgroup-routes.js#L226-L230', status: 'enforced',
   },
   {
     method: 'DELETE', path: '/api/v1/workgroups/:id/members/:personId', resource: 'workgroupMembers',
     middleware: 'requireAuth', roleGate: 'canManageWorkgroup ∪ workgroup.members.manage', ownership: 'organizer',
     fieldLocks: ['removedBy/removedAt（服务端会话）'],
-    evidence: 'server/routes/resources/workgroup-routes.js#L799-L804', status: 'enforced',
+    evidence: 'server/routes/resources/workgroup-routes.js#L290-L294', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/workgroups/:id/coordinate', resource: 'workgroups',
     middleware: 'requireAuth', roleGate: 'org-commissioner / secretary / deputy-secretary + 同支部', ownership: 'branch',
     fieldLocks: ['crossGroupCoordinatedBy/At（服务端会话）'],
-    evidence: 'server/routes/resources/workgroup-routes.js#L850-L857', status: 'enforced',
+    evidence: 'server/routes/resources/workgroup-routes.js#L341-L345', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/workgroups/:id/grants', resource: 'workgroupGrants',
     middleware: 'requireAuth', roleGate: 'canManageWorkgroup', ownership: 'organizer',
     fieldLocks: ['grantedBy/grantedAt（服务端会话）'],
-    evidence: 'server/routes/resources/workgroup-routes.js#L908-L912', status: 'enforced',
+    evidence: 'server/routes/resources/workgroup-routes.js#L399-L403', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/workgroups/:id/grants/:grantId/revoke', resource: 'workgroupGrants',
     middleware: 'requireAuth', roleGate: 'canManageWorkgroup', ownership: 'organizer',
     fieldLocks: ['revokedBy/revokedAt（服务端会话）'],
-    evidence: 'server/routes/resources/workgroup-routes.js#L937-L942', status: 'enforced',
+    evidence: 'server/routes/resources/workgroup-routes.js#L428-L432', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/workgroups/:id/tasks', resource: 'workgroupTasks',
     middleware: 'requireAuth', roleGate: 'canManageWorkgroup ∪ task.manage', ownership: 'organizer',
     fieldLocks: ['createdBy/updatedBy（服务端会话）'],
-    evidence: 'server/routes/resources/workgroup-routes.js#L959-L963', status: 'enforced',
+    evidence: 'server/routes/resources/workgroup-routes.js#L450-L454', status: 'enforced',
   },
   {
     method: 'PATCH', path: '/api/v1/workgroups/:id/tasks/:taskId', resource: 'workgroupTasks',
     middleware: 'requireAuth', roleGate: 'canManageWorkgroup ∪ task.complete', ownership: 'organizer',
     fieldLocks: ['completedBy/completedAt（服务端会话）'],
-    evidence: 'server/routes/resources/workgroup-routes.js#L992-L1001', status: 'enforced',
+    evidence: 'server/routes/resources/workgroup-routes.js#L483-L487', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/workgroups/:id/outputs', resource: 'workgroupOutputs',
     middleware: 'requireAuth', roleGate: 'canManageWorkgroup ∪ output.submit', ownership: 'organizer',
     fieldLocks: ['submittedBy/submittedAt（服务端会话）'],
-    evidence: 'server/routes/resources/workgroup-routes.js#L1128-L1132', status: 'enforced',
+    evidence: 'server/routes/resources/workgroup-routes.js#L518-L522', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/taskforces/:id/dissolution', resource: 'taskforces',
     middleware: 'requireAuth', roleGate: 'org-commissioner / secretary / deputy-secretary + 同支部', ownership: 'branch',
     fieldLocks: ['dissolvedBy/dissolvedAt（服务端会话）'],
-    evidence: 'server/routes/resources/workgroup-routes.js#L1153-L1161; server/test/taskforce-lifecycle.test.mjs', status: 'enforced',
+    evidence: 'server/routes/resources/workgroup-routes.js#L557-L561; server/test/taskforce-lifecycle.test.mjs', status: 'enforced',
   },
   {
     method: 'PUT', path: '/api/v1/activities/:id/expected-roster', resource: 'attendanceRosters',
     middleware: 'requireAuth', roleGate: '支委层 ∪ attendanceOperationAllowed（可录入该场考勤者）', ownership: 'organizer',
     fieldLocks: ['personIds（服务端按报名派生）', 'frozenBy/frozenAt（服务端会话）'],
-    evidence: 'server/routes/resources/workgroup-routes.js#L1143-L1153; server/test/attendance-roster-union.test.mjs', status: 'enforced',
+    evidence: 'server/routes/resources/workgroup-routes.js#L634-L638; server/test/attendance-roster-union.test.mjs', status: 'enforced',
   },
 
   // ── auth / uploads / roster / iaaa / committee / member / report / system-notices ──

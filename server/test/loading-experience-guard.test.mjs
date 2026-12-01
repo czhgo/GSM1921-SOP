@@ -36,7 +36,9 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
 const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 
-const TAB_BAR = read('docs/src/components/shell/tab-bar.js');
+// S4 批次 682：加载骨架 / 路由进度切到 tab-bar-progress.js ⇒ 读点拼接两件（判据不变）。
+const TAB_BAR = read('docs/src/components/shell/tab-bar.js')
+  + '\n' + read('docs/src/components/shell/tab-bar-progress.js');
 const LOADING_CSS = read('docs/src/components/shell/tab-loading.css');
 const SHELL = read('docs/src/components/shell/workspace-shell.js');
 

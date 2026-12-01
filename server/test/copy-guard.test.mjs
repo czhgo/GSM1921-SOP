@@ -1641,7 +1641,9 @@ await (async () => {
 
   const HERE = dirname(fileURLToPath(import.meta.url));
   const ROOT = join(HERE, '..', '..');
-  const TAB_BAR = readFileSync(join(ROOT, 'docs', 'src', 'components', 'shell', 'tab-bar.js'), 'utf8');
+  // S4 批次 682：失败态文案与错误卡切到 tab-bar-progress.js ⇒ 读点拼接两件（判据不变）。
+  const TAB_BAR = readFileSync(join(ROOT, 'docs', 'src', 'components', 'shell', 'tab-bar.js'), 'utf8')
+    + '\n' + readFileSync(join(ROOT, 'docs', 'src', 'components', 'shell', 'tab-bar-progress.js'), 'utf8');
 
   /** 剥注释（与同文件其它源件同口径） */
   function stripComments(src) {

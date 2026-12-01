@@ -1,0 +1,650 @@
+// role: [工程师]+[AI]
+// routes/resources/workgroup-policy.js — 工作组写门谓词 / 行读取 / 状态闭包判定
+// S4 批次 682 自 workgroup-routes.js 切出（单向：routes 引入本文件，本文件不引 routes）。
+
+import { randomUUID } from 'node:crypto';
+import { requireAuth } from '../auth.js';
+import { BRANCH_COMMISSION_ROLES, SECRETARY_AND_DEPUTY_ROLES, isActivityEnded, usesFormalMeetingRoster, ACTIVITY_SCOPES, isBranchLevelActivity, normalizeOrganizingScope, isPartyGroupLeaderRole, DEFAULT_BRANCH_ID } from '../../../docs/src/core/domain/constants.js';
+import {
+  TaskforceStatus, TaskStatus, OutputStatus, TASK_TERMINAL_STATUSES, OUTPUT_TERMINAL_STATUSES, AttendanceStatus,
+  isTaskforceStatus, isTaskforceTerminalStatus, isWorkgroupClosedStatus,
+  isWorkgroupWritableStatus, workgroupStatusForTaskforce,
+} from '../../../docs/src/core/domain/domain.js';
+import { POLICY_DEFAULTS } from '../../../docs/src/core/domain/policy-defaults.js';
+import { bumpCollectionVersion } from '../../db.js';
+import { CAPABILITY_PACKAGE_BY_ID } from '../../../docs/src/core/domain/capability-packages.js';
+import { _assertCapabilityPackageEnabled } from './gates/gates.js';
+import { actorBranchId, branchSelectionError, selectedBranchRequiredError } from './branch-scope.js';
+import { deriveExpectedRosterIds } from '../../../docs/src/services/activity/attendance-roster.js';
+import { isWorkgroupMemberRole, WORKGROUP_MEMBER_ROLES, workgroupMembers } from '../../../docs/src/services/activity/workgroup-members.js';
+import { WORKGROUP_PERMISSION_TEMPLATES_BY_KIND } from '../../../docs/src/core/domain/workgroup-policy.js';
+// R9 Task 4.3：活动 ↔ 工作组字段映射单一源（纯函数；前端 mock 镜像同用此文件）
+import { syncActivityWorkgroup, workgroupIdFor } from '../../../docs/src/data/seed/activity-workgroup-sync.js';
+// 供 resources/index.js 复用同一投影（避免在那边新增 import 行导致 README 行号引用漂移）
+export { syncActivityWorkgroup };
+// S2 抽取（批次 648 · D-942）：活动↔工作组投影 / 授权撤销 / 考勤确认纯判定下沉 services；import 供内部使用并再导出保符号面
+import { activityWorkgroupUpdate, activityWorkgroupSyncUpdates, grantsRevokedByMembershipRemoval, isAttendanceConfirmOnlyChange } from '../../services/activity/workgroup.js';
+export { activityWorkgroupUpdate, activityWorkgroupSyncUpdates, grantsRevokedByMembershipRemoval, isAttendanceConfirmOnlyChange };
+
+export const COMMITTEE = new Set(BRANCH_COMMISSION_ROLES);
+export const SECRETARY = new Set(SECRETARY_AND_DEPUTY_ROLES);
+export const MEMBER_ROLES = new Set(WORKGROUP_MEMBER_ROLES);
+export const WORKGROUP_PERMISSION_TEMPLATES = WORKGROUP_PERMISSION_TEMPLATES_BY_KIND.activity;
+export const WORKGROUP_PERMISSION_KEYS = new Set(Object.values(WORKGROUP_PERMISSION_TEMPLATES_BY_KIND)
+  .flatMap((templates) => Object.values(templates).flat()));
+
+export const jsonRows = (db, table) => db.prepare(`SELECT id, data FROM ${table}`).all().map((r) => ({ id: r.id, ...JSON.parse(r.data) }));
+export const rowOf = (db, table, id, read) => {
+  if (read) return read.get(table, id);
+  const found = db.prepare(`SELECT data FROM ${table} WHERE id = ?`).get(String(id));
+  return found ? JSON.parse(found.data) : null;
+};
+export const memberIdentity = (rows) => JSON.stringify((Array.isArray(rows) ? rows : [])
+  .map((row) => [String(row?.personId || ''), String(row?.role || '')])
+  .sort((left, right) => left[0].localeCompare(right[0]) || left[1].localeCompare(right[1])));
+export const put = (db, table, row) => db.prepare(`INSERT OR REPLACE INTO ${table} (id, data) VALUES (?, ?)`)
+  .run(row.id, JSON.stringify(row));
+// 2026-10-21 批次 498（支书裁定）：**不再回落 `br-b1`**。党委账号未选支部时写门一律拒绝并提示先选支部；
+// 支部账号的 `branchId` 恒有值，不受影响。读口按 `?branchId=` 选支（见各 GET 的 selectedBranchRequiredError）。
+export const NO_BRANCH_MESSAGE = '无权限：请先选择支部后再操作';
+export const ownBranch = (actor) => actor?.branchId || null;
+export const memberBranch = (user) => user?.branchId || null;
+export const closedWorkgroupError = '工作组已结束，成员、授权、任务与产出历史只读保留';
+export const preOpenWorkgroupError = '工作组尚未进入招募或运行阶段，成员、授权、任务与产出暂不可写';
+/** 写口统一状态门：终态 → 历史只读；draft/pending_review → 未开放。 */
+export const workgroupWriteDeny = (workgroup) => {
+  if (isWorkgroupClosedStatus(workgroup?.status)) return closedWorkgroupError;
+  if (!isWorkgroupWritableStatus(workgroup?.status)) return preOpenWorkgroupError;
+  return null;
+};
+export const sendWorkgroupWriteDeny = (res, workgroup) => {
+  const deny = workgroupWriteDeny(workgroup);
+  if (!deny) return false;
+  res.status(409).json({ error: deny });
+  return true;
+};
+export const memberIdFor = (workgroupId, personId) => `wgm-${encodeURIComponent(workgroupId)}-${encodeURIComponent(personId)}`;
+
+export const isTaskforcePackageEnabled = (db, workgroup) => workgroup?.kind !== 'taskforce'
+  || _assertCapabilityPackageEnabled(db, { branchId: workgroup.branchId }, 'taskforce-workgroup');
+export const isDisabledTaskforceHistory = (db, workgroup) => {
+  if (workgroup?.kind !== 'taskforce' || isTaskforcePackageEnabled(db, workgroup)) return false;
+  const taskforce = rowOf(db, 'taskforces', workgroup.sourceId);
+  return isTaskforceTerminalStatus(taskforce?.status);
+};
+export const isDisabledActivityHistory = (db, activity) => !!activity
+  && !_assertCapabilityPackageEnabled(db, { branchId: activity.branchId || DEFAULT_BRANCH_ID }, 'activity-organization')
+  && (isActivityEnded(activity) || activity.status === 'cancelled');
+
+
+export function userOf(db, id) { return rowOf(db, 'users', id); }
+export function groupOf(db, id) { return rowOf(db, 'party_groups', id); }
+export function activityOf(db, id) { return rowOf(db, 'activities', id); }
+export function workgroupOf(db, id) { return rowOf(db, 'workgroups', id); }
+export function membersOf(db, workgroupId) {
+  return jsonRows(db, 'workgroup_members').filter((r) => r.workgroupId === workgroupId && r.status !== 'removed');
+}
+export function ensureTaskforcePurposeTask(db, workgroup) {
+  if (workgroup?.kind !== 'taskforce') return null;
+  const taskforce = rowOf(db, 'taskforces', workgroup.sourceId);
+  const title = String(taskforce?.task || '').trim();
+  if (!taskforce || !title) return null;
+  const id = `wgt-purpose-${taskforce.id}`;
+  const existing = rowOf(db, 'workgroup_tasks', id);
+  if (existing) return existing;
+  const row = {
+    id, branchId: workgroup.branchId, workgroupId: workgroup.id, title,
+    status: TaskStatus.OPEN, isPurpose: true, migratedFrom: 'taskforce.task',
+    createdBy: taskforce.createdBy || workgroup.createdBy || null,
+    createdAt: taskforce.createdAt || workgroup.createdAt || new Date().toISOString(),
+  };
+  const save = db.transaction(() => {
+    put(db, 'workgroup_tasks', row);
+    bumpCollectionVersion(db, 'workgroup_tasks');
+  });
+  save();
+  return row;
+}
+
+export function taskforceClosureDeny(db, taskforce) {
+  const workgroup = rowOf(db, 'workgroups', taskforce?.workgroupId || workgroupIdFor('taskforce', taskforce?.id));
+  if (!workgroup || workgroup.branchId !== (taskforce?.branchId || DEFAULT_BRANCH_ID)) {
+    return { error: '工作组主记录缺失或支部归属不一致，已阻止收尾' };
+  }
+  ensureTaskforcePurposeTask(db, workgroup);
+  const tasks = jsonRows(db, 'workgroup_tasks').filter((row) => row.workgroupId === workgroup.id);
+  if (tasks.length === 0) return { error: '工作组尚无已登记任务；请先核对并登记主任务，再办理收尾' };
+  const unfinished = tasks.filter((row) => !TASK_TERMINAL_STATUSES.includes(row.status));
+  if (unfinished.length > 0) return { error: `任务尚未闭合（${unfinished.length} 项）`, openTaskIds: unfinished.map((row) => row.id) };
+  const outputs = jsonRows(db, 'workgroup_outputs').filter((row) => row.workgroupId === workgroup.id);
+  const unfinishedOutputs = outputs.filter((row) => !OUTPUT_TERMINAL_STATUSES.includes(row.status));
+  if (unfinishedOutputs.length > 0) return { error: `产出尚未完成登记（${unfinishedOutputs.length} 项）`, openOutputIds: unfinishedOutputs.map((row) => row.id) };
+  return null;
+}
+
+export function isApprovedDissolution(previous, next) {
+  const previousDecisions = Array.isArray(previous?.committeeDecision) ? previous.committeeDecision : [];
+  const nextDecisions = Array.isArray(next?.committeeDecision) ? next.committeeDecision : [];
+  const decision = nextDecisions.at(-1);
+  return previous?.status === TaskforceStatus.ACTIVE
+    && previous.committeeRequest?.kind === 'dissolve'
+    && previous.committeeRequest?.status === 'pending'
+    && next?.status === TaskforceStatus.DISSOLVED
+    && next.committeeRequest == null
+    && nextDecisions.length === previousDecisions.length + 1
+    && decision?.kind === 'dissolve'
+    && decision?.decision === 'approved'
+    && !!decision?.decisionRef;
+}
+
+/**
+ * 专班状态（非终态）变化 → 工作组状态同源映射。
+ * 终态变化只能经「已批准解散」进入，由 approvedTaskforceDissolutionWorkgroups 处理；
+ * 这里覆盖 draft/pending_review/recruiting/active 之间的流转（如支委会发起表决通过）。
+ */
+export function taskforceStatusWorkgroups(db, payload, actor, read) {
+  if (!Array.isArray(payload?.taskforces)) return [];
+  const current = new Map((read ? read.rows('taskforces') : jsonRows(db, 'taskforces')).map((row) => [String(row.id), row]));
+  const updates = [];
+  for (const next of payload.taskforces) {
+    if (!next?.id || !isTaskforceStatus(next.status) || isTaskforceTerminalStatus(next.status)) continue;
+    const previous = current.get(String(next.id));
+    if (!previous || previous.status === next.status) continue;
+    const workgroup = rowOf(db, 'workgroups', next.workgroupId || workgroupIdFor('taskforce', next.id), read);
+    if (!workgroup || (workgroup.branchId || DEFAULT_BRANCH_ID) !== (next.branchId || DEFAULT_BRANCH_ID)) continue;
+    updates.push({
+      ...workgroup,
+      name: next.name || workgroup.name,
+      status: workgroupStatusForTaskforce(next.status),
+      updatedBy: actor?.id || null,
+      updatedAt: new Date().toISOString(),
+    });
+  }
+  return updates;
+}
+
+export function approvedTaskforceDissolutionWorkgroups(db, payload, actor, read) {
+  if (!Array.isArray(payload?.taskforces)) return [];
+  const current = new Map((read ? read.rows('taskforces') : jsonRows(db, 'taskforces')).map((row) => [String(row.id), row]));
+  const updates = [];
+  for (const next of payload.taskforces) {
+    const previous = next?.id ? current.get(String(next.id)) : null;
+    if (!isApprovedDissolution(previous, next)) continue;
+    const workgroup = rowOf(db, 'workgroups', previous.workgroupId || workgroupIdFor('taskforce', previous.id), read);
+    if (!workgroup) continue; // snapshotScopeDeny rejects the missing-parent case before this helper is called.
+    const decision = next.committeeDecision.at(-1);
+    updates.push({
+      ...workgroup, status: TaskforceStatus.DISSOLVED, updatedBy: actor?.id || null,
+      updatedAt: decision.at || new Date().toISOString(),
+    });
+  }
+  return updates;
+}
+
+export function hasWorkgroupPermission(db, workgroupId, personId, permissionKey) {
+  const member = workgroupMembers(membersOf(db, workgroupId)).some((row) => row.personId === personId);
+  const workgroup = workgroupOf(db, workgroupId);
+  return !!workgroup && isWorkgroupWritableStatus(workgroup.status) && member && jsonRows(db, 'workgroup_grants').some((grant) => grant.workgroupId === workgroupId
+    && grant.personId === personId && grant.status === 'active'
+    && Array.isArray(grant.permissionKeys) && grant.permissionKeys.includes(permissionKey));
+}
+
+/**
+ * 工作组挂靠形状校验（D-868）：`kind` / `sourceType` / `sourceId` 必须同时成立且一致。
+ * 不新增第二套挂靠键（activityId / taskforceId），避免两处各写一份。
+ * @returns {string|null}
+ */
+export function workgroupShapeDeny(workgroup) {
+  if (!workgroup || !['activity', 'taskforce'].includes(workgroup.kind)) return '工作组类型无效';
+  if (workgroup.sourceType !== workgroup.kind) return '工作组来源类型与类型不一致';
+  if (!String(workgroup.sourceId || '').trim()) return '工作组缺少业务来源';
+  return null;
+}
+
+export function canManageWorkgroup(db, actor, workgroup) {
+  if (!actor || !workgroup || !workgroup.branchId || ownBranch(actor) !== workgroup.branchId) return false;
+  if (SECRETARY.has(actor.role)) return true;
+  if (workgroup.kind === 'taskforce') return actor.role === 'org-commissioner';
+  if (workgroup.kind !== 'activity') return false;
+  if (isPartyGroupLeaderRole(actor.role) && normalizeOrganizingScope(workgroup.organizingScope, { type: '' }) === 'party-group') {
+    const group = groupOf(db, workgroup.hostGroupId);
+    return !!group && group.branchId === workgroup.branchId && group.status === 'active' && actor.partyGroup === group.name;
+  }
+  return false;
+}
+
+export function activityCreationDeny(db, actor, body) {
+  if (!actor) return '活动创建者不存在';
+  const branchId = ownBranch(actor);
+  if (!branchId) return NO_BRANCH_MESSAGE;
+  // 2026-10-21 批次 502（支书补充口径）：组织落点只有两档——
+  //   支部级法定会议 'branch'；其余全部 'party-group'（必填承办党小组）。
+  //   「跨组」只表示招募范围，旧客户端传 'cross-group' 先归一，不拒绝。
+  const organizingScope = normalizeOrganizingScope(body.organizingScope, body);
+  const hostGroupId = body.hostGroupId ? String(body.hostGroupId) : '';
+  if (body.branchId && body.branchId !== branchId) return '无权限：不能为其他支部创建活动';
+  if (isBranchLevelActivity(body)) {
+    if (organizingScope !== ACTIVITY_SCOPES.BRANCH) return '支部级会议的组织落点必须为「支部级」';
+    if (hostGroupId) return '支部级会议不指定责任党小组';
+    if (!(SECRETARY.has(actor.role) || actor.role === 'party-staff')) return '无权限：支部级会议须由支书 / 副书记或党委创建';
+    return null;
+  }
+  const group = hostGroupId ? groupOf(db, hostGroupId) : null;
+  if (!group || group.status !== 'active' || group.branchId !== branchId) return '活动必须指定本支部的责任党小组';
+  if (organizingScope !== ACTIVITY_SCOPES.PARTY_GROUP) return '非支部级活动的组织落点必须为「承办党小组」';
+  // 党小组会仍要求承办组＝本组、由本组组长（含副组长，`D-571` 同权）创建。
+  if (body.type === '党小组会') {
+    if (!isPartyGroupLeaderRole(actor.role) || group.name !== actor.partyGroup) return '党小组会必须由所属党小组承办';
+    return null;
+  }
+  if (SECRETARY.has(actor.role)) return null;
+  if (isPartyGroupLeaderRole(actor.role) && group.name === actor.partyGroup) return null;
+  return '无权限：非支部级活动须由支书 / 副书记或承办党小组组长创建';
+}
+
+/**
+ * 专班承办方校验（D-868）：新记录必须显式声明 `organizingScope`，不猜。
+ * - branch：hostGroupId 必须为空（承办方记为支委会）；
+ * - party-group：hostGroupId 必须指向同支部 active 党小组。
+ * @returns {string|null} 可懂错误文案
+ */
+export function taskforceScopeDeny(db, actor, body) {
+  if (!actor) return '操作者不存在';
+  const branchId = ownBranch(actor);
+  if (!branchId) return NO_BRANCH_MESSAGE;
+  const rawScope = body?.organizingScope;
+  if (rawScope !== ACTIVITY_SCOPES.BRANCH && rawScope !== ACTIVITY_SCOPES.PARTY_GROUP) {
+    return '专班必须选择承办方（支部级或党小组）';
+  }
+  const hostGroupId = body?.hostGroupId ? String(body.hostGroupId) : '';
+  if (rawScope === ACTIVITY_SCOPES.BRANCH) {
+    if (hostGroupId) return '支部级专班不指定承办党小组';
+    return null;
+  }
+  const group = hostGroupId ? groupOf(db, hostGroupId) : null;
+  if (!group || group.status !== 'active' || (group.branchId || DEFAULT_BRANCH_ID) !== branchId) {
+    return '专班承办党小组必须是本支部在册党小组';
+  }
+  return null;
+}
+
+/**
+ * 专班承办方 PATCH 门（D-868）：
+ *   · 已声明承办方 → 创建后不可改；
+ *   · 历史缺省 → 允许组织委员 / 支书 / 副支书一次性补选（null → 值），补选后锁死。
+ * @returns {string|null} 可懂错误文案
+ */
+export function taskforceScopePatchDeny(db, actor, previous, patch) {
+  const hasScope = previous?.organizingScope === ACTIVITY_SCOPES.BRANCH
+    || previous?.organizingScope === ACTIVITY_SCOPES.PARTY_GROUP;
+  const touches = patch && (Object.prototype.hasOwnProperty.call(patch, 'organizingScope')
+    || Object.prototype.hasOwnProperty.call(patch, 'hostGroupId'));
+  if (!touches) return null;
+  if (hasScope) {
+    const prevGroup = previous?.hostGroupId || null;
+    const nextGroup = Object.prototype.hasOwnProperty.call(patch, 'hostGroupId') ? (patch.hostGroupId || null) : prevGroup;
+    const nextScope = Object.prototype.hasOwnProperty.call(patch, 'organizingScope')
+      ? patch.organizingScope : previous.organizingScope;
+    if (nextScope !== previous.organizingScope || nextGroup !== prevGroup) {
+      return '专班承办方创建后不可修改';
+    }
+    return null;
+  }
+  if (actor?.role !== 'org-commissioner' && !SECRETARY.has(actor?.role)) {
+    return '无权限：补选专班承办方须由组织委员或支书操作';
+  }
+  return taskforceScopeDeny(db, actor, { ...previous, ...patch });
+}
+
+/**
+ * 组织者默认来自承办党小组；他组组织者必须留跨组说明（防绕过 UI 的静默越组）。
+ * 仅检查显式 organizer / assignments 中的 organizer，不改既有历史组织者。
+ * @returns {string|null} 可懂错误文案（调用方按 400 返回）
+ */
+export function activityOrganizerExceptionDeny(db, body) {
+  if (isBranchLevelActivity(body)) return null;
+  const hostGroupId = body?.hostGroupId ? String(body.hostGroupId) : '';
+  const hostGroup = hostGroupId ? groupOf(db, hostGroupId) : null;
+  if (!hostGroup) return null;
+  const organizerIds = new Set();
+  if (body?.organizer) organizerIds.add(String(body.organizer));
+  for (const item of Array.isArray(body?.assignments) ? body.assignments : []) {
+    if (item?.role === 'organizer' && item.personId) organizerIds.add(String(item.personId));
+  }
+  if (organizerIds.size === 0) return null;
+  const reason = String(body?.organizerExceptionReason || '').trim();
+  const crossGroup = [...organizerIds].some((personId) => {
+    const person = userOf(db, personId);
+    return !!person?.partyGroup && person.partyGroup !== hostGroup.name;
+  });
+  return crossGroup && !reason ? '组织者一般由承办党小组承担；请填写组织者跨组说明' : null;
+}
+
+export function activityOperationAllowed(db, actor, activity, permissionKey = 'activity.edit') {
+  if (!actor || !activity || ownBranch(actor) !== (activity.branchId || DEFAULT_BRANCH_ID)) return false;
+  if (SECRETARY.has(actor.role)) return true;
+  const workgroupId = activity.workgroupId || workgroupIdFor('activity', activity.id);
+  if (hasWorkgroupPermission(db, workgroupId, actor.id, permissionKey)) return true;
+  const group = activity.hostGroupId && groupOf(db, activity.hostGroupId);
+  return isPartyGroupLeaderRole(actor.role) && normalizeOrganizingScope(activity.organizingScope, activity) === 'party-group'
+    && !!group && group.branchId === ownBranch(actor) && actor.partyGroup === group.name;
+}
+
+export function attendanceOperationAllowed(db, actor, activity, personId) {
+  if (!actor || !activity || ownBranch(actor) !== (activity.branchId || DEFAULT_BRANCH_ID)) return false;
+  const person = userOf(db, personId);
+  if (!person || memberBranch(person) !== (activity.branchId || DEFAULT_BRANCH_ID)) return false;
+  if (POLICY_DEFAULTS.attendance.noAttendanceTypes.includes(activity.type)) return false;
+  if (POLICY_DEFAULTS.attendance.uploaderExceptions.secretaryDeputy.includes(actor.role)) return true;
+  const workgroupId = activity.workgroupId || workgroupIdFor('activity', activity.id);
+  if (hasWorkgroupPermission(db, workgroupId, actor.id, 'activity.attendance.record')) return true;
+  const group = activity.hostGroupId && groupOf(db, activity.hostGroupId);
+  // 承办小组口径与前端 `attendance.js::_activityPartyGroup` 完全同源（R10-D07）：
+  // 优先 hostGroupId 现查的小组名（党小组改名后权限不断链），名称快照 hostGroup 仅作兜底，
+  // 最后回退组织者所属小组。
+  const hostGroupName = (group ? group.name : null)
+    || activity.hostGroup
+    || (activity.organizer ? (userOf(db, activity.organizer)?.partyGroup || null) : null);
+  const policyRoles = POLICY_DEFAULTS.attendance.recorderByType[activity.type] || [];
+  const isHostGroupLeader = isPartyGroupLeaderRole(actor.role)
+    && !!hostGroupName && actor.partyGroup === hostGroupName
+    && (!!group ? group.branchId === ownBranch(actor) : true);
+  const isActivityOrganizer = activity.organizer === actor.id
+    || (Array.isArray(activity.assignments)
+      && activity.assignments.some((item) => item?.personId === actor.id && item.role === 'organizer'));
+
+  if (activity.type === '党小组会') return isHostGroupLeader || isActivityOrganizer;
+  if (policyRoles.length > 0) return policyRoles.includes(actor.role);
+  return isActivityOrganizer;
+}
+
+export function attendanceWriteDeny(db, actor, attendance) {
+  const activity = attendance?.activityId && activityOf(db, attendance.activityId);
+  if (!activity) return { status: 400, error: '活动考勤必须关联已存在的活动' };
+  if (!attendanceOperationAllowed(db, actor, activity, attendance.personId)) return { status: 403, error: '无权限：当前账号不能为该支部或活动登记此人员考勤' };
+  if (!Object.values(AttendanceStatus).includes(attendance.status)) return { status: 400, error: '考勤状态无效' };
+  return null;
+}
+
+/** 确认权（2026-10-22 第八轮 P1）：考勤确认只看角色，不看「上传位」。 */
+export const ATTENDANCE_CONFIRM_ROLES = new Set(['disc-commissioner', ...SECRETARY_AND_DEPUTY_ROLES]);
+
+/**
+ * 考勤确认门：纪检 / 支书 / 副支书可确认本支部考勤；
+ * 只允许首次确认（已有确认人不得改写），且确认人必须是当前登录人。
+ * @returns {{status:number,error:string}|null}
+ */
+export function attendanceConfirmDeny(db, actor, previous, next) {
+  if (!actor) return { status: 401, error: '未登录' };
+  if (!ATTENDANCE_CONFIRM_ROLES.has(actor.role)) return { status: 403, error: '无权限：考勤确认仅限纪检委员 / 支书 / 副支书' };
+  if (!isAttendanceConfirmOnlyChange(previous, next)) return { status: 403, error: '无权限：考勤确认只能修改确认字段' };
+  const activity = next?.activityId && activityOf(db, next.activityId);
+  if (!activity) return { status: 400, error: '活动考勤必须关联已存在的活动' };
+  if (ownBranch(actor) !== (activity.branchId || DEFAULT_BRANCH_ID)) return { status: 403, error: '无权限：不能确认其他支部的考勤' };
+  if (previous.confirmedBy) return { status: 403, error: '考勤已确认，确认人留痕不可改写' };
+  if (previous.returnedBy) return { status: 403, error: '该记录已打回，须由上传方重新确认后再确认' };
+  if (next.confirmedBy !== actor.id) return { status: 403, error: '无权限：确认人须为当前登录人' };
+  return null;
+}
+
+export function snapshotScopeDeny(db, payload, actor, read) {
+  if (!ownBranch(actor)) return NO_BRANCH_MESSAGE;
+  if (['users', 'branches'].some((key) => Object.prototype.hasOwnProperty.call(payload, key))) {
+    return '无权限：成员与支部治理记录须走专用语义接口，不能通过整库快照写入';
+  }
+  const protectedKeys = ['workgroups', 'workgroupMembers', 'workgroupGrants', 'workgroupTasks', 'workgroupOutputs', 'attendanceRosters'];
+  if (protectedKeys.some((key) => Object.prototype.hasOwnProperty.call(payload, key))) {
+    return '无权限：工作组关系、授权与应到名单须走各自的语义 API，不能通过整库快照写入';
+  }
+  if (Array.isArray(payload.periodicArchives)) {
+    const branchId = ownBranch(actor);
+    const current = new Map((read ? read.rows('periodic_archive_submissions') : jsonRows(db, 'periodic_archive_submissions')).map((row) => [String(row.id), row]));
+    const incomingIds = new Set();
+    for (const row of payload.periodicArchives) {
+      if (!row?.id || !row.branchId) return '周期归档写入必须包含记录 ID 与支部归属';
+      if (incomingIds.has(String(row.id))) return '周期归档快照中记录 ID 不得重复';
+      const previous = current.get(String(row.id));
+      if (row.branchId !== branchId) {
+        if (previous && previous.branchId === row.branchId && JSON.stringify(previous) === JSON.stringify(row)) {
+          incomingIds.add(String(row.id));
+          continue;
+        }
+        return '无权限：周期归档只能写入当前支部记录';
+      }
+      if (previous && (previous.branchId || DEFAULT_BRANCH_ID) !== branchId) return '无权限：不能跨支部修改周期归档';
+      incomingIds.add(String(row.id));
+    }
+  }
+  if (Array.isArray(payload.taskforces)) {
+    const current = new Map((read ? read.rows('taskforces') : jsonRows(db, 'taskforces')).map((row) => [String(row.id), row]));
+    const incomingIds = new Set(payload.taskforces.filter((row) => row?.id).map((row) => String(row.id)));
+    for (const next of payload.taskforces) {
+      if (!next?.id) continue;
+      if (next.status !== undefined && !isTaskforceStatus(next.status)) {
+        return `工作组状态无效：${String(next.status)}`;
+      }
+      const previous = current.get(String(next.id));
+      if (!previous) return '无权限：新增工作组须走语义创建接口，以同时建立工作组、成员与主任务';
+      if ((next.branchId || DEFAULT_BRANCH_ID) !== (previous.branchId || DEFAULT_BRANCH_ID)) return '无权限：工作组支部归属创建后不可修改';
+      if (JSON.stringify(previous) !== JSON.stringify(next) && (previous.branchId || DEFAULT_BRANCH_ID) !== ownBranch(actor)) return '无权限：不能通过快照修改其他支部工作组';
+      if ((next.workgroupId || workgroupIdFor('taskforce', next.id)) !== (previous.workgroupId || workgroupIdFor('taskforce', previous.id))) return '无权限：工作组关联创建后不可修改';
+      // D-868：专班承办方与活动同口径——创建后不可改；历史缺省允许一次性补选。
+      const prevScope = previous.organizingScope;
+      const nextScope = next.organizingScope;
+      if (prevScope && (prevScope !== nextScope || (previous.hostGroupId || null) !== (next.hostGroupId || null))) {
+        return '无权限：专班承办方创建后不可修改';
+      }
+      if (!prevScope && nextScope) {
+        if (!actor || !['org-commissioner', 'secretary', 'deputy-secretary'].includes(actor.role)) {
+          return '无权限：补选专班承办方须由组织委员或支书操作';
+        }
+        const scopeDeny = taskforceScopeDeny(db, actor, next);
+        if (scopeDeny) return scopeDeny;
+      }
+      if (memberIdentity(previous.members) !== memberIdentity(next.members)) return '无权限：工作组成员须走成员语义接口调整';
+      const transitionedToTerminal = isTaskforceTerminalStatus(next.status) && (!previous || previous.status !== next.status);
+      if (!transitionedToTerminal) continue;
+      const approvedDissolution = isApprovedDissolution(previous, next);
+      if (!approvedDissolution) return '无权限：工作组结束状态不能通过快照变更，须走工作组收尾接口或已排入的表决结论';
+      if (!actor || !['org-commissioner', 'secretary', 'deputy-secretary'].includes(actor.role)) {
+        return '无权限：当前角色不能确认工作组收尾';
+      }
+      if ((previous.branchId || DEFAULT_BRANCH_ID) !== ownBranch(actor)) return '无权限：不能跨支部结束工作组';
+      const closureDeny = taskforceClosureDeny(db, previous);
+      if (closureDeny) return `工作组尚未闭合，不能生效表决结论：${closureDeny.error}`;
+    }
+    for (const id of current.keys()) {
+      if (!incomingIds.has(id)) return '无权限：工作组记录须保留；请使用撤销并留痕，不得经快照物理删除';
+    }
+  }
+  if (Array.isArray(payload.activities)) {
+    const incoming = new Map(payload.activities.filter((row) => row?.id).map((row) => [String(row.id), row]));
+    const current = new Map((read ? read.rows('activities') : jsonRows(db, 'activities')).map((row) => [String(row.id), row]));
+    for (const [id, row] of incoming) {
+      const old = current.get(id);
+      if (!old) return '无权限：新增活动须走活动语义写入口，以同时建立活动工作组';
+      if (memberIdentity(old.assignments) !== memberIdentity(row.assignments)) {
+        return '无权限：工作组成员关系须走 /workgroups/:id/members 语义接口调整';
+      }
+      if ((row.workgroupId || workgroupIdFor('activity', id)) !== (old.workgroupId || workgroupIdFor('activity', id))) return '无权限：活动工作组关联创建后不可修改';
+      if ((row.organizingScope || '') !== (old.organizingScope || '') || (row.hostGroupId || null) !== (old.hostGroupId || null)) {
+        return '无权限：活动承办范围与党小组归属创建后不可修改';
+      }
+      const changed = JSON.stringify(old) !== JSON.stringify(row);
+      if (changed && isDisabledActivityHistory(db, old)) return '无权限：本支部已停用活动组织能力，已结束活动只读保留';
+      if (changed && !activityOperationAllowed(db, actor, old)) return '无权限：不能通过快照修改其他范围的活动';
+      if (row.branchId && row.branchId !== (old.branchId || DEFAULT_BRANCH_ID)) return '无权限：活动支部归属创建后不可修改';
+    }
+    for (const id of current.keys()) {
+      if (!incoming.has(id)) return '无权限：活动物理删除须走级联删除接口';
+    }
+  }
+  if (Array.isArray(payload.attendances)) {
+    const incoming = payload.attendances;
+    const pairKeys = new Set();
+    for (const row of incoming) {
+      const key = `${row?.activityId || ''}\u0000${row?.personId || ''}`;
+      if (!row?.activityId || !row?.personId || pairKeys.has(key)) return '考勤快照中活动与人员必须唯一对应';
+      pairKeys.add(key);
+    }
+    const current = read ? read.ids('attendances') : new Map(db.prepare('SELECT id, data FROM attendances').all().map((r) => [r.id, JSON.parse(r.data)]));
+    const next = new Map(incoming.filter((row) => row?.id).map((row) => [String(row.id), row]));
+    for (const [id, row] of next) {
+      const old = current.get(id);
+      const changed = !old || JSON.stringify(old) !== JSON.stringify(row);
+      if (!changed) continue;
+      if (isDisabledActivityHistory(db, activityOf(db, row.activityId, read))) return '无权限：本支部已停用活动组织能力，已结束活动的考勤只读保留';
+      if (old && old.recordedBy !== row.recordedBy) return '无权限：考勤记录人留痕不可通过快照修改';
+      // 2026-10-22（第八轮 2.8）：确认与「上传位 / 记录人留痕」分离——
+      //   确认只改 confirmed/confirmedBy/confirmedAt，按确认权（纪检 / 支书 / 副支书）放行；
+      //   不再拿 attendanceWriteDeny（上传位）去拦确认，也不允许借确认改 recordedBy。
+      if (old && isAttendanceConfirmOnlyChange(old, row)) {
+        const deny = attendanceConfirmDeny(db, actor, old, row);
+        if (deny) return deny.error;
+        continue;
+      }
+      if (!old && row.recordedBy && row.recordedBy !== actor.id) return '无权限：不能伪造考勤记录人';
+      // 本人「线上参会」申报（SOP-B-5 / `declareOnlineAttend`）：只允许本人新增
+      // 「请假 + onlineAttend=true + 未确认」的自述行；不得记出勤、不得代他人、不得写确认人。
+      const selfOnlineDeclaration = !!actor
+        && row.personId === actor.id
+        && row.status === 'leave'
+        && row.onlineAttend === true
+        && !row.recordedBy;
+      if (selfOnlineDeclaration) continue;
+      const deny = attendanceWriteDeny(db, actor, row);
+      if (deny) return deny.error;
+    }
+    for (const [id, row] of current) {
+      if (next.has(id)) continue;
+      if (isDisabledActivityHistory(db, activityOf(db, row.activityId, read))) return '无权限：本支部已停用活动组织能力，已结束活动的考勤只读保留';
+      const deny = attendanceWriteDeny(db, actor, row);
+      if (deny) return `无权限：不能删除该考勤记录（${deny.error}）`;
+    }
+  }
+  return null;
+}
+
+export function validAssignments(db, actor, assignments, { allowFormalRoster = false, hostGroupId = null, recruitmentScope = 'group', coordinatorId = null } = {}) {
+  if (!Array.isArray(assignments)) return { ok: true, value: [] };
+  if (!ownBranch(actor)) return { ok: false, status: 403, error: NO_BRANCH_MESSAGE };
+  const hostGroup = hostGroupId ? groupOf(db, hostGroupId) : null;
+  const seen = new Set();
+  const rows = [];
+  for (const item of assignments) {
+    const roleAllowed = isWorkgroupMemberRole(item?.role) || (allowFormalRoster && item?.role === 'participant');
+    if (!item || !item.personId || !roleAllowed) return { ok: false, status: 400, error: '工作组成员须包含有效 personId 与 organizer/deep 身份' };
+    const personId = String(item.personId);
+    if (seen.has(personId)) return { ok: false, status: 400, error: '同一人员只能登记一次工作组身份' };
+    seen.add(personId);
+    const user = userOf(db, personId);
+    if (!user) return { ok: false, status: 400, error: `工作组成员不存在：${personId}` };
+    if (memberBranch(user) !== ownBranch(actor)) return { ok: false, status: 403, error: '无权限：工作组成员须属于同一支部' };
+    const row = { personId, role: item.role };
+    // 2026-10-21 批次 499：深度参与者可跨党小组，但必须已有跨组招募标记与组织委员协调人。
+    if (hostGroup && item.role === 'deep' && user.partyGroup && user.partyGroup !== hostGroup.name) {
+      if (recruitmentScope !== 'cross-group' || !coordinatorId) {
+        return { ok: false, status: 403, error: '跨党小组深度参与者须先由组织委员协调（标记跨组招募并指定协调人）' };
+      }
+      row.crossGroup = true;
+      row.coordinatedBy = coordinatorId;
+    }
+    rows.push(row);
+  }
+  return { ok: true, value: rows };
+}
+
+export function createActivityWorkgroup(db, actor, activity) {
+  const id = workgroupIdFor('activity', activity.id);
+  // R9 Task 4.3：建组字段与编辑 / 归档同源（同一投影函数），避免两处各写一份。
+  const workgroup = activityWorkgroupUpdate(db, { ...activity, workgroupId: id }, actor.id);
+  const shapeDeny = workgroupShapeDeny(workgroup);
+  if (shapeDeny) return { ok: false, status: 400, error: shapeDeny };
+  workgroup.createdBy = actor.id;
+  workgroup.createdAt = activity.createdAt || new Date().toISOString();
+  workgroup.migrationState = 'ready';
+  const assignmentRows = Array.isArray(activity.assignments) ? activity.assignments : [];
+  const formalRoster = usesFormalMeetingRoster(activity);
+  if (!formalRoster && assignmentRows.some((row) => row?.role === 'participant')) {
+    return { ok: false, status: 400, error: '活动普通参与者请通过报名登记，不能写入工作组成员' };
+  }
+  const membership = validAssignments(db, actor, assignmentRows, {
+    allowFormalRoster: formalRoster,
+    hostGroupId: workgroup.hostGroupId,
+    recruitmentScope: workgroup.recruitmentScope,
+    coordinatorId: workgroup.crossGroupCoordinatorId,
+  });
+  if (!membership.ok) return membership;
+  const members = workgroupMembers(membership.value);
+  // 2026-10-21 批次 499：兼容镜像 assignments 与成员主源同形（含 crossGroup/coordinatedBy）。
+  activity.assignments = membership.value;
+  const run = db.transaction(() => {
+    // 活动行用裸 INSERT：`db.js` 的 `idx_activities_source_branch`（支部 × 党委原件）是部分唯一索引，
+    // `INSERT OR REPLACE` 会静默替换冲突副本；唯一冲突转 409（判例 signup-write-guard.js:105-116）。
+    try {
+      db.prepare('INSERT INTO activities (id, data) VALUES (?, ?)').run(activity.id, JSON.stringify(activity));
+    } catch (e) {
+      if (/UNIQUE constraint failed/i.test(String(e && e.message))) {
+        throw Object.assign(new Error('同一支部对同一党委活动只能保留一条副本'), { uniqueConflict: true });
+      }
+      throw e;
+    }
+    put(db, 'workgroups', workgroup);
+    for (const member of members) {
+      const row = {
+        id: memberIdFor(id, member.personId), branchId: activity.branchId, workgroupId: id,
+        personId: member.personId, role: member.role, status: 'active',
+        // 2026-10-21 批次 499：跨党小组深参的标记与协调人须随建组写入
+        ...(member.crossGroup ? { crossGroup: true, coordinatedBy: member.coordinatedBy || null } : {}),
+        createdBy: actor.id, createdAt: workgroup.createdAt,
+      };
+      put(db, 'workgroup_members', row);
+    }
+  });
+  try {
+    run();
+  } catch (e) {
+    if (e && e.uniqueConflict) return { ok: false, status: 409, error: e.message };
+    throw e;
+  }
+  return { ok: true, workgroup };
+}
+
+export function createTaskforceWorkgroup(db, actor, taskforce) {
+  if (!ownBranch(actor)) return { ok: false, status: 403, error: NO_BRANCH_MESSAGE };
+  const scopeDeny = taskforceScopeDeny(db, actor, taskforce);
+  if (scopeDeny) return { ok: false, status: 400, error: scopeDeny };
+  const id = workgroupIdFor('taskforce', taskforce.id);
+  const workgroup = {
+    id, branchId: ownBranch(actor), kind: 'taskforce', sourceType: 'taskforce', sourceId: taskforce.id,
+    name: taskforce.name || taskforce.id, status: workgroupStatusForTaskforce(taskforce.status),
+    organizingScope: taskforce.organizingScope,
+    hostGroupId: taskforce.organizingScope === ACTIVITY_SCOPES.PARTY_GROUP ? (taskforce.hostGroupId || null) : null,
+    createdBy: actor.id, createdAt: taskforce.createdAt || new Date().toISOString(), migrationState: 'ready',
+  };
+  const shapeDeny = workgroupShapeDeny(workgroup);
+  if (shapeDeny) return { ok: false, status: 400, error: shapeDeny };
+  const membership = validAssignments(db, actor, taskforce.members || []);
+  if (!membership.ok) return membership;
+  const run = db.transaction(() => {
+    put(db, 'taskforces', taskforce);
+    put(db, 'workgroups', workgroup);
+    for (const member of membership.value) {
+      put(db, 'workgroup_members', {
+        id: memberIdFor(id, member.personId), branchId: workgroup.branchId, workgroupId: id,
+        personId: member.personId, role: member.role, status: 'active',
+        createdBy: actor.id, createdAt: workgroup.createdAt,
+      });
+    }
+    const purpose = String(taskforce.task || '').trim();
+    if (purpose) put(db, 'workgroup_tasks', {
+      id: `wgt-purpose-${taskforce.id}`, branchId: workgroup.branchId, workgroupId: id,
+      title: purpose, status: TaskStatus.OPEN, isPurpose: true,
+      createdBy: actor.id, createdAt: workgroup.createdAt,
+    });
+    if (purpose) bumpCollectionVersion(db, 'workgroup_tasks');
+  });
+  run();
+  return { ok: true, workgroup };
+}
+

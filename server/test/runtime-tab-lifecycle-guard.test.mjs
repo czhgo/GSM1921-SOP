@@ -29,7 +29,9 @@ const ROOT = join(HERE, '..', '..');
 const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 
 const SHELL = read('docs/src/components/shell/workspace-shell.js');
-const TAB_BAR = read('docs/src/components/shell/tab-bar.js');
+// S4 批次 682：mountTabFailure / 错误卡切到 tab-bar-progress.js ⇒ 读点拼接两件（判据不变）。
+const TAB_BAR = read('docs/src/components/shell/tab-bar.js')
+  + '\n' + read('docs/src/components/shell/tab-bar-progress.js');
 const CALENDAR_TAB = read('docs/src/entries/tabs/secretary/calendar-tab.js');
 const ACTIVITIES_TAB = read('docs/src/entries/tabs/visitor/activities-tab.js');
 const TALENT_TAB = read('docs/src/entries/tabs/org/talent-tab.js');
