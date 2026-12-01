@@ -28,7 +28,8 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
 const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 
-const MODAL = read('docs/src/components/ui/modal.js');
+// S4 679：表单浮窗（openFormModal）已切到 modal-form.js ⇒ 读点拼接两件，判据不变。
+const MODAL = read('docs/src/components/ui/modal.js') + '\n' + read('docs/src/components/ui/modal-form.js');
 const REVIEW_TAB = read('docs/src/entries/tabs/disc/review-tab.js');
 const CALENDAR_TAB = read('docs/src/entries/tabs/secretary/calendar-tab.js');
 // S4 批次 666：写入表单 / 提交逻辑切到同目录两个模块（读点随落点改准，判据不变）。

@@ -612,7 +612,8 @@ export const SMALL_TEXT_BY_VALUE_BASELINE = {"text-[11px]":338,"text-[10px]":0};
 // 2026-11-30 批次 674（S4）：workspace-shell / content-tab / group-progress-tab 拆出 3 个新模块
 //   （transfer / content-tab-docs / group-progress-reports ＋ ledger-cells 中含 text-xs 的 3 件）⇒ 文件数 134 → **137**（处数不动）。
 // 2026-11-30 批次 675（S4）：party-committee-meeting-entry 拆出 sections（含 text-xs）⇒ 文件数 137 → **138**（处数不动）。
-export const TEXT_XS_BASELINE = { total: 1755, files: 138 };
+// 2026-12-01 批次 679（S4）：modal 拆出 modal-form（错误行含 text-xs，modal.js 仍留 nudge 按钮）⇒ 文件数 138 → **139**（处数不动）。
+export const TEXT_XS_BASELINE = { total: 1755, files: 139 };
 
 /** 「段落/导语档」基线（2026-09-27 文本档位统一批，给 `text-tier-guard.test.mjs` 消费）
  *  `文件 → { c: 处数, v: 出现档位（px） }`
@@ -840,7 +841,8 @@ export const RAW_INPUT_BASELINE = {
   'docs/src/components/record/todo-tab-shell.js': 1,
   'docs/src/components/sections/references.js': 9,
   'docs/src/components/ui/list-filter.js': 2,
-  'docs/src/components/ui/modal.js': 3,
+  // 2026-12-01 批次 679（S4）：`openFormModal` 切到 modal-form.js ⇒ 裸输入条目随落点改签（3 处不变）。
+  'docs/src/components/ui/modal-form.js': 3,
   'docs/src/components/ui/void-record.js': 1,
   'docs/src/entries/pages/activity-entry-widgets.js': 4,
   'docs/src/entries/pages/branch-config-entry.js': 2,

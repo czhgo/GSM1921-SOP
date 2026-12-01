@@ -14,7 +14,7 @@ import { loadMakeupTasks, saveMakeupTasks } from '../../../services/activity/mak
 import { AttendanceStatus, ATTENDANCE_STATUS_LABELS } from '../../../core/domain/domain.js?v=20261120a';
 import { POLICY_DEFAULTS, isAttendanceOverdue } from '../../../core/domain/policy-defaults.js?v=20261120a';
 import { AuthStore } from '../../../services/core/auth.js?v=20261120a';
-import { openFormModal } from '../../../components/ui/modal.js?v=20261120a';
+import { openFormModal } from '../../../components/ui/modal-form.js?v=20261120a';
 import { showToast, todayLocal } from '../../../core/base/utils.js?v=20261120a';
 // 活动「已归档」口径单一源（2026-09-13 收敛）：替代手写 !a.archived
 import { isActivityArchived } from '../../../core/domain/constants.js?v=20261120a';

@@ -10,7 +10,7 @@ import { getPersonName } from '../../services/member/person.js?v=20261120a';
 import { renderReactions, bindReactions } from './reactions.js?v=20261120a';
 import { ISSUE_STATUS_LABELS, ISSUE_CLOSED_REASON_LABELS } from '../../core/domain/constants.js?v=20261120a';
 import { badgeHtml } from '../ui/badges.js?v=20261120a';
-import { openFormModal } from '../ui/modal.js?v=20261120a';
+import { openFormModal } from '../ui/modal-form.js?v=20261120a';
 
 import { emptyStateHtml } from '../ui/empty-state.js?v=20261120a';
 import { renderCardHeader } from '../shell/page-frame.js?v=20261120a';

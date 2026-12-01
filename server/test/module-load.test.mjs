@@ -430,7 +430,6 @@ const LARGE_FILE_BASELINE = Object.freeze({
   'docs/src/services/core/auth.js': 1046,
   'server/routes/resources/gates/gates.js': 958,
   'server/scripts/audit/endpoint-map.mjs': 907,
-  'docs/src/components/ui/modal.js': 912,
 });
 
 test('E6 文件行数上限：源文件 >800 行进只减不增基线（新超限 / 超基线即红）', () => {

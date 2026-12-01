@@ -74,11 +74,11 @@ import { ApiAdapter } from '../../data/adapters/api-adapter.js?v=20261120a';
 import { beginWriteScope, endWriteScope } from '../../core/session/pending-writes.js?v=20261120a';
 import { getAdapter } from '../../data/data-adapter.js?v=20261120a';
 import { renderWorkgroupMemberEditor, bindWorkgroupMemberEditor } from '../../components/governance/panels/workgroup-member-editor.js?v=20261120a';
-import { openModal, closeModal, openFormModal, confirmDanger, confirmAction } from '../../components/ui/modal.js?v=20261120a';
+import { openModal, closeModal, confirmDanger, confirmAction } from '../../components/ui/modal.js?v=20261120a';
+import { openFormModal } from '../../components/ui/modal-form.js?v=20261120a';
 // 汇报汇总（批次 500 · B-499-2）：活动 / 专班上下文按工作组汇总；渲染复用汇报收件箱，不另造第二套。
 import { IssueStore } from '../../services/governance/issues.js?v=20261120a';
 import { bindReportInbox } from '../../components/record/reporting.js?v=20261120a';
-
 import { emptyStateHtml } from '../../components/ui/empty-state.js?v=20261120a';
 import { renderCardHeader } from '../../components/shell/page-frame.js?v=20261120a';
 import { cardEl, ACTIVITY_TYPE_COLORS, currentUser, myId, selectedBranchId, ACTIVITY_PAGE_STATE } from './activity-entry-context.js?v=20261120a';

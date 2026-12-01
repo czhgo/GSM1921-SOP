@@ -11,7 +11,7 @@
 // ════════════════════════════════════════════════════════════════
 
 import { badgeHtml } from '../../ui/badges.js?v=20261120a';
-import { openFormModal } from '../../ui/modal.js?v=20261120a';
+import { openFormModal } from '../../ui/modal-form.js?v=20261120a';
 import { showToast, getBasePath, todayLocal, escHtml } from '../../../core/base/utils.js?v=20261120a';
 import { pageHref } from '../../../core/base/page-url.js?v=20261120a';
 import { ROLE_LABELS } from '../../../core/domain/constants.js?v=20261120a';

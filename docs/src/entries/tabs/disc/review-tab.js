@@ -10,7 +10,8 @@ import { loadActivities } from '../../../services/activity/activity.js?v=2026112
 // R7-33：复盘「超期」按「活动日 + 复盘提交期限（policy）」现算，不再直读记录上的 overdue 快照
 import { isReviewOverdue } from '../../../core/domain/policy-defaults.js?v=20261120a';
 import { showToast, escHtml, fmtLocalDate } from '../../../core/base/utils.js?v=20261120a';
-import { openFormModal, openModal, closeModal } from '../../../components/ui/modal.js?v=20261120a';
+import { openModal, closeModal } from '../../../components/ui/modal.js?v=20261120a';
+import { openFormModal } from '../../../components/ui/modal-form.js?v=20261120a';
 // 批次 352（`D-746` · `D-744`② 业务过程类余项）：经验沉淀「作废（软）」——统一写口 ＋ 支委层判据
 import * as SoftVoid from '../../../services/governance/soft-void.js?v=20261120a';
 import { openVoidModal } from '../../../components/ui/void-record.js?v=20261120a';

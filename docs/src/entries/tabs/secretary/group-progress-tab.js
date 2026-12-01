@@ -53,7 +53,8 @@ import { showToast, escHtml as esc, getBasePath, todayLocal } from '../../../cor
 import { activityTypeBadgeVariant, DEFAULT_BRANCH_ID } from '../../../core/domain/constants.js?v=20261120a';
 import { badgeHtml } from '../../../components/ui/badges.js?v=20261120a'; // 扎口出口（批次 304 收回，勿直连 badge.js）
 import { renderDataTable } from '../../../components/ui/data-table.js?v=20261120a'; // 活动台账表格单一出口（批次 540）
-import { openModal, closeModal, openFormModal } from '../../../components/ui/modal.js?v=20261120a';
+import { openModal, closeModal } from '../../../components/ui/modal.js?v=20261120a';
+import { openFormModal } from '../../../components/ui/modal-form.js?v=20261120a';
 import { renderTabHeader, renderCardHeader } from '../../../components/shell/page-frame.js?v=20261120a';
 // 党小组一等实体服务层（组清单 / 写口 / 权限门 / 留痕——组名唯一来源，禁本文件手写组名数组）
 import {

@@ -54,7 +54,8 @@ import { ROLE_LABELS, RESIDENCE } from '../../../core/domain/constants.js?v=2026
 import { showToast, escHtml as esc, getBasePath, smoothScroll, flashHighlight } from '../../../core/base/utils.js?v=20261120a';
 // 批次 540 波次 1：待办跳转的成员定位目标（roster→member）
 import { PendingTarget } from '../../../core/session/pending-target.js?v=20261120a';
-import { openModal, closeModal, openFormModal } from '../../../components/ui/modal.js?v=20261120a';
+import { openModal, closeModal } from '../../../components/ui/modal.js?v=20261120a';
+import { openFormModal } from '../../../components/ui/modal-form.js?v=20261120a';
 // 统一成员档案编辑模态（成员名册行内「编辑」入口；模态内按字段分流：档案属性立即生效 / 制度变更报支书确认）
 import { openPersonEditModal } from '../../../components/governance/pickers/pickers.js?v=20261120a';
 // 纯逻辑（可单测）：新增表单校验

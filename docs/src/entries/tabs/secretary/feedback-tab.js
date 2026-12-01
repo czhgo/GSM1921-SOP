@@ -17,7 +17,8 @@ import { badgeHtml, badgeVariantClass } from '../../../components/ui/badges.js?v
 // 翻页控件单一源（批次 38：全站手写翻页一律并轨 pagerHtml）
 import { pagerHtml } from '../../../components/ui/pager.js?v=20261120a';
 import { renderTabHeader, renderCardHeader } from '../../../components/shell/page-frame.js?v=20261120a';
-import { openFormModal, confirmDanger } from '../../../components/ui/modal.js?v=20261120a';
+import { confirmDanger } from '../../../components/ui/modal.js?v=20261120a';
+import { openFormModal } from '../../../components/ui/modal-form.js?v=20261120a';
 
 import { emptyStateHtml } from '../../../components/ui/empty-state.js?v=20261120a';
 // 范围标签单一源（批次 525 · #2：反馈页与意见反馈页同一口径，不另抄一份）

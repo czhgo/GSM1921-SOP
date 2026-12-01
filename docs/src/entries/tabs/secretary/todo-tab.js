@@ -63,8 +63,8 @@ import { AuthStore, currentUserId } from '../../../services/core/auth.js?v=20261
 // 逐条催办（2026-09-10 支书裁定；2026-09-18 批次 88 抽到共享壳 createUrgeController，
 // 与组织委员台共用同一实现；判据仍在 services/governance/todo.js::urgeRolesOf，未改）
 import { setState } from '../../../core/base/state.js?v=20261120a';
-import { openModal, closeModal, openFormModal } from '../../../components/ui/modal.js?v=20261120a';
-
+import { openModal, closeModal } from '../../../components/ui/modal.js?v=20261120a';
+import { openFormModal } from '../../../components/ui/modal-form.js?v=20261120a';
 // 生效强调色三件套（R1-A 点⑤：登录人强调色=person 键覆盖，禁止模块加载期快照写死——
 // 一律渲染时经 getAppliedAccentColors 动态解析，改色后随重渲染/刷新生效，与 --app-accent 同源）
 function _accentColors() {

@@ -3136,7 +3136,8 @@ await (async () => {
   
     const HERE = dirname(fileURLToPath(import.meta.url));
     const ROOT = join(HERE, '..', '..');
-    const MODAL = readFileSync(join(ROOT, 'docs/src/components/ui/modal.js'), 'utf8');
+    const MODAL = readFileSync(join(ROOT, 'docs/src/components/ui/modal.js'), 'utf8')
+      + '\n' + readFileSync(join(ROOT, 'docs/src/components/ui/modal-form.js'), 'utf8'); // S4 679：表单浮窗已切出
   
     /** 截取 `function name` / `async function name` / `export function name` 到下一个顶层 export */
     function fnSource(src, name) {
@@ -3223,7 +3224,8 @@ await (async () => {
   
     const HERE = dirname(fileURLToPath(import.meta.url));
     const ROOT = join(HERE, '..', '..');
-    const MODAL = readFileSync(join(ROOT, 'docs/src/components/ui/modal.js'), 'utf8');
+    const MODAL = readFileSync(join(ROOT, 'docs/src/components/ui/modal.js'), 'utf8')
+      + '\n' + readFileSync(join(ROOT, 'docs/src/components/ui/modal-form.js'), 'utf8'); // S4 679：表单浮窗已切出
   
     /** 截取某个导出函数的源码（到下一个顶层 export 为止） */
     function exportSource(name) {
@@ -3312,7 +3314,8 @@ await (async () => {
     const HERE = dirname(fileURLToPath(import.meta.url));
     const ROOT = join(HERE, '..', '..');
     const SRC = join(ROOT, 'docs', 'src');
-    const MODAL = readFileSync(join(SRC, 'components/ui/modal.js'), 'utf8');
+    const MODAL = readFileSync(join(SRC, 'components/ui/modal.js'), 'utf8')
+      + '\n' + readFileSync(join(SRC, 'components/ui/modal-form.js'), 'utf8'); // S4 679：表单浮窗已切出
     const CSS = readFileSync(join(SRC, 'styles.css'), 'utf8');
   
     const read = (rel) => readFileSync(join(SRC, rel), 'utf8');
@@ -3565,7 +3568,8 @@ await (async () => {
     const HERE = dirname(fileURLToPath(import.meta.url));
     const ROOT = join(HERE, '..', '..');
     const SRC = join(ROOT, 'docs', 'src');
-    const MODAL = readFileSync(join(SRC, 'components/ui/modal.js'), 'utf8');
+    const MODAL = readFileSync(join(SRC, 'components/ui/modal.js'), 'utf8')
+      + '\n' + readFileSync(join(SRC, 'components/ui/modal-form.js'), 'utf8'); // S4 679：表单浮窗已切出
   
     /** 扫描文件数下限（实测 docs/src 下 .js 远多于 100；低于此值说明扫描面被改坏） */
     const FILE_FLOOR = 100;
@@ -3682,7 +3686,8 @@ await (async () => {
   
     const HERE = dirname(fileURLToPath(import.meta.url));
     const ROOT = join(HERE, '..', '..');
-    const MODAL = readFileSync(join(ROOT, 'docs/src/components/ui/modal.js'), 'utf8');
+    const MODAL = readFileSync(join(ROOT, 'docs/src/components/ui/modal.js'), 'utf8')
+      + '\n' + readFileSync(join(ROOT, 'docs/src/components/ui/modal-form.js'), 'utf8'); // S4 679：表单浮窗已切出
   
     const KNOWN = ['text', 'number', 'date', 'time', 'email', 'tel', 'url', 'password'];
   
@@ -3749,7 +3754,8 @@ await (async () => {
     const HERE = dirname(fileURLToPath(import.meta.url));
     const ROOT = join(HERE, '..', '..');
     const SRC = join(ROOT, 'docs', 'src');
-    const MODAL = readFileSync(join(SRC, 'components/ui/modal.js'), 'utf8');
+    const MODAL = readFileSync(join(SRC, 'components/ui/modal.js'), 'utf8')
+      + '\n' + readFileSync(join(SRC, 'components/ui/modal-form.js'), 'utf8'); // S4 679：表单浮窗已切出
     const LOGIN = readFileSync(join(SRC, 'entries/pages/login-entry.js'), 'utf8');
     const WIZARD = readFileSync(join(SRC, 'components/governance/wizard/org-setup-wizard.js'), 'utf8');
   

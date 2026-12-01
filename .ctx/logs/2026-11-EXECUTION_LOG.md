@@ -10,6 +10,16 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 679（2026-12-01）· S4 第 14 批：modal.js 912→702（表单浮窗切出）
+
+- **为什么**：`components/ui/modal.js` 把「模态底座（打开 / 关闭 / 焦点 / 取消 / busy / 确认类）」与「表单浮窗 `openFormModal`（字段转表单 → 提交 / 错误 / 忙态）」连成 912 行（E6 口径）；后者是独立边界，本批整块切出。
+- **做法**：新建 `modal-form.js` 217（`openFormModal` ＋ 开发期类型判定 `_isDevEnv`），依赖方向单向（form → modal，无环）；`modal.js` 保留模态底座与确认类，不再导出 `openFormModal`；11 处调用改从 `modal-form.js` 导入。
+- **拿不准（1 处）**：`activity-entry.js`（800 行）与 `todo-tab.js`（1247 行，基线 1247）都卡在阈值上；导入拆成两行会让文件净增 1 行 ⇒ 同批各回收 1 行空行，保持 E6 口径 800 / 1247 不变（不删断言、不改行为）。
+- **守卫读点 / 校准**：`module-load` E6 删 modal 条目（22→21）；`style-baseline` 裸输入基线条目改指 `modal-form.js`（3 处，条数不变）、text-xs 文件数按实况 138→139（modal.js 仍留 nudge 按钮、新文件错误行各 1 处，处数 1755 不动）；`color-ratchet` 调色板文字基线改指 `modal-form.js`；`component-ratchet` 6 处 MODAL 读点、`frontend-foundations` 1 处 MODAL 读点均改为「modal.js ＋ modal-form.js」拼接（判据不变）；`date-canon` D1c 行号 331→332（导入拆行致下方漂移）。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿（197.7s）**；`test:daily` **270 全绿（118.7s）**；`module-load` 7/7（E4 8 页真机装配「支书台 / 纪检台 / 组长台 / 活动详情 / 通知 / 消息 / 归档 / 个人总表」各 51–52 个 API 响应 / 4xx 0）。
+- **真机**：本批浏览器子代理仅作复核；以 Playwright 直连 3000 实测 `openFormModal`——浮窗打开（overlay / label[for] / 控件 id 三件齐）、填值提交后回调收到 `{name:'测试值'}`、浮窗关闭，全通过。
+- **边界**：导出符号面与调用路径按落点拆分（`openFormModal` 不再由 `modal.js` 导出，全站 11 处调用已同批改准）；模态底座行为零变化；E6 余 21 条（docs/src 17 ＋ server 4，含冻结件 2）；不 push（`D-935`）。
+
 ## 批次 678（2026-12-01）· S4 第 13 批：person.js 937→700（覆盖层与 mock 写口切出）
 
 - **为什么**：成员服务把「PersonStore 门面 / 覆盖层合并 / 字段净化 / mock 保存与移除 / 整支部替换 / 引用守卫 / api 写链 / 账号改名」连成 937 行；本批按「覆盖层与 mock 写口」一个既有边界切出，门面与 `liveMembers` 留入口。
