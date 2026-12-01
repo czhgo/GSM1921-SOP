@@ -73,7 +73,10 @@ test('T5 无裸文本输入：<input> 仅复选框，且不手写 .input-flat', 
 });
 
 test('T6 api-adapter::committeeContent 覆盖活动与资料写口', () => {
-  const src = read(ADAPTER);
+  // S4 批次 683：资源分组切到 api-adapter-resources-*.js ⇒ 读点拼接（判据不变）。
+  const src = read(ADAPTER)
+    + '\n' + read('docs/src/data/adapters/api-adapter-resources-a.js')
+    + '\n' + read('docs/src/data/adapters/api-adapter-resources-b.js');
   assert.match(src, /committeeContent:\s*\{/, 'api-adapter 缺 committeeContent 组');
   for (const path of ['/api/v1/committee/activities', '/api/v1/committee/documents', '/api/v1/committee/notices']) {
     assert.ok(src.includes(path), `api-adapter 缺端点：${path}`);

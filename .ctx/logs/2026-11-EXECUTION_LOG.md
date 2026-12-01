@@ -2,13 +2,22 @@
 title: "2026年11月执行日志"
 type: execution_log
 role: "[工程师]+[AI]"
-last_updated: "2026-12-01"
+last_updated: "2026-12-02"
 status: active
 ---
 
 # 2026年11月执行日志
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
+
+## 批次 683（2026-12-02）· S4 第 18 批：api-adapter 1385→101（底座 ＋ 两片资源）
+
+- **为什么**：`api-adapter.js` 是 1385 行单体——HTTP 底座（超时 / 重试 / 冲突 / 读写请求 / 水合窗口）＋ 52 个资源分组方法全放在一个对象里；按「底座 ↔ 资源分组」的既有边界切。
+- **做法**：`api-adapter-helpers.js` 304（原样搬迁 HTTP 工具与 `getApiBaseUrl` 等依赖，导出 `_get/_post/_writeRequest/recordRowVersions` 等）；`api-adapter-resources-a.js` 648（activities…branches 25 组）、`-resources-b.js` 374（appointments…authAudit 27 组）；入口 101 行按原序 spread 合并（52 键序与 HEAD 逐字一致）并把 `beginHydrate/endHydrate` 改为委托底座。
+- **拿不准（1 处）**：helpers 首版漏搬文件顶部 `getApiBaseUrl / getAuthToken / advanceVersionBaselineAfterWrite` 导入（`_request` 运行期 `ReferenceError`，档案写口测试报红）⇒ 补 import 后全绿。
+- **守卫读点 / 基线**：`frontend-foundations` / `committee-content-tab` / `member-flow` / `resource-write-validation` / `workbench-revision-contract` 的 api-adapter 读点拼接三件；`README-server.md` 两处括注符号改指 `api-adapter-resources-b.js`（R2 符号核对）；`module-load` E6 删 api-adapter 条目（15→14）。
+- **读数**：`test:guards` **811/811 ＋ 112/112 全绿（178.4s）**；`test:daily` **270 全绿**；`module-load` 7/7（E4 8 页真机装配 4xx 0）；适配器 / 档案 / 名册 / 委员会内容定向 **84/84**；`ApiAdapter` 52 个资源键序与拆分前逐字一致。
+- **边界**：`ApiAdapter` 对外形状与请求路径零变化；E6 余 14 条（docs/src 11 ＋ server 3，含冻结件 2）；ACTIVE_CONTEXT 按 16KB 预算压缩结构段（细节归 `STRUCTURE_TARGET §四`）；不 push（`D-935`）。
 
 ## 批次 682（2026-12-01）· S4 第 17 批：workgroup-routes 1279→670 ＋ tab-bar 1135→781
 

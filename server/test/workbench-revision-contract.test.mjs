@@ -114,7 +114,9 @@ test('党委支部筛选只纳入明确归属当前支部的记录，支部管�
 
 test('党委选中支部后整页数据请求都带同一支部范围，未选择时不出现“全部明细”入口', async () => {
   const filter = await read('../../docs/src/components/governance/views/branch-filter.js');
-  const adapter = await read('../../docs/src/data/adapters/api-adapter.js');
+  // S4 批次 683：HTTP 底座切到 api-adapter-helpers.js ⇒ 读点拼接（判据不变）。
+  const adapter = await read('../../docs/src/data/adapters/api-adapter.js')
+    + '\n' + await read('../../docs/src/data/adapters/api-adapter-helpers.js');
   assert.match(filter, /url\.searchParams\.set\('branchId',/);
   assert.match(filter, /window\.location\.assign\((?:pageHref\()?url\.toString\(\)/);
   assert.match(filter, /选择支部查看明细/);
@@ -141,7 +143,8 @@ test('党委未选支部时支部管理只显示目录与汇总，选中后才�
 });
 
 test('支部附件下载继承党委工作台所选支部，服务端下载不因缺少范围而误伤', async () => {
-  const adapter = await read('../../docs/src/data/adapters/api-adapter.js');
+  const adapter = await read('../../docs/src/data/adapters/api-adapter.js')
+    + '\n' + await read('../../docs/src/data/adapters/api-adapter-helpers.js');
   const inspector = await read('../../docs/src/components/record/inspector.js');
   // S4 批次 669：附件下载在 act、照片下载在 photo（读点改准，判据不变）。
   const archive = await read('../../docs/src/entries/tabs/prop/archive-tab-act.js');

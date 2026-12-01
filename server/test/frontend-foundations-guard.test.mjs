@@ -40,7 +40,11 @@ const ACTIVITY = read('docs/src/entries/pages/activity-entry.js');
 // S4 批次 670：对话框 / 下一步 / 工作分工表单进 widgets（读点改准，判据不变）。
 const ACTIVITY_WIDGETS = read('docs/src/entries/pages/activity-entry-widgets.js');
 const PARTY_CONFIG = read('docs/src/entries/tabs/party-committee/party-config-tab.js');
-const API_ADAPTER = read('docs/src/data/adapters/api-adapter.js');
+// S4 批次 683：资源分组与 HTTP 底座切出 ⇒ 读点拼接三件（判据不变）。
+const API_ADAPTER = read('docs/src/data/adapters/api-adapter.js')
+  + '\n' + read('docs/src/data/adapters/api-adapter-helpers.js')
+  + '\n' + read('docs/src/data/adapters/api-adapter-resources-a.js')
+  + '\n' + read('docs/src/data/adapters/api-adapter-resources-b.js');
 
 test('F1 label for/id：四个重点表单的 label 与控件 id 成对', () => {
   const forms = [

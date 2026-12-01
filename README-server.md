@@ -1456,7 +1456,7 @@ npm start                   # 启动服务，默认端口 3000（PORT 可覆盖�
 | POST | `/api/v1/member-confirmations/:id/decide` | 支书/副支书决策 `{decision:'approved'\|'rejected', note?}`；非法 decision 400、已终态 400、不存在 404 | 需登录 + **支书 / 副支书**（`SECRETARY_AND_DEPUTY_ROLES`，副书同权） |
 | GET | `/api/v1/milestones` | 批次里程碑列表（**只读**；内容单一源＝`docs/data/milestones.json`，由 `server/seed.js::seedMilestones()` 播种） | 需登录 |
 
-**依据**：`server/routes/resources/index.js` 末「语义端点：三委数据交接 / 成员变更确认队列 / 批次里程碑」段、`server/db.js::SEMANTIC_TABLES`、`docs/src/data/adapters/api-adapter.js`（`handoffs` / `memberConfirmations` / `milestones` 三组）、`docs/src/services/{handoff,member-confirmation,milestones}.js`（api 形态走服务端 / mock 形态走本地路径）。
+**依据**：`server/routes/resources/index.js` 末「语义端点：三委数据交接 / 成员变更确认队列 / 批次里程碑」段、`server/db.js::SEMANTIC_TABLES`、`docs/src/data/adapters/api-adapter-resources-b.js`（`handoffs` / `memberConfirmations` / `milestones` 三组；S4 批次 683 起资源分组按台分片）、`docs/src/services/{handoff,member-confirmation,milestones}.js`（api 形态走服务端 / mock 形态走本地路径）。
 
 ### 6.14 语义端点：申诉队列 / 反馈未读标记 / 授权审计留痕（`server/routes/resources/index.js`）
 
@@ -1475,7 +1475,7 @@ npm start                   # 启动服务，默认端口 3000（PORT 可覆盖�
 | GET | `/api/v1/auth-audit?branchId=` | 授权审计留痕（只增不改的治理档案；行含 `branchId`） | 需登录 + **支委层**（`BRANCH_COMMISSION_ROLES`）或党委组织员；按支部范围过滤 |
 | POST | `/api/v1/auth-audit?branchId=` | 追加 `{id,targetPersonId,role,scopeRef,action}` 留痕；服务端校验授权链和已发生的同支部角色/成员变更，并写入 `authorizedBy/authorizedAt/branchId`。客户端操作者与时间不采信；党委须显式选支部 | 需登录 + 对应授权权限 |
 
-**依据**：`server/routes/resources/index.js` 末「语义端点：申诉队列 / 反馈未读标记 / 授权审计留痕」段、`server/db.js::SEMANTIC_TABLES`（`attendance_appeals` / `inspection_appeals` / `issue_unread` / `auth_audit`）、`docs/src/data/adapters/api-adapter.js`（`attendanceAppeals` / `inspectionAppeals` / `issueUnread` / `authAudit` 四组）、`docs/src/services/{attendance,inspection,issues,auth}.js`（api 形态走服务端 / mock 形态走本地路径）。
+**依据**：`server/routes/resources/index.js` 末「语义端点：申诉队列 / 反馈未读标记 / 授权审计留痕」段、`server/db.js::SEMANTIC_TABLES`（`attendance_appeals` / `inspection_appeals` / `issue_unread` / `auth_audit`）、`docs/src/data/adapters/api-adapter-resources-b.js`（`attendanceAppeals` / `inspectionAppeals` / `issueUnread` / `authAudit` 四组；S4 批次 683 起资源分组按台分片）、`docs/src/services/{attendance,inspection,issues,auth}.js`（api 形态走服务端 / mock 形态走本地路径）。
 
 ### 6.15 语义端点：工作组 / 活动应到名单 / 周期归档
 

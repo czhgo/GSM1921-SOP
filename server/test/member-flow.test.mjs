@@ -128,7 +128,11 @@ test('S4 撤销流出须清 server 软标记（Q-23-5；三处接线齐备）', 
   assert.match(member, /undo-transfer-out'[\s\S]{0,200}?TRANSFER_OUT_ROLES/, '撤销端点须用与移出同源的角色集');
   assert.match(member, /delete merged\.transferOut/, '撤销端点须清除 transferOut 软标记');
 
-  const adapter = read(join(SRC_DIR, 'data', 'adapters', 'api-adapter.js'));
+  // S4 批次 683：资源分组切到 api-adapter-resources-*.js ⇒ 读点拼接三件（判据不变）。
+  const adapter = read(join(SRC_DIR, 'data', 'adapters', 'api-adapter.js'))
+    + '\n' + read(join(SRC_DIR, 'data', 'adapters', 'api-adapter-helpers.js'))
+    + '\n' + read(join(SRC_DIR, 'data', 'adapters', 'api-adapter-resources-a.js'))
+    + '\n' + read(join(SRC_DIR, 'data', 'adapters', 'api-adapter-resources-b.js'));
   assert.match(adapter, /undoTransferOut\(id\)/, 'api-adapter.members 须暴露 undoTransferOut');
 
   const svc = read(join(SRC_DIR, 'services', 'member', 'member-flow.js'));
