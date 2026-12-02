@@ -30,7 +30,7 @@ import { sanitizeSelfProfile } from '../../docs/src/core/domain/self-profile.js'
 import { canReadMemberProfile, projectMemberProfile } from '../../docs/src/core/domain/profile-access.js';
 // R-26③（2026-10-05 批次 388）：日期口径统一到**本地**（服务端单一源 `services/reporting.js`）
 import { today as todayLocal } from '../services/reporting.js';
-import { actorBranchId, branchSelectionError, selectedBranchRequiredError, recordBranchWriteDeny, requireAssignedBranch, resourceRowsForActor } from './resources/branch-scope.js'; import { aliasMemberChangeRow } from '../data/domain-contract.mjs'; // 2026-11-02 批次 527：成员变更形状单一源（读时别名；不双写）
+import { actorBranchId, branchSelectionError, selectedBranchRequiredError, recordBranchWriteDeny, requireAssignedBranch, resourceRowsForActor } from '../data/branch-scope.js'; import { aliasMemberChangeRow } from '../data/domain-contract.mjs'; // 2026-11-02 批次 527：成员变更形状单一源（读时别名；不双写）
 
 // 全体支委广播常量已移除（2026-10-20 数据生命周期 P1-26）：
 // `committee_broadcasts` 无任何消费端，审批通过的送达由系统通知 `member-change-approved` 完成，

@@ -1,8 +1,8 @@
 import { DEFAULT_BRANCH_ID, BRANCH_COMMISSION_ROLES, SECRETARY_AND_DEPUTY_ROLES, usesFormalMeetingRoster } from '../../../../docs/src/core/domain/constants.js';
 import { TASKFORCE_ACTIVE_STATUSES } from '../../../../docs/src/core/domain/domain.js';
 import { today as todayLocal } from '../../../services/reporting.js';
-import { actorBranchId, resourceBranchId } from '../branch-scope.js';
-import { hasWorkgroupPermission } from '../workgroup-routes.js';
+import { actorBranchId, resourceBranchId } from '../../../data/branch-scope.js';
+import { hasWorkgroupPermission } from '../../../data/workgroup-access.js';
 
 const SIGNUP_ROLES = new Set(['participant', 'organizer', 'deep']);
 const COMMITTEE = new Set(BRANCH_COMMISSION_ROLES);

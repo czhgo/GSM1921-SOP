@@ -6,10 +6,10 @@ import fs from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { requireAuth, requireCommissioner } from './auth.js';
-import { requireAssignedBranch, selectedBranchRequiredError } from './resources/branch-scope.js';
+import { requireAssignedBranch, selectedBranchRequiredError } from '../data/branch-scope.js';
 // 党委角色单一源（勿手写）：下载做支部隔离时，党委（组织级、不属任何支部）跨支部可见
 import { PARTY_STAFF_ROLE as PARTY_STAFF_KEYS } from '../../docs/src/core/domain/constants.js';
-import { branchOrDefault } from './resources/branch-scope.js';
+import { branchOrDefault } from '../data/branch-scope.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // 上传目录（2026-09-18 批次 80 · P1-③）：可由 env UPLOAD_DIR 配置；缺省值不变＝server/uploads。

@@ -14,7 +14,9 @@ import { POLICY_DEFAULTS } from '../../../docs/src/core/domain/policy-defaults.j
 import { bumpCollectionVersion } from '../../db.js';
 import { CAPABILITY_PACKAGE_BY_ID } from '../../../docs/src/core/domain/capability-packages.js';
 import { _assertCapabilityPackageEnabled } from './gates/gates.js';
-import { actorBranchId, branchSelectionError, selectedBranchRequiredError } from './branch-scope.js';
+import { actorBranchId, branchSelectionError, selectedBranchRequiredError } from '../../data/branch-scope.js';
+// 2026-12-02 批次 687：工作组授权读判定下沉 `server/data/workgroup-access.js`（与报名守卫共用）。
+import { hasWorkgroupPermission } from '../../data/workgroup-access.js';
 import { deriveExpectedRosterIds } from '../../../docs/src/services/activity/attendance-roster.js';
 import { isWorkgroupMemberRole, WORKGROUP_MEMBER_ROLES, workgroupMembers } from '../../../docs/src/services/activity/workgroup-members.js';
 import { WORKGROUP_PERMISSION_TEMPLATES_BY_KIND } from '../../../docs/src/core/domain/workgroup-policy.js';
@@ -181,13 +183,7 @@ export function approvedTaskforceDissolutionWorkgroups(db, payload, actor, read)
   return updates;
 }
 
-export function hasWorkgroupPermission(db, workgroupId, personId, permissionKey) {
-  const member = workgroupMembers(membersOf(db, workgroupId)).some((row) => row.personId === personId);
-  const workgroup = workgroupOf(db, workgroupId);
-  return !!workgroup && isWorkgroupWritableStatus(workgroup.status) && member && jsonRows(db, 'workgroup_grants').some((grant) => grant.workgroupId === workgroupId
-    && grant.personId === personId && grant.status === 'active'
-    && Array.isArray(grant.permissionKeys) && grant.permissionKeys.includes(permissionKey));
-}
+export { hasWorkgroupPermission };
 
 /**
  * 工作组挂靠形状校验（D-868）：`kind` / `sourceType` / `sourceId` 必须同时成立且一致。

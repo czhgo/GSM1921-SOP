@@ -3,7 +3,7 @@ title: "架构演进——组件化落地评估与轻量插件化设计"
 type: design
 role: "[工程师]+[AI]"
 created: 2026-08-22
-last_updated: 2026-11-29
+last_updated: 2026-12-02
 status: active
 related_files: [DATA_MODEL.md, SOP_WEBSITE_GUIDE.md, DEPLOYMENT_GUIDE.md, ../module/PUBLIC_ENTRANCE.md, ../../03_doc_system/ARCHITECTURE.md, ../../05_ai_coding/README.md]
 ---
@@ -206,7 +206,7 @@ related_files: [DATA_MODEL.md, SOP_WEBSITE_GUIDE.md, DEPLOYMENT_GUIDE.md, ../mod
 
 | 域 | 判据落点（`文件:函数`） | 现状 |
 |---|---|---|
-| 全部通用资源集合（`RESOURCE_TABLES` 全表） | `server/routes/resources/index.js::_resourceRowsForActor` → `server/routes/resources/branch-scope.js::resourceRowsForActor` | 已接线；例外见 10.7-1 |
+| 全部通用资源集合（`RESOURCE_TABLES` 全表） | `server/routes/resources/index.js::_resourceRowsForActor` → `server/data/branch-scope.js::resourceRowsForActor` | 已接线；例外见 10.7-1 |
 | 活动 / 通知 / 支部资料（本支部 ＋ 党委可见行并集） | `branch-scope.js::resourceRowsForActor`（`isCommitteeRow` / `targetsBranch` / `isLoginVisible` / `isWithdrawnPublic`） | 已接线 |
 | 待办 `todos`（含 `branchLegacy` 兼容期） | `branch-scope.js::resourceBranchId`（`name === 'todos'` 分支）＋ `resourceRowsForActor`（todos 分支） | 已接线；与 `todo-groups` 判据不同（10.7-3/4） |
 | 归档记录 `archiveRecords`（未归属只给党委） | `branch-scope.js::resourceBranchId` ＋ `resourceRowsForActor`（archiveRecords 分支） | 支部读口已接线；匿名读口失守（10.7-1） |
@@ -303,9 +303,9 @@ related_files: [DATA_MODEL.md, SOP_WEBSITE_GUIDE.md, DEPLOYMENT_GUIDE.md, ../mod
 
 | 步 | 文件 | 改法 |
 |---|---|---|
-| 1 | `server/routes/resources/branch-scope.js` | 新增 `resolveRowBranchId`（行级）与 `resolveBranchIdForActor`（请求级）两个解析入口；缺字段回落改为 `LEGACY_DEFAULT_BRANCH_FALLBACK` 白名单（每条带 reason）；未登记域解析不出即 `null` |
+| 1 | `server/data/branch-scope.js` | 新增 `resolveRowBranchId`（行级）与 `resolveBranchIdForActor`（请求级）两个解析入口；缺字段回落改为 `LEGACY_DEFAULT_BRANCH_FALLBACK` 白名单（每条带 reason）；未登记域解析不出即 `null` |
 | 2 | `server/routes/todo-groups.js` | 删 `_scopeBranchId` / `_belongsTo` 自带判据，改调上表两个函数；`_visibleTodos` 直接复用 `resourceRowsForActor`（与 `GET /todos` 同判） |
-| 3 | `server/routes/resources/branch-scope.js` | 删 `!targetBranchId ⇒ return rows` 失败开放；匿名 / 无支部上下文只放行 `publishScope='public'` 且未过期的党委行 |
+| 3 | `server/data/branch-scope.js` | 删 `!targetBranchId ⇒ return rows` 失败开放；匿名 / 无支部上下文只放行 `publishScope='public'` 且未过期的党委行 |
 | 3 | `server/routes/report.js` | 三处 `actorBranchId(...) \|\| req.query.branchId \|\| null` 收敛为 `resolveBranchIdForActor`（口径不变） |
 | 5 | `server/test/branch-resolve-single-source-guard.test.mjs` | 常驻守卫：`server/routes/**` 新增 `\|\| DEFAULT_BRANCH(_ID)` 即红，存量按文件基线只减不增 |
 | 5 | `server/test/doc-lifecycle-guard.test.mjs` | 行号引用校验扩面到 `content/**`（复用 R1 同一解析；存量 26 条失效引用登记基线，只减不增） |

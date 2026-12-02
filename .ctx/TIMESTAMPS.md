@@ -39,7 +39,7 @@ dynamic_role:
 | --------- | ------------- | -------- | ------ | ------ |
 | README.md | 2026-11-26 | — | [用户]+[AI] | 产品 README：是什么 / 给谁用 / 三分钟试用 / 部署 / 去哪深入 ＋ 附录（功能地图 · 真机台账 · 开发路径指针）；批次 642 重排 |
 | README-members.md | 2026-10-16 | — | [用户]+[AI] | 支部成员版说明；匿名反馈为登录后的支部内闭环，处置权不含揭名权（`D-824`）。 |
-| README-server.md | 2026-11-29 | — | [用户]+[AI] | 后端对接说明书；2026-11-24 批次 621：380 处「文件:行号」改为「文件 ＋ 括注符号」（`D-922`）；批次 642：测试读数改为指针（不重复预算数）；批次 660 写门文件路径改到 `resources/gates/` |
+| README-server.md | 2026-12-02 | — | [用户]+[AI] | 后端对接说明书；2026-11-24 批次 621：380 处「文件:行号」改为「文件 ＋ 括注符号」（`D-922`）；批次 642：测试读数改为指针（不重复预算数）；批次 687：store / branch-scope / snapshot-versions 路径改到 `server/data/` |
 | CLAUDE.md | 2026-12-02 | — | [工程师]+[AI] | 宪法＋路由：`H10.4` 判例转规范须给判据（`D-930`）· `H25` 机检只定位（`D-941`）· `H20.3-7` 人工核三列呈现（`D-942`）；`H20.5` / `H40.4` / `H30` 见 `D-923`；丙部 `P-10` 按 `D-946` 归档清零 |
 | CHECKLIST.md | — | — | — | 🗑️ 已删除（迁移至 content/05_ai_coding/DATA_CONSISTENCY_CHECKLIST.md） |
 | LICENSE | 2026-05-18 | — | [用户] |  |
@@ -131,7 +131,7 @@ dynamic_role:
 | content/03_doc_system/ARCHITECTURE.md | 2026-11-28 | — | [工程师]+[AI] | 核心架构与单一事实源（2026-09-25 三份合一）；结构树与 `.ctx` 白名单 7→10 对齐、补齐各层文件、`data/` 改三子目录描述。 |
 | content/03_doc_system/STRUCTURE_TARGET.md | 2026-12-02 | — | [工程师]+[AI] | 结构目标 ADR（`D-942`）：五条设计原则、目标树、S1–S4 迁移批次与验收 / 回滚；S1a 已完成（批次 645） |
 | content/03_doc_system/DOC_MAP.md | 2026-11-28 | — | [工程师]+[AI] | 全局文档导航：五类载体索引 ＋ 目录作用表；补三行、`docs/src` 改 8 子目录（含 data 三子目录）、`workspace` 改 8 页。 |
-| content/03_doc_system/NUMBERING_REGISTRY.md | 2026-11-28 | — | [工程师]+[AI] | 编号注册表（全仓唯一分配器）：SD 70 条清单 ＋ 分配流水；规则正文在 `OPERATIONS_GUIDE §9.6/§9.7`；机检 `numbering-audit`；批次 644 D 下一号 944。 |
+| content/03_doc_system/NUMBERING_REGISTRY.md | 2026-12-02 | — | [工程师]+[AI] | 编号注册表（全仓唯一分配器）：SD 70 条清单 ＋ 分配流水；规则正文在 `OPERATIONS_GUIDE §9.6/§9.7`；机检 `numbering-audit`；D 下一号 947（批次 687 落 D-946） |
 | content/03_doc_system/SSOT_REGISTRY.md | 2026-11-29 | — | [工程师]+[AI] | SSOT 事实登记表：允许重复＝「有对账 ∧ 已登记」；5 条在册 ＋ 5 条不登记理由；机检 `ssot-audit`（S23）；批次 644 改准 §三 第 5 条措辞。 |
 | content/03_doc_system/TERMINOLOGY.md | 2026-11-24 | — | [工程师]+[AI] | 术语表（全仓唯一术语定义源）：20 条 × 9 字段；`OPERATIONS_GUIDE §19` 与 `sop/INDEX.md` 只留指针。 |
 | content/03_doc_system/SSOT_INDEX.md | 2026-09-15 | — | [工程师]+[AI] | 🗑️ **已删除**（**2026-09-25 批次 179（`P.16` 第三批）**：正文**整体并入** `content/03_doc_system/ |
@@ -156,7 +156,7 @@ dynamic_role:
 | content/04_web_design/design-system/COMPONENT_SPEC.md | 2026-09-24 | — | [工程师]+[AI] | 🗑️ **已删除**（**2026-09-24 批次 172**：正文**整体并入** `content/04_web_design/design-syste |
 | content/04_web_design/module/ABOUT_PAGE_DESIGN.md | 2026-10-05 | — | [工程师]+[AI] | 见日志批次 597 |
 | content/04_web_design/deploy/PKU_PARTY_INTEGRATION.md | 2026-09-20 | — | [工程师]+[AI] | 🗑️ **已删除**：正文**整体并入** `content/04_web_design/deploy/DEPLOYMENT_GUIDE.md` 的 **§六 |
-| content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md | 2026-11-29 | — | [工程师]+[AI] | 见日志批次 597；批次 662 快照投影指针改到 `resources/snapshot-routes.js` |
+| content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md | 2026-12-02 | — | [工程师]+[AI] | 见日志批次 597；批次 662 快照投影指针改到 `resources/snapshot-routes.js`；批次 687 支部范围路径改到 `server/data/branch-scope.js` |
 | content/04_web_design/evolution/archive/BRANCH_WORK_MAP.md | 2026-11-24 | — | [工程师]+[AI] | 支部工作地图档案（2026-10-28 页签命名改准） |
 | content/04_web_design/evolution/archive/DESIGN_METHODOLOGY.md | 2026-11-08 | — | [工程师]+[AI] | 方法论档案（2026-09-26 补行） |
 | content/04_web_design/contracts/PARTY_COMMITTEE_DESIGN.md | 2026-11-28 | — | [工程师]+[AI] | 党委治理契约；2026-11-23 批次 604 增 §2.7 对象挂靠单一源指针（`D-914`） |
@@ -164,7 +164,7 @@ dynamic_role:
 | content/04_web_design/contracts/WORKFLOW_BLOCK_CONTRACT.md | 2026-11-29 | — | [工程师]+[AI] | 块封装契约；批次 609 追加 §8.5 画布 / 块决定 tab 方案稿（待支书定稿）；批次 660 更新写门文件路径（`resources/gates/`） |
 | content/04_web_design/module/PUBLIC_ENTRANCE.md | 2026-11-26 | — | [工程师]+[AI] | 门厅设计已裁定（公开门厅的规范编号 2026-11-10 批次 541 回填为 SD-604）。 |
 | content/04_web_design/deploy/WECHAT_INTEGRATION.md | 2026-09-05 | — | [工程师]+[AI] | 🗑️ **已删除**：正文**整体并入** `content/04_web_design/deploy/DEPLOYMENT_GUIDE.md` 的 **§五 |
-| content/05_ai_coding/DATA_CONSISTENCY_CHECKLIST.md | 2026-11-28 | — | [用户]+[AI] | 见日志批次 597 |
+| content/05_ai_coding/DATA_CONSISTENCY_CHECKLIST.md | 2026-12-02 | — | [用户]+[AI] | 见日志批次 597；批次 687 store 路径改到 `server/data/store.js` |
 | content/04_web_design/data/DATA_MODEL.md | 2026-11-28 | — | [工程师]+[AI] | 数据模型与数据流；批次 616 追加附四（双适配器差异与收敛方案，待批）。 |
 | content/04_web_design/data/DATA_CONTRACT.md | 2026-11-18 | — | [工程师]+[AI] | 见日志批次 597 |
 | content/04_web_design/data/DATA_SEED_CONTRACT.md | 2026-11-28 | — | [工程师]+[AI] | 数据种子契约（四类口径 / 逐表必填 / v12 强约束）；守卫 `server/test/seed-contract-guard.test.mjs`。 |
@@ -463,7 +463,7 @@ dynamic_role:
 | server/routes/auth.js | 2026-11-29 | — | [工程师]+[AI] | 登录/token/me；登录固化 `sessions.bra |
 | server/routes/member.js | 2026-11-20 | — | [工程师]+[AI] | 成员与个人档案语义接口；发展对象硬门 ＋ 副支书 roste |
 | server/routes/committee.js | 2026-11-14 | — | [工程师]+[AI] | 议题投票写口；匿名参与记录与 tally 原子提交、重复提交 |
-| server/routes/resources/branch-scope.js | 2026-11-19 | — | [工程师]+[AI] | 服务端支部范围判定（行级 / 请求级 / 版本命名空间单一入 |
+| server/data/branch-scope.js | 2026-12-02 | — | [工程师]+[AI] | 服务端支部范围判定（行级 / 请求级 / 版本命名空间单一入口）；批次 687 由 `routes/resources/` 下沉 `data/` | |
 | server/routes/resources/deputy-policy.js | 2026-11-20 | — | [工程师]+[AI] | 副支书操作权服务端入口（`requireSecretaryA |
 | server/routes/resources/workgroup-routes.js | 2026-11-29 | — | [工程师]+[AI] | 工作组语义 API；成员与权限全量替换在单事务内校验、写入并 |
 | server/routes/resources/gates/signup-write-guard.js | 2026-11-29 | — | [工程师]+[AI] | 报名创建/状态转换/快照统一校验；主题党日线下选择、普通参与；S3 批次 660 迁入 `resources/gates/` |

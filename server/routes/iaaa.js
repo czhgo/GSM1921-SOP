@@ -35,7 +35,7 @@ import express from 'express';
 import { randomUUID } from 'node:crypto';
 import { requireAuth } from './auth.js';
 import { DEFAULT_BRANCH_ID, SECRETARY_AND_DEPUTY_ROLES, ORG_COMMISSIONER_ROLES, PARTY_STAFF_ROLE } from '../../docs/src/core/domain/constants.js';
-import { selectedBranchRequiredError } from './resources/branch-scope.js';
+import { selectedBranchRequiredError } from '../data/branch-scope.js';
 // R-26③（2026-10-05 批次 388）：日期口径统一到**本地**（`services/reporting.js` 是服务端单一源；禁 UTC 切串）
 import { today as todayLocal } from '../services/reporting.js';
 

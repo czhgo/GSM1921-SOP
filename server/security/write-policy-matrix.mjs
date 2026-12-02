@@ -23,7 +23,7 @@
 //   · 本文件**不改**任何路由、不挂中间件；它只是判据的机读投影。
 // ════════════════════════════════════════════════════════════════
 
-import { RESOURCE_TABLES } from '../routes/resources/store.js';
+import { RESOURCE_TABLES } from '../data/store.js';
 import { RESOURCE_WRITE_GATE, COMMISSIONER_WRITE_RESOURCES } from '../routes/resources/gates/gates.js';
 
 /** 允许的 status（测试与审计共用；新增状态须同批改测试） */
@@ -126,7 +126,7 @@ const RESOURCE_META = {
     ownership: 'organizer',
     fieldLocks: { POST: [], PATCH: [], DELETE: [] },
     status: { POST: 'enforced', PATCH: 'enforced', DELETE: 'enforced' },
-    evidence: 'server/routes/resources/branch-scope.js::aggregateWriteDeny; server/routes/resources/gates/gates.js::aggregateSubRecordWriteDeny/_snapshotAggregateSubRecordDeny（快照写穿同判据）; server/routes/resources/index.js::createResourcesRouter; server/test/write-policy-gaps.test.mjs; server/test/security-redteam.test.mjs',
+    evidence: 'server/data/branch-scope.js::aggregateWriteDeny; server/routes/resources/gates/gates.js::aggregateSubRecordWriteDeny/_snapshotAggregateSubRecordDeny（快照写穿同判据）; server/routes/resources/index.js::createResourcesRouter; server/test/write-policy-gaps.test.mjs; server/test/security-redteam.test.mjs',
   },
   tfSubRecords: {
     roleGate: {
@@ -137,7 +137,7 @@ const RESOURCE_META = {
     ownership: 'organizer',
     fieldLocks: { POST: [], PATCH: [], DELETE: [] },
     status: { POST: 'enforced', PATCH: 'enforced', DELETE: 'enforced' },
-    evidence: 'server/routes/resources/branch-scope.js::aggregateWriteDeny; server/routes/resources/gates/gates.js::aggregateSubRecordWriteDeny/_snapshotAggregateSubRecordDeny（快照写穿同判据）; server/routes/resources/index.js::createResourcesRouter; server/test/write-policy-gaps.test.mjs; server/test/security-redteam.test.mjs',
+    evidence: 'server/data/branch-scope.js::aggregateWriteDeny; server/routes/resources/gates/gates.js::aggregateSubRecordWriteDeny/_snapshotAggregateSubRecordDeny（快照写穿同判据）; server/routes/resources/index.js::createResourcesRouter; server/test/write-policy-gaps.test.mjs; server/test/security-redteam.test.mjs',
   },
 };
 

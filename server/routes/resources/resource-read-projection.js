@@ -7,7 +7,7 @@
 //    attendance.js / inspection.js 同口径（`R10-D07`）。
 // ════════════════════════════════════════════════════════════════
 import { isPartyGroupLeaderRole } from '../../../docs/src/core/domain/constants.js';
-import { listTable } from './store.js';
+import { listTable } from '../../data/store.js';
 import { BRANCH_COMMITTEE_ROLES, PARTY_STAFF_ROLE } from './gates/gates.js';
 import { canReadTodoRow } from './todo-read-policy.mjs';
 

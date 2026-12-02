@@ -24,7 +24,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ENDPOINT_MAP, KNOWN_READ_ONLY_ACTIONS } from './endpoint-map.mjs';
 import { ensureSession, httpRequest } from './checks-data.mjs';
-import { RESOURCE_TABLES } from '../../routes/resources/store.js';
+import { RESOURCE_TABLES } from '../../data/store.js';
 // C1 新口径（批次 528）：写口判据查**唯一机读矩阵**，不再按中间件字符串猜门。
 import { matrixFor } from '../../security/write-policy-matrix.mjs';
 

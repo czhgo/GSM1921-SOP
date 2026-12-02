@@ -146,7 +146,7 @@ test('党委组织员登录直达党委工作台：台账见支部、可创建�
 // 支部内其他通知不因此进入党委视野。
 // ════════════════════════════════════════════════════════════════
 test('党委未选支部时只看党委下发通知，支部内其他通知不可见', async () => {
-  const { resourceRowsForActor } = await import('../routes/resources/branch-scope.js');
+  const { resourceRowsForActor } = await import('../data/branch-scope.js');
   const actor = { role: 'party-staff', branchId: null };
   const rows = [
     { id: 'n1', branchId: 'br-b2', source: 'committee', title: '党委下发' },

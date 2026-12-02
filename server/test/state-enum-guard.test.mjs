@@ -48,7 +48,7 @@ const SINGLE_SOURCE_FILES = [
   'docs/src/entries/tabs/visitor/projects-tab.js',
   'docs/src/entries/tabs/org/taskforce-tab.js',
   'server/routes/resources/workgroup-routes.js',
-  'server/routes/resources/branch-scope.js',
+  'server/data/branch-scope.js',
   'server/routes/resources/gates/signup-write-guard.js',
   'server/routes/resources/index.js',
   'server/db.js',

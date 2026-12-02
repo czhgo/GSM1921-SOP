@@ -21,8 +21,8 @@
 // ════════════════════════════════════════════════════════════════
 
 import { requireAuth } from './auth.js';
-import { listTable } from './resources/store.js';
-import { branchSelectionError, createTableReader, resolveBranchIdForActor, resolveRowBranchId, resourceRowsForActor } from './resources/branch-scope.js';
+import { listTable } from '../data/store.js';
+import { branchSelectionError, createTableReader, resolveBranchIdForActor, resolveRowBranchId, resourceRowsForActor } from '../data/branch-scope.js';
 // 待办行读权限单一源（读口 `GET /todos` 与派生口 `GET /todo-groups` 共用；批次 541）
 import { canReadTodoRow } from './resources/todo-read-policy.mjs';
 // S2 抽取（批次 648 · D-942）：业务域判定下沉 services；import 供本文件使用并再导出保符号面

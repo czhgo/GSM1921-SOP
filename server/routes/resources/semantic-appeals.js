@@ -8,8 +8,8 @@
 import { randomUUID } from 'node:crypto';
 import { requireAuth, requireRole } from '../auth.js';
 import { BRANCH_COMMISSION_ROLES, PARTY_GROUP_LEADER_ROLES, DEFAULT_BRANCH_ID, isBranchPendingUser } from '../../../docs/src/core/domain/constants.js';
-import { listTable, getRow, writeRow } from './store.js';
-import { actorBranchId, branchSelectionError, recordBranchWriteDeny, resourceRowsForActor } from './branch-scope.js';
+import { listTable, getRow, writeRow } from '../../data/store.js';
+import { actorBranchId, branchSelectionError, recordBranchWriteDeny, resourceRowsForActor } from '../../data/branch-scope.js';
 
 export function registerAppealRoutes(router, db) {
   const APPEAL_STATUSES = ['pending', 'returned', 'closed'];

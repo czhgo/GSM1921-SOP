@@ -5,7 +5,7 @@
 // ════════════════════════════════════════════════════════════════
 
 import { DEFAULT_BRANCH_ID } from '../../../../docs/src/core/domain/constants.js';
-import { listTable } from '../store.js';
+import { listTable } from '../../../data/store.js';
 
 // ════════════════════════════════════════════════════════════════
 //  活动批准门的**服务端**状态转移门（2026-09-22 批次 151 · 支书裁定「加一道」）

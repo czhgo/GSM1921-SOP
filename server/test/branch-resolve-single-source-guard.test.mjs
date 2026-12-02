@@ -24,7 +24,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import {
   LEGACY_DEFAULT_BRANCH_FALLBACK, resolveBranchIdForActor, resolveRowBranchId,
-} from '../routes/resources/branch-scope.js';
+} from '../data/branch-scope.js';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const ROUTES = join(ROOT, 'server', 'routes');
@@ -42,7 +42,6 @@ export const BRANCH_FALLBACK_BASELINE = Object.freeze({
   'server/routes/leader-progress.js': 1,
   'server/routes/member.js': 2,
   'server/routes/resources/gates/approval-gates.js': 1,
-  'server/routes/resources/branch-scope.js': 7,
   'server/routes/resources/gates/gates.js': 6,
   'server/routes/resources/activity-capability-guard.js': 1,
   'server/routes/resources/branch-config-routes.js': 3,
@@ -128,7 +127,7 @@ test('R2 单源入口与历史兼容白名单可审计（两条解析函数仍�
   assert.deepEqual(badReason, [], `白名单条目缺 reason（守卫审计不可用）：${badReason.join(' / ')}`);
 
   // 未登记域 fail-closed 的判据落点：回落必须经白名单，不得出现无条件 `|| DEFAULT_BRANCH` 返回值
-  const src = readFileSync(join(ROUTES, 'resources', 'branch-scope.js'), 'utf8');
+  const src = readFileSync(join(ROOT, 'server', 'data', 'branch-scope.js'), 'utf8');
   assert.match(src, /LEGACY_DEFAULT_BRANCH_FALLBACK\[name\]/,
     'branch-scope.js 的缺字段回落必须经 LEGACY_DEFAULT_BRANCH_FALLBACK 判定（不得无条件回落缺省支部）');
   assert.match(src, /export function resolveBranchIdForActor/, '请求级解析入口被改名 / 移走');

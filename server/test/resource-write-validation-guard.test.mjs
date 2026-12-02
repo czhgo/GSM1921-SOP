@@ -18,7 +18,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { RESOURCE_TABLES } from '../routes/resources/store.js';
+import { RESOURCE_TABLES } from '../data/store.js';
 import {
   LIST_PAGE_ROW_LIMIT, RESOURCE_WRITE_VALIDATION, RESOURCE_WRITE_VALIDATION_EXEMPTIONS,
   TITLE_MAX_LENGTH, validateResourceWrite,

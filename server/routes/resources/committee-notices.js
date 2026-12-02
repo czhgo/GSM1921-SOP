@@ -19,7 +19,7 @@
 // ════════════════════════════════════════════════════════════════
 import { randomUUID } from 'node:crypto';
 import { requireRole } from '../auth.js';
-import { listTable, getRow, writeRow } from './store.js';
+import { listTable, getRow, writeRow } from '../../data/store.js';
 import { PARTY_STAFF_ROLE } from './gates/gates.js';
 import { writePublicationAudit } from './publication-audit.js';
 import { COMMITTEE_OWNER_ID } from '../../../docs/src/core/domain/constants.js';

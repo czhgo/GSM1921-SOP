@@ -28,7 +28,7 @@ import assert from 'node:assert';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { RESOURCE_TABLES } from '../routes/resources/store.js';
+import { RESOURCE_TABLES } from '../data/store.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');

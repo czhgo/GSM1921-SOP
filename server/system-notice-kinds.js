@@ -19,7 +19,7 @@ import { buildSystemNotice } from '../docs/src/core/domain/system-notice-templat
 // R-23②（2026-10-05 批次 391）：支部上报的「支部名 / 事项摘要」展示值单一源（**零依赖叶子**，前端同引一处）
 import { branchDisplayName, reviewRequestSubject } from '../docs/src/core/domain/review-request-labels.js';
 // 补录#1（2026-10-05 批次 407）：`payload.resource` → 服务端表名的单一源（勿另写一张名表）
-import { RESOURCE_TABLES } from './routes/resources/store.js';
+import { RESOURCE_TABLES } from './data/store.js';
 // R-23 余项（2026-10-06 批次 422 · `D-803`③）：服务端**人员名册读口**——通知里的人名不再无条件采信 payload
 import { applyRosterNames, personName } from './person-roster.js';
 

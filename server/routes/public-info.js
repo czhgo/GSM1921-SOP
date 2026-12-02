@@ -21,7 +21,7 @@
 //  路径：`GET /api/v1/public/branch-name`（挂载点见 `app.js`）
 // ════════════════════════════════════════════════════════════════
 import express from 'express';
-import { getRow } from './resources/store.js';
+import { getRow } from '../data/store.js';
 import { DEFAULT_BRANCH_ID } from '../../docs/src/core/domain/constants.js';
 import { branchDisplayName } from '../../docs/src/core/domain/review-request-labels.js';
 

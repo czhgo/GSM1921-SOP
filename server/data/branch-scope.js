@@ -1,6 +1,6 @@
-import { POLICY_DEFAULTS } from '../../../docs/src/core/domain/policy-defaults.js';
-import { isBranchPendingUser, isActivityInProgress, DEFAULT_BRANCH_ID, COMMITTEE_OWNER_ID, PUBLISH_SCOPES } from '../../../docs/src/core/domain/constants.js';
-import { TASKFORCE_ACTIVE_STATUSES } from '../../../docs/src/core/domain/domain.js';
+import { POLICY_DEFAULTS } from '../../docs/src/core/domain/policy-defaults.js';
+import { isBranchPendingUser, isActivityInProgress, DEFAULT_BRANCH_ID, COMMITTEE_OWNER_ID, PUBLISH_SCOPES } from '../../docs/src/core/domain/constants.js';
+import { TASKFORCE_ACTIVE_STATUSES } from '../../docs/src/core/domain/domain.js';
 import { isPublicNow } from './store.js';
 
 const PARTY_STAFF = 'party-staff';

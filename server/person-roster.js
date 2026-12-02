@@ -10,7 +10,7 @@
 //    （如 `organizer-transferred` 的 `fromName`/`toName`/`byName`）**仍沿用 payload**——
 //    要真堵须由前端补 id 或由服务端按源行派生，属**已登记余项**。
 // ════════════════════════════════════════════════════════════════
-import { RESOURCE_TABLES } from './routes/resources/store.js';
+import { RESOURCE_TABLES } from './data/store.js';
 
 /** 名册表名（单一源） */
 function rosterTable() {

@@ -12,8 +12,8 @@ import { requireAuth } from './auth.js';
 import { SYSTEM_NOTICE_KINDS, audiencePolicyOf } from '../system-notice-kinds.js';
 // R-26③（2026-10-05 批次 388）：日期口径统一到**本地**（服务端单一源 `services/reporting.js`）
 import { today as todayLocal } from '../services/reporting.js';
-import { actorBranchId, resourceBranchId } from './resources/branch-scope.js';
-import { RESOURCE_TABLES } from './resources/store.js';
+import { actorBranchId, resourceBranchId } from '../data/branch-scope.js';
+import { RESOURCE_TABLES } from '../data/store.js';
 import { bumpCollectionVersion } from '../db.js';
 
 const SOURCE_RESOURCE_BY_KIND = Object.freeze({

@@ -6,8 +6,8 @@
 
 import { requireAuth, requireCommissioner } from '../../auth.js';
 import { BRANCH_COMMISSION_ROLES, PARTY_STAFF_ROLE as PARTY_STAFF_KEYS, SECRETARY_AND_DEPUTY_ROLES, NOTICE_PUBLISH_ROLES, NOTICE_MANAGE_ROLES, MEMBER_FLOW_ROLES, ORG_COMMISSIONER_ROLES, INSPECTION_WRITE_ROLES, INSPECTION_CONFIRM_ROLES, branchCommissionerWriteDeny, isAnonymousForced, PARTY_GROUP_LEADER_ROLES, isPartyGroupLeaderRole, DEFAULT_BRANCH_ID, LEADER_CREATABLE_ACTIVITY_TYPES, isBranchPendingUser } from '../../../../docs/src/core/domain/constants.js';
-import { RESOURCE_TABLES, listTable } from '../store.js';
-import { actorBranchId, createTableReader, resourceBranchId } from '../branch-scope.js';
+import { RESOURCE_TABLES, listTable } from '../../../data/store.js';
+import { actorBranchId, createTableReader, resourceBranchId } from '../../../data/branch-scope.js';
 import { deputyResourceDeny } from '../deputy-policy.js';
 import { CAPABILITY_PACKAGES } from '../../../../docs/src/core/domain/capability-packages.js';
 

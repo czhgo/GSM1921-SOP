@@ -21,7 +21,7 @@ import { requireAuth } from './auth.js';
 import { PARTY_STAFF_ROLE, DEFAULT_BRANCH_ID } from '../../docs/src/core/domain/constants.js';
 // 支部显示名单一源（与服务端系统通知共用）＝ docs/src/core/domain/review-request-labels.js::branchDisplayName
 // （`config.headerTitle` → `name`；支部行缺失时回中性「本支部」）；支部行读取复用资源层既有 getRow。
-import { getRow } from './resources/store.js';
+import { getRow } from '../data/store.js';
 import { branchDisplayName } from '../../docs/src/core/domain/review-request-labels.js';
 
 const has = (k) => !!(process.env[k] && String(process.env[k]).trim());

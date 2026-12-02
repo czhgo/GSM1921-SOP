@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 687（2026-12-02）· routes ≤6k 第 1 批：store / branch-scope / snapshot-versions 下沉 `server/data/`
+
+- **为什么**：`D-942` 目标态要求 `server/routes` ≤6k（实测 11,525 行），而三个纯 DB 原语 / 支部作用域 / 快照版本协议都放在路由层；按「路由只留装配、数据原语下沉」切第一批。
+- **做法**：`git mv` 三件到 `server/data/`（92 ＋ 584 ＋ 122），改全部相对 import（`routes/**`、根 `server/*.js`、`services/mailer-hooks`、`scripts/audit`、6 个测试）；把 `hasWorkgroupPermission` 从 `workgroup-policy.js` 抽到 `server/data/workgroup-access.js`，报名守卫与策略共用，解 `workgroup-policy ↔ signup-write-guard` 循环。
+- **拿不准（5 处）**：① 根路由用的是 `./resources/...` 形式，首轮 grep 只搜了 `./store.js` ⇒ auth / committee / member / public-portal 等 13 处漏改（`ERR_MODULE_NOT_FOUND`）；② `branch-resolve` R1 基线里的 `branch-scope.js` 条目随文件移出扫描面 ⇒ 删条目、R2 读取路径改 `data/`；③ E7 的 `services/mailer-hooks → routes` 反向边归零 ⇒ 同批下调 DEP_BASELINE；④ `doc-consistency` S5/S14 直读 store 路径 ⇒ 改 `server/data/store.js`；⑤ `D-946` 落盘后 numbering-audit 与 `DECISION_LOG.md` 月度索引 119/945 需同批改 120/946；CLAUDE.md frontmatter 同步 2026-12-02。
+- **读数**：定向 74/74（权限 / 分支 / 状态枚举 / UX / 写校验）；`records-endpoints` 14/14；`test:daily` 270 全绿（132.7s）；`test:guards` 全绿（223.3s）；`module-load` 7/7（E7 绿）；`server/routes` **11,525 → 10,747 行**。
+- **边界**：路由方法 / 路径 / 中间件顺序 / 响应字段零变化；`mock-adapter.js` 冻结件注释未改；文档指代码只留 `README-server.md` / `ARCHITECTURE_EVOLUTION` / `DATA_CONSISTENCY_CHECKLIST` 的既有指针；不 push（`D-935`）。
+
 ## 批次 685（2026-12-02）· S4 第 20 批：references.js 1119→613（工具 ＋ 写入层两件）
 
 - **为什么**：`components/sections/references.js` 是 1119 行单体——工具 / 静态站点表 / 官方文件 ＋ 三处列表渲染 ＋ 写入 / 修改 / 删除浮窗全在一个类里；按「工具与静态表 ↔ 列表页壳 ↔ 写入浮窗」三个既有边界切。

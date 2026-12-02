@@ -10,8 +10,8 @@
 import { randomUUID } from 'node:crypto';
 import { requireAuth, requireRole } from '../auth.js';
 import { BRANCH_COMMISSION_ROLES, DEFAULT_BRANCH_ID, hashSubmitterToken } from '../../../docs/src/core/domain/constants.js';
-import { listTable } from './store.js';
-import { actorBranchId, branchSelectionError, resourceRowsForActor } from './branch-scope.js';
+import { listTable } from '../../data/store.js';
+import { actorBranchId, branchSelectionError, resourceRowsForActor } from '../../data/branch-scope.js';
 import { canReadIssue } from '../../../docs/src/core/domain/issue-visibility.js';
 import { workgroupIdFor } from '../../../docs/src/data/seed/activity-workgroup-sync.js';
 import { fmtLocal } from '../../services/reporting.js';

@@ -979,7 +979,7 @@
 
 **分级审批**：普通参与（`participant`）报名即入；项目角色（`organizer`/`deep`）报名 → `pending`，审核人＝活动 `organizer` ?? `createdBy`（专班侧取专班管理人），审核通过才拿到项目角色。
 **种子**：服务端**有**种子（`server/seed.js` 从 `docs/src/data/mock/seed.js::SEED_SIGNUPS` 播种 7 条）。
-**依据**：`docs/src/services/activity/signup.js`、`docs/src/data/mock/seed.js`、`server/seed.js`、`server/routes/resources/store.js`。
+**依据**：`docs/src/services/activity/signup.js`、`docs/src/data/mock/seed.js`、`server/seed.js`、`server/data/store.js`。
 
 ### 4.40 宣传任务（PropTask，**来源 C**）
 
@@ -995,7 +995,7 @@
 | createdAt | string（YYYY-MM-DD） | 是 | 创建日期 |
 
 **服务端有种子**（`server/seed.js` 播种 **8 条**；该常量与前端**同源**——**内容单一源 = `docs/src/data/mock/prop.js::PROP_TASKS_SEED`**，两形态读数一致）。
-**依据**：`docs/src/data/mock/prop.js`（`PROP_TASKS_SEED` 单一源）、`docs/src/entries/tabs/prop/tasks-tab.js`、`docs/src/core/domain/domain.js`、`server/routes/resources/store.js`。
+**依据**：`docs/src/data/mock/prop.js`（`PROP_TASKS_SEED` 单一源）、`docs/src/entries/tabs/prop/tasks-tab.js`、`docs/src/core/domain/domain.js`、`server/data/store.js`。
 
 ### 4.41 文件外发确认（ExternalDispatch，**来源 C**）
 
@@ -1014,7 +1014,7 @@
 | confirmedAt | string（ISO）\| null | 否 | 接收方「确认收到」时间（默认 null＝待确认） |
 
 **语义**：走微信外发的材料由发送方在系统里留痕、接收方系统内确认，形成可审计闭环（系统不对接微信）。**是「标记 + 确认」，不是文件传输**。
-**依据**：`docs/src/services/activity/external-dispatch.js`、`docs/src/core/domain/domain.js`、`server/routes/resources/store.js`。
+**依据**：`docs/src/services/activity/external-dispatch.js`、`docs/src/core/domain/domain.js`、`server/data/store.js`。
 
 ### 4.42 支部文件（BranchDoc，**来源 C**）
 
@@ -1049,7 +1049,7 @@
 | reportToPartyMeeting | boolean | 否 | 支委会审议「通过」时勾选的「**是否报送党员大会**」：`true` ⇒ 转 `status:'pending-party-meeting'`；`false` ⇒ 支委会通过即成为现行版 |
 
 **写权分层**：新建 / 上传新版 / 停用启用**制度文本**＝支书 + 副支书（`INSTITUTION_MANAGER_ROLES`）；普通文件与其余资源写走**支委层**（`COMMISSIONER_WRITE`＝`{'branchDocs','fileSpaceRecords','imageRecords'}`，见 §2.3.3 与 §5.5）。**删除记录会联动删物理文件**（§5.5 第 14 条同源口径）。
-**依据**：`docs/src/services/branch/branch-doc.js`、`server/routes/resources/store.js`、`server/routes/resources/index.js`。
+**依据**：`docs/src/services/branch/branch-doc.js`、`server/data/store.js`、`server/routes/resources/index.js`。
 
 ### 4.43 子记录聚合域（actSubRecords / tfSubRecords，**来源 C**）
 
@@ -1061,7 +1061,7 @@
 | body | object | 是 | 整域数据：`{ [主记录id]: { attendance?:[], materials?:[], publicity?:[] } }`（子记录树三种类型见 §4.2） |
 
 **存储形态（后端须照做）**：这两张表**整域只存一行**——`{id:'__root__', body:<原对象>}`；前端 `init()` 拉取时按 `id==='__root__'` 解包回 `mockDB.actSubRecords` / `tfSubRecords` 对象，全量快照写穿时再包回单行。⚠ **不能按「一主记录一行」拆表而不改前端**——前端契约就是 `__root__` 单行。
-**依据**：`server/routes/resources/store.js`、`docs/src/data/data-adapter.js`。
+**依据**：`server/data/store.js`、`docs/src/data/data-adapter.js`。
 
 ### 4.44 归档记录（archive_records，**来源 C**）
 
@@ -1086,7 +1086,7 @@
 | platformReportedBy | string | 否 | 上报留痕·操作人 personId（与 `platformReportedAt` 同步写入） |
 
 **服务端种子**：**有**（`server/seed.js` 从 `docs/src/data/mock/seed.js::SEED_ARCHIVE_RECORDS` 播种 3 条）。
-**依据**：`docs/src/data/mock/seed.js`、`docs/src/entries/tabs/prop/archive-tab.js`（运行时新建：`_handleArchiveUpload`）、`docs/src/entries/tabs/prop/archive-tab.js`（党建平台留痕位：`_markPlatformReported` 写、`_renderPlatformCell` 读）、`docs/src/services/governance/secretary-overview.js`（`secretaryConfirmedAt` 读）、`docs/src/entries/tabs/secretary/todo-tab.js`（写）、`server/seed.js`、`server/routes/resources/store.js`。
+**依据**：`docs/src/data/mock/seed.js`、`docs/src/entries/tabs/prop/archive-tab.js`（运行时新建：`_handleArchiveUpload`）、`docs/src/entries/tabs/prop/archive-tab.js`（党建平台留痕位：`_markPlatformReported` 写、`_renderPlatformCell` 读）、`docs/src/services/governance/secretary-overview.js`（`secretaryConfirmedAt` 读）、`docs/src/entries/tabs/secretary/todo-tab.js`（写）、`server/seed.js`、`server/data/store.js`。
 
 ---
 
@@ -1338,7 +1338,7 @@ npm start                   # 启动服务，默认端口 3000（PORT 可覆盖�
 | 29 | `memberFlows` | `member_flows` | `mf` |
 
 > ⚠ **`complianceReferences`（`compliance_references`，前缀 `cr`，原第 12 项）已删除**（死表——无 UI 消费方 / 无写口 / 无字段契约），删表走 `server/db.js` 的 `v2` `DROP TABLE` 迁移。
-> `users` 的 `POST` / `DELETE` 门＝**仅 `party-staff`**；`PATCH` 门＝**仅 `party-staff`**，另开**本支部现任支书 / 副支书**的「支委身份配置」一格（组织 / 宣传 / 纪检委员；撤销位 `participant`；跨支部 / 白名单外角色键 / 支书·副支书身份一律 403——判据 `docs/src/core/domain/constants.js::branchCommissionerWriteDeny`）；`branches`/`appointmentRecords` 同理仅党委。**依据**：`server/routes/resources/index.js`、`server/routes/resources/store.js`（映射）、`server/routes/resources/gates/gates.js`（写门）、`server/routes/resources/store.js`（id 前缀）。
+> `users` 的 `POST` / `DELETE` 门＝**仅 `party-staff`**；`PATCH` 门＝**仅 `party-staff`**，另开**本支部现任支书 / 副支书**的「支委身份配置」一格（组织 / 宣传 / 纪检委员；撤销位 `participant`；跨支部 / 白名单外角色键 / 支书·副支书身份一律 403——判据 `docs/src/core/domain/constants.js::branchCommissionerWriteDeny`）；`branches`/`appointmentRecords` 同理仅党委。**依据**：`server/routes/resources/index.js`、`server/data/store.js`（映射）、`server/routes/resources/gates/gates.js`（写门）、`server/data/store.js`（id 前缀）。
 > **GET 读口**：29 个资源名默认要登录；独立语义端点 `issues` 也需登录并按本支部过滤，党委返回空列表；`branches` 不通过通用 GET 放行。**v11 可选分页**：带 `?page=&pageSize=&cursor=` 时返回 `{rows,total,pageSize,nextCursor}`（游标 `(updated_at,id)`，无 `OFFSET`，`pageSize` 上限 200）；不带 `page` 仍是原数组。首批支持 `todos / attendances` 等热表的 `branchId/status/personId/activityId` 下推过滤。**依据**：`server/routes/resources/index.js`。
 
 ### 6.3 支部与配置（`server/routes/resources/index.js`）
@@ -1509,8 +1509,8 @@ npm start                   # 启动服务，默认端口 3000（PORT 可覆盖�
 
 | # | 项 | 现状 | 依据 |
 |---|---|---|---|
-| 1 | **资源读口需登录且按支部过滤** | `GET /api/v1/<资源名>`（29 个）与 `/bootstrap` 需登录；普通支部账号仅返回本支部数据，指定其他 `branchId` 返回 403。党委可指定支部或不指定以供跨支部汇总。意见反馈 `/api/v1/issues` 也需登录，支部账号仅读本支部，党委列表为空（D-824） | `server/routes/resources/index.js`、`server/routes/resources/branch-scope.js`、`server/routes/resources/semantic-routes.js`、`server/routes/report.js`、`server/routes/leader-progress.js` |
-| 2 | **成员与支部治理数据不经快照写入** | `/snapshot` 拒绝 `users` 与 `branches` 集合；成员及支部配置必须走专用写接口。支部局部快照只替换本支部记录并保留其他支部行 | `server/routes/resources/workgroup-routes.js::snapshotScopeDeny`、`server/routes/resources/branch-scope.js::scopedSnapshotWriteDeny` / `mergeScopedSnapshotWrites`、`server/routes/resources/index.js` |
+| 1 | **资源读口需登录且按支部过滤** | `GET /api/v1/<资源名>`（29 个）与 `/bootstrap` 需登录；普通支部账号仅返回本支部数据，指定其他 `branchId` 返回 403。党委可指定支部或不指定以供跨支部汇总。意见反馈 `/api/v1/issues` 也需登录，支部账号仅读本支部，党委列表为空（D-824） | `server/routes/resources/index.js`、`server/data/branch-scope.js`、`server/routes/resources/semantic-routes.js`、`server/routes/report.js`、`server/routes/leader-progress.js` |
+| 2 | **成员与支部治理数据不经快照写入** | `/snapshot` 拒绝 `users` 与 `branches` 集合；成员及支部配置必须走专用写接口。支部局部快照只替换本支部记录并保留其他支部行 | `server/routes/resources/workgroup-routes.js::snapshotScopeDeny`、`server/data/branch-scope.js::scopedSnapshotWriteDeny` / `mergeScopedSnapshotWrites`、`server/routes/resources/index.js` |
 | 3 | **通用资源写口仍有登录即写面** | 资源角色门见 `RESOURCE_WRITE_GATE`；活动、专班工作组、考勤等另有业务写门。未列入角色门且无专门 handler 的部分资源仍只要求登录；各业务动作的角色授权尚未完全统一 | `server/routes/resources/gates/gates.js`、`server/routes/resources/index.js`、`server/routes/resources/workgroup-routes.js` |
 | 4 | **活动写门是有意留白** | 活动写门已拒「非支委层」，但**支委层的既有功能位（宣传归档、议程/结果编辑、状态更新）保持放行**——注释明确写「是否进一步收紧为『仅支书/副支书/党小组组长』列入待支书裁（避免误伤归档/议程链路）」 | `server/routes/resources/gates/gates.js`（尤其 141-142 行） |
 | 5 | **token 无过期 / 无刷新机制** | 会话表无过期时间字段；仅显式 logout 或账号流出时失效 | `server/db.js`、`server/routes/auth.js` |

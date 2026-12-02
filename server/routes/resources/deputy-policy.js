@@ -12,7 +12,7 @@ import { DEFAULT_BRANCH_ID } from '../../../docs/src/core/domain/constants.js';
 import {
   normalizeDeputyPolicy, secretaryActionAllowed, deputyActionDenyReason,
 } from '../../../docs/src/core/domain/deputy-capability.js';
-import { actorBranchId } from './branch-scope.js';
+import { actorBranchId } from '../../data/branch-scope.js';
 
 export { deputyActionDenyReason } from '../../../docs/src/core/domain/deputy-capability.js';
 

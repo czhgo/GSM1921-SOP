@@ -18,7 +18,7 @@ import { seedDatabase } from '../seed.js';
 import {
   branchForNewResource, mergeScopedSnapshotWrites, recordBranchWriteDeny,
   resourceRowsForActor, scopedSnapshotWriteDeny,
-} from '../routes/resources/branch-scope.js';
+} from '../data/branch-scope.js';
 
 let db;
 

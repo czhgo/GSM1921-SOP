@@ -18,11 +18,11 @@ import {
 } from '../../../docs/src/core/domain/domain.js';
 import { workgroupIdFor } from '../../../docs/src/data/seed/activity-workgroup-sync.js';
 import { validateAgendaStructure } from '../../../docs/src/services/activity/agenda-relations.js';
-import { RESOURCE_TABLES, ID_PREFIX, getRow, writeRow } from './store.js'; import { validateResourceWrite, assertRowVersion } from './gates/write-validation.js'; // T12：通用写口字段校验 + 列表硬上限 + 水合整集合标记（同行接入，保下文行号零位移）；B-552-4：快照解压上限同在此处
+import { RESOURCE_TABLES, ID_PREFIX, getRow, writeRow } from '../../data/store.js'; import { validateResourceWrite, assertRowVersion } from './gates/write-validation.js'; // T12：通用写口字段校验 + 列表硬上限 + 水合整集合标记（同行接入，保下文行号零位移）；B-552-4：快照解压上限同在此处
 import { RESOURCE_WRITE_GATE, COMMISSIONER_WRITE_RESOURCES, _assertResourceWrite, _writeDenyMsg, ACTIVITY_WRITE_DENY_MSG, _assertActivityWrite, assertCommitteeMeetingWrite, COMMITTEE_MEETING_DENY_MSG, _ballotModeReject, BRANCH_COMMITTEE_ROLES, PARTY_STAFF_ROLE, _assertActivityBlockEnabled, _assertWorkflowBlockEnabled, _assertCapabilityPackageEnabled, activityBlockDisabledMsg, workflowBlockDisabledMsg, _inspectionDecisionDeny, _inspectionSourceKeyDeny, _inspectionImmutableKeyDeny, _inspectionPersonMembershipDeny, aggregateSubRecordWriteDeny } from './gates/gates.js';
 import { _activityApprovalGateDeny, _activityCreateGatePatch } from './gates/approval-gates.js';
 import { activityCreationDeny, activityOrganizerExceptionDeny, activityOperationAllowed, activityWorkgroupUpdate, attendanceWriteDeny, attendanceConfirmDeny, isAttendanceConfirmOnlyChange, createActivityWorkgroup, createTaskforceWorkgroup, syncActivityWorkgroup, taskforceScopeDeny, taskforceScopePatchDeny } from './workgroup-routes.js';
-import { actorBranchId, aggregateWriteDeny, branchForNewResource, mergeAggregateBody, recordBranchWriteDeny, requireAssignedBranch } from './branch-scope.js';
+import { actorBranchId, aggregateWriteDeny, branchForNewResource, mergeAggregateBody, recordBranchWriteDeny, requireAssignedBranch } from '../../data/branch-scope.js';
 import { DUPLICATE_SIGNUP_MSG, insertSignupRow, normalizeSignupCreate, normalizeSignupPatch, signupCreateDeny } from './gates/signup-write-guard.js';
 import { _archiveSnapshotForActor } from './archive-snapshot.js'; // S3 切片（批次 662）：归档规则快照
 import { stripPasswordHash } from '../../security/password.mjs';

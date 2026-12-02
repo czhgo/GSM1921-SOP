@@ -10,7 +10,7 @@ import { sendMail, emailOf } from './mailer.js';
 // 支部显示名单一源 = docs/src/core/domain/review-request-labels.js::branchDisplayName
 // （`config.headerTitle` → `name`；支部行缺失时回中性「本支部」，绝不回落具体学院名）。
 // 支部行读取复用资源层既有 getRow（不新写 SQL）。
-import { getRow } from '../routes/resources/store.js';
+import { getRow } from '../data/store.js';
 import { branchDisplayName } from '../../docs/src/core/domain/review-request-labels.js';
 import { DEFAULT_BRANCH_ID } from '../../docs/src/core/domain/constants.js';
 

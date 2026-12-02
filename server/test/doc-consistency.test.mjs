@@ -219,7 +219,7 @@ test('S4 旧界面名黑名单零命中（考勤总表 / 按人浏览 / 公邮�
 
 test('S5 数据五数：文档声明与代码实测一致（分口径，严禁互相代入）', () => {
   const dbSrc = read(join(ROOT, 'server', 'db.js'));
-  const resSrc = read(join(ROOT, 'server', 'routes', 'resources', 'store.js'));
+  const resSrc = read(join(ROOT, 'server', 'data', 'store.js'));
   const daSrc = read(join(SRC, 'data', 'data-adapter-sync.js')); // S4 批次 672：快照 payload 随快照引擎进 sync 模块（读点改准）
   const domSrc = read(join(SRC, 'core', 'domain', 'domain.js'));
 
@@ -625,7 +625,7 @@ const SETTINGS_ENTRY = join(SRC, 'entries', 'pages', 'settings-entry-model.js');
 // 2026-09-28 批次 234：资源路由按内聚切分为 `server/routes/resources/` 目录 ——
 // 通用 CRUD 声明循环在 index.js（装配），资源名映射在 store.js（表访问原语）。
 const RESOURCES_ROUTE = join(ROOT, 'server', 'routes', 'resources', 'index.js');
-const RESOURCES_STORE = join(ROOT, 'server', 'routes', 'resources', 'store.js');
+const RESOURCES_STORE = join(ROOT, 'server', 'data', 'store.js');
 
 /** 取「第一条命中锚点」的那一行；取不到给空串 */
 const lineWith = (text, re) => text.split(/\r?\n/).find((l) => re.test(l)) || '';

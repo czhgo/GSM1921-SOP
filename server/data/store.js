@@ -1,6 +1,6 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  server/routes/resources/store.js —— **资源表访问原语**（叶子件：不依赖同目录其它件）
+//  server/data/store.js —— **资源表访问原语**（叶子件：不依赖同目录其它件）
 //  切分（2026-09-28 批次 234）：原 routes/resources.js 1301 行按内聚拆 6 文件；本文件＝资源注册表 + ID 前缀 + 单表/单行读写。
 // ════════════════════════════════════════════════════════════════
 
@@ -76,7 +76,7 @@ export function writeRow(db, table, row) {
 
 /**
  * 公开面是否仍然有效（**单一源**：匿名公共门厅 `routes/public-portal.js` 与登录态读口
- * `routes/resources/branch-scope.js` 共用本函数，勿写第二份）。
+ * `data/branch-scope.js` 共用本函数，勿写第二份）。
  * fail-closed：`publishScope!=='public'`、`publishExpiresAt` 缺失 / 非法 / 已过期 ⇒ false。
  * @param {Object} row 资源行（notices / activities / branchDocs 同形）
  * @param {number} [now] 当前毫秒时间戳（缺省取 `Date.now()`）

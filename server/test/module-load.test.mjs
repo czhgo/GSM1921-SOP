@@ -452,7 +452,6 @@ const DEP_BASELINE = Object.freeze({
   }),
   serverServicesRoutes: Object.freeze({
     'server/services/health-alerts.js': 1,
-    'server/services/mailer-hooks.js': 1,
   }),
 });
 

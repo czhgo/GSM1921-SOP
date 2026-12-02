@@ -9,9 +9,9 @@
 //    F-06 通知投影仍复用前端 `canReadNotice`（单一源）。
 // ════════════════════════════════════════════════════════════════
 import { requireAuth } from '../auth.js';
-import { RESOURCE_TABLES, listTable } from './store.js';
+import { RESOURCE_TABLES, listTable } from '../../data/store.js';
 import { LIST_PAGE_ROW_LIMIT, hydrateReadMode } from './gates/write-validation.js';
-import { actorBranchId, branchSelectionError, createTableReader, resourceBranchId, resourceRowsForActor } from './branch-scope.js';
+import { actorBranchId, branchSelectionError, createTableReader, resourceBranchId, resourceRowsForActor } from '../../data/branch-scope.js';
 import { projectMemberListRow } from '../../../docs/src/core/domain/profile-access.js';
 import { canReadThoughtReport } from '../../../docs/src/services/governance/thought-report.js';
 import { BRANCH_COMMITTEE_ROLES, PARTY_STAFF_ROLE } from './gates/gates.js';

@@ -10,11 +10,11 @@
 // ════════════════════════════════════════════════════════════════
 import { randomUUID } from 'node:crypto';
 import { requireAuth, requireRole } from '../auth.js';
-import { listTable, getRow, writeRow } from './store.js';
+import { listTable, getRow, writeRow } from '../../data/store.js';
 import { PARTY_STAFF_ROLE, SECRETARY_AND_DEPUTY_ROLE_SET } from './gates/gates.js';
 import { today as todayLocal } from '../../services/reporting.js';
 import { activityWorkgroupUpdate, createActivityWorkgroup } from './workgroup-routes.js';
-import { actorBranchId } from './branch-scope.js';
+import { actorBranchId } from '../../data/branch-scope.js';
 import { COMMITTEE_OWNER_ID, ACTIVITY_COPY_LOCKED_FIELDS, PUBLISH_SCOPES, EMPHASIS_NOTICE_WINDOW_MS } from '../../../docs/src/core/domain/constants.js';
 import { writePublicationAudit } from './publication-audit.js';
 import { bumpCollectionVersion, rebuildShadowTables } from '../../db.js';

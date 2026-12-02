@@ -20,7 +20,7 @@ import { requireAuth } from './auth.js';
 import { aggregateMemberProgress } from '../../docs/src/services/member/member-progress.js';
 // R-26③（2026-10-05 批次 388）：日期口径统一到**本地**（服务端单一源 `services/reporting.js`）
 import { today as todayLocal } from '../services/reporting.js';
-import { actorBranchId, branchSelectionError, createTableReader, resourceRowsForActor, selectedBranchRequiredError } from './resources/branch-scope.js';
+import { actorBranchId, branchSelectionError, createTableReader, resourceRowsForActor, selectedBranchRequiredError } from '../data/branch-scope.js';
 import { checkDate } from './resources/gates/write-validation.js';
 
 /** `personIds` 上限：一次汇总的人数上限，超出即 422（防单请求拉全支部做重复聚合） */

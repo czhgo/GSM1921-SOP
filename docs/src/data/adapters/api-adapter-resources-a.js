@@ -518,7 +518,7 @@ export const RESOURCE_ADAPTERS_A = {
 
   users: {
     // `includeTransferredOut`：治理侧读「历史行」（移出成员）时显式请求；默认在册名册不含移出行（F-08）。
-    // `branchId`：党委未选支部时服务端对支部明细返回空表（server/routes/resources/branch-scope.js::resourceRowsForActor）；
+    // `branchId`：党委未选支部时服务端对支部明细返回空表（server/data/branch-scope.js::resourceRowsForActor）；
     //   支部管理行内名册（branches-tab.js::ensureBranchMembersLoaded）按支部逐个读取 ⇒ 支部参数必须透传到 query，
     //   否则党委视角拿到的永远是空名册。
     list(params = {}) {

@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
 import { createApp } from '../app.js';
 import { seedDatabase } from '../seed.js';
-import { actorBranchId } from '../routes/resources/branch-scope.js';
+import { actorBranchId } from '../data/branch-scope.js';
 
 let app, server, base, db;
 

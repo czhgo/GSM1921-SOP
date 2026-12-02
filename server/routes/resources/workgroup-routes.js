@@ -12,7 +12,7 @@ import { POLICY_DEFAULTS } from '../../../docs/src/core/domain/policy-defaults.j
 import { bumpCollectionVersion } from '../../db.js';
 import { CAPABILITY_PACKAGE_BY_ID } from '../../../docs/src/core/domain/capability-packages.js';
 import { _assertCapabilityPackageEnabled } from './gates/gates.js';
-import { actorBranchId, branchSelectionError, selectedBranchRequiredError } from './branch-scope.js';
+import { actorBranchId, branchSelectionError, selectedBranchRequiredError } from '../../data/branch-scope.js';
 import { deriveExpectedRosterIds } from '../../../docs/src/services/activity/attendance-roster.js';
 import { isWorkgroupMemberRole, WORKGROUP_MEMBER_ROLES, workgroupMembers } from '../../../docs/src/services/activity/workgroup-members.js';
 import { WORKGROUP_PERMISSION_TEMPLATES_BY_KIND } from '../../../docs/src/core/domain/workgroup-policy.js';

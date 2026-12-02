@@ -9,7 +9,7 @@ import { requireRole } from './auth.js';
 import {
   REPORT_DOMAINS, extractDomain, resolveWindow, toCsv, pushReport,
 } from '../services/reporting.js';
-import { branchSelectionError, resolveBranchIdForActor, selectedBranchRequiredError } from './resources/branch-scope.js';
+import { branchSelectionError, resolveBranchIdForActor, selectedBranchRequiredError } from '../data/branch-scope.js';
 import { checkDate } from './resources/gates/write-validation.js';
 import { SECRETARY_AND_DEPUTY_ROLES } from '../../docs/src/core/domain/constants.js';
 

@@ -1,12 +1,12 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  server/routes/resources/snapshot-versions.js —— **快照写穿的集合版本号（乐观锁）协议**（2026-09-23 P0-1）
+//  server/data/snapshot-versions.js —— **快照写穿的集合版本号（乐观锁）协议**（2026-09-23 P0-1）
 // ════════════════════════════════════════════════════════════════
 
-import { replaceCollectionsAtomic, readCollectionVersions, recordSnapshotConflict } from '../../db.js';
+import { replaceCollectionsAtomic, readCollectionVersions, recordSnapshotConflict } from '../db.js';
 import { RESOURCE_TABLES } from './store.js';
 // 多支部（批次 576 · `D-888`）：集合版本按支部隔离；缺省＝部署默认支部
-import { DEFAULT_BRANCH_ID } from '../../../docs/src/core/domain/constants.js';
+import { DEFAULT_BRANCH_ID } from '../../docs/src/core/domain/constants.js';
 
 // ════════════════════════════════════════════════════════════════
 //  快照写穿的**集合版本号（乐观锁）**协议（2026-09-23 P0-1 · 支书裁定「六项 P0 全做」）

@@ -11,10 +11,10 @@
 // ════════════════════════════════════════════════════════════════
 import { randomUUID } from 'node:crypto';
 import { requireRole } from '../auth.js';
-import { listTable, getRow, writeRow } from './store.js';
+import { listTable, getRow, writeRow } from '../../data/store.js';
 import { ORG_COMMISSIONER_ROLE_SET, PARTY_STAFF_ROLE, SECRETARY_AND_DEPUTY_ROLE_SET } from './gates/gates.js';
 import { today as todayLocal } from '../../services/reporting.js';
-import { actorBranchId, resourceBranchId } from './branch-scope.js';
+import { actorBranchId, resourceBranchId } from '../../data/branch-scope.js';
 import { aliasMemberChangeRow } from '../../data/domain-contract.mjs';
 import { COMMITTEE_OWNER_ID, DEFAULT_BRANCH_ID } from '../../../docs/src/core/domain/constants.js';
 import { writePublicationAudit } from './publication-audit.js';
