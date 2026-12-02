@@ -11,7 +11,7 @@
 import { randomUUID } from 'node:crypto';
 import { requireAuth, requireRole } from '../auth.js';
 import { listTable, getRow, writeRow } from '../../data/store.js';
-import { PARTY_STAFF_ROLE, SECRETARY_AND_DEPUTY_ROLE_SET } from './gates/gates.js';
+import { PARTY_STAFF_ROLE, SECRETARY_AND_DEPUTY_ROLE_SET } from '../../security/gates/gates.js';
 import { today as todayLocal } from '../../services/reporting.js';
 import { activityWorkgroupUpdate, createActivityWorkgroup } from './workgroup-routes.js';
 import { actorBranchId } from '../../data/branch-scope.js';

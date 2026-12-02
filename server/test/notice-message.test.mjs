@@ -14,7 +14,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { canReadNotice, kindOf, isArchivedFor } from '../../docs/src/services/governance/notice.js?v=20261120a';
-import { _snapshotNoticeMessageGateDeny, NOTICE_MESSAGE_DENY_MSG } from '../routes/resources/gates/gates.js';
+import { _snapshotNoticeMessageGateDeny, NOTICE_MESSAGE_DENY_MSG } from '../security/gates/gates.js';
 
 const MSG = {
   id: 'ntc-msg-1',
@@ -66,7 +66,7 @@ test('N5 kindOf / isArchivedFor：三种身份单一映射；逐人归档与系�
 
 // ── N3 / N4（2026-10-05 批次 393）：服务端**快照口私信写门**（发送权于批次 406 · `D-793` 放开到全体成员）──
 // 由来：私信落库走 `POST /api/v1/snapshot`（整表写穿），该口此前仅 `requireAuth` ⇒ 任一登录成员直连即可
-//   伪造一条私信。判据落服务端复算（`server/routes/resources/gates/gates.js::_snapshotNoticeMessageGateDeny`）。
+//   伪造一条私信。判据落服务端复算（`server/security/gates/gates.js::_snapshotNoticeMessageGateDeny`）。
 // 反例锁死：若把该门写成恒 `null`（或不接入快照 handler），`N3` 的两条「应拦」与 `N4` 的两条「应拦」立刻变红。
 const fakeDb = (rows) => ({ prepare: () => ({ all: () => rows.map((r) => ({ data: JSON.stringify(r) })) }) });
 

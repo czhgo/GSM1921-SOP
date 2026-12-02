@@ -10,11 +10,11 @@
 // ════════════════════════════════════════════════════════════════
 import { requireAuth } from '../auth.js';
 import { RESOURCE_TABLES, listTable } from '../../data/store.js';
-import { LIST_PAGE_ROW_LIMIT, hydrateReadMode } from './gates/write-validation.js';
+import { LIST_PAGE_ROW_LIMIT, hydrateReadMode } from '../../security/gates/write-validation.js';
 import { actorBranchId, branchSelectionError, createTableReader, resourceBranchId, resourceRowsForActor } from '../../data/branch-scope.js';
 import { projectMemberListRow } from '../../../docs/src/core/domain/profile-access.js';
 import { canReadThoughtReport } from '../../../docs/src/services/governance/thought-report.js';
-import { BRANCH_COMMITTEE_ROLES, PARTY_STAFF_ROLE } from './gates/gates.js';
+import { BRANCH_COMMITTEE_ROLES, PARTY_STAFF_ROLE } from '../../security/gates/gates.js';
 import { _hasFullRead, _canReadAttendanceRow, _canReadInspectionRow, _buildInspectionReadContext, _canReadTodoRow } from './resource-read-projection.js';
 import { canReadNotice, kindOf } from '../../../docs/src/services/governance/notice.js';
 import { stripPasswordHash } from '../../security/password.mjs';

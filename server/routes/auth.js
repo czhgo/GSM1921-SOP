@@ -2,8 +2,12 @@
 import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
 // P2c（2026-09-03）：授权语义角色集单一源 = docs/src/core/domain/constants.js（前端 AuthStore.isCommissioner 同源，勿另写）
-import { BRANCH_COMMISSION_ROLES } from '../../docs/src/core/domain/constants.js';
 import { branchOrDefault } from '../data/branch-scope.js';
+// 2026-12-02 批次 688：会话中间件与 TTL 下沉 security/auth-middleware.mjs；本文件再导出保调用点不变。
+import {
+  getSessionUser, requireAuth, requireRole, requireCommissioner,
+} from '../security/auth-middleware.mjs';
+export { getSessionUser, requireAuth, requireRole, requireCommissioner };
 
 // ── 登录口令校验（2026-09-03 P1b 运行安全；2026-09-23 P0-3 生产硬挡）────────────────
 // 原状：POST /login 仅凭 personId 发 token——多人/计算中心部署时任何知道学号者可冒名登录。
@@ -97,51 +101,6 @@ export function createAuthRouter(db) {
   return router;
 }
 
-// token 校验中间件（保护资源写接口）
-export function requireAuth(db) {
-  return (req, res, next) => {
-    const actor = getSessionUser(db, req);
-    if (!actor) return res.status(401).json({ error: '未登录' });
-    req.session = actor.session;
-    req.actor = actor.user;
-    next();
-  };
-}
-
-export function getSessionUser(db, req) { // 2026-10-24 批次 508：导出供公开归档读口做「可选登录」（有 token 按登录口径，无 token 按匿名公开口径）
-  const token = (req.headers.authorization || '').replace('Bearer ', '');
-  const session = token ? db.prepare('SELECT * FROM sessions WHERE token = ?').get(token) : null;
-  if (!session || _sessionExpired(db, session)) return null;
-  const userRow = db.prepare('SELECT data FROM users WHERE id = ?').get(session.person_id);
-  if (!userRow) return null;
-  const user = JSON.parse(userRow.data);
-  // 会话固化支部优先（批次 576 · `D-888`）；历史会话无值 ⇒ 回落用户行支部（单支部逐字节一致）
-  if (session.branch_id !== undefined && session.branch_id !== null) user.branchId = session.branch_id;
-  // 2026-09-14 批次 25：停用账号（成员已流出）的在途会话一并失效
-  if (user.transferOut === true) return null;
-  return { session, user: stripPasswordHash(user) };
-}
-
-export function requireRole(db, roles) {
-  return (req, res, next) => {
-    const actor = getSessionUser(db, req);
-    if (!actor) return res.status(401).json({ error: '未登录' });
-    if (!roles.has(actor.user.role)) return res.status(403).json({ error: '无权限' });
-    req.session = actor.session;
-    req.actor = actor.user;
-    next();
-  };
-}
-
-// 支委授权角色集合（含支书/副支书；授权语义，与前端 AuthStore.isCommissioner 口径一致）
-// P2c（2026-09-03）：单一源 = constants.js BRANCH_COMMISSION_ROLES（勿在此手写）
-const COMMISSIONER_ROLES = new Set(BRANCH_COMMISSION_ROLES);
-
-// 支委写权限中间件（requireAuth + 角色校验，保护支部文件等需支委写入的资源）
-export function requireCommissioner(db) {
-  return requireRole(db, COMMISSIONER_ROLES);
-}
-
 // 运行形态判定单一源（P0-3）：`APP_ENV=production` 或 `NODE_ENV=production`，见 server/env.js。
 // ⚠ 置尾以保上文行号（`auth.js:12-14` / `:17` / `:92-97` 等是 README-server.md 的取证靶点）；import 声明被提升，置尾不影响语义。
 import { isProductionEnv } from '../env.js';
@@ -152,34 +111,7 @@ import { isPasswordHash, verifyPassword, stripPasswordHash } from '../security/p
 
 let legacyAliasWarned = false;
 
-// ════════════════════════════════════════════════════════════════
-//  会话 TTL（2026-11-03 Task 4）
-//  为什么：login 已写 `sessions.created_at`，但 getSessionUser 只查 token 存在与否 ⇒
-//    token 永久有效（README「token 无过期」风险项）。这里按 created_at 现算过期，
-//    过期即删该会话行并视为未登录（/auth/me 与所有 requireAuth 写口因此 401）。
-//  · 不改表结构、不加迁移：只读 login 已写的 created_at。
-//  · SESSION_TTL_HOURS 缺省 3（支书 2026-11-03 裁定：3 小时过期）；非法值回落 3，避免误配成「永不过期」。
-//  · 兼容旧配置：若只设了 SESSION_TTL_DAYS，则按天换算成小时。
-//  · created_at 缺失或不可解析：不判过期（保持历史会话可用，避免旧库突然全量掉线）。
-// ════════════════════════════════════════════════════════════════
-function _sessionTtlHours() {
-  const hours = Number(process.env.SESSION_TTL_HOURS);
-  if (Number.isFinite(hours) && hours > 0) return hours;
-  const days = Number(process.env.SESSION_TTL_DAYS);
-  if (Number.isFinite(days) && days > 0) return days * 24;
-  return 3;
-}
-
-function _sessionExpired(db, session) {
-  const created = Date.parse(session && session.created_at);
-  if (!Number.isFinite(created)) return false;
-  if (Date.now() - created <= _sessionTtlHours() * 60 * 60 * 1000) return false;
-  db.prepare('DELETE FROM sessions WHERE token = ?').run(session.token);
-  return true;
-}
-
-// ════════════════════════════════════════════════════════════════
-//  登录口令判定（波次 G · 2026-11-08：个人密码优先，共享口令回退）
+// 登录口令判定（波次 G · 2026-11-08：个人密码优先，共享口令回退）
 //  · 个人密码优先：`users.data.passwordHash` 为合法散列 ⇒ **只**校验个人密码，失败即拒，不回退共享口令。
 //  · 旧库 / 未设置（字段缺失或空串）⇒ 非生产回退支部统一口令 `loginPasswordOk()`（LOGIN_PASSWORD / '123456'）；
 //    **生产形态不回退**（`D-882`），直接拒并提示用 `scripts/set-password.mjs` 设个人密码。

@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 688（2026-12-02）· routes ≤6k 第 2 批：gates / deputy / todo-read → `server/security/`
+
+- **为什么**：写门、批准门、字段校验、报名守卫与副支书权限都是纯安全判定，却占路由层 1,543 ＋ 103 行；按「安全判定归 security、路由只装配」下沉第二批。
+- **做法**：`git mv` 四件 gates ＋ `deputy-policy.js` ＋ `todo-read-policy.mjs` 到 `server/security/`；从 `routes/auth.js` 抽出 `getSessionUser / requireAuth / requireRole / requireCommissioner` 与会话 TTL 到 `security/auth-middleware.mjs`，`auth.js` 再导出保调用点不变；gates 改从 `../auth-middleware.mjs` 取中间件。
+- **拿不准（4 处）**：① 首轮 grep 只搜 `./store.js` 形态 ⇒ `auth.js:6` 的 `./resources/branch-scope.js` 等 13 处漏改（ERR_MODULE_NOT_FOUND）；② gates 文件中部还有两行 `../../../../docs/src` 四层相对路径 ⇒ 改三层；③ `deputy-policy.js` 的再导出行仍三层 ⇒ 改两层；④ gates 头注释多一行使 E6 959 > 958 ⇒ 删该行回到 958（基线只减不增）。
+- **守卫读点 / 基线**：`write-policy-matrix` evidence 路径 `routes/resources/gates/` → `security/gates/`；`write-policy-evidence` 的 auth 行号 24/53 → 53/87；`branch-resolve R1` 删 gates 三条（已不在 routes 扫描面）；`module-load E6` 键改 `server/security/gates/gates.js`；state-enum / roles-sync / resource-write-validation / member-flow / handoff / notice / seed-contract / write-policy-matrix 测试读点改路径；`server/AGENTS.md` / `README-server.md` 写门落点改 `security/gates/`。
+- **读数**：权限与安全定向 **86/86**；受影守卫与文档 **68/68**；`test:daily` **270 全绿（127.7s）**；`test:guards` **全绿（223.5s）**；`module-load` 7/7（E4 8 页 4xx 0）；`server/routes` **10,747 → 9,033 行**（累计 −2,492）。
+- **边界**：路由方法 / 路径 / 中间件顺序 / 429/401 响应语义零变化；`auth.js` 再导出使 22 处调用点零改动；不 push（`D-935`）。
+
 ## 批次 687（2026-12-02）· routes ≤6k 第 1 批：store / branch-scope / snapshot-versions 下沉 `server/data/`
 
 - **为什么**：`D-942` 目标态要求 `server/routes` ≤6k（实测 11,525 行），而三个纯 DB 原语 / 支部作用域 / 快照版本协议都放在路由层；按「路由只留装配、数据原语下沉」切第一批。

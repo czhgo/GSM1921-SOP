@@ -9,7 +9,7 @@ import { randomUUID } from 'node:crypto';
 import { requireAuth, requireRole } from '../auth.js';
 import { BRANCH_COMMISSION_ROLES, BRANCH_COMMISSIONER_ASSIGNABLE_ROLES, BRANCH_COMMISSIONER_FALLBACK_ROLE, branchCommissionerWriteDeny, PARTY_GROUP_LEADER_ROLES, SECRETARY_AND_DEPUTY_ROLES, DEFAULT_BRANCH_ID } from '../../../docs/src/core/domain/constants.js';
 import { listTable, getRow, writeRow } from '../../data/store.js';
-import { SECRETARY_AND_DEPUTY_ROLE_SET } from './gates/gates.js';
+import { SECRETARY_AND_DEPUTY_ROLE_SET } from '../../security/gates/gates.js';
 import { today as todayLocal } from '../../services/reporting.js';
 import { canManageWorkgroup, hasWorkgroupPermission } from './workgroup-routes.js';
 import { actorBranchId, branchSelectionError, selectedBranchRequiredError, recordBranchWriteDeny, resourceRowsForActor } from '../../data/branch-scope.js';

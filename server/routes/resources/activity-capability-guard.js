@@ -5,7 +5,7 @@
 //  调用方：`index.js` 的活动归档 / 品牌认定口与 `resource-write-routes.js` 的三条写循环。
 // ════════════════════════════════════════════════════════════════
 import { isActivityEnded, DEFAULT_BRANCH_ID } from '../../../docs/src/core/domain/constants.js';
-import { _assertCapabilityPackageEnabled } from './gates/gates.js';
+import { _assertCapabilityPackageEnabled } from '../../security/gates/gates.js';
 
 export function _disabledActivityHistoryReadOnly(db, activity) {
   if (!activity) return false;

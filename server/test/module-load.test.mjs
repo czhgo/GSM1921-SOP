@@ -420,7 +420,7 @@ const LARGE_FILE_BASELINE = Object.freeze({
   'docs/src/components/record/calendar.js': 1189,
   'docs/src/components/governance/views/work-overview.js': 1158,
   'docs/src/services/core/auth.js': 1046,
-  'server/routes/resources/gates/gates.js': 958,
+  'server/security/gates/gates.js': 958,
 });
 
 test('E6 文件行数上限：源文件 >800 行进只减不增基线（新超限 / 超基线即红）', () => {

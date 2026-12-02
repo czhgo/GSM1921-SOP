@@ -19,8 +19,8 @@ import { upsertActivityArchiveRecord } from '../../../docs/src/data/mock/derive.
 // 资源名 → 表名映射（与 data-adapter 的分组名对齐）
 // T-218：新增 4 张 niche 表（键名与前端快照 payload 键名完全一致）
 // T-209 全栈同步：补齐前端 mockDB 全部持久化域，使 API 模式全链路可用
-import { RESOURCE_TABLES, ID_PREFIX, getRow, writeRow } from '../../data/store.js'; import { validateResourceWrite, assertRowVersion } from './gates/write-validation.js'; // T12：通用写口字段校验 + 列表硬上限 + 水合整集合标记（同行接入，保下文行号零位移）；B-552-4：快照解压上限同在此处
-import { BRANCH_COMMITTEE_ROLES, PARTY_STAFF_ROLE } from './gates/gates.js';
+import { RESOURCE_TABLES, ID_PREFIX, getRow, writeRow } from '../../data/store.js'; import { validateResourceWrite, assertRowVersion } from '../../security/gates/write-validation.js'; // T12：通用写口字段校验 + 列表硬上限 + 水合整集合标记（同行接入，保下文行号零位移）；B-552-4：快照解压上限同在此处
+import { BRANCH_COMMITTEE_ROLES, PARTY_STAFF_ROLE } from '../../security/gates/gates.js';
 import { registerExtraSemanticRoutes } from './semantic-routes.js'; import { registerTodoGroupRoutes } from '../todo-groups.js'; // 批次 532·B-500-7：待办实时派生的服务端只读端点（同行接入，保下文行号零位移）
 import { registerIssueRoutes } from './issues-routes.js';
 import { registerBranchConfigRoutes } from './branch-config-routes.js';

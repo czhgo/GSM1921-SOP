@@ -1,5 +1,5 @@
 // role: [工程师]+[AI]
-// routes/resources/deputy-policy.js — 副支书操作权服务端入口（2026-11-20 批次 579）
+// security/deputy-policy.js — 副支书操作权服务端入口（2026-11-20 批次 579；2026-12-02 批次 688 下沉 security/）
 //
 // 口径：主责在支书；本文件只决定副支书能否代操作四类主责动作。
 //   参数源 = 支部 `config.policyOverrides.role.deputySecretary`（读侧净化）。
@@ -8,13 +8,13 @@
 // 使用：
 //   · 显式端点：`requireSecretaryAction(db, 'rosterStage')` 等中间件；
 //   · 通用写口：`deputyResourceDeny(db, actor, name, method, body)` 在写门前调用。
-import { DEFAULT_BRANCH_ID } from '../../../docs/src/core/domain/constants.js';
+import { DEFAULT_BRANCH_ID } from '../../docs/src/core/domain/constants.js';
 import {
   normalizeDeputyPolicy, secretaryActionAllowed, deputyActionDenyReason,
-} from '../../../docs/src/core/domain/deputy-capability.js';
-import { actorBranchId } from '../../data/branch-scope.js';
+} from '../../docs/src/core/domain/deputy-capability.js';
+import { actorBranchId } from '../data/branch-scope.js';
 
-export { deputyActionDenyReason } from '../../../docs/src/core/domain/deputy-capability.js';
+export { deputyActionDenyReason } from '../../docs/src/core/domain/deputy-capability.js';
 
 /** 读某支部的副支书策略（缺省支部 / 缺字段 ⇒ 出厂 full）。 */
 export function deputyPolicyOf(db, branchId) {

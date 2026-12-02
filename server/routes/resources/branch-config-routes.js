@@ -14,8 +14,8 @@ import { sanitizeConfigModules, sanitizeConfigBlocks, sanitizeConfigWorkforce, s
 import { CAPABILITY_PACKAGE_BY_ID } from '../../../docs/src/core/domain/capability-packages.js';
 import { POLICY_DEFAULTS, POLICY_OVERRIDE_SECTIONS, policySectionsByRole } from '../../../docs/src/core/domain/policy-defaults.js';
 import { bumpCollectionVersion } from '../../db.js';
-import { deputyActionAllowed, deputyActionDenyReason } from './deputy-policy.js';
-import { assertRowVersion } from './gates/write-validation.js';
+import { deputyActionAllowed, deputyActionDenyReason } from '../../security/deputy-policy.js';
+import { assertRowVersion } from '../../security/gates/write-validation.js';
 
 export function registerBranchConfigRoutes(router, db) {
   // ── L2 支部工作流模块配置（2026-09-03 支书裁定：支部自治/支书操作/核心固定）────────

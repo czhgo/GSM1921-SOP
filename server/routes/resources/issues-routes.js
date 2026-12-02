@@ -15,7 +15,7 @@ import { actorBranchId, branchSelectionError, resourceRowsForActor } from '../..
 import { canReadIssue } from '../../../docs/src/core/domain/issue-visibility.js';
 import { workgroupIdFor } from '../../../docs/src/data/seed/activity-workgroup-sync.js';
 import { fmtLocal } from '../../services/reporting.js';
-import { assertRowVersion } from './gates/write-validation.js';
+import { assertRowVersion } from '../../security/gates/write-validation.js';
 
 export function registerIssueRoutes(router, db) {
   // ════════════════════════════════════════════════════════════════

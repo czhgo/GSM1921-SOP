@@ -13,7 +13,7 @@ import {
 import { POLICY_DEFAULTS } from '../../../docs/src/core/domain/policy-defaults.js';
 import { bumpCollectionVersion } from '../../db.js';
 import { CAPABILITY_PACKAGE_BY_ID } from '../../../docs/src/core/domain/capability-packages.js';
-import { _assertCapabilityPackageEnabled } from './gates/gates.js';
+import { _assertCapabilityPackageEnabled } from '../../security/gates/gates.js';
 import { actorBranchId, branchSelectionError, selectedBranchRequiredError } from '../../data/branch-scope.js';
 // 2026-12-02 批次 687：工作组授权读判定下沉 `server/data/workgroup-access.js`（与报名守卫共用）。
 import { hasWorkgroupPermission } from '../../data/workgroup-access.js';

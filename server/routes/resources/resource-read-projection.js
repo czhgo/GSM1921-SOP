@@ -8,8 +8,8 @@
 // ════════════════════════════════════════════════════════════════
 import { isPartyGroupLeaderRole } from '../../../docs/src/core/domain/constants.js';
 import { listTable } from '../../data/store.js';
-import { BRANCH_COMMITTEE_ROLES, PARTY_STAFF_ROLE } from './gates/gates.js';
-import { canReadTodoRow } from './todo-read-policy.mjs';
+import { BRANCH_COMMITTEE_ROLES, PARTY_STAFF_ROLE } from '../../security/gates/gates.js';
+import { canReadTodoRow } from '../../security/todo-read-policy.mjs';
 
 /** 支委层 / 党委：读口保留全量；其余成员按本人或职责投影（R4-F04） */
 export function _hasFullRead(actor) {
@@ -121,7 +121,7 @@ export function _buildInspectionReadContext(db, rows, read) {
 }
 
 export function _canReadTodoRow(row, actor) {
-  // 判据单一源 = `routes/resources/todo-read-policy.mjs`（批次 541：与 `routes/todo-groups.js` 同 import），
+  // 判据单一源 = `security/todo-read-policy.mjs`（批次 541：与 `routes/todo-groups.js` 同 import），
   //   此处只保留函数别名，勿在本文件另写第二份判据。
   return canReadTodoRow(row, actor);
 }

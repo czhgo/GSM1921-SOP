@@ -11,11 +11,11 @@
 import { gunzipSync } from 'node:zlib';
 import { requireAuth } from '../auth.js';
 import { replaceCollectionsAtomic } from '../../db.js';
-import { SNAPSHOT_GUNZIP_MAX_BYTES } from './gates/write-validation.js';
-import { signupSnapshotDeny } from './gates/signup-write-guard.js';
+import { SNAPSHOT_GUNZIP_MAX_BYTES } from '../../security/gates/write-validation.js';
+import { signupSnapshotDeny } from '../../security/gates/signup-write-guard.js';
 import { _snapshotBaseVersions, _snapshotWrites, _snapshotMissingVersions, _allCollectionVersions, _snapshotVersionConflicts, _normalizeSnapshotAliases, recordSnapshotConflicts } from '../../data/snapshot-versions.js';
-import { _snapshotActivityApprovalGateDeny } from './gates/approval-gates.js';
-import { _retainUngatedSnapshotRows, _snapshotResourceWriteGateDeny, _snapshotNoticeMessageGateDeny } from './gates/gates.js';
+import { _snapshotActivityApprovalGateDeny } from '../../security/gates/approval-gates.js';
+import { _retainUngatedSnapshotRows, _snapshotResourceWriteGateDeny, _snapshotNoticeMessageGateDeny } from '../../security/gates/gates.js';
 import { activityWorkgroupSyncUpdates, approvedTaskforceDissolutionWorkgroups, snapshotScopeDeny, taskforceStatusWorkgroups } from './workgroup-routes.js';
 import { actorBranchId, createTableReader, mergeScopedSnapshotWrites, resolveVersionBranchId, resourceBranchId, scopedSnapshotWriteDeny } from '../../data/branch-scope.js';
 import { canReadThoughtReport } from '../../../docs/src/services/governance/thought-report.js';

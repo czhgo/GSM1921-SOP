@@ -10,7 +10,7 @@
 //    · 只读 GET；鉴权沿用 `routes/resources/index.js` 的 router 级 `requireAuth` + 支部作用域
 //      （`branch-scope.js` 的 `actorBranchId` / `branchSelectionError`），本文件不新增任何写口。
 //    · 读权限门 = **与 `routes/resources/index.js` 同一实现**（批次 541：判据本体抽到叶子件
-//      `routes/resources/todo-read-policy.mjs`，两端 import 同一函数；口径变更只改该叶子件）。
+//      `security/todo-read-policy.mjs`，两端 import 同一函数；口径变更只改该叶子件）。
 //    · 本端点算 11 类实时组：三类「确定性复算」组（发展节点 / 半年考察 / 模块周期）、
 //      7 类实时组（考勤·考察队列、决议逾期、成员变更确认 / 审批、学期末滞留、支委专班赋权）
 //      ＋ 批次 539 增的纪检「考勤 / 考察待确认」两键 ⇒ `unsupported` 清空（客户端只展示）。
@@ -24,7 +24,7 @@ import { requireAuth } from './auth.js';
 import { listTable } from '../data/store.js';
 import { branchSelectionError, createTableReader, resolveBranchIdForActor, resolveRowBranchId, resourceRowsForActor } from '../data/branch-scope.js';
 // 待办行读权限单一源（读口 `GET /todos` 与派生口 `GET /todo-groups` 共用；批次 541）
-import { canReadTodoRow } from './resources/todo-read-policy.mjs';
+import { canReadTodoRow } from '../security/todo-read-policy.mjs';
 // S2 抽取（批次 648 · D-942）：业务域判定下沉 services；import 供本文件使用并再导出保符号面
 import { inferDomain, realtimeGroupDomainOf } from '../services/governance/todo-domain.js';
 export { inferDomain, realtimeGroupDomainOf };
@@ -52,7 +52,7 @@ import { sanitizeConfigPolicyOverrides } from '../../docs/src/services/branch/co
 import { effectivePolicyWith } from '../../docs/src/core/domain/policy-defaults.js';
 
 /**
- * 待办行读权限（**单一源** = `routes/resources/todo-read-policy.mjs`，本文件只再导出）。
+ * 待办行读权限（**单一源** = `security/todo-read-policy.mjs`，本文件只再导出）。
  * `routes/resources/index.js::_canReadTodoRow` 与本文件同 import 该叶子件 ⇒ 读口 / 派生口一个判据。
  * @param {{personId?:string, role?:string}} row 待办行或范围请求体
  * @param {{id:string, role:string}} actor 会话用户

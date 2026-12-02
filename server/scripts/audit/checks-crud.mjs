@@ -29,7 +29,7 @@ import { RESOURCE_TABLES } from '../../data/store.js';
 import { matrixFor } from '../../security/write-policy-matrix.mjs';
 
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
-const GATES_FILE = 'server/routes/resources/gates/gates.js';
+const GATES_FILE = 'server/security/gates/gates.js';
 const SEMANTIC_FILE = 'server/routes/resources/semantic-routes.js';
 const SYSTEM_NOTICE_KINDS_FILE = 'server/system-notice-kinds.js';
 

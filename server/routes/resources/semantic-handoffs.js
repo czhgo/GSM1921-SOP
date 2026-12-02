@@ -10,7 +10,7 @@ import { requireAuth, requireRole } from '../auth.js';
 import { HANDOFF_TYPES as HANDOFF_TYPES_SRC, AUTO_CONFIRM_TYPES } from '../../../docs/src/services/governance/handoff.js';
 import { DEFAULT_BRANCH_ID } from '../../../docs/src/core/domain/constants.js';
 import { listTable, getRow, writeRow } from '../../data/store.js';
-import { ORG_COMMISSIONER_ROLE_SET, SECRETARY_AND_DEPUTY_ROLE_SET } from './gates/gates.js';
+import { ORG_COMMISSIONER_ROLE_SET, SECRETARY_AND_DEPUTY_ROLE_SET } from '../../security/gates/gates.js';
 import { aliasMemberChangeRow } from '../../data/domain-contract.mjs';
 import { branchSelectionError, branchForNewResource, recordBranchWriteDeny, resourceRowsForActor } from '../../data/branch-scope.js';
 

@@ -12,7 +12,7 @@ import { requireAuth, requireRole, requireCommissioner } from './auth.js';
 import { DEFAULT_BRANCH_ID, SECRETARY_AND_DEPUTY_ROLES as SECRETARY_DEPUTY_ROLE_KEYS, resolveCommitteeIds, ballotModeOfActivity } from '../../docs/src/core/domain/constants.js';
 import { validateAgendaVoteTarget } from '../../docs/src/services/activity/agenda-relations.js';
 import { actorBranchId, branchSelectionError, resourceRowsForActor } from '../data/branch-scope.js';
-import { checkDate } from './resources/gates/write-validation.js';
+import { checkDate } from '../security/gates/write-validation.js';
 import { bumpCollectionVersion } from '../db.js';
 import { today as todayLocal } from '../services/reporting.js';
 

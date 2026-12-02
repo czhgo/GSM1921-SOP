@@ -8,7 +8,7 @@ import { requireAuth, requireRole, requireCommissioner } from './auth.js';
 // S2 抽取（批次 648 · D-942）：纯字段工具下沉 services；import 供内部使用并再导出保符号面
 import { renamePersonRefs, fullMonthsBetween } from '../services/member/person-fields.js';
 export { renamePersonRefs };
-import { requireSecretaryAction } from './resources/deputy-policy.js';
+import { requireSecretaryAction } from '../security/deputy-policy.js';
 // P2c（2026-09-03）：角色/支委名单单一源 = docs/src/core/domain/constants.js（勿手写）
 // Q-21-3（2026-09-13）：在册状态枚举 RESIDENCE 同源 = constants.js（原先经 org-base-data-preview 转出，
 //   而 preview 与 roster 各持一份同值字面量；现全站唯一源）

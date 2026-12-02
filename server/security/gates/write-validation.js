@@ -30,9 +30,9 @@
 // ════════════════════════════════════════════════════════════════
 import {
   ACTIVITY_SUBTYPES, ACTIVITY_CLASSIFICATION, TASK_STATUS_TONE, normalizeActivityType,
-} from '../../../../docs/src/core/domain/constants.js';
-import { AttendanceStatus } from '../../../../docs/src/core/domain/domain.js';
-import { writeJsonLine } from '../../../services/logger.js';
+} from '../../../docs/src/core/domain/constants.js';
+import { AttendanceStatus } from '../../../docs/src/core/domain/domain.js';
+import { writeJsonLine } from '../../services/logger.js';
 
 /** 列表读口未显式分页时的硬上限（超过不静默截断：响应头 `X-Total-Count` / `X-Has-More` 给出信号） */
 export const LIST_PAGE_ROW_LIMIT = 2000;

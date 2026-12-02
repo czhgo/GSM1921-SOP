@@ -19,7 +19,7 @@ import {
 } from '../../docs/src/core/domain/deputy-capability.js?v=20261120a';
 import {
   deputyPolicyOf, deputyActionAllowed, deputyResourceDeny, requireSecretaryAction,
-} from '../routes/resources/deputy-policy.js';
+} from '../security/deputy-policy.js';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const SRC = join(ROOT, 'docs', 'src');
