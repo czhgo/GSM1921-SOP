@@ -4539,6 +4539,15 @@ await (async () => {
     });
   }
 
+  // A7（2026-12-02 `D-949`）：待办主从合卡后的详情区必须有可访问名称
+  test('A7 待办主从卡详情区有可访问名称（role=region + aria-label）', () => {
+    const src = readFileSync(join(SRC, 'components', 'record', 'todo-tab-shell.js'), 'utf8');
+    assert.match(src, /data-ws-todo-detail[^>]*aria-label="待办详情"|aria-label="待办详情"[^>]*data-ws-todo-detail/,
+      '待办详情区缺 aria-label="待办详情"');
+    assert.match(src, /data-ws-todo-detail[^>]*role="region"|role="region"[^>]*data-ws-todo-detail/,
+      '待办详情区缺 role="region"');
+  });
+
 })();
 
 // ═══ 源件 15：about-freeze-guard.test.mjs ═══

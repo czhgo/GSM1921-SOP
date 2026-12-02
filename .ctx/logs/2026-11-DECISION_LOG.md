@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-947`，共 121 条**；下一条自 **`D-948`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-949`，共 123 条**；下一条自 **`D-950`**。
 
 ## 本月目录（2026-11）
 
@@ -141,6 +141,25 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 安全加固：登录失败限流（8 次/5 分钟）＋ 安全响应头（nosniff/SAMEORIGIN/Referrer-Policy，不设 CSP）＋ 请求体 413 与生产禁演示回退入 daily 断言 | `D-945` | 2026-11-29 | 已落（批次 650） |
 | 全局收口：`server/routes` ≤6k 执行（纯模块下沉）＋ P-10 授权修复 ＋ 完成边界＝AI 侧完成、外部门挂账 | `D-946` | 2026-12-02 | 已落（批次 685–693） |
 | 批次合并：同类项必须合并；文件数不再是拆分理由；未推送跨层可用 `续`（同批最多 2 条）；验证预算按 smoke / changed / daily 分层 | `D-947` | 2026-12-02 | 已落（批次 694） |
+| 写门矩阵 evidence 由 `#L行号` 改为 `::符号` 锚；守卫行号引用必须为 0 | `D-948` | 2026-12-02 | 已落（批次 694 续） |
+| 五个 `.todo` 页签列表与详情合并为一张主从卡（5 块 → 4 块）；补详情区可访问名称 | `D-949` | 2026-12-02 | 已落（批次 694 续） |
+
+## D-949 2026-12-02 — 待办五页签主从合卡：5 块 → 4 块
+
+> **评议 → 裁定 → 落点**：`TAB_BLOCK_BASELINE` 有 14 个页签 >4 块，其中 5 个 `.todo` 页签同为「页头 ＋ 页顶折叠条 ＋ 列表 ＋ 详情 ＋ 反馈」5 块；支书 AskUserQuestion 选「体验：页签与 a11y」并批准本计划。
+> - **裁定**：`todo-tab-shell.js` 的列表卡与详情卡合并为一张卡内的 2:1 主从两栏（窄屏上下堆叠）；保留 `data-ws-memo="todo-shell"`、`data-ws-todo-detail` 与全部事件绑定；详情区补 `role="region"` ＋ `aria-label="待办详情"`。
+> - **未选**：① 合并页顶折叠条（会改五台共享壳的入口语义）；② 保持两卡只登记例外（体验分不再前进）。
+> - **读数**：`TAB_BLOCK_BASELINE` 五条 5→4；`audit-tabs --all` **P0 0 / P1 0 / P2 0**，exception **44→34**，超 4 块页签 **14→9**；`component-ratchet`（含 A7）149/149。
+> - **落点**：`docs/src/components/record/todo-tab-shell.js`、六个 `entries/tabs/*/todo-tab.js` 的 `?v=20261202a`、`server/test/style-baseline.mjs`、`server/test/component-ratchet-guard.test.mjs`、`.ctx/evidence/2026-12-03/tab-audit/summary.md`。
+
+## D-948 2026-12-02 — 写门矩阵证据改符号锚：行号引用 35→0
+
+> **评议 → 裁定 → 落点**：批次 687–692 每次下沉都要重定位 `write-policy-matrix` 的 `#L行号`（本轮又改 6 处）；行号取证把「实现移动」变成「矩阵必红」。
+> - **裁定**：35 处 `文件#L行` / `文件:行号` 全部改 `文件::符号`（`registerWorkgroupRoutes` / `createMemberRouter` / `createMemberRow` / `createAuthRouter` / `createUploadsRouter` / `createBranchRosterRouter` / `createIaaaRouter` / `createCommitteeRouter` / `createReportRouter` / `createSystemNoticesRouter`）；守卫改为「行号引用必须 0、符号锚 ≥35 且真实存在」并保留反例自证。
+> - **未选**：① 保留行号并自动改签（每批仍需维护）；② 只写文件路径不写符号（取证退化为文件名）。
+> - **读数**：`write-policy-evidence-guard` ＋ `write-policy-matrix` **7/7**；矩阵条数 / 门名 / status / 路径零变化。
+> - **落点**：`server/security/write-policy-matrix.mjs`、`server/test/write-policy-evidence-guard.test.mjs`。
+
 
 ## D-947 2026-12-02 — 批次合并与验证预算：同类项合并 ＋ 按需调用
 
@@ -1149,7 +1168,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-947`**（共 **121** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-949`**（共 **123** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 

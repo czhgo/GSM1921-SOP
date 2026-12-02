@@ -591,6 +591,10 @@ export function createTodoTab(opts) {
       // 服务端派生组读取失败的可见提示（Task 9）：不得静默空页、不得写成成功；
       // 「重试」按 _retrySeq 入复合键 ⇒ 绕过组合缓存与渲染守卫重新取数。
       const hasAnyGroup = urgency.sections.some(s => s.groups.length > 0);
+      // 详情列渲染条件（阶段一 Task 1 · 首屏单一重心）：
+      //   · 窄屏只在「已选中」时渲染——未选中不出现「选择一条待办查看详情」占位，列表独占首屏；
+      //   · 桌面双栏保留「列表存在但未选中」时的选择提示；列表为空则不出详情列（空态只留一处）。
+      const showDetail = !!selectedTodo || (hasAnyGroup && isDesktopLayout);
       const realtimeNoticeHtml = realtimeError
         ? `<div class="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 mb-3 flex items-center justify-between gap-3" role="status" data-ws-todo-realtime-notice>
             <span class="text-xs text-[var(--status-warning-text)]">${escHtml(realtimeError)}${hasAnyGroup ? '，已按本地数据展示' : '，请重试'}</span>
@@ -598,43 +602,29 @@ export function createTodoTab(opts) {
           </div>`
         : '';
 
-      const listCardHtml = `
-        <div class="card rounded-xl card-standard card--static">
+      // 2026-12-02 `D-949`：列表与详情合并为一张主从卡（五个 .todo 页签 5 块 → 4 块）。
+      //   桌面 2:1 两栏、窄屏上下堆叠；DOM 钩子与事件绑定保持不变。
+      const mergedCardHtml = `
+        <div class="card rounded-xl card-standard card--static" data-ws-memo="todo-shell">
           <div class="flex items-center justify-between mb-4">
             ${renderCardHeader({ title: `我的待办` })}
           </div>
-          ${realtimeNoticeHtml}
-          ${_urgencySummaryHtml(urgency.summary)}
-          ${listHtml}
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="${showDetail ? 'lg:col-span-2' : 'lg:col-span-3'}">
+              ${realtimeNoticeHtml}
+              ${_urgencySummaryHtml(urgency.summary)}
+              ${listHtml}
+            </div>
+            ${showDetail ? `<div class="lg:col-span-1 lg:sticky lg:top-20" data-ws-todo-detail aria-live="polite" role="region" aria-label="待办详情">
+              ${renderCardHeader({ title: detailTitle })}
+              ${detailHtml}
+            </div>` : ''}
+          </div>
         </div>`;
-
-      const detailCardHtml = `
-        <div class="card rounded-xl card-standard lg:sticky lg:top-20 card--static" data-ws-todo-detail aria-live="polite">
-          ${renderCardHeader({ title: detailTitle })}
-          ${detailHtml}
-        </div>`;
-
-      // 详情列渲染条件（阶段一 Task 1 · 首屏单一重心）：
-      //   · 窄屏只在「已选中」时渲染——未选中不出现「选择一条待办查看详情」占位，列表独占首屏；
-      //   · 桌面双栏保留「列表存在但未选中」时的选择提示；列表为空则不出详情列（空态只留一处）。
-      const showDetail = !!selectedTodo || (hasAnyGroup && isDesktopLayout);
-
-      // 列顺序：源码恒为「列表 → 详情」，两种宽度都按源码顺序落位（窄屏单列 ⇒ 列表在前）。
-      // `order-last` / `order-first` 是既有结构守卫（structural-round3 S1）锁定的历史类名；
-      // 实际排序以 inline `order:0` 中和，避免窄屏被 order-first 拉到列表之前。
-      const listColHtml = showDetail
-        ? `<div class="lg:col-span-2 order-last lg:order-none" style="order:0">${listCardHtml}</div>`
-        : `<div class="lg:col-span-3">${listCardHtml}</div>`;
-      const detailColHtml = showDetail
-        ? `<div class="lg:col-span-1 order-first lg:order-none" style="order:0">${detailCardHtml}</div>`
-        : '';
 
       container.innerHTML = `
         ${headerAndStripHtml}
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4" data-ws-memo="todo-shell">
-          ${listColHtml}
-          ${detailColHtml}
-        </div>
+        ${mergedCardHtml}
         ${_dispatchSectionHtml(role)}
       `;
 

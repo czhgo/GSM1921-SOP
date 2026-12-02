@@ -5,7 +5,7 @@ role: "[AI]"
 layer: active
 last_updated: "2026-12-02"
 last_verified: "2026-12-02"
-latest_decision: "D-947"
+latest_decision: "D-949"
 budget: "≤300 行 / ≤30KB"
 source: [CLAUDE.md, .ctx/SNAPSHOT.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/ACTIVE_RULINGS.md, .ctx/logs/2026-11-DECISION_LOG.md]
 status: active
@@ -24,8 +24,8 @@ status: active
 - **URL**：无后缀已落地（`D-867`）；旧 `.html` 保持 200；站内锚点只经 `pageHref()`。
 - **数据**：业务表 50 张；SQLite 宽表 `id + data(JSON)`；schema **v19**。source：`server/data/domain-contract.mjs`。
 - **权限**：写入口矩阵 **163 条**（156 enforced / 5 self-service / 2 public / **0 known-risk**）；守卫断言运行期写路由 ≡ 矩阵。source：`server/security/write-policy-matrix.mjs`。
-- **六维（`D-918` 重评＋`D-945` 校准）**：业务 **78** / 安全 **80** / 体验 **75** / 测试 **70** / 架构 **72** / 部署 **70**；只作诊断，不单独阻断合并（`D-894`）。
-- **审计**：46 页签 **P0 0 / P1 0 / P2 0 / exception 44**（**2026-12-02 全站复跑 `--all`**；source：`.ctx/evidence/2026-12-02/tab-audit/summary.md`）；**无 P0/P1/P2 缺陷**；余项＝真人签收（外部门）＋ **14 个超 4 块页签**（均登记理由，`TAB_BLOCK_BASELINE`）。D2 处置 46/46（**11 条规则 pass ＋ 35 条 `countSkip`**；2026-11-30 D 维全站复跑 150.6s，P0/P1/P2 0；source：`.ctx/evidence/2026-11-30/tab-audit/summary.md`）、C2 pass 37 / destructive 例外。
+- **六维（`D-918` 重评＋`D-945` 校准＋`D-947`~`D-949` 续提分）**：业务 **78** / 安全 **80** / 体验 **76** / 测试 **73** / 架构 **73** / 部署 **70**；只作诊断，不单独阻断合并（`D-894`）。
+- **审计**：46 页签 **P0 0 / P1 0 / P2 0 / exception 34**（**2026-12-03 全站复跑 `--all`**；source：`.ctx/evidence/2026-12-03/tab-audit/summary.md`）；**无 P0/P1/P2 缺陷**；余项＝真人签收（外部门）＋ **9 个超 4 块页签**（均登记理由，`TAB_BLOCK_BASELINE`）。D2 处置 46/46（**11 条规则 pass ＋ 35 条 `countSkip`**；2026-11-30 D 维全站复跑 150.6s，P0/P1/P2 0；source：`.ctx/evidence/2026-11-30/tab-audit/summary.md`）、C2 pass 37 / destructive 例外。
 - **测试（四层）**：daily **32 文件 / 267 断言**；guards **81 文件 / 915 断言**（静态 `test()` 调用点口径，与 `test-tier-guard::T4` 同源）；`npm run probe:stage` 6 步断点探针。source：`server/test-tier-registry.mjs`。**guards 当前 0 红**（2026-12-02 批次 694 前全量复跑 247.9s）。**按需调用**：`test:smoke`（≤31s）＋ `test:changed --since`（域映射）＋ `test:coverage`（daily 套件 line **64.78%** / branch **69.11%** / funcs 44.40%，source：`.ctx/evidence/2026-12-02/coverage.txt`）。
 - **换轨**：`preflight-cutover --strict` exit 0；契约 50 表；生产只走个人密码（`D-882`）。source：`deploy/CUTOVER_RUNBOOK.md`。
 - **分支 / CI**：当前在 `main`（已合并 `release/2026-11-launch` 88 条）；远端 main = `f3c94848b`；619–636 已推送（含脏乱繁专项七批 ＋ 五次收口）；CI run `45573630775`（daily / deploy-verify / install-linux 三 job success）@ `f3c94848b`；`P-7` 已按 `D-924` 恢复深链展开；**637 起不主动 push**（`D-935`）。

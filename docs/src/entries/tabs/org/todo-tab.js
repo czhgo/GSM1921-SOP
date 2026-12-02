@@ -7,7 +7,7 @@
 //   · org 无队列顶卡：仅保留页顶补课发起小操作条（非队列卡，发起闭环不丢）。
 
 import { showToast, flashHighlight, getBasePath, smoothScroll } from '../../../core/base/utils.js?v=20261120a';
-import { createTodoTab, createUrgeController } from '../../../components/record/todo-tab-shell.js?v=20261120a';
+import { createTodoTab, createUrgeController } from '../../../components/record/todo-tab-shell.js?v=20261202a';
 import { tryDirectJump } from '../../../components/record/todo-jump.js?v=20261120a';
 // 2026-11-01 批次 524（#7）：主行动落点由动作表声明，页签切换走统一导航
 // 2026-11-10 批次 540 波次 1：落点统一经 `executeTodoAction`（失败由导航层给可见提示）

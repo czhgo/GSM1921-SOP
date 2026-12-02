@@ -1,11 +1,11 @@
 # 页签审计报告
 
-- 生成时间：2026-12-02T14:48:13.101Z
-- 耗时：260262 ms
-- 服务：http://127.0.0.1:57835
+- 生成时间：2026-12-02T16:19:15.616Z
+- 耗时：240744 ms
+- 服务：http://127.0.0.1:59486
 - 数据库形态：memory（:memory: 临时库）
 - 页签数：46
-- 汇总：P0 0 / P1 0 / P2 0 · exception 44
+- 汇总：P0 0 / P1 0 / P2 0 · exception 34
 
 判据：P0/P1 本轮必改；P2 只进报告。已登记例外（exception）不计违规，但须复核理由是否仍成立。
 
@@ -24,7 +24,7 @@
 | 支部分工 `secretary.work-map` | 3 | pass | pass | pass | pass | pass | pass | pass | pass |
 | 意见反馈 `secretary.feedback` | 3 | pass | pass | pass | pass | pass | pass | pass | pass |
 | 今天 `org.today` | 3 | pass | pass | pass | pass | pass | pass | pass | pass |
-| 待办 `org.todo` | 5 | exception | pass | pass | pass | pass | pass | pass | pass |
+| 待办 `org.todo` | 4 | pass | pass | pass | pass | pass | pass | pass | pass |
 | 工作概况 `org.overview` | 6 | exception | pass | pass | pass | pass | pass | pass | pass |
 | 成员名册 `org.roster` | 3 | pass | pass | pass | pass | pass | pass | pass | pass |
 | 人才库 `org.talent` | 4 | pass | pass | pass | pass | pass | pass | pass | pass |
@@ -32,24 +32,24 @@
 | 专班管理 `org.taskforce` | 4 | pass | pass | pass | pass | pass | pass | pass | pass |
 | 成员流动 `org.member-flow` | 3 | pass | pass | pass | pass | pass | pass | pass | pass |
 | 今天 `prop.today` | 3 | pass | pass | pass | pass | pass | pass | pass | pass |
-| 待办 `prop.todo` | 5 | exception | pass | pass | pass | pass | pass | pass | pass |
+| 待办 `prop.todo` | 4 | pass | pass | pass | pass | pass | pass | pass | pass |
 | 工作概况 `prop.overview` | 6 | exception | pass | pass | pass | pass | pass | pass | pass |
 | 项目看板 `prop.kanban` | 5 | exception | pass | pass | pass | pass | pass | pass | pass |
 | 档案归档 `prop.archive` | 4 | pass | pass | pass | pass | pass | pass | pass | pass |
 | 今天 `disc.today` | 3 | pass | pass | pass | pass | pass | pass | pass | pass |
-| 待办 `disc.todo` | 5 | exception | pass | pass | pass | pass | pass | pass | pass |
+| 待办 `disc.todo` | 4 | pass | pass | pass | pass | pass | pass | pass | pass |
 | 工作概况 `disc.overview` | 6 | exception | pass | pass | pass | pass | pass | pass | pass |
 | 考勤管理 `disc.attendance` | 6 | exception | pass | pass | pass | pass | pass | pass | pass |
 | 复盘 `disc.review` | 4 | pass | pass | pass | pass | pass | pass | pass | pass |
 | 考察管理 `disc.inspection` | 5 | exception | pass | pass | pass | pass | pass | pass | pass |
 | 今天 `leader.today` | 3 | pass | pass | pass | pass | pass | pass | pass | pass |
-| 待办 `leader.todo` | 5 | exception | pass | pass | pass | pass | pass | pass | pass |
+| 待办 `leader.todo` | 4 | pass | pass | pass | pass | pass | pass | pass | pass |
 | 工作概况 `leader.overview` | 6 | exception | pass | pass | pass | pass | pass | pass | pass |
 | 本组活动 `leader.write` | 3 | pass | pass | pass | pass | pass | pass | pass | pass |
 | 考勤管理 `leader.attendance` | 2 | pass | pass | pass | pass | pass | pass | pass | pass |
 | 组员进展 `leader.members` | 4 | pass | pass | pass | pass | pass | pass | pass | pass |
 | 今天 `visitor.today` | 3 | pass | pass | pass | pass | pass | pass | pass | pass |
-| 待办 `visitor.todo` | 5 | exception | pass | pass | pass | pass | pass | pass | pass |
+| 待办 `visitor.todo` | 4 | pass | pass | pass | pass | pass | pass | pass | pass |
 | 工作概况 `visitor.overview` | 5 | exception | pass | pass | pass | pass | pass | pass | pass |
 | 活动动态 `visitor.activities` | 3 | pass | pass | pass | pass | pass | pass | pass | pass |
 | 项目分工 `visitor.projects` | 3 | pass | pass | pass | pass | pass | pass | pass | pass |
@@ -77,7 +77,7 @@
 | `secretary.work-map` | pass | — | pass | pass | exception | pass | pass | pass | pass | pass | pass | pass |
 | `secretary.feedback` | pass | — | pass | pass | skip | pass | pass | pass | pass | pass | pass | pass |
 | `org.today` | pass | — | pass | pass | skip | pass | pass | pass | pass | pass | pass | pass |
-| `org.todo` | pass | — | pass | pass | skip | pass | pass | pass | pass | exception | pass | pass |
+| `org.todo` | pass | — | pass | pass | skip | pass | pass | pass | pass | pass | pass | pass |
 | `org.overview` | pass | — | pass | pass | skip | pass | pass | pass | pass | exception | pass | pass |
 | `org.roster` | pass | pass | pass | pass | exception | pass | pass | pass | pass | pass | pass | pass |
 | `org.talent` | pass | pass | pass | pass | skip | pass | pass | pass | pass | pass | pass | exception |
@@ -85,24 +85,24 @@
 | `org.taskforce` | pass | pass | pass | pass | exception | pass | pass | pass | pass | pass | pass | pass |
 | `org.member-flow` | pass | pass | pass | pass | exception | pass | pass | pass | pass | pass | pass | pass |
 | `prop.today` | pass | — | pass | pass | skip | pass | pass | pass | pass | pass | pass | pass |
-| `prop.todo` | pass | — | pass | pass | skip | pass | pass | pass | pass | exception | pass | pass |
+| `prop.todo` | pass | — | pass | pass | skip | pass | pass | pass | pass | pass | pass | pass |
 | `prop.overview` | pass | — | pass | pass | skip | pass | pass | pass | pass | exception | pass | pass |
 | `prop.kanban` | pass | — | pass | pass | exception | pass | pass | pass | pass | exception | pass | pass |
 | `prop.archive` | pass | — | pass | pass | exception | pass | pass | pass | pass | pass | pass | pass |
 | `disc.today` | pass | — | pass | pass | skip | pass | pass | pass | pass | pass | pass | pass |
-| `disc.todo` | pass | — | pass | pass | skip | pass | pass | pass | pass | exception | pass | pass |
+| `disc.todo` | pass | — | pass | pass | skip | pass | pass | pass | pass | pass | pass | pass |
 | `disc.overview` | pass | — | pass | pass | skip | pass | pass | pass | pass | exception | pass | pass |
 | `disc.attendance` | pass | — | pass | pass | skip | pass | pass | pass | pass | exception | pass | pass |
 | `disc.review` | pass | — | pass | pass | skip | pass | pass | pass | pass | pass | pass | exception |
 | `disc.inspection` | pass | — | pass | pass | exception | pass | pass | pass | pass | exception | pass | exception |
 | `leader.today` | pass | — | pass | pass | skip | pass | pass | pass | pass | pass | pass | pass |
-| `leader.todo` | pass | — | pass | pass | skip | pass | pass | pass | pass | exception | pass | pass |
+| `leader.todo` | pass | — | pass | pass | skip | pass | pass | pass | pass | pass | pass | pass |
 | `leader.overview` | pass | — | pass | pass | skip | pass | pass | pass | pass | exception | pass | pass |
 | `leader.write` | pass | pass | pass | pass | exception | pass | pass | pass | pass | pass | pass | pass |
 | `leader.attendance` | pass | — | pass | pass | skip | pass | pass | pass | pass | pass | pass | pass |
 | `leader.members` | pass | — | pass | pass | skip | pass | pass | pass | pass | pass | pass | exception |
 | `visitor.today` | pass | — | pass | pass | skip | pass | pass | pass | pass | pass | pass | pass |
-| `visitor.todo` | pass | — | pass | pass | skip | pass | pass | pass | pass | exception | pass | pass |
+| `visitor.todo` | pass | — | pass | pass | skip | pass | pass | pass | pass | pass | pass | pass |
 | `visitor.overview` | pass | — | pass | pass | skip | pass | pass | pass | pass | exception | pass | pass |
 | `visitor.activities` | pass | — | pass | pass | skip | pass | pass | pass | pass | pass | pass | pass |
 | `visitor.projects` | pass | — | pass | pass | skip | pass | pass | pass | pass | pass | pass | pass |
@@ -128,7 +128,7 @@
 | `secretary.work-map` | pass | pass | pass |
 | `secretary.feedback` | pass | pass | pass |
 | `org.today` | pass | pass | pass |
-| `org.todo` | exception | pass | pass |
+| `org.todo` | pass | pass | pass |
 | `org.overview` | exception | pass | pass |
 | `org.roster` | pass | pass | pass |
 | `org.talent` | pass | pass | exception |
@@ -136,24 +136,24 @@
 | `org.taskforce` | pass | pass | pass |
 | `org.member-flow` | pass | pass | pass |
 | `prop.today` | pass | pass | pass |
-| `prop.todo` | exception | pass | pass |
+| `prop.todo` | pass | pass | pass |
 | `prop.overview` | exception | pass | pass |
 | `prop.kanban` | exception | pass | pass |
 | `prop.archive` | pass | pass | pass |
 | `disc.today` | pass | pass | pass |
-| `disc.todo` | exception | pass | pass |
+| `disc.todo` | pass | pass | pass |
 | `disc.overview` | exception | pass | pass |
 | `disc.attendance` | exception | pass | pass |
 | `disc.review` | pass | pass | exception |
 | `disc.inspection` | exception | pass | exception |
 | `leader.today` | pass | pass | pass |
-| `leader.todo` | exception | pass | pass |
+| `leader.todo` | pass | pass | pass |
 | `leader.overview` | exception | pass | pass |
 | `leader.write` | pass | pass | pass |
 | `leader.attendance` | pass | pass | pass |
 | `leader.members` | pass | pass | exception |
 | `visitor.today` | pass | pass | pass |
-| `visitor.todo` | exception | pass | pass |
+| `visitor.todo` | pass | pass | pass |
 | `visitor.overview` | exception | pass | pass |
 | `visitor.activities` | pass | pass | pass |
 | `visitor.projects` | pass | pass | pass |
@@ -199,7 +199,7 @@
 - `org.today` · M1：pass —— 顶层块 3 ≤ 4（无超限例外）
 - `org.today` · M2：pass —— 可见 H3 2 个，无重复卡头
 - `org.today` · M3：pass —— .lf-bar 0 条（≤1）
-- `org.todo` · M1：exception —— 顶层块 5 > 4，已登记例外：页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构）
+- `org.todo` · M1：pass —— 顶层块 4 ≤ 4（无超限例外）
 - `org.todo` · M2：pass —— 可见 H3 5 个，无重复卡头
 - `org.todo` · M3：pass —— .lf-bar 0 条（≤1）
 - `org.overview` · M1：exception —— 顶层块 6 > 4，已登记例外：共享三层骨架 5 块 + 页内「活动日历」折叠卡（承接原活动日历页签）
@@ -223,7 +223,7 @@
 - `prop.today` · M1：pass —— 顶层块 3 ≤ 4（无超限例外）
 - `prop.today` · M2：pass —— 可见 H3 2 个，无重复卡头
 - `prop.today` · M3：pass —— .lf-bar 0 条（≤1）
-- `prop.todo` · M1：exception —— 顶层块 5 > 4，已登记例外：页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构）
+- `prop.todo` · M1：pass —— 顶层块 4 ≤ 4（无超限例外）
 - `prop.todo` · M2：pass —— 可见 H3 5 个，无重复卡头
 - `prop.todo` · M3：pass —— .lf-bar 0 条（≤1）
 - `prop.overview` · M1：exception —— 顶层块 6 > 4，已登记例外：共享三层骨架 5 块 + 页内「活动日历」折叠卡
@@ -238,7 +238,7 @@
 - `disc.today` · M1：pass —— 顶层块 3 ≤ 4（无超限例外）
 - `disc.today` · M2：pass —— 可见 H3 2 个，无重复卡头
 - `disc.today` · M3：pass —— .lf-bar 0 条（≤1）
-- `disc.todo` · M1：exception —— 顶层块 5 > 4，已登记例外：页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构）
+- `disc.todo` · M1：pass —— 顶层块 4 ≤ 4（无超限例外）
 - `disc.todo` · M2：pass —— 可见 H3 5 个，无重复卡头
 - `disc.todo` · M3：pass —— .lf-bar 0 条（≤1）
 - `disc.overview` · M1：exception —— 顶层块 6 > 4，已登记例外：共享三层骨架 5 块 + 页内「活动日历」折叠卡
@@ -256,7 +256,7 @@
 - `leader.today` · M1：pass —— 顶层块 3 ≤ 4（无超限例外）
 - `leader.today` · M2：pass —— 可见 H3 2 个，无重复卡头
 - `leader.today` · M3：pass —— .lf-bar 0 条（≤1）
-- `leader.todo` · M1：exception —— 顶层块 5 > 4，已登记例外：页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构）
+- `leader.todo` · M1：pass —— 顶层块 4 ≤ 4（无超限例外）
 - `leader.todo` · M2：pass —— 可见 H3 4 个，无重复卡头
 - `leader.todo` · M3：pass —— .lf-bar 0 条（≤1）
 - `leader.overview` · M1：exception —— 顶层块 6 > 4，已登记例外：共享三层骨架 5 块 + 页内「活动日历」折叠卡
@@ -274,7 +274,7 @@
 - `visitor.today` · M1：pass —— 顶层块 3 ≤ 4（无超限例外）
 - `visitor.today` · M2：pass —— 可见 H3 2 个，无重复卡头
 - `visitor.today` · M3：pass —— .lf-bar 0 条（≤1）
-- `visitor.todo` · M1：exception —— 顶层块 5 > 4，已登记例外：页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构）
+- `visitor.todo` · M1：pass —— 顶层块 4 ≤ 4（无超限例外）
 - `visitor.todo` · M2：pass —— 可见 H3 5 个，无重复卡头
 - `visitor.todo` · M3：pass —— .lf-bar 0 条（≤1）
 - `visitor.overview` · M1：exception —— 顶层块 5 > 4，已登记例外：无页内折叠卡，但共享骨架本身 5 块（含「我已处理」折叠）
@@ -317,7 +317,7 @@
 
 （无）
 
-## 例外登记（不计违规）（44）
+## 例外登记（不计违规）（34）
 
 | key | rule | message |
 |---|---|---|
@@ -330,13 +330,9 @@
 | `disc.overview` | F1 | 顶层块 6 > 4，已登记例外：共享三层骨架 5 块 + 页内「活动日历」折叠卡 |
 | `disc.overview` | M1 | 顶层块 6 > 4，已登记例外：共享三层骨架 5 块 + 页内「活动日历」折叠卡 |
 | `disc.review` | M3 | 同页 .lf-bar 2 条，已登记例外：监督卡与上报/复盘列表口径不同（监督对象 vs 上报记录），筛选维度不可共用 |
-| `disc.todo` | F1 | 顶层块 5 > 4，已登记例外：页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构） |
-| `disc.todo` | M1 | 顶层块 5 > 4，已登记例外：页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构） |
 | `leader.members` | M3 | 同页 .lf-bar 2 条，已登记例外：组员进展与组员汇报是两个独立列表（进度 vs 答复），筛选对象不同 |
 | `leader.overview` | F1 | 顶层块 6 > 4，已登记例外：共享三层骨架 5 块 + 页内「活动日历」折叠卡 |
 | `leader.overview` | M1 | 顶层块 6 > 4，已登记例外：共享三层骨架 5 块 + 页内「活动日历」折叠卡 |
-| `leader.todo` | F1 | 顶层块 5 > 4，已登记例外：页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构） |
-| `leader.todo` | M1 | 顶层块 5 > 4，已登记例外：页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构） |
 | `leader.write` | C2 | destructive 流程未真删（无 CRUD 配方）：activity-delete |
 | `org.member-flow` | C2 | destructive 流程未真删（无 CRUD 配方）：member-transfer-out |
 | `org.overview` | F1 | 顶层块 6 > 4，已登记例外：共享三层骨架 5 块 + 页内「活动日历」折叠卡（承接原活动日历页签） |
@@ -344,8 +340,6 @@
 | `org.roster` | C2 | destructive 流程未真删（无 CRUD 配方）：member-transfer-out |
 | `org.talent` | M3 | 同页 .lf-bar 2 条，已登记例外：发展对象与参与活动是两个独立对象池，各自按阶段/活动筛选；合并会串味 |
 | `org.taskforce` | C2 | destructive 流程未真删（无 CRUD 配方）：taskforce-dissolution |
-| `org.todo` | F1 | 顶层块 5 > 4，已登记例外：页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构） |
-| `org.todo` | M1 | 顶层块 5 > 4，已登记例外：页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构） |
 | `party-committee.branches` | C2 | destructive 流程未真删（无 CRUD 配方）：branch-delete |
 | `prop.archive` | C2 | destructive 流程未真删（无 CRUD 配方）：archive-record-delete |
 | `prop.kanban` | F1 | 顶层块 5 > 4，已登记例外：待启动 / 进行中 / 宣传任务三块主体之外，另有独立的「去档案归档」去向条与页头并列 |
@@ -353,8 +347,6 @@
 | `prop.kanban` | M1 | 顶层块 5 > 4，已登记例外：待启动 / 进行中 / 宣传任务三块主体之外，另有独立的「去档案归档」去向条与页头并列 |
 | `prop.overview` | F1 | 顶层块 6 > 4，已登记例外：共享三层骨架 5 块 + 页内「活动日历」折叠卡 |
 | `prop.overview` | M1 | 顶层块 6 > 4，已登记例外：共享三层骨架 5 块 + 页内「活动日历」折叠卡 |
-| `prop.todo` | F1 | 顶层块 5 > 4，已登记例外：页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构） |
-| `prop.todo` | M1 | 顶层块 5 > 4，已登记例外：页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构） |
 | `secretary.calendar` | C2 | destructive 流程未真删（无 CRUD 配方）：activity-delete |
 | `secretary.group-progress` | C2 | destructive 流程未对存量执行：group-dissolve（仅清理本次探针行） |
 | `secretary.notification` | C2 | destructive 流程未对存量执行：notice-delete（仅清理本次探针行） |
@@ -363,8 +355,6 @@
 | `secretary.work-map` | C2 | destructive 流程未真删（无 CRUD 配方）：assignment-delete |
 | `visitor.overview` | F1 | 顶层块 5 > 4，已登记例外：无页内折叠卡，但共享骨架本身 5 块（含「我已处理」折叠） |
 | `visitor.overview` | M1 | 顶层块 5 > 4，已登记例外：无页内折叠卡，但共享骨架本身 5 块（含「我已处理」折叠） |
-| `visitor.todo` | F1 | 顶层块 5 > 4，已登记例外：页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构） |
-| `visitor.todo` | M1 | 顶层块 5 > 4，已登记例外：页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构） |
 
 ## 跳过项（不假绿）（207）
 
@@ -583,16 +573,11 @@
 | 页签 | 基线块数 | 登记理由 | 本次实测 |
 |---|---|---|---|
 | `secretary.overview` | 7 | 共享骨架 5 块（页头 / 结论带 / 条线表 / 待我处理 / 我已处理）+ 支书专属「周期归档待审核」「知情查看」两卡 | 5 |
-| `org.todo` | 5 | 页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构） | 3 |
 | `org.overview` | 6 | 共享三层骨架 5 块 + 页内「活动日历」折叠卡（承接原活动日历页签） | 4 |
-| `prop.todo` | 5 | 页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构） | 3 |
 | `prop.overview` | 6 | 共享三层骨架 5 块 + 页内「活动日历」折叠卡 | 4 |
 | `prop.kanban` | 5 | 待启动 / 进行中 / 宣传任务三块主体之外，另有独立的「去档案归档」去向条与页头并列 | 4 |
-| `disc.todo` | 5 | 页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构） | 3 |
 | `disc.overview` | 6 | 共享三层骨架 5 块 + 页内「活动日历」折叠卡 | 4 |
 | `disc.attendance` | 6 | 单一层级视图：分段条（考勤/补课）+ 待确认考勤 + 出勤申诉 + 会议考勤录入 + 考勤数据（矩阵/总表合卡），加页头共 6 块 | 2 |
 | `disc.inspection` | 5 | 督办清单 / 考察申诉 / 考察代录 / 考察总表四张功能卡并列（含页头 5 块） | 4 |
-| `leader.todo` | 5 | 页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构） | 2 |
 | `leader.overview` | 6 | 共享三层骨架 5 块 + 页内「活动日历」折叠卡 | 5 |
-| `visitor.todo` | 5 | 页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构） | 3 |
 | `visitor.overview` | 5 | 无页内折叠卡，但共享骨架本身 5 块（含「我已处理」折叠） | 3 |

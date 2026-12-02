@@ -17,6 +17,7 @@ status: active
 - **拿不准（3 处）**：① 本机 `CI=true`（Trae 环境）会让「CI 禁跳 E4」误伤 smoke ⇒ 改用 `GITHUB_ACTIONS` / `PRECOMMIT` 两个真正门禁信号，并在 `run-precommit` / `run-suite` 注入 `PRECOMMIT=1`；② `server/scripts/**` 等工具件无登记测试，若回落全量则按需调用失效 ⇒ 映射为「不跑结果判据」，收尾由 daily 兜底；③ smoke 首版 30.5s 略超 30s ⇒ 去掉 `db-integrity-guard`（daily 已覆盖）后 29.3s。
 - **读数**：`test:smoke` **29.3s / 44 tests（43 pass · 1 skip E4）**；`test:changed --dry-run --since e36f660df^` 49 改动 → **51 测试**（member 9 / committee 8 / health 4 / iaaa 3，非全量）；`check-batch --limit 8` **6 条历史告警**（687–692 同指令拆批，反例自证有效）；`test:coverage` daily 套件 **line 64.78% / branch 69.11% / funcs 44.40%**；`test:daily` **270 全绿（128.3s）**；`check-batch --limit 1` 违规 0。
 - **边界**：本 commit 不动产品行为；覆盖率口径＝daily 套件（非全仓）；`MODULE_LOAD_SKIP_E4` 只用于编辑循环；不 push（`D-935`）。
+- **694 续（架构锚 ＋ 待办合卡）**：矩阵 35 处 `#L` → `::符号`（守卫行号引用 0 / 符号锚 ≥35）；`todo-tab-shell` 列表与详情合卡（五个 `.todo` 页签 5→4），补 `role=region` ＋ `aria-label`；`TAB_BLOCK_BASELINE` 五条同批下调；a11y 守卫新增 A7。**读数**：写门矩阵 / 证据 **7/7**；`component-ratchet`（含 A7）/ `ui-first-screen-order` / `workbench-audit-coverage` **149/149**；`audit-tabs --all` **P0 0 / P1 0 / P2 0**，exception **44→34**，超 4 块 **14→9**（首轮 2 条 P2 为 `/inspections` p95 173ms 的机器负载抖动，复跑 0）；`module-load` **8/8**（E4 实跑）；`test:daily` **270 全绿（110.0s）**；`test:changed --since HEAD~1` **535/535（180.6s，43 个选中文件）**。**边界**：不改状态机与写口；`?v=20261202a` 六处同批改签；不 push。
 
 ## 批次 693（2026-12-02）· 终局收口：E8 断言 ＋ 目标树 / 文档 / 台账改准
 

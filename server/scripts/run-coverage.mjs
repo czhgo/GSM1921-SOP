@@ -11,7 +11,8 @@ import { join } from 'node:path';
 import { dailyFiles } from '../test-tier-registry.mjs';
 import { TEST_DIR, chunk, testEnv } from './tier-runner.mjs';
 
-const date = new Date().toISOString().slice(0, 10);
+const now = new Date();
+const date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 const outDir = join(import.meta.dirname, '..', '..', '.ctx', 'evidence', date);
 const outFile = join(outDir, 'coverage.txt');
 mkdirSync(outDir, { recursive: true });

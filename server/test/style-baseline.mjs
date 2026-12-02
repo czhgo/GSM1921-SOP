@@ -962,8 +962,8 @@ export const TAB_BLOCK_BASELINE = {
   // 组织台（8）
   'org.today': { blocks: 3, reason: '' },
   'org.todo': {
-    blocks: 5,
-    reason: '页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构）',
+    blocks: 4,
+    reason: '主从合卡（列表 + 详情同卡；`D-949`）',
   },
   'org.overview': {
     blocks: 6,
@@ -979,8 +979,8 @@ export const TAB_BLOCK_BASELINE = {
   // 宣传台（5）
   'prop.today': { blocks: 3, reason: '' },
   'prop.todo': {
-    blocks: 5,
-    reason: '页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构）',
+    blocks: 4,
+    reason: '主从合卡（列表 + 详情同卡；`D-949`）',
   },
   'prop.overview': {
     blocks: 6,
@@ -998,8 +998,8 @@ export const TAB_BLOCK_BASELINE = {
   // 纪检台（6）
   'disc.today': { blocks: 3, reason: '' },
   'disc.todo': {
-    blocks: 5,
-    reason: '页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构）',
+    blocks: 4,
+    reason: '主从合卡（列表 + 详情同卡；`D-949`）',
   },
   'disc.overview': {
     blocks: 6,
@@ -1019,8 +1019,8 @@ export const TAB_BLOCK_BASELINE = {
   // 组长台（6）
   'leader.today': { blocks: 3, reason: '' },
   'leader.todo': {
-    blocks: 5,
-    reason: '页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构）',
+    blocks: 4,
+    reason: '主从合卡（列表 + 详情同卡；`D-949`）',
   },
   'leader.overview': {
     blocks: 6,
@@ -1036,8 +1036,8 @@ export const TAB_BLOCK_BASELINE = {
   // 成员台（7）
   'visitor.today': { blocks: 3, reason: '' },
   'visitor.todo': {
-    blocks: 5,
-    reason: '页顶折叠条 + 我的待办 + 详情 + 页内「我经办的反馈」区（五台同构）',
+    blocks: 4,
+    reason: '主从合卡（列表 + 详情同卡；`D-949`）',
   },
   'visitor.overview': {
     blocks: 5,
