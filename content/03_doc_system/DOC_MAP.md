@@ -2,8 +2,8 @@
 title: "全局文档导航映射"
 type: governance
 role: "[工程师]+[AI]"
-last_updated: "2026-11-28"
-version: "2.6"
+last_updated: "2026-12-02"
+version: "2.7"
 status: active
 related_files: [OPERATIONS_GUIDE.md, CLAUDE.md, ARCHITECTURE.md, .ctx/REVIEW_QUEUE.md, .ctx/ENGINEERING_ASSESSMENT.md, content/insights/README.md]
 ---
@@ -312,8 +312,10 @@ insights 单文件膨胀后（10+ 章 / 1000+ 行），按**知识类型**拆分
 | `deploy/` | 部署、安装、体检与打包脚本 | 有 | 无 | `content/04_web_design/deploy/DEPLOYMENT_GUIDE.md` | 是（脚本与模板） |
 | `server/` | 服务端 API、种子、迁移与运行脚本 | 有 | 无 | `README-server.md` / `server/README.md` | 是（服务端源码与种子） |
 | `server/test/` | 测试与守卫（`.test.js` / `.test.mjs`） | 无（见 `server/README.md`） | 无 | `README-server.md`「测试」＋ `DATA_CONSISTENCY_CHECKLIST.md §0.2` | 是 |
-| `server/routes/` | 资源路由与权限门（含 `resources/`） | 无 | 无 | `SYSTEM_ROLE_PERMISSION.md` ＋ `README-server.md` | 是 |
-| `server/services/` | 邮件、汇报等服务实现 | 无 | 无 | `README-server.md` | 是 |
+| `server/routes/` | 路由装配与权限门（含 `resources/`；纯装配，≤6k 行，判定在 `services/` / `security/`） | 无 | 无 | `SYSTEM_ROLE_PERMISSION.md` ＋ `README-server.md` | 是 |
+| `server/data/` | 数据原语与支部作用域（`store` / `branch-scope` / `snapshot-versions` / `workgroup-access` / `paths`） | 无 | 无 | `README-server.md` | 是 |
+| `server/security/` | 写门与安全判定（`gates/` / `auth-middleware` / `deputy-policy` / `write-policy-matrix`） | 无 | 无 | `README-server.md` ＋ `SYSTEM_ROLE_PERMISSION.md` | 是 |
+| `server/services/` | 业务服务（core / activity / governance / member / committee / branch） | 无 | 无 | `README-server.md` | 是 |
 | `.ctx/` | 审计底座：日志、证据、快照、评议、裁定 | 有 | **有** | `logs/*-DECISION_LOG.md`（裁定权威）/ `TIMESTAMPS.md` | 是（日志与证据原文） |
 | `.ctx/logs/` | 执行日志、决策日志与归档审计 | 无 | 无 | `EXECUTION_LOG_INDEX.md` / `DECISION_LOG.md` | 是 |
 | `.ctx/logs/archive/` | 已闭环的一次性审计与轮次报告 | 无 | 无 | 归档原文 | 是（只存不改） |

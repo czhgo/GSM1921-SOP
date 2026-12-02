@@ -128,9 +128,9 @@ dynamic_role:
 | content/03_doc_system/PROCESS_GUIDE.md | 2026-09-13 | — | [工程师]+[AI] | 🗑️ **已删除**：正文**整体并入** `content/03_doc_system/OPERATIONS_GUIDE.md`《运行与协作规范》的 **§ |
 | content/03_doc_system/USAGE_POLICY.md | 2026-09-15 | — | [工程师]+[AI] | 🗑️ 已删除（正文并入 `OPERATIONS_GUIDE.md`《运行与协作规范》**§19–§23**）。沿革见 `.ctx/logs/`。 |
 | content/03_doc_system/INFORMATION_COMPUTATION.md | 2026-11-08 | — | [工程师]+[AI] | 信息计算与呈现口径：通知可见性 / 铃铛 / 待办派生 / 概况 / 考勤五项；未统一项与待裁定分列。 |
-| content/03_doc_system/ARCHITECTURE.md | 2026-11-28 | — | [工程师]+[AI] | 核心架构与单一事实源（2026-09-25 三份合一）；结构树与 `.ctx` 白名单 7→10 对齐、补齐各层文件、`data/` 改三子目录描述。 |
-| content/03_doc_system/STRUCTURE_TARGET.md | 2026-12-02 | — | [工程师]+[AI] | 结构目标 ADR（`D-942`）：五条设计原则、目标树、S1–S4 迁移批次与验收 / 回滚；S1a 已完成（批次 645） |
-| content/03_doc_system/DOC_MAP.md | 2026-11-28 | — | [工程师]+[AI] | 全局文档导航：五类载体索引 ＋ 目录作用表；补三行、`docs/src` 改 8 子目录（含 data 三子目录）、`workspace` 改 8 页。 |
+| content/03_doc_system/ARCHITECTURE.md | 2026-12-02 | — | [工程师]+[AI] | 核心架构与单一事实源（2026-09-25 三份合一）；结构树与白名单对齐；批次 693 补 `server/data` / `security` 三行。 |
+| content/03_doc_system/STRUCTURE_TARGET.md | 2026-12-02 | — | [工程师]+[AI] | 结构目标 ADR（`D-942`）：设计原则 / 目标树 / 迁移批次与验收；批次 693 E8 与 routes 5,990 改准。 |
+| content/03_doc_system/DOC_MAP.md | 2026-12-02 | — | [工程师]+[AI] | 全局文档导航：五类载体索引 ＋ 目录作用表；批次 693 目录表补 `server/data` / `security`。 |
 | content/03_doc_system/NUMBERING_REGISTRY.md | 2026-12-02 | — | [工程师]+[AI] | 编号注册表（全仓唯一分配器）：SD 70 条清单 ＋ 分配流水；规则正文在 `OPERATIONS_GUIDE §9.6/§9.7`；机检 `numbering-audit`；D 下一号 947（批次 687 落 D-946） |
 | content/03_doc_system/SSOT_REGISTRY.md | 2026-11-29 | — | [工程师]+[AI] | SSOT 事实登记表：允许重复＝「有对账 ∧ 已登记」；5 条在册 ＋ 5 条不登记理由；机检 `ssot-audit`（S23）；批次 644 改准 §三 第 5 条措辞。 |
 | content/03_doc_system/TERMINOLOGY.md | 2026-11-24 | — | [工程师]+[AI] | 术语表（全仓唯一术语定义源）：20 条 × 9 字段；`OPERATIONS_GUIDE §19` 与 `sop/INDEX.md` 只留指针。 |
@@ -228,7 +228,7 @@ dynamic_role:
 | content/05_ai_coding/GUARD_INVENTORY.md | 2026-11-28 | — | [工程师]+[AI] | 守卫台账；历史总表停 66 件（已滞后），现行件数以 `test-tier-registry.mjs` 为准（去陈旧数字） |
 | content/03_doc_system/CASES_INDEX.md | 2026-11-28 | — | [工程师]+[AI] | 判例总索引（design 46 / data 1 / institution 5 / ai-coding 13，合计 65）；计数与域归属以本表为查询入口。 |
 | .ctx/README.md | 2026-11-26 | — | [工程师]+[AI] | 三层分职与准入（provenance 按日分目录）；批次 642 补 evidence 分目录口径 |
-| .ctx/ACTIVE_CONTEXT.md | 2026-12-02 | — | [AI] | active 投影（≤300 行 / 30KB）：系统现状、现行裁定摘要、风险与下一步、文件地图、保鲜规则；latest_decision `D-945`；结构目标指针在 §1；六维 78/80/75/70/72/70。 |
+| .ctx/ACTIVE_CONTEXT.md | 2026-12-02 | — | [AI] | active 投影（≤300 行 / 30KB）：系统现状、现行裁定摘要、风险与下一步、文件地图、保鲜规则；latest_decision `D-946`；结构目标指针在 §1（`server/routes` ≤6k 已达成 5,990）；六维 78/80/75/70/72/70。 |
 | server/README.md | 2026-11-29 | — | [工程师]+[AI] | 服务端说明；批次 642 四层测试读数按 registry 静态口径改准（32/263、81/915）；批次 656 语义端点实现指针改到 S3 切片模块 |
 | server/package.json | 2026-11-23 | — | [工程师]+[AI] | 2026-11-23 批次 606/607/609 增 `test:multi-branch` / `verify:smtp` / `acceptance` / `probe:scale` |
 | server/package-lock.json | 2026-08-30 | — | [工具] |  |
@@ -467,6 +467,7 @@ dynamic_role:
 | server/security/deputy-policy.js | 2026-12-02 | — | [工程师]+[AI] | 副支书操作权服务端入口（`requireSecretaryA |
 | server/routes/resources/workgroup-routes.js | 2026-11-29 | — | [工程师]+[AI] | 工作组语义 API；成员与权限全量替换在单事务内校验、写入并 |
 | server/security/gates/signup-write-guard.js | 2026-12-02 | — | [工程师]+[AI] | 报名创建/状态转换/快照统一校验；主题党日线下选择、普通参与；S3 批次 660 迁入 `resources/gates/` |
+| server/test/module-load.test.mjs | 2026-12-02 | — | [工程师]+[AI] | E1–E8 结构守卫（E8：`server/routes` ≤6,000，基线 5,990） |
 | server/routes/uploads.js | 2026-11-19 | — | [工程师]+[AI] | 附件上传（jpg/png/pdf/docx/xlsx，≤10 |
 | server/services/reporting.js | 2026-10-14 | — | [工程师]+[AI] | 报表活动人数：分配成员与已通过、未作废报名按 `person |
 | server/services/logger.js | 2026-11-15 | — | [工程师]+[AI] | 结构化请求日志（请求 id / 路由 / 状态 / 耗时 / |

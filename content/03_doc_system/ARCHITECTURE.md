@@ -2,8 +2,8 @@
 title: "架构与单一事实源"
 type: architecture
 role: "[工程师]+[AI]"
-last_updated: "2026-11-28"
-version: "7.4"
+last_updated: "2026-12-02"
+version: "7.5"
 status: active
 related_files: [CLAUDE.md, content/03_doc_system/DOC_MAP.md, content/02_institution/SYSTEM_ROLE_PERMISSION.md, content/04_web_design/]
 ---
@@ -115,7 +115,10 @@ Layer 7: 审计参考层（审计与参考）
 ├── CLAUDE.md                         [工程师]+[AI] 上下文入口（甲部 Harness + 乙部执行 + 丙部待决策）
 ├── server/                            [工程师]+[AI] Node 一体化后端（Express + better-sqlite3）
 │   ├── server.js / app.js / db.js / seed.js   [工程师]+[AI] 后端核心
-│   ├── routes/                        [工程师]+[AI] auth / committee / member / report / resources / uploads
+│   ├── routes/                        [工程师]+[AI] 路由装配（auth / committee / member / report / resources / uploads；纯装配，≤6k 行）
+│   ├── data/                          [工程师]+[AI] 数据原语与支部作用域（store / branch-scope / snapshot-versions / workgroup-access / paths）
+│   ├── security/                      [工程师]+[AI] 写门与安全判定（gates / auth-middleware / deputy-policy / write-policy-matrix）
+│   ├── services/                      [工程师]+[AI] 业务服务（core / activity / governance / member / committee / branch）
 │   └── test/                          [工程师]+[AI] 测试
 ├── docs/                              [工程师]+[AI] 前端代码层（根页面 + 工作台 + ESM 模块化源码，页面清单以 docs/ 实测为准）
 │   ├── index.html                     [用户]+[AI] 主页（通知/招募/活动日历/待办）

@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 693（2026-12-02）· 终局收口：E8 断言 ＋ 目标树 / 文档 / 台账改准
+
+- **为什么**：routes ≤6k 已由批次 687–692 实测达成（5,990），但目标树仍写「本轮执行」，且缺机检固化；终局批把数值目标写成守卫、把文档投影改成当前值，避免下一轮重新漂移。
+- **做法**：`module-load.test.mjs` 增 **E8**（`ROUTES_LINE_BUDGET = 6000`，`ROUTES_LINE_BASELINE = 5990`，行数口径＝按换行切分去末尾空行，增长或下降未改基线都红）；`STRUCTURE_TARGET` §一 / §3.2 / §四 / §五 改准（目标树补 `server/data` / `security` / `services` 落位，E8 入守卫节）；`ARCHITECTURE §五` 仓库结构树与 `DOC_MAP` 目录表补 `server/data` / `security`；`ACTIVE_CONTEXT` §1/§3、`EA §5.2`、`TIMESTAMPS` 同批刷新；全站页签审计复跑。
+- **拿不准（2 处）**：① 行数口径：E6 用 `split(/\r?\n/).length` 会把末尾换行多算 1 行（routes 合计 6,021），与 `Get-Content` / 实测 5,990 不一致 ⇒ E8 单列「去末尾空行」口径并在 ADR 写明；② `server/routes/resources/gates/` 磁盘残留空目录 ⇒ git 不跟踪，不另处理。
+- **读数**：`module-load` **8/8**（E8 绿，routes 5,990 = 基线 5,990）；`test:daily` **270 全绿**；`test:guards` **112 全绿**；`audit-tabs --all` **P0 0 / P1 0 / P2 0 / exception 44**（source：`.ctx/evidence/2026-12-02/tab-audit/summary.md`）。
+- **边界**：不改产品行为；E8 只加守卫不改结构；不 push（`D-935`）。
+
 ## 批次 692（2026-12-02）· routes ≤6k 第 6 批：写口处理器与 health / iaaa / report 等末端下沉
 
 - **为什么**：`resource-write-routes.js` 665 行里 580 行是 POST / PATCH / DELETE 三段写循环；health / iaaa / report / member / branch-roster / leader-progress / committee-notices / uploads 仍各留一段纯判定。routes 实测 7,001 行，距 ≤6k 目标差 1,001 行。

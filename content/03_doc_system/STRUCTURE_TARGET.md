@@ -16,8 +16,8 @@ related_files: [ARCHITECTURE.md, DOC_MAP.md, .ctx/evidence/2026-11-26/structure-
 ## 一、结论
 
 - 现状结构**总体成立**：五层（core / data / services / components / entries）＋ 能力声明 ＋ 工作流引擎，与 `D-678`（批次 267）定下的分层一致。
-- 但有 **4 类真问题**：30 个前端文件 ≥800 行；`server/routes` 约 1.07 万行而 `services` 仅 6 件；`components/governance` 混放向导 / 选人 / 面板 / 视图；`docs/src/data` 把适配器、种子、迁移散件与 `mock/` 平铺。
-- 目标态（S1–S4 完成后）：≥800 行文件 **30 → ≤12**；`server/routes` **10.7k → ≤6k** 行；依赖反向边 **只减不增**（基线见 §五）；目录内不再混职责。
+- 改造前有 **4 类真问题**：30 个前端文件 ≥800 行；`server/routes` 11,525 行而 `services` 仅 6 件；`components/governance` 混放向导 / 选人 / 面板 / 视图；`docs/src/data` 把适配器、种子、迁移散件与 `mock/` 平铺。
+- 目标态（`D-942`）：≥800 行文件 **30 → ≤12**（实际 **12**，含冻结件 2）；`server/routes` **11,525 → ≤6k**（实际 **5,990**）；依赖反向边 **只减不增**（基线见 §五）；目录内不再混职责。
 
 ## 二、设计原则（可布尔化，作为守卫判据）
 
@@ -57,15 +57,19 @@ services/                不动 5 域；超 800 行的 todo / issues 拆 query/c
 routes/
   auth · health · iaaa · uploads · public-info · public-portal · setup · system-notices · report
   routes/resources/
-    index.js              通用 CRUD 装配（拆见 S3）
-    store.js · branch-scope.js · publication-audit.js · todo-read-policy.mjs · snapshot-versions.js · deputy-policy.js
-    gates/                gates · approval-gates · write-validation · signup-write-guard
-    semantic-*.js         semantic-routes 拆片（S3；平铺 resources/：appeals · audit-unread · handoffs · committee · committee-multidomain）
+    index.js              通用 CRUD 装配（纯装配，逻辑在 services）
+    semantic-*.js         semantic-routes 拆片（平铺 resources/：appeals · audit-unread · handoffs · committee · committee-multidomain）
+    resource-write-routes.js  写口薄装配（处理器在 services/governance/resource-write-handlers.js）
+data/
+  store.js · branch-scope.js · snapshot-versions.js · workgroup-access.js · domain-contract.mjs · paths.mjs
+security/
+  gates/                  gates · approval-gates · write-validation · signup-write-guard
+  auth-middleware.mjs · deputy-policy.js · todo-read-policy.mjs · write-policy-matrix.mjs
 services/
-  core/                   logger · metrics · mailer · mailer-hooks · reporting · health-alerts（现有 6 件）
-  activity/               workgroup 判定（从 workgroup-routes 抽）· 活动与考勤口径
-  governance/             todo 域判定（从 todo-groups 抽）
-  member/ · committee/ · branch/   按 S3 增量抽取
+  core/                   logger · metrics · mailer · mailer-hooks · reporting · health-alerts · file-store · health-service · iaaa · report · upload-policy
+  activity/               workgroup-policy · activity-delete-cascade · 活动与考勤口径
+  governance/             写口处理器 · 读口投影 · 待办组 · 归档快照
+  member/ · committee/ · branch/   按域增量抽取
 ```
 
 ### 3.3 `content`（只做一处）
@@ -85,14 +89,16 @@ services/
 
 > **执行进度**：S1a ✅（批次 645）· S1b ✅（批次 646，`components/governance` 分 `wizard/` `pickers/` `panels/` `views/`，22 件；228 ＋ 110 处改签）· S2 ✅（批次 648，服务端纯判定下沉 `services/{activity,governance,member}/`；矩阵 evidence 行号随抽取平移）；S3 ✅（批次 653–664：`semantic-routes` 全量切片 1619→40 纯装配；`resources/index.js` 2021→263 —— 意见反馈 / 支部配置 / 行级读投影 / 快照写穿 / 通用读口 / 通用写口 / 活动删除级联 / 活动能力只读判据八片；`resources/gates/` 归组落地；矩阵 evidence 一律 `::符号`）· S4 ✅（批次 665–672，枚举目标 8/8）：`core/domain/constants.js` 1203→**773**，按域切出 `theme.js` 155 / `accent.js` 232 / `misc.js` 77；批次 666：`entries/tabs/secretary/calendar-tab.js` 2126→**343**，切出 `calendar-tab-write-core/-form/-panel` ＋ `-tail`；批次 667：`entries/tabs/org/taskforce-tab.js` 1943→**474**，切出 `taskforce-tab-core/-drawer/-blocks/-cards/-recruit` 五件；批次 668：`services/governance/todo.js` 1772→**19** 纯出口，切出 `todo-enums` 111 / `todo-core` 528 / `todo-store` 541 / `todo-derivers` 671；批次 669：`entries/tabs/prop/archive-tab.js` 1536→**335**，切出 `archive-tab-core` 112 / `-render` 415 / `-act` 480 / `-photo` 404；批次 670：`entries/pages/settings-entry.js` 1701→**117**，切出 `settings-entry-state` 15 / `-model` 195 / `-core` 150 / `-myws` 289 / `-branch` 517 / `-policy` 748；`entries/pages/activity-entry.js` 1508→**998**（部分拆分，仍 >800 留待续批），切出 `activity-entry-context` 26 / `-widgets` 425 / `-taskforce` 247；批次 671：`entries/pages/activity-entry.js` 998→**800**，切出 `activity-entry-agenda` 95 / `activity-entry-manage` 188；批次 672：`data/data-adapter.js` 1736→**364**，切出 `data-adapter-state` 191 / `-aux` 152 / `-sync` 575 / `-probe` 151（门面再导出不变；`README-server.md` 取证引用与 `doc-line-ref` 同批改准）；批次 674：按**数值目标**续拆近阈值文件——`components/shell/workspace-shell.js` 848→**761**（切出 `workspace-shell-transfer` 85：能力未开放提示 ＋ 页签转移）、`entries/tabs/party-committee/content-tab.js` 837→**730**（切出 `content-tab-docs` 121：院级资料子视图）、`entries/tabs/secretary/group-progress-tab.js` 953→**773**（切出 `group-progress-reports` 146 / `group-progress-ledger-cells` 59）；批次 675：`services/activity/taskforce.js` 804→**762**（切出 `taskforce-storage` 56：记录存取 ＋ 解散判定）、`entries/pages/party-committee-meeting-entry.js` 896→**683**（切出 `party-committee-meeting-sections` 236：提取议程 / 议程与纪要 / 汇总位）；批次 676：`services/activity/activity.js` 867→**760**（切出 `activity-read` 27：活动主读口；`activity-publicity` 103：外出提醒 ＋ 宣传初稿状态与写口，入口再导出保符号面）；批次 677：`services/activity/attendance.js` 1002→**758**（切出 `attendance-store` 40：整表存取；`attendance-appeals` 232：申诉队列与打回，入口再导出保符号面）；批次 678：`services/member/person.js` 937→**700**（切出 `person-overlay` 249：覆盖层合并 / 字段净化 / mock 保存与移除 / 整支部替换，PersonStore 门面与 `liveMembers` 留入口）；批次 679：`components/ui/modal.js` 912→**702**（切出 `modal-form` 217：`openFormModal` 表单浮窗，11 处调用改路径；模态底座与确认类留入口）；批次 680：`services/governance/notice.js` 1131→**755**（切出 `notice-access` 405：受众判定 / 行归一化 / 已读投影 / 发布权 / 详情读权限，入口再导出保符号面）、`server/scripts/audit/endpoint-map.mjs` 907→**51**（数据切 `endpoint-map-base` 111 ＋ `-part-a` 404 / `-part-b` 374 两片，入口按原序合并，键序与 46KB 数据逐字不变）；批次 681：`services/branch/branch.js` 1163→**664**（切出 `branch-policy` 534：支部读口 / 模块与策略启停 / 策略覆盖读写，入口再导出）、`components/record/todo-tab-shell.js` 1214→**716**（切出 `todo-tab-realtime` 553：实时组组合键 / 反馈区 / 催办控制器，入口再导出）；批次 682：`server/routes/resources/workgroup-routes.js` 1279→**670**（切出 `workgroup-policy` 651：写门谓词 / 行读取 / 状态闭包判定，单向依赖）、`components/shell/tab-bar.js` 1135→**781**（切出 `tab-bar-progress` 355：加载骨架 / 失败错误卡 / 路由进度）；批次 683：`data/adapters/api-adapter.js` 1385→**101**（HTTP 底座 `api-adapter-helpers` 304 ＋ 资源分片 `-resources-a` 648 / `-resources-b` 374，入口按原序合并，52 个资源键序不变）；批次 684：`services/governance/issues.js` 1370→**106**（切出 `issues-helpers` 328 / `-notify` 97 / `-store-a` 600 / `-store-b` 308 / `-state` 8，IssueStore 两片按序合并）；批次 685：`components/sections/references.js` 1119→**613**（切出 `references-helpers` 223：工具 / 站点与官方文件静态表、`references-doc-actions` 363：写入 / 修改 / 删除浮窗，6 个动作方法改传组件类 `M`）；**E6 存量余 12 条（docs/src 9 ＋ server 3，含冻结件 2）⇒ 数值目标「30→≤12」达成**，此后按棘轮只减不增，每批 ≤3 文件）。
 
+> **routes ≤6k 收口（批次 686–692）**：`server/routes` **11,525 → 5,990 行**（≤6k 达成），E8 断言固化 5,990（只减不增）。落位：`store` / `branch-scope` / `snapshot-versions` / `workgroup-access` / `paths` → `server/data/`；`gates/*` / `deputy-policy` / `todo-read-policy` / `auth-middleware` → `server/security/`；写口处理器 → `services/governance/resource-write-handlers.js`；health / iaaa / report / member / roster / uploads / committee 通知等纯判定 → `server/services/{core,member,committee,governance}/`。批次 686：P-10 专班状态胶囊改传对象（`D-946`）。
+
 **每批必做（文件移动协议，缺一视为未完成）**：
 
 1. import specifiers（含 `?v=` 戳）；2. 能力表 / 入口装配路径；3. 测试路径与 `readFileSync` 扫描路径；4. 守卫白名单 / 基线（`style-baseline`、`branch-resolve`、E4/E5）；5. `ARCHITECTURE §五` / `DOC_MAP §五` / 目录 README；6. `TIMESTAMPS`；7. `SSOT_REGISTRY`（若涉及事实复述）；8. `NUMBERING_REGISTRY` 流水（若新增编号）。
 
-## 五、新守卫 E6 / E7（并入 `module-load.test.mjs`，precommit 层；不新起文件）
+## 五、新守卫 E6 / E7 / E8（并入 `module-load.test.mjs`，precommit 层；不新起文件）
 
-> 命名：ADR 早稿写 E4/E5，但 `module-load.test.mjs` 已有 E4（真机装配）/ E5（能力表模块），故顺延为 **E6 / E7**。
-> 层级：二者属静态结构守卫，按 `D-859`「daily 只跑结果门禁」留在 `module-load`（precommit 层，precommit / full 覆盖），**不进 daily**；precommit 层无预算常量，故不占 `S14 ⑱` 的 daily / guards 断言额度。
+> 命名：ADR 早稿写 E4/E5，但 `module-load.test.mjs` 已有 E4（真机装配）/ E5（能力表模块），故顺延为 **E6 / E7 / E8**。
+> 层级：三者属静态结构守卫，按 `D-859`「daily 只跑结果门禁」留在 `module-load`（precommit 层，precommit / full 覆盖），**不进 daily**；precommit 层无预算常量，故不占 `S14 ⑱` 的 daily / guards 断言额度。
 
 - **E6 文件行数**：`docs/src` / `server` 的 `.js|.mjs` 源文件 ≤800 行（排除 `node_modules`；`server` 另排除 `test` / `.tmp` / `backups` / `.browsers` / `uploads` / `dist`）；存量超限进 `LARGE_FILE_BASELINE`（批次 649 实测 **40 条**，逐条记路径与行数），**只降不增**；新文件超限或超基线即红；拆到 ≤800 须同批删条目。
 - **E7 依赖方向**（在 E3「services 不得 import components」之上补三类）：
@@ -100,6 +106,7 @@ services/
   - `docs/src/core` 除 `boot/bootstrap.js` 外不得 import 上层（services / components / entries / data）——基线 **0**，新增即红；
   - `server/services` 不得 import `server/routes`（批次 649 实测 **2 条**进基线：`health-alerts.js` / `mailer-hooks.js`）。
   - 反向边按「去注释后的 import 规格符」计数（注释里的示例路径不判）；基线只减不增，减少须同批下调。
+- **E8 routes 行数预算**：`server/routes` 全部 `.js|.mjs` 行数和 ≤6,000；当前值记 `ROUTES_LINE_BASELINE = 5990`，**只减不增**（增长或下降未同批改基线都判红）。行数口径＝按换行切分并去掉末尾空行（与 `Get-Content` 一致）。
 
 ## 六、明确不做 / 延后
 

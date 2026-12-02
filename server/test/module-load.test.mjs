@@ -380,11 +380,12 @@ test('E5 工作台能力表页签模块：路径真实 / ESM 可解析 / 调用�
 });
 
 // ════════════════════════════════════════════════════════════════
-//  E6 / E7 结构守卫（ADR `content/03_doc_system/STRUCTURE_TARGET.md §五`；批次 649 · D-942）
+//  E6 / E7 / E8 结构守卫（ADR `content/03_doc_system/STRUCTURE_TARGET.md §五`；批次 649 · D-942）
 //  · E6 文件行数上限：docs/src ＋ server 的 .js/.mjs 源文件 ≤800 行；存量进 LARGE_FILE_BASELINE（只减不增）。
 //  · E7 依赖方向：data→services、core→上层（boot/bootstrap.js 豁免）、server services→routes，
 //    反向边进 DEP_BASELINE（只减不增）；core 除 bootstrap 外新增反向边即红。
-//  命名说明：ADR 原写 E4/E5，但 module-load 已有 E4（真机装配）/ E5（能力表模块），故顺延为 E6/E7。
+//  · E8 routes 行数预算：server/routes 全部 .js/.mjs 行数和 ≤6000，当前值进 ROUTES_LINE_BASELINE（只减不增）。
+//  命名说明：ADR 原写 E4/E5，但 module-load 已有 E4（真机装配）/ E5（能力表模块），故顺延为 E6/E7/E8。
 //  层级说明：本文件属 precommit 层（D-859：daily 只跑结果门禁，静态结构守卫不进 daily）。
 // ════════════════════════════════════════════════════════════════
 const STRUCT_ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -510,4 +511,24 @@ test('E7 依赖方向：data→services / core→上层 / server services→rout
   }
   assert.deepEqual(coreActual, {}, 'core 除 boot/bootstrap.js 外不得 import 上层（services / components / entries / data）：\n  ' + Object.entries(coreActual).map(([k, v]) => `${k}: ${v} 条`).join('\n  '));
   assertNoGrow('server services→routes', reverseEdges('server/services', E6_SKIP_SERVER, (p) => p.includes('/server/routes/')), DEP_BASELINE.serverServicesRoutes);
+});
+
+/** server/routes 行数硬上限（D-942 目标态）与当前基线（只减不增；减后须同批下调本值）。 */
+const ROUTES_LINE_BUDGET = 6000;
+const ROUTES_LINE_BASELINE = 5990;
+
+test('E8 routes 行数预算：server/routes 全部源文件行数和 ≤6000，且基线只减不增', () => {
+  const files = walkSrc(join(STRUCT_ROOT, 'server/routes'), E6_SKIP_SERVER);
+  // 行数口径＝按换行切分并去掉末尾空行（与 `Get-Content` 行数一致）。
+  const countLines = (f) => {
+    const src = readFileSync(f, 'utf8');
+    return src.split(/\r?\n/).length - (/\r?\n$/.test(src) ? 1 : 0);
+  };
+  const total = files.reduce((sum, f) => sum + countLines(f), 0);
+  assert.ok(files.length > 20, `E8 扫描面过小（${files.length} 个路由文件）：判据可能被改坏`);
+  assert.ok(total <= ROUTES_LINE_BUDGET, `server/routes 行数 ${total} > 硬上限 ${ROUTES_LINE_BUDGET}：纯判定须下沉 services / 门禁归 security`);
+  assert.equal(total, ROUTES_LINE_BASELINE,
+    total > ROUTES_LINE_BASELINE
+      ? `server/routes 新增 ${total - ROUTES_LINE_BASELINE} 行（基线只减不增）`
+      : `server/routes 已降到 ${total} 行：请同批下调 ROUTES_LINE_BASELINE（只减不增）`);
 });
