@@ -1,6 +1,6 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  server/routes/resources/archive-snapshot.js —— **归档规则快照**（S3 抽取 · 批次 662 · D-942）
+//  server/services/governance/archive-snapshot.js —— **归档规则快照**（S3 抽取 · 批次 662 · D-942；689 下沉 services）
 //  自 `index.js` **原样切出**（逐行机械搬迁）：周期归档「按提交时支部规则冻结」的快照构造与提交冻结。
 //  调用方：`index.js` 的归档上下文写口（新提交 / 合并行）与 `snapshot-routes.js` 的快照写穿冻结。
 //  边界：规则单一源 = 支部 `config.policyOverrides.archive.periodic` ＋ `POLICY_DEFAULTS`；周期派生 = `deriveArchivePeriod`。

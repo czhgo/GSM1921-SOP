@@ -1,9 +1,8 @@
 // role: [工程师]+[AI]
-// routes/resources/workgroup-policy.js — 工作组写门谓词 / 行读取 / 状态闭包判定
-// S4 批次 682 自 workgroup-routes.js 切出（单向：routes 引入本文件，本文件不引 routes）。
+// services/activity/workgroup-policy.js — 工作组写门谓词 / 行读取 / 状态闭包判定
+// S4 批次 682 自 workgroup-routes.js 切出；2026-12-02 批次 689 下沉 services（routes 只装配）。
 
 import { randomUUID } from 'node:crypto';
-import { requireAuth } from '../auth.js';
 import { BRANCH_COMMISSION_ROLES, SECRETARY_AND_DEPUTY_ROLES, isActivityEnded, usesFormalMeetingRoster, ACTIVITY_SCOPES, isBranchLevelActivity, normalizeOrganizingScope, isPartyGroupLeaderRole, DEFAULT_BRANCH_ID } from '../../../docs/src/core/domain/constants.js';
 import {
   TaskforceStatus, TaskStatus, OutputStatus, TASK_TERMINAL_STATUSES, OUTPUT_TERMINAL_STATUSES, AttendanceStatus,
@@ -25,7 +24,7 @@ import { syncActivityWorkgroup, workgroupIdFor } from '../../../docs/src/data/se
 // 供 resources/index.js 复用同一投影（避免在那边新增 import 行导致 README 行号引用漂移）
 export { syncActivityWorkgroup };
 // S2 抽取（批次 648 · D-942）：活动↔工作组投影 / 授权撤销 / 考勤确认纯判定下沉 services；import 供内部使用并再导出保符号面
-import { activityWorkgroupUpdate, activityWorkgroupSyncUpdates, grantsRevokedByMembershipRemoval, isAttendanceConfirmOnlyChange } from '../../services/activity/workgroup.js';
+import { activityWorkgroupUpdate, activityWorkgroupSyncUpdates, grantsRevokedByMembershipRemoval, isAttendanceConfirmOnlyChange } from './workgroup.js';
 export { activityWorkgroupUpdate, activityWorkgroupSyncUpdates, grantsRevokedByMembershipRemoval, isAttendanceConfirmOnlyChange };
 
 export const COMMITTEE = new Set(BRANCH_COMMISSION_ROLES);

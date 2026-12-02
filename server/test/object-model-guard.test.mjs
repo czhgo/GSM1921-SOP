@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 
 // S4 批次 682：挂靠形状 / 承办方 / PATCH 门谓词切到 workgroup-policy.js ⇒ 读点拼接两件（判据不变）。
 const workgroupRoutes = readFileSync(new URL('../routes/resources/workgroup-routes.js', import.meta.url), 'utf8')
-  + '\n' + readFileSync(new URL('../routes/resources/workgroup-policy.js', import.meta.url), 'utf8');
+  + '\n' + readFileSync(new URL('../services/activity/workgroup-policy.js', import.meta.url), 'utf8');
 const resourceRoutes = readFileSync(new URL('../routes/resources/resource-write-routes.js', import.meta.url), 'utf8');
 const dataModel = readFileSync(new URL('../../content/04_web_design/data/DATA_MODEL.md', import.meta.url), 'utf8');
 const { WORK_MAP_MODULES } = await import('../../docs/src/core/domain/work-map.js?v=20261120a');

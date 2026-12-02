@@ -16,7 +16,7 @@ import { today as todayLocal } from '../../services/reporting.js';
 import { activityWorkgroupUpdate, createActivityWorkgroup } from './workgroup-routes.js';
 import { actorBranchId } from '../../data/branch-scope.js';
 import { COMMITTEE_OWNER_ID, ACTIVITY_COPY_LOCKED_FIELDS, PUBLISH_SCOPES, EMPHASIS_NOTICE_WINDOW_MS } from '../../../docs/src/core/domain/constants.js';
-import { writePublicationAudit } from './publication-audit.js';
+import { writePublicationAudit } from '../../services/committee/publication-audit.js';
 import { bumpCollectionVersion, rebuildShadowTables } from '../../db.js';
 import { workgroupIdFor } from '../../../docs/src/data/seed/activity-workgroup-sync.js';
 

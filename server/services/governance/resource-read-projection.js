@@ -1,6 +1,6 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  server/routes/resources/resource-read-projection.js —— **行级读权限投影**（S3 抽取 · 批次 661 · D-942）
+//  server/services/governance/resource-read-projection.js —— **行级读权限投影**（S3 抽取 · 批次 661 · D-942；689 下沉 services）
 //  自 `index.js` **原样切出**（逐行机械搬迁）：活动 / 考勤 / 考察 / 待办的行级读判据与考察读上下文。
 //  调用方：`index.js::_resourceRowsForActor`（列表读）与快照「保留未见行」投影（同判据，不得两套口径）。
 //  边界：判据单一源不变 —— 待办行为 `todo-read-policy.mjs::canReadTodoRow` 的别名；活动承办党小组与前端

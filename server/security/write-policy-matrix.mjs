@@ -72,7 +72,7 @@ const RESOURCE_META = {
       PATCH: ['assignments（须走 /workgroups/:id/members）', 'organizingScope/hostGroupId（创建后不可修改）', 'voteConfig（无记名强制）'],
       DELETE: [],
     },
-    evidence: 'server/security/gates/gates.js::_assertActivityWrite + assertCommitteeMeetingWrite; server/routes/resources/workgroup-policy.js::activityOperationAllowed; server/test/permission-gate.test.mjs; server/test/committee-meeting-gate.test.mjs',
+    evidence: 'server/security/gates/gates.js::_assertActivityWrite + assertCommitteeMeetingWrite; server/services/activity/workgroup-policy.js::activityOperationAllowed; server/test/permission-gate.test.mjs; server/test/committee-meeting-gate.test.mjs',
   },
   attendances: {
     roleGate: {
@@ -87,7 +87,7 @@ const RESOURCE_META = {
       DELETE: [],
     },
     status: { POST: 'enforced', PATCH: 'enforced', DELETE: 'enforced' },
-    evidence: 'server/security/gates/gates.js::attendance-row/_attendanceDeleteAllowed（读旧行判定）; server/routes/resources/workgroup-policy.js::attendanceWriteDeny/attendanceConfirmDeny; server/test/write-policy-gaps.test.mjs; server/test/r3-data-permission-regression.test.mjs',
+    evidence: 'server/security/gates/gates.js::attendance-row/_attendanceDeleteAllowed（读旧行判定）; server/services/activity/workgroup-policy.js::attendanceWriteDeny/attendanceConfirmDeny; server/test/write-policy-gaps.test.mjs; server/test/r3-data-permission-regression.test.mjs',
   },
   taskforces: {
     roleGate: {
@@ -272,7 +272,7 @@ const NON_RESOURCE_ROWS = [
     fieldLocks: ['ownerScope/branchId（服务端固定 committee / pc-gsm）', 'contentVersion（服务端置 1）',
       'createdBy/createdAt（服务端会话）', "targetBranchIds（['all'] 或已存在支部 id；禁 pc-gsm）",
       'publishScope/publishExpiresAt/publicSummary（公开须未来有效期 + 非空摘要）'],
-    evidence: 'server/routes/resources/semantic-committee.js::registerCommitteeRoutes（党委活动创建）; server/routes/resources/publication-audit.js::writePublicationAudit; server/test/committee-activities.test.mjs',
+    evidence: 'server/routes/resources/semantic-committee.js::registerCommitteeRoutes（党委活动创建）; server/services/committee/publication-audit.js::writePublicationAudit; server/test/committee-activities.test.mjs',
     status: 'enforced',
   },
   {
@@ -302,7 +302,7 @@ const NON_RESOURCE_ROWS = [
     middleware: 'requireRole(PARTY_STAFF_ROLE)', roleGate: 'party-staff；仅 ownerScope=committee 行', ownership: 'party-staff',
     fieldLocks: ['publishScope（PUBLISH_SCOPES 枚举）', 'public 须未来 publishExpiresAt + 非空 publicSummary',
       'oldValue/newValue 写 publication_audits'],
-    evidence: 'server/routes/resources/semantic-committee.js::registerCommitteeRoutes（发布范围调整）; server/routes/resources/publication-audit.js::writePublicationAudit; server/test/committee-activities.test.mjs',
+    evidence: 'server/routes/resources/semantic-committee.js::registerCommitteeRoutes（发布范围调整）; server/services/committee/publication-audit.js::writePublicationAudit; server/test/committee-activities.test.mjs',
     status: 'enforced',
   },
   // ── 党委下发 / 支部幂等采用 / 副本锁定 / 手动同步 / 强调通知（批次 536 · Task 3/4）──
@@ -343,7 +343,7 @@ const NON_RESOURCE_ROWS = [
     middleware: 'requireRole(PARTY_STAFF_ROLE)', roleGate: 'party-staff', ownership: 'party-staff',
     fieldLocks: ['ownerScope/branchId（服务端固定 committee / pc-gsm）', 'purpose/status/version/cat（服务端固定 doc / current / 1 / committee-doc）',
       'uploadedBy/uploadedAt（服务端会话）', 'publishScope（仅 login / public；public 须未来有效期 + 非空 summary）'],
-    evidence: 'server/routes/resources/semantic-committee-multidomain.js::registerCommitteeMultidomainRoutes（院级资料创建）; server/routes/resources/publication-audit.js::writePublicationAudit; server/test/committee-multidomain.test.mjs',
+    evidence: 'server/routes/resources/semantic-committee-multidomain.js::registerCommitteeMultidomainRoutes（院级资料创建）; server/services/committee/publication-audit.js::writePublicationAudit; server/test/committee-multidomain.test.mjs',
     status: 'enforced',
   },
   {
@@ -351,7 +351,7 @@ const NON_RESOURCE_ROWS = [
     middleware: 'requireRole(PARTY_STAFF_ROLE)', roleGate: 'party-staff；仅 ownerScope=committee 行', ownership: 'party-staff',
     fieldLocks: ['字段白名单（title/summary/bodyText/fileName/fileSize/format/fileData/filePath/publishScope/publishExpiresAt）',
       'publishScope（仅 login / public；public 须未来有效期 + 非空 summary）', '发布面变化写 publication_audits'],
-    evidence: 'server/routes/resources/semantic-committee-multidomain.js::registerCommitteeMultidomainRoutes（院级资料编辑）; server/routes/resources/publication-audit.js::writePublicationAudit; server/test/committee-multidomain.test.mjs',
+    evidence: 'server/routes/resources/semantic-committee-multidomain.js::registerCommitteeMultidomainRoutes（院级资料编辑）; server/services/committee/publication-audit.js::writePublicationAudit; server/test/committee-multidomain.test.mjs',
     status: 'enforced',
   },
   {
@@ -368,7 +368,7 @@ const NON_RESOURCE_ROWS = [
     middleware: 'requireRole(PARTY_STAFF_ROLE)', roleGate: 'party-staff', ownership: 'party-staff',
     fieldLocks: ['id（服务端 ntc-<uuid8>）', 'branchId/source/audience/kind（服务端固定 pc-gsm / committee / all / announcement）',
       'publishDate/createdBy/createdAt（服务端会话）', 'publishScope（仅 login / public；public 须未来有效期）'],
-    evidence: 'server/routes/resources/committee-notices.js::registerCommitteeNoticeRoutes（党委公开通知创建）; server/routes/resources/publication-audit.js::writePublicationAudit; server/test/committee-public-notices.test.mjs',
+    evidence: 'server/routes/resources/committee-notices.js::registerCommitteeNoticeRoutes（党委公开通知创建）; server/services/committee/publication-audit.js::writePublicationAudit; server/test/committee-public-notices.test.mjs',
     status: 'enforced',
   },
   {
@@ -376,7 +376,7 @@ const NON_RESOURCE_ROWS = [
     middleware: 'requireRole(PARTY_STAFF_ROLE)', roleGate: 'party-staff；仅 branchId=pc-gsm 且 source=committee 行', ownership: 'party-staff',
     fieldLocks: ['字段白名单（title/content/priority/publishScope/publishExpiresAt）',
       'publishScope（仅 login / public；public 须未来有效期）', '发布面变化写 publication_audits'],
-    evidence: 'server/routes/resources/committee-notices.js::registerCommitteeNoticeRoutes（党委公开通知编辑）; server/routes/resources/publication-audit.js::writePublicationAudit; server/test/committee-public-notices.test.mjs',
+    evidence: 'server/routes/resources/committee-notices.js::registerCommitteeNoticeRoutes（党委公开通知编辑）; server/services/committee/publication-audit.js::writePublicationAudit; server/test/committee-public-notices.test.mjs',
     status: 'enforced',
   },
   {
@@ -444,7 +444,7 @@ const NON_RESOURCE_ROWS = [
     method: 'POST', path: '/api/v1/activities/:id/archive', resource: 'activities',
     middleware: 'requireAuth', roleGate: 'activityOperationAllowed(activity.edit)', ownership: 'organizer',
     fieldLocks: ['archived/archivedAt（服务端会话）'],
-    evidence: 'server/routes/resources/index.js::createResourcesRouter; server/routes/resources/workgroup-policy.js::activityOperationAllowed', status: 'enforced',
+    evidence: 'server/routes/resources/index.js::createResourcesRouter; server/services/activity/workgroup-policy.js::activityOperationAllowed', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/activities/:id/brand', resource: 'activities',

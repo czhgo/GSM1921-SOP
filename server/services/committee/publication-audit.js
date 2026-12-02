@@ -1,6 +1,6 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  server/routes/resources/publication-audit.js —— **发布动作留痕**（叶子件：不依赖同目录其它件）
+//  server/services/committee/publication-audit.js —— **发布动作留痕**（叶子件：不依赖同目录其它件；689 下沉 services）
 //
 //  为什么单列一件：`publication_audits` 是「谁在什么时候把哪条内容放到了什么可见范围」的
 //  只增不改台账（发布 / 撤回 / 改期 / 过期 / 支部采纳都会写）。党委内容写口

@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 689（2026-12-02）· routes ≤6k 第 3 批：workgroup-policy 等纯模块下沉 services
+
+- **为什么**：工作组写门谓词、发布留痕、归档快照、活动删除级联、行级读投影都是纯业务判定，却占路由层 1,015 行；按「业务判定归 services、路由只装配」下沉第三批。
+- **做法**：`git mv` 五件 → `services/activity/workgroup-policy.js`（650）/ `committee/publication-audit.js`（62）/ `governance/archive-snapshot.js`（47）/ `activity/activity-delete-cascade.js`（129）/ `governance/resource-read-projection.js`（127）；`activity-delete-cascade` 的依赖从 `workgroup-routes` 改指同目录 `workgroup-policy`（解 services → routes 反向边）。
+- **拿不准（3 处）**：① `workgroup-policy` 原 `requireAuth` 导入在移动后成为未用且指向错误路径 ⇒ 删除；② `workgroup.js` 相对路径 `../../services/activity/` 在自身目录内变两层 ⇒ 改 `./workgroup.js`；③ `branch-resolve R1` 的 workgroup-policy 13 处随文件移出路由扫描面 ⇒ 删条目、注释改「路由侧只余 10 处」。
+- **守卫读点**：`write-policy-matrix` evidence 的 workgroup-policy / publication-audit 路径改 `services/`；`object-model-guard` 读点改 `../services/activity/workgroup-policy.js`；`TIMESTAMPS` README-server 备注压到 ≤3 个「批次 N」（N6 只降不升）。
+- **读数**：定向 **111/111**（工作组 / 考勤 / 表决 / 党委内容 / 对象模型 / 写门矩阵 / 证据 / 枚举 / 文档一致性 / 语义端点）；`test:daily` **270 全绿（125.7s）**；`test:guards` **全绿（197.8s）**；`module-load` 7/7；`server/routes` **9,033 → 8,022 行**（累计 −3,503）。
+- **边界**：路由方法 / 路径 / 响应字段零变化；`workgroup-routes` 仍 `export * from` 策略件保符号面；不 push（`D-935`）。
+
 ## 批次 688（2026-12-02）· routes ≤6k 第 2 批：gates / deputy / todo-read → `server/security/`
 
 - **为什么**：写门、批准门、字段校验、报名守卫与副支书权限都是纯安全判定，却占路由层 1,543 ＋ 103 行；按「安全判定归 security、路由只装配」下沉第二批。

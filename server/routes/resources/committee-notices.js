@@ -21,7 +21,7 @@ import { randomUUID } from 'node:crypto';
 import { requireRole } from '../auth.js';
 import { listTable, getRow, writeRow } from '../../data/store.js';
 import { PARTY_STAFF_ROLE } from '../../security/gates/gates.js';
-import { writePublicationAudit } from './publication-audit.js';
+import { writePublicationAudit } from '../../services/committee/publication-audit.js';
 import { COMMITTEE_OWNER_ID } from '../../../docs/src/core/domain/constants.js';
 import { today as todayLocal } from '../../services/reporting.js';
 // R10-D02：语义写口必须推进集合版本，否则别的设备用旧 baseline 整表快照会把这一行删掉。

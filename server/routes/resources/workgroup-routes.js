@@ -32,9 +32,9 @@ import {
   taskforceClosureDeny, hasWorkgroupPermission, canManageWorkgroup, sendWorkgroupWriteDeny,
   isTaskforcePackageEnabled, isDisabledTaskforceHistory, isDisabledActivityHistory,
   attendanceOperationAllowed, NO_BRANCH_MESSAGE,
-} from './workgroup-policy.js';
+} from '../../services/activity/workgroup-policy.js';
 // 兼容既有 import 面（resources/index.js / 各测试仍从本文件取这些符号）。
-export * from './workgroup-policy.js';
+export * from '../../services/activity/workgroup-policy.js';
 
 export function registerWorkgroupRoutes(router, db) {
   router.get('/workgroups', requireAuth(db), (req, res) => {

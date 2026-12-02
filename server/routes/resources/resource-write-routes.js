@@ -24,10 +24,10 @@ import { _activityApprovalGateDeny, _activityCreateGatePatch } from '../../secur
 import { activityCreationDeny, activityOrganizerExceptionDeny, activityOperationAllowed, activityWorkgroupUpdate, attendanceWriteDeny, attendanceConfirmDeny, isAttendanceConfirmOnlyChange, createActivityWorkgroup, createTaskforceWorkgroup, syncActivityWorkgroup, taskforceScopeDeny, taskforceScopePatchDeny } from './workgroup-routes.js';
 import { actorBranchId, aggregateWriteDeny, branchForNewResource, mergeAggregateBody, recordBranchWriteDeny, requireAssignedBranch } from '../../data/branch-scope.js';
 import { DUPLICATE_SIGNUP_MSG, insertSignupRow, normalizeSignupCreate, normalizeSignupPatch, signupCreateDeny } from '../../security/gates/signup-write-guard.js';
-import { _archiveSnapshotForActor } from './archive-snapshot.js'; // S3 切片（批次 662）：归档规则快照
+import { _archiveSnapshotForActor } from '../../services/governance/archive-snapshot.js'; // S3 切片（批次 662）：归档规则快照
 import { stripPasswordHash } from '../../security/password.mjs';
 import { resolveFrozenVoterIds } from '../committee.js';
-import { deleteActivityCascade } from './activity-delete-cascade.js';
+import { deleteActivityCascade } from '../../services/activity/activity-delete-cascade.js';
 import { _disabledActivityHistoryReadOnly } from './activity-capability-guard.js';
 
 export function registerResourceWriteRoutes(router, db) {

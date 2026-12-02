@@ -15,7 +15,7 @@ import { actorBranchId, branchSelectionError, createTableReader, resourceBranchI
 import { projectMemberListRow } from '../../../docs/src/core/domain/profile-access.js';
 import { canReadThoughtReport } from '../../../docs/src/services/governance/thought-report.js';
 import { BRANCH_COMMITTEE_ROLES, PARTY_STAFF_ROLE } from '../../security/gates/gates.js';
-import { _hasFullRead, _canReadAttendanceRow, _canReadInspectionRow, _buildInspectionReadContext, _canReadTodoRow } from './resource-read-projection.js';
+import { _hasFullRead, _canReadAttendanceRow, _canReadInspectionRow, _buildInspectionReadContext, _canReadTodoRow } from '../../services/governance/resource-read-projection.js';
 import { canReadNotice, kindOf } from '../../../docs/src/services/governance/notice.js';
 import { stripPasswordHash } from '../../security/password.mjs';
 import { viewContextForRequest } from '../../branch-view.js';

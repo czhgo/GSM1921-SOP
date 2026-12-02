@@ -19,8 +19,8 @@ import { _retainUngatedSnapshotRows, _snapshotResourceWriteGateDeny, _snapshotNo
 import { activityWorkgroupSyncUpdates, approvedTaskforceDissolutionWorkgroups, snapshotScopeDeny, taskforceStatusWorkgroups } from './workgroup-routes.js';
 import { actorBranchId, createTableReader, mergeScopedSnapshotWrites, resolveVersionBranchId, resourceBranchId, scopedSnapshotWriteDeny } from '../../data/branch-scope.js';
 import { canReadThoughtReport } from '../../../docs/src/services/governance/thought-report.js';
-import { _hasFullRead, _canReadTodoRow, _canReadAttendanceRow, _canReadInspectionRow } from './resource-read-projection.js';
-import { _freezeArchiveSnapshots } from './archive-snapshot.js';
+import { _hasFullRead, _canReadTodoRow, _canReadAttendanceRow, _canReadInspectionRow } from '../../services/governance/resource-read-projection.js';
+import { _freezeArchiveSnapshots } from '../../services/governance/archive-snapshot.js';
 
 export function registerSnapshotRoutes(router, db) {
   router.post('/snapshot', requireAuth(db), (req, res) => {

@@ -1,11 +1,11 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  server/routes/resources/activity-delete-cascade.js —— **活动物理删除级联**（S3 抽取 · 批次 664 · D-942）
+//  server/services/activity/activity-delete-cascade.js —— **活动物理删除级联**（S3 抽取 · 批次 664 · D-942；689 下沉 services）
 //  自 `index.js` **原样切出**（逐行机械搬迁）：同事务清理子记录 / 附件引用 / 聚合键并推进集合版本；
 //    `D-876`：报名与表决属历史留痕，不随活动物理删除（写 `activitySnapshot` 快照）。
 // ════════════════════════════════════════════════════════════════
 import { readCollectionVersions, bumpCollectionVersion, rebuildShadowTables } from '../../db.js';
-import { activityCreationDeny, activityOrganizerExceptionDeny, activityOperationAllowed, activityWorkgroupUpdate, attendanceWriteDeny, attendanceConfirmDeny, isAttendanceConfirmOnlyChange, createActivityWorkgroup, createTaskforceWorkgroup, syncActivityWorkgroup, taskforceScopeDeny, taskforceScopePatchDeny } from './workgroup-routes.js';
+import { activityCreationDeny, activityOrganizerExceptionDeny, activityOperationAllowed, activityWorkgroupUpdate, attendanceWriteDeny, attendanceConfirmDeny, isAttendanceConfirmOnlyChange, createActivityWorkgroup, createTaskforceWorkgroup, syncActivityWorkgroup, taskforceScopeDeny, taskforceScopePatchDeny } from './workgroup-policy.js';
 
 /** 活动物理删除事务：级联清理业务记录、附件引用与子记录聚合键，并推进快照集合版本。
  *  D-876（2026-11-15 支书裁定）：报名与表决属历史留痕，不随活动物理删除——在同一事务内

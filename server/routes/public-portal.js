@@ -22,7 +22,7 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getRow, isPublicNow } from '../data/store.js';
-import { writePublicationAudit } from './resources/publication-audit.js';
+import { writePublicationAudit } from '../services/committee/publication-audit.js';
 import { UPLOAD_DIR } from './uploads.js';
 import { COMMITTEE_OWNER_ID } from '../../docs/src/core/domain/constants.js';
 

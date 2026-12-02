@@ -17,7 +17,7 @@ import { today as todayLocal } from '../../services/reporting.js';
 import { actorBranchId, resourceBranchId } from '../../data/branch-scope.js';
 import { aliasMemberChangeRow } from '../../data/domain-contract.mjs';
 import { COMMITTEE_OWNER_ID, DEFAULT_BRANCH_ID } from '../../../docs/src/core/domain/constants.js';
-import { writePublicationAudit } from './publication-audit.js';
+import { writePublicationAudit } from '../../services/committee/publication-audit.js';
 import { bumpCollectionVersion } from '../../db.js';
 import { registerCommitteeNoticeRoutes } from './committee-notices.js';
 import { DEVELOP_STAGE_OPTIONS } from '../../../docs/src/services/branch/org-base-data-preview.js';
