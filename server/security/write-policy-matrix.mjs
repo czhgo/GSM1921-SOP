@@ -677,7 +677,7 @@ const NON_RESOURCE_ROWS = [
   {
     method: 'POST', path: '/api/v1/system-notices', resource: 'systemNotices',
     middleware: 'requireAuth', roleGate: 'system-notice-kinds 注册表按 kind 复算授权', ownership: 'branch', fieldLocks: ['kind（注册表白名单）', '文案（服务端生成）'],
-    evidence: 'server/routes/system-notices.js#L133; server/system-notice-kinds.js; server/test/system-notice-branch-source.test.mjs', status: 'enforced',
+    evidence: 'server/routes/system-notices.js#L25; server/system-notice-kinds.js; server/test/system-notice-branch-source.test.mjs', status: 'enforced',
   },
 ];
 

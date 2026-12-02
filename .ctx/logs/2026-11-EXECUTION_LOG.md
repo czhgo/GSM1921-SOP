@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 690（2026-12-02）· routes ≤6k 第 4 批：todo-groups / system-notices 装配下沉 services
+
+- **为什么**：`todo-groups.js` 379 行里 302 行是 11 类实时组的读表 / 组装；`system-notices.js` 247 行里 96 行是来源解析与模型收口——都是纯服务端判定，路由只做注册与鉴权。
+- **做法**：新增 `services/governance/todo-group-service.js`（302）与 `services/core/system-notice-service.js`（96），原块逐字搬迁并导出；路由文件压到 ~55 / ~118 行，仅留注册、读权限门与落库。
+- **拿不准（2 处）**：① `todo-derive-instrument-guard` 直接读 `routes/todo-groups.js` 的 `UNSUPPORTED_GROUP_KEYS` ⇒ 读点改服务件；② 写门矩阵 evidence `system-notices.js#L133` 随文件缩短越界 ⇒ 改 `#L25`（新注册行）。
+- **读数**：todo / 系统通知 / 文档一致性定向 **38/38**；`test:daily` **270 全绿（123.0s）**；`test:guards` **全绿（190.2s）**；`module-load` 7/7；`server/routes` **8,022 → 7,562 行**（累计 −3,963）。
+- **边界**：端点方法 / 路径 / 响应字段零变化；`canReadTodoRow` 仍由路由再导出；不 push（`D-935`）。
+
 ## 批次 689（2026-12-02）· routes ≤6k 第 3 批：workgroup-policy 等纯模块下沉 services
 
 - **为什么**：工作组写门谓词、发布留痕、归档快照、活动删除级联、行级读投影都是纯业务判定，却占路由层 1,015 行；按「业务判定归 services、路由只装配」下沉第三批。
