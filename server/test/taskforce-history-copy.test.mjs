@@ -15,6 +15,11 @@ test('专班成员的新产出进入结构化产出接口，历史贡献字段�
   assert.match(source, /历史分工记录/);
   assert.match(source, /createWorkgroupOutput/);
   assert.doesNotMatch(source, /TaskForceRecordStore\.addContributions/);
+  // P-10（2026-12-02 授权修复）：statusText 期望专班对象（读 committeeRequest），
+  //   卡头与详情头都不得再传字符串 `t.status`（否则胶囊显示 undefined）。
+  assert.doesNotMatch(source, /statusText\(t(f)?\.status\)/);
+  assert.match(source, /statusText\(t\)/);
+  assert.match(source, /statusText\(tf\)/);
 });
 
 test('专班详情五块折叠区（成员与授权 / 任务与产出 / 贡献核验 / 报名与记录 / 收尾与复盘），右侧抽屉浮出并标 aria-current', () => {

@@ -198,7 +198,7 @@ function _renderTfCard(t) {
     <div class="tfv-card p-4 rounded-xl bg-white border border-gray-100 cursor-pointer hover:border-[var(--color-border-strong)] hover:bg-[var(--surface-hover)] active:bg-[var(--surface-active)] active:border-[var(--app-accent)] transition-colors" role="button" tabindex="0" aria-label="查看专班：${esc(t.name)}" data-tf-id="${esc(t.id)}">
       <div class="flex items-start justify-between gap-2 mb-2">
         <span class="text-sm font-semibold text-gray-800 leading-snug">${esc(t.name)}</span>
-        <span class="tint-pill" data-tone="${statusTone(t.status)}">${statusText(t.status)}</span>
+        <span class="tint-pill" data-tone="${statusTone(t.status)}">${statusText(t)}</span>
       </div>
       ${t.task ? `<p class="text-body-sm text-gray-500 mb-2 line-clamp-2">${esc(t.task)}</p>` : ''}
       <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
@@ -302,7 +302,7 @@ async function _renderTfDetail(container, tf, highlightId) {
     <div class="flex items-start justify-between gap-2 mb-3">
       <h4 class="font-title-cn text-sm font-bold text-gray-800">${esc(tf.name)}</h4>
       <div class="flex items-center gap-2 flex-shrink-0">
-        <span class="tint-pill" data-tone="${statusTone(tf.status)}">${statusText(tf.status)}</span>
+        <span class="tint-pill" data-tone="${statusTone(tf.status)}">${statusText(tf)}</span>
         ${fullHref ? `<a href="./${fullHref}" class="link text-xs" title="打开专班完整详情页">打开完整页 →</a>` : ''}
       </div>
     </div>

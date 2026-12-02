@@ -5,7 +5,7 @@ role: "[AI]"
 layer: active
 last_updated: "2026-12-02"
 last_verified: "2026-12-02"
-latest_decision: "D-945"
+latest_decision: "D-946"
 budget: "≤300 行 / ≤30KB"
 source: [CLAUDE.md, .ctx/SNAPSHOT.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/ACTIVE_RULINGS.md, .ctx/logs/2026-11-DECISION_LOG.md]
 status: active

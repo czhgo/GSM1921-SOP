@@ -2,7 +2,7 @@
 title: "2026年11月决策日志"
 type: decision_log
 role: "[工程师]+[AI]"
-last_updated: "2026-11-29"
+last_updated: "2026-12-02"
 status: active
 related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-DECISION_LOG.md, content/04_web_design/design-system/DS_01_COLOR_AND_THEME.md, content/04_web_design/design-system/DS_03_COMPONENTS.md, content/04_web_design/design-system/DS_04_INTERACTION_AND_RESPONSIVE.md]
 ---
@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-945`，共 119 条**；下一条自 **`D-946`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-946`，共 120 条**；下一条自 **`D-947`**。
 
 ## 本月目录（2026-11）
 
@@ -139,6 +139,16 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 三条在册人工核由 AI 逐条核完并闭环；口径定为「能核的 AI 核，核不了的直接问支书」 | `D-943` | 2026-11-28 | 已落（批次 644） |
 | 部署模板契约改为仓库自带静态机检（不引 systemd/nginx 环境依赖）；unit 唯一权威＝install.sh 内联段 | `D-944` | 2026-11-28 | 已落（批次 647） |
 | 安全加固：登录失败限流（8 次/5 分钟）＋ 安全响应头（nosniff/SAMEORIGIN/Referrer-Policy，不设 CSP）＋ 请求体 413 与生产禁演示回退入 daily 断言 | `D-945` | 2026-11-29 | 已落（批次 650） |
+| 全局收口：`server/routes` ≤6k 执行（纯模块下沉）＋ P-10 授权修复 ＋ 完成边界＝AI 侧完成、外部门挂账 | `D-946` | 2026-12-02 | 已落（批次 685–693） |
+
+## D-946 2026-12-02 — 全局收口裁定：routes ≤6k 执行 ＋ P-10 授权 ＋ 完成边界
+
+> **评议 → 裁定 → 落点**：支书令「快速做全局检查，什么工作已经做了、什么工作还没有做；尚未做的在 2 个轮次内全部完成，必须完成了才能收尾」。全局实测：S1–S4 枚举 8/8、D2 规则 11 条、E6 已降到 12（批次 685）；但 `D-942` 目标态里的 `server/routes ≤6k` 从未验收（实测 11,525 行），P-10 待授权，外部门 5 项待支书。三轮问询后裁定：
+> - **routes ≤6k：执行**——纯判定 / 门禁 / 存储模块下沉 `server/data` / `server/security` / `server/services`，路由只留薄装配；目标树 §3.2 路径同批改准并加机检（`module-load::E8`）。
+> - **P-10：授权修复**——`taskforce-view.js` 两处 `statusText(t.status)` / `statusText(tf.status)` 改传对象，并补文案回归判据（`taskforce-history-copy`）。
+> - **完成边界：AI 侧完成、外部门挂账**——完成＝本机门禁全绿 ＋ 结构数值目标（E6 ≤12、routes ≤6k）达成 ＋ 台账一致 ＋ commit 机检通过；外部门 5 项按 `EA §四` 继续挂账，不阻断收尾。
+> **未选**：① 把 6k 视为已由 S3 验收（S3 只验了矩阵条数与语义端点，未验行数）；② 等外部门齐备再收尾（需支书真机与凭据，非 AI 可完成）。
+> **落点**：`content/03_doc_system/STRUCTURE_TARGET.md §一/§3.2/§四/§八`、`server/data` / `server/security` / `server/services`、`server/test/module-load.test.mjs`（E8）、`docs/src/components/record/taskforce-view.js`、`.ctx/ACTIVE_CONTEXT.md`、`.ctx/ENGINEERING_ASSESSMENT.md §四`。
 
 ## D-945 2026-11-29 — 安全加固：登录失败限流 ＋ 安全响应头 ＋ 回归断言入 daily（批次 650）
 
@@ -1129,7 +1139,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-945`**（共 **119** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-946`**（共 **120** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 
