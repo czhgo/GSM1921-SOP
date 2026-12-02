@@ -169,8 +169,16 @@ export const HEX_BASELINE = {
   'docs/src/components/record/taskforce-view.js': { c: 5, v: [
       '#0d9488', '#10b981', '#10b98115', '#3b82f6', '#6366f1',
   ] },
-  'docs/src/components/sections/references.js': { c: 14, v: [
-      '#047857', '#1d4ed8', '#b45309', '#d1fae5', '#ecfdf5', '#fef3c7',
+  // 2026-12-02 批次 685（S4）：references.js 写入层切出 references-doc-actions.js、工具与静态表切出
+  //   references-helpers.js ⇒ 原 14 处逐值分流：references.js 4 / helpers 6 / doc-actions 4（合计不变）。
+  'docs/src/components/sections/references.js': { c: 4, v: [
+      '#047857', '#1d4ed8', '#b45309',
+  ] },
+  'docs/src/components/sections/references-helpers.js': { c: 6, v: [
+      '#047857', '#b45309', '#d1fae5', '#fef3c7',
+  ] },
+  'docs/src/components/sections/references-doc-actions.js': { c: 4, v: [
+      '#047857', '#ecfdf5',
   ] },
   'docs/src/components/shell/header.js': { c: 2, v: [
       '#fff', '#ffffff',
@@ -340,7 +348,9 @@ export const HEX_BASELINE = {
 //   H1（新增值）/ H2（处数上涨）/ 僵尸登记，本下限只防「台账被悄悄删空」。
 // 2026-11-30 批次 674（S4）：`group-progress-tab.js` 的「组员汇报」区块切出，3 处类目色点随块搬入
 //   `group-progress-reports.js` ⇒ 全站处数 814 → **812**（旧条目 c 6→1、新文件 c 3），逐值对照见 `HEX_MOVE_LEDGER`。
-export const HEX_TOTAL_BASELINE = 812;
+// 2026-12-02 批次 685（S4）：references 拆分后按实况收基线 812 → **811**（纯搬移；文件 44 → 46，
+//   条数与三件文件合计同步）。只减不增，未放宽任何判红面。
+export const HEX_TOTAL_BASELINE = 811;
 // 93 → 92（2026-09-25）：`docs/settings.html` 整体重做后其硬编码 hex 清零 ⇒ 该条目按收基线纪律删除，
 //   条目数随之 −1（H3 要求「基线条目数 ＝ 声明文件数」，两处必须同步动）。
 //   `HEX_TOTAL_BASELINE` **有意保持 2025**：它是「存量起点」，H4 会据此显示 ↓15 的缩减进度（该文件真少了 15 处）。
@@ -437,7 +447,7 @@ export const HEX_TOTAL_BASELINE = 812;
 //   处数 814→812、值数不变，逐值对照见 HEX_MOVE_LEDGER）。
 // 2026-12-01 批次 682（S4）：`tab-bar.js` 的 FALLBACK_ACCENT 与色板说明随骨架切到 `tab-bar-progress.js`
 //   ⇒ 条目按落点替换（tab-bar 删、progress 增），文件条目仍 **44**（处数 812 与值数 302 不变）。
-export const HEX_FILE_BASELINE = 44;
+export const HEX_FILE_BASELINE = 46;
 export const HEX_VALUE_BASELINE = 302;
 
 /** 搬移例外台账（**人工填写**；守卫**不自动放宽**）——2026-09-25 支书裁定「开搬移例外」。
@@ -553,6 +563,19 @@ export const HEX_MOVE_LEDGER = [
       + '「组员汇报（待答复）」区块（含 progress/blocked/ask 三类目色点）整块切到同目录 group-progress-reports.js，'
       + '值逐字不变、观感零变化；group-progress-tab.js 仍保留的 #ce1126（accentColor）不在本条目 values 内。',
   },
+  {
+    id: 'sections/references.js → references-helpers.js + references-doc-actions.js（S4 批次 685：写入层与工具切出）',
+    from: 'docs/src/components/sections/references.js',
+    to: [
+      'docs/src/components/sections/references-helpers.js',
+      'docs/src/components/sections/references-doc-actions.js',
+    ],
+    values: ['#d1fae5', '#ecfdf5', '#fef3c7'],
+    fromValues: ['#047857', '#1d4ed8', '#b45309', '#d1fae5', '#ecfdf5', '#fef3c7'],
+    reason: '2026-12-02 批次 685（S4 第 20 批）：references.js 1119 → 613 行，'
+      + '工具 / 静态表切到 references-helpers.js、写入 / 修改 / 删除浮窗切到 references-doc-actions.js，'
+      + '三个纯搬移值逐字不变、观感零变化；仍留在 references.js 的 #047857 / #b45309 不在本条目 values 内。',
+  },
 ];
 
 
@@ -618,7 +641,8 @@ export const SMALL_TEXT_BY_VALUE_BASELINE = {"text-[11px]":338,"text-[10px]":0};
 // 2026-11-30 批次 675（S4）：party-committee-meeting-entry 拆出 sections（含 text-xs）⇒ 文件数 137 → **138**（处数不动）。
 // 2026-12-01 批次 679（S4）：modal 拆出 modal-form（错误行含 text-xs，modal.js 仍留 nudge 按钮）⇒ 文件数 138 → **139**（处数不动）。
 // 2026-12-01 批次 681（S4）：todo-tab-shell 拆出 realtime（作废原因 textarea 含 text-xs）⇒ 文件数 139 → **140**（处数不动）。
-export const TEXT_XS_BASELINE = { total: 1755, files: 140 };
+// 2026-12-02 批次 685（S4）：references 拆出 helpers / doc-actions（两件含 text-xs）⇒ 文件数 140 → **141**（处数不动）。
+export const TEXT_XS_BASELINE = { total: 1755, files: 141 };
 
 /** 「段落/导语档」基线（2026-09-27 文本档位统一批，给 `text-tier-guard.test.mjs` 消费）
  *  `文件 → { c: 处数, v: 出现档位（px） }`
@@ -845,7 +869,8 @@ export const RAW_INPUT_BASELINE = {
   'docs/src/components/record/taskforce-view.js': 5,
   // 2026-12-01 批次 681（S4）：作废原因 textarea 随催办控制器切到 todo-tab-realtime.js ⇒ 条目随落点改签（1 处不变）。
   'docs/src/components/record/todo-tab-realtime.js': 1,
-  'docs/src/components/sections/references.js': 9,
+  // 2026-12-02 批次 685（S4）：写入浮窗随拆分迁入 references-doc-actions.js（9 处原样）。
+  'docs/src/components/sections/references-doc-actions.js': 9,
   'docs/src/components/ui/list-filter.js': 2,
   // 2026-12-01 批次 679（S4）：`openFormModal` 切到 modal-form.js ⇒ 裸输入条目随落点改签（3 处不变）。
   'docs/src/components/ui/modal-form.js': 3,

@@ -1364,8 +1364,9 @@ await (async () => {
     // 2026-11-30 批次 671（S4）：activity-entry 拆出 agenda / manage ⇒ 文件 113 → **115**（处数不动）。
     // 2026-11-30 批次 674（S4）：group-progress-tab 拆出 reports / ledger-cells（两件含离档值）⇒ 文件 115 → **117**（处数不动）。
     // 2026-11-30 批次 675（S4）：party-committee-meeting-entry 拆出 sections（含离档值）⇒ 文件 117 → **118**（处数不动）。
+    // 2026-12-02 批次 685（S4）：references 拆出 references-helpers / references-doc-actions（含离档值）⇒ 文件 118 → **119**（处数不动）。
     const TOTAL_BASELINE = 1056;
-    const FILE_BASELINE = 118;
+    const FILE_BASELINE = 119;
     const walk = (dir, out = []) => {
       for (const n of readdirSync(dir)) {
         if (n === 'vendor') continue;

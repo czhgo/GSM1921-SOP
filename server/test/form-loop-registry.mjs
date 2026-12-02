@@ -397,14 +397,14 @@ export const VALIDATION_SITES = [
   //   校验序：① 模式切「复制现有」后源支部为空 →「请选择源支部」；② 放行后 →「请选择首任支书…」（仅支部账号）。
   { file: SRC + 'components/governance/wizard/org-setup-wizard.js', line: 1520, field: '源支部', flow: 'component/组织配置向导', machine: true, msg: '请选择源支部' },
   { file: SRC + 'components/governance/wizard/org-setup-wizard.js', line: 434, field: '首任支书', flow: 'component/组织配置向导', machine: false, msg: '请选择首任支书', reason: '【批次 531（B-515-6）改准 · 原判「结构不可达」已被前置修复推翻】就地任命区块的渲染前提是 `appointable`（现役成员候选非空），而党委账号在向导页未选支部时 `GET /users` 不回支部成员（`resourceRowsForActor`：party-staff 无 branchId ⇒ `[]`）⇒ `#wz-create-appoint` 不渲染、该支不可达。本批把真机流程的入口补成 `/wizard.html?branchId=br-b1`（`api-adapter._withSelectedBranch` 为党委读口补支部范围）⇒ 候选名册非空、`#wz-create-appoint` 按设计渲染且 id 不漂移；「无可任命成员」时该区块改为渲染说明（不再静默消失）。校验本体已就位（勾选且未选首任支书 ⇒ `#wz-create-appoint-secretary-err` 显示错误 + 控件 `aria-invalid` + 阻止提交）。**仍保留 machine:false**：本批只修前置/选择器、不新增判据条目（该支尚未编入真机流），下一批纳管时同批改成 machine:true 并补流程。' },
-  { file: SRC + 'components/sections/references.js', line: 909, field: '标题', flow: 'module/制度参考·写入', machine: true, msg: '请填写标题' },
-  { file: SRC + 'components/sections/references.js', line: 913, field: '制度正文', flow: 'module/制度参考·写入', machine: true, msg: '请填写制度正文' },
-  { file: SRC + 'components/sections/references.js', line: 915, field: '要上传的文件', flow: 'module/制度参考·写入', machine: true, msg: '请选择要上传的文件' },
+  { file: SRC + 'components/sections/references-doc-actions.js', line: 152, field: '标题', flow: 'module/制度参考·写入', machine: true, msg: '请填写标题' },
+  { file: SRC + 'components/sections/references-doc-actions.js', line: 156, field: '制度正文', flow: 'module/制度参考·写入', machine: true, msg: '请填写制度正文' },
+  { file: SRC + 'components/sections/references-doc-actions.js', line: 158, field: '要上传的文件', flow: 'module/制度参考·写入', machine: true, msg: '请选择要上传的文件' },
   // 2026-10-05 批次 378（`SOP-B-25` ②「按草案落地」）：**制度内容（领域）必选**——决定「起草与监督」主体
   //   （判据单一源 `core/domain/work-map.js::INSTITUTION_DOMAINS`）；真机流程同 `page-refs-doc-write`（新增一步）。
-  { file: SRC + 'components/sections/references.js', line: 910, field: '制度内容（领域）', flow: 'module/制度参考·写入', machine: true, msg: '请选择制度内容（领域）' },
-  { file: SRC + 'components/sections/references.js', line: 1017, field: '标题', flow: 'module/制度参考·新版本', machine: true, msg: '请填写标题' },
-  { file: SRC + 'components/sections/references.js', line: 1018, field: '新版正文', flow: 'module/制度参考·新版本', machine: true, msg: '请填写新版正文' },
+  { file: SRC + 'components/sections/references-doc-actions.js', line: 153, field: '制度内容（领域）', flow: 'module/制度参考·写入', machine: true, msg: '请选择制度内容（领域）' },
+  { file: SRC + 'components/sections/references-doc-actions.js', line: 260, field: '标题', flow: 'module/制度参考·新版本', machine: true, msg: '请填写标题' },
+  { file: SRC + 'components/sections/references-doc-actions.js', line: 261, field: '新版正文', flow: 'module/制度参考·新版本', machine: true, msg: '请填写新版正文' },
   // 批次 47-M（2026-09-16）：**服务层与 UI 层的重复守卫**——这一条**不是「没去做」，也不是「种子不够」**，
   //   而是**结构上到不了**：`visitor/review-tab.js:181` 在**调它之前**就有一份同文案判据（`if (!content)` → return），
   //   故从任何 UI 入口都不可能让这份服务层守卫成为**第一个**报出来的那一个。
@@ -886,11 +886,11 @@ export const MACHINE_FLOWS = [
     ],
     submit: [{ click: '#ref-modal-confirm' }],
     expect: [
-      { file: SRC + 'components/sections/references.js', field: '标题', msg: '请填写标题', carrier: '#ref-modal-title', satisfy: { setValue: { selector: '#ref-modal-title', value: '（真机普查）制度标题' } } },
-      { file: SRC + 'components/sections/references.js', field: '要上传的文件', msg: '请选择要上传的文件', carrier: '#ref-modal-file', satisfy: { selectValue: { selector: '#ref-modal-purpose', value: 'institution' } } },
+      { file: SRC + 'components/sections/references-doc-actions.js', field: '标题', msg: '请填写标题', carrier: '#ref-modal-title', satisfy: { setValue: { selector: '#ref-modal-title', value: '（真机普查）制度标题' } } },
+      { file: SRC + 'components/sections/references-doc-actions.js', field: '要上传的文件', msg: '请选择要上传的文件', carrier: '#ref-modal-file', satisfy: { selectValue: { selector: '#ref-modal-purpose', value: 'institution' } } },
       // 2026-10-05 批次 378：切到 institution 后**先**报「制度内容（领域）」（必选，决定起草与监督主体），后报制度正文
-      { file: SRC + 'components/sections/references.js', field: '制度内容（领域）', msg: '请选择制度内容（领域）', carrier: '#ref-modal-domain', satisfy: { selectValue: { selector: '#ref-modal-domain', value: 'general' } } },
-      { file: SRC + 'components/sections/references.js', field: '制度正文', msg: '请填写制度正文', carrier: '#ref-modal-body' },
+      { file: SRC + 'components/sections/references-doc-actions.js', field: '制度内容（领域）', msg: '请选择制度内容（领域）', carrier: '#ref-modal-domain', satisfy: { selectValue: { selector: '#ref-modal-domain', value: 'general' } } },
+      { file: SRC + 'components/sections/references-doc-actions.js', field: '制度正文', msg: '请填写制度正文', carrier: '#ref-modal-body' },
     ],
   },
   {
@@ -926,8 +926,8 @@ export const MACHINE_FLOWS = [
     ],
     submit: [{ click: '#ref-pub-confirm' }],
     expect: [
-      { file: SRC + 'components/sections/references.js', field: '标题', msg: '请填写标题', carrier: '#ref-pub-title', satisfy: { setValue: { selector: '#ref-pub-title', value: '（真机普查）新版标题' } } },
-      { file: SRC + 'components/sections/references.js', field: '新版正文', msg: '请填写新版正文', carrier: '#ref-pub-body' },
+      { file: SRC + 'components/sections/references-doc-actions.js', field: '标题', msg: '请填写标题', carrier: '#ref-pub-title', satisfy: { setValue: { selector: '#ref-pub-title', value: '（真机普查）新版标题' } } },
+      { file: SRC + 'components/sections/references-doc-actions.js', field: '新版正文', msg: '请填写新版正文', carrier: '#ref-pub-body' },
     ],
   },
   {

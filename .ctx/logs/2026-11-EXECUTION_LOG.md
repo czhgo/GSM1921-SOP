@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 685（2026-12-02）· S4 第 20 批：references.js 1119→613（工具 ＋ 写入层两件）
+
+- **为什么**：`components/sections/references.js` 是 1119 行单体——工具 / 静态站点表 / 官方文件 ＋ 三处列表渲染 ＋ 写入 / 修改 / 删除浮窗全在一个类里；按「工具与静态表 ↔ 列表页壳 ↔ 写入浮窗」三个既有边界切。
+- **做法**：`references-helpers.js` 223（`_subjectLabelOf` / 图标与格式化 / `SITE_GROUPS` / `OFFICIAL_DOCS`），`references-doc-actions.js` 363（6 个动作改为接收组件类 `M`：`openEditor(M,…)` / `saveDocAction(M,…)` / `openPublishModal(M,…)` / `setInstitutionStatus(M,…)` / `uploadFile(M,…)` / `deleteDoc(M,…)`）；入口 613 行保留页壳与列表渲染并 `import` 两件。
+- **拿不准（2 处）**：① 动作块首版边界把类闭合括号切进新模块、入口丢 `}` ⇒ 改为 794–1117 ＋ 入口补类闭合；② `PEOPLE` 仅在 `_personName` 使用，拆分后入口与动作层成为未用导入 ⇒ 删除两处并改 `mock-import` 白名单指向 `references-helpers.js`（条目数不变）。
+- **守卫读点 / 基线**：`module-load` E6 删 references 条目（13→12，**数值目标达成**）；`date-canon::D1c` 530→348；`style-baseline` 的 hex 三件分流（4 / 6 / 4，`HEX_FILE_BASELINE` 44→46、`HEX_TOTAL_BASELINE` 812→811、新增 `HEX_MOVE_LEDGER` 一条）、`RAW_INPUT` 9 处迁移、`TEXT_XS` files 140→141；`style-ratchet::D6` files 118→119；`form-loop-registry` 6 条校验点＋6 条真机流程改指动作层并按实测行号；`component-ratchet::SD-301` 下限 190→187（存量陈旧下限，拆分前后文本控件同为 9 个）。
+- **读数**：`test:guards` **全绿（205.8s，811/811 ＋ 112/112）**；`test:daily` **270 全绿（109.6s）**；`module-load` 7/7（E4 8 页真机装配 4xx 0）；定向（esm-parse ＋ catalog-sync ＋ branch-doc）27/27；四件守卫定向 304/304。
+- **边界**：导出符号零缺失；E6 余 12 条（docs/src 9 ＋ server 3，含冻结件 2）⇒ **S4 数值目标「30→≤12」达成**；不 push（`D-935`）。
+
 ## 批次 684（2026-12-02）· S4 第 19 批：issues.js 1370→106（helpers ＋ notify ＋ 两片 IssueStore）
 
 - **为什么**：`services/governance/issues.js` 1370 行＝净化 / 视图判定工具 ＋ 43 个 IssueStore 方法 ＋ 未读通知编排；按「工具 ↔ 存储 ↔ 通知」三个既有边界切。

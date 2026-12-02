@@ -475,10 +475,16 @@ test('isInstitutionManager 角色判定：支书/副支书 true；其余 false',
 test('⑨ 消费端经 listDocs 读支部文件（资料查询 / 活动写入会前草案），不再直读 adapter 全量', async () => {
   const cases = [
     ['components/sections/references.js', '../../docs/src/components/sections/references.js'],
-    ['secretary/calendar-tab.js', '../../docs/src/entries/tabs/secretary/calendar-tab.js'],
+    // S4 批次 666 起日历写入切到 tail / write-core；批次 685 起 references 保留 listDocs 读口 ⇒ 读点按落点拼接。
+    ['secretary/calendar-tab.js', [
+      '../../docs/src/entries/tabs/secretary/calendar-tab.js',
+      '../../docs/src/entries/tabs/secretary/calendar-tab-tail.js',
+      '../../docs/src/entries/tabs/secretary/calendar-tab-write-core.js',
+    ]],
   ];
   for (const [name, rel] of cases) {
-    const src = await readFile(new URL(rel, import.meta.url), 'utf8');
+    const rels = Array.isArray(rel) ? rel : [rel];
+    const src = (await Promise.all(rels.map((r) => readFile(new URL(r, import.meta.url), 'utf8')))).join('\n');
     assert.match(src, /from\s+'[^']*services\/branch\/branch-doc\.js[^']*'/, `${name} 须由 services/branch/branch-doc.js 引入读接口`);
     assert.match(src, /import\s*\{[\s\S]*?\blistDocs\b[\s\S]*?\}\s*from/, `${name} 须 import listDocs`);
     assert.match(src, /await\s+listDocs\s*\(|await\s+listBranchDocs\s*\(/, `${name} 读列表须经 listDocs()`);

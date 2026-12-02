@@ -180,7 +180,9 @@ test('T4 server OPTION_ENUMS 与前端 vote-config OPTION_SETS 键集双向一�
 
 // ── T5（原 references-official-links）：官方制度链接与安全打开 ─────────────────
 test('T5 官方制度文件均链接至 12371 官方原文并在新标签页打开', () => {
-  const source = readFileSync(`${ROOT}docs/src/components/sections/references.js`, 'utf8');
+  // S4 批次 685：SITE_GROUPS / OFFICIAL_DOCS 切到 references-helpers.js ⇒ 读点拼接（判据不变）。
+  const source = readFileSync(`${ROOT}docs/src/components/sections/references.js`, 'utf8')
+    + '\n' + readFileSync(`${ROOT}docs/src/components/sections/references-helpers.js`, 'utf8');
   const officialDocs = ['official-01', 'official-02', 'official-03', 'official-04', 'official-05'];
 
   for (const id of officialDocs) {

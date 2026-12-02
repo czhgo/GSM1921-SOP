@@ -101,7 +101,7 @@ const SLICE10_BASELINE = Object.freeze({
   'docs/src/components/record/inspector.js:766': '显示 recordedAt（记录人副题）',
   'docs/src/components/record/inspector.js:862': '显示 brandDesignatedAt（品牌活动说明）',
   'docs/src/components/sections/help-catalog.js:180': '列表截断（uniqueHits 取前 10；非日期）',
-  'docs/src/components/sections/references.js:530': '显示 updatedAt（参考卡副题）',
+  'docs/src/components/sections/references.js:348': '显示 updatedAt（参考卡副题；S4 批次 685 拆出动作层后行号下移）',
   'docs/src/core/domain/todo-derive.js:553': '日期键归一化（比较用）',
   'docs/src/data/adapters/mock-adapter.js:1122': 'targetDate 取 ISO 日（mock 适配回退分支）',
   'docs/src/entries/pages/activity-entry-widgets.js:332': '显示 ddl（截止日文案）',
