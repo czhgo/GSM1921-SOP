@@ -13,32 +13,8 @@ import { branchSelectionError, resolveBranchIdForActor, selectedBranchRequiredEr
 import { checkDate } from '../security/gates/write-validation.js';
 import { SECRETARY_AND_DEPUTY_ROLES } from '../../docs/src/core/domain/constants.js';
 
-// 报表含 member / attendance / study 明细：读权取「支书 / 副支书 + 组织委员 + 党委」。
-// 宣传 / 纪检委员不默认放开；如支书另有取向，只改这一处。
-const REPORT_READ_ROLES = new Set([...SECRETARY_AND_DEPUTY_ROLES, 'org-commissioner', 'party-staff']);
-
-/**
- * 上报窗口参数校验（Task 6）：`from` / `to` 显式传入时须 `YYYY-MM-DD` 且 `from ≤ to`。
- * 判据复用 `write-validation.js::checkDate`（不另造日期正则）；缺省值仍由 `resolveWindow` 补。
- * @returns {string|null} 字段级错误文案（多条用「；」连接）；合法返回 null
- */
-function resolveWindowError(query = {}) {
-  const errors = [];
-  for (const field of ['from', 'to']) {
-    const value = query?.[field];
-    if (value === undefined || value === null || value === '') continue;
-    const error = checkDate(field, value);
-    if (error) errors.push(error);
-  }
-  if (!errors.length) {
-    const { from, to } = resolveWindow(query);
-    if (from > to) errors.push('from 不得晚于 to');
-  }
-  return errors.length ? errors.join('；') : null;
-}
-
-/** CSV 文件名里只放数字与连字符（校验已拦非法日期；这里再保证不可能进入引号 / CRLF） */
-const safeFileToken = (value) => String(value || '').replace(/[^0-9A-Za-z-]/g, '');
+// 2026-12-02 批次 692：读权 / 窗口校验 / 文件名净化下沉 `services/core/report-service.js`。
+import { REPORT_READ_ROLES, resolveWindowError, safeFileToken } from '../services/core/report-service.js';
 
 export function createReportRouter(db) {
   const router = Router();

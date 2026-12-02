@@ -23,53 +23,10 @@ import { today as todayLocal } from '../services/reporting.js';
 import { actorBranchId, branchSelectionError, createTableReader, resourceRowsForActor, selectedBranchRequiredError } from '../data/branch-scope.js';
 import { checkDate } from '../security/gates/write-validation.js';
 
-/** `personIds` 上限：一次汇总的人数上限，超出即 422（防单请求拉全支部做重复聚合） */
-const PERSON_IDS_MAX = 200;
-
-// ── 读口（2026-11-01 性能批：personId 集下推 SQL 预筛）────────────────────────
-// 原状：`SELECT data FROM <table>` 四表全读 → JS 按 personId 过滤（O(全表)，随数据量线性劣化）。
-// 现状：先按 personId 集取**相关行**，再交给 `resourceRowsForActor` 做支部过滤、纯函数做聚合——
-//   支部口径（含 `resourceBranchId` 的关联解析与兼容期兜底）**一行未改**，只缩小输入集。
-// · 参数上限：SQLite 缺省 `SQLITE_MAX_VARIABLE_NUMBER = 999`，按列数折算每批 ≤500 个参数；
-// · 行序：`ORDER BY rowid` ＋ 跨批按 rowid 合并 → 与原「无 WHERE 全表扫描」的 rowid 序一致
-//   （`aggregateMemberProgress` 内 `find()` 取首条 open 汇报/请求，依赖该顺序）。
-const MAX_PARAMS = 500;
-
-const placeholders = (n) => new Array(n).fill('?').join(', ');
-
-/** 按「列数 × 批大小 ≤ MAX_PARAMS」切批 */
-function chunksFor(values, columns) {
-  const size = Math.max(1, Math.floor(MAX_PARAMS / columns.length));
-  const out = [];
-  for (let i = 0; i < values.length; i += size) out.push(values.slice(i, i + size));
-  return out;
-}
-
-/**
- * 取「任一列等值命中 values 集」的行（多列取 OR；每批参数不超上限）。
- * @param {import('better-sqlite3').Database} db
- * @param {string} table 表名（白名单：本文件内固定字面量）
- * @param {string[]} columns 列或 `json_extract(...)` 等值表达式
- * @param {string[]} values 目标 id 集
- * @returns {Object[]} 解析后的 data，按 rowid 升序（= 原全表扫描序）
- */
-function rowsMatching(db, table, columns, values) {
-  if (!values.length) return [];
-  const keyed = [];
-  for (const chunk of chunksFor(values, columns)) {
-    const where = columns.map((column) => `${column} IN (${placeholders(chunk.length)})`).join(' OR ');
-    const sql = `SELECT rowid AS rid, data FROM ${table} WHERE ${where} ORDER BY rowid`;
-    const params = columns.flatMap(() => chunk);
-    for (const row of db.prepare(sql).all(...params)) keyed.push(row);
-  }
-  keyed.sort((a, b) => a.rid - b.rid);
-  return keyed.map((row) => JSON.parse(row.data));
-}
-
-/** 仅取请求涉及的成员档案（原为整表 map；`users.id` 与 `data.id` 同源） */
-const usersByIds = (db, personIds) => new Map(
-  rowsMatching(db, 'users', ['id'], personIds).map((user) => [user.id, user]),
-);
+// 2026-12-02 批次 692：SQL 预筛工具下沉 `services/member/leader-progress-service.js`。
+import {
+  PERSON_IDS_MAX, placeholders, chunksFor, rowsMatching, usersByIds,
+} from '../services/member/leader-progress-service.js';
 
 export function createLeaderProgressRouter(db) {
   const router = Router();

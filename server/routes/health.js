@@ -18,74 +18,10 @@
 //   · `monitor` 选项：注入 `services/health-alerts.js` 的监视器时，`/deep` 由它评估并在状态翻转时告警。
 // ════════════════════════════════════════════════════════════════
 import express from 'express';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const SERVER_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-
-/** 备份根目录（与 backup.mjs 缺省输出同源） */
-export const DEFAULT_BACKUP_DIR = path.join(SERVER_DIR, 'backups');
-
-/** 单项检查：抛错即失败；只回失败代码，不回路径细节 */
-function runCheck(id, fn) {
-  try {
-    const detail = fn();
-    const check = { id, ok: true };
-    if (detail !== undefined) check.detail = detail;
-    return check;
-  } catch (e) {
-    return { id, ok: false, error: e?.code || 'failed' };
-  }
-}
-
-/**
- * 最近一次备份时间（ISO）：现扫备份目录取最新修改项；目录不存在 / 为空 ⇒ null。
- * 备份脚本（`scripts/backup.mjs`）是独立进程，运行中的服务只能从磁盘读这个事实。
- */
-export function latestBackupAt(backupDir = DEFAULT_BACKUP_DIR) {
-  try {
-    let latest = 0;
-    for (const name of fs.readdirSync(backupDir)) {
-      const stat = fs.statSync(path.join(backupDir, name));
-      if (stat.mtimeMs > latest) latest = stat.mtimeMs;
-    }
-    return latest ? new Date(latest).toISOString() : null;
-  } catch (_) {
-    return null;
-  }
-}
-
-/**
- * 深检查（纯函数 + 文件系统探测；不做网络请求）。
- * @param {import('better-sqlite3').Database} db
- * @param {{backupDir?:string}} [options]
- */
-export function deepHealth(db, { backupDir = DEFAULT_BACKUP_DIR } = {}) {
-  let schemaVersion = null;
-  const checks = [
-    runCheck('db-read', () => {
-      db.prepare('SELECT 1 AS ok').get();
-    }),
-    runCheck('schema-version', () => {
-      schemaVersion = db.pragma('user_version', { simple: true });
-      if (!(Number(schemaVersion) >= 1)) throw new Error('迁移尚未应用');
-    }),
-    runCheck('backup-dir-writable', () => {
-      fs.mkdirSync(backupDir, { recursive: true });
-      fs.accessSync(backupDir, fs.constants.W_OK);
-    }),
-  ];
-  const ok = checks.every((check) => check.ok);
-  return {
-    ok,
-    status: ok ? 'ok' : 'degraded',
-    schemaVersion,
-    checks,
-    lastBackupAt: latestBackupAt(backupDir),
-    checkedAt: new Date().toISOString(),
-  };
-}
+import {
+  DEFAULT_BACKUP_DIR, latestBackupAt, deepHealth,
+} from '../services/core/health-service.js';
+export { DEFAULT_BACKUP_DIR, latestBackupAt, deepHealth };
 
 /**
  * 深 / 指标两个只读路由（挂载前缀 `/api/v1/health`）。

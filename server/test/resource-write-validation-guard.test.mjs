@@ -71,8 +71,8 @@ test('G2 枚举单一源：校验模块从 constants.js / domain.js 取枚举，
 });
 
 test('G3 接线：POST / PATCH 落库前校验并返回 422；列表未分页按 LIST_PAGE_ROW_LIMIT 截断且给信号', () => {
-  // S3 批次 663/664：写循环在 resource-write-routes.js、读循环在 resource-read-routes.js（原 index.js 内联）
-  const srcWrite = read('server/routes/resources/resource-write-routes.js');
+  // S3 批次 663/664：写循环处理器（批次 692 下沉 services）与读循环在对应文件
+  const srcWrite = read('server/services/governance/resource-write-handlers.js');
   assert.match(srcWrite, /from '\.\.\/\.\.\/security\/gates\/write-validation\.js'/, 'resource-write-routes.js 未引入 security/gates/write-validation.js');
   assert.match(srcWrite, /validateResourceWrite/, 'resource-write-routes.js 未引入 validateResourceWrite');
 

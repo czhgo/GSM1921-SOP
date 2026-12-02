@@ -19,7 +19,7 @@
 //  邮件为 fire-and-forget：发不出去不阻断深检查响应（站内通知先落库）。
 // ════════════════════════════════════════════════════════════════
 import { randomUUID } from 'node:crypto';
-import { deepHealth } from '../routes/health.js';
+import { deepHealth } from './core/health-service.js';
 import { sendMail, emailOf } from './mailer.js';
 import { today as todayLocal } from './reporting.js';
 import { bumpCollectionVersion } from '../db.js';

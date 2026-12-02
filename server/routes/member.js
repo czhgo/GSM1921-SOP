@@ -36,34 +36,10 @@ import { actorBranchId, branchSelectionError, selectedBranchRequiredError, recor
 // `committee_broadcasts` 无任何消费端，审批通过的送达由系统通知 `member-change-approved` 完成，
 // 故 approve 不再写入该域；GET /committeeBroadcasts 保留用于读取存量行。
 
-const ORG_COMMISSIONER_ROLES = new Set(ORG_COMMISSIONER_ROLE_KEYS);
-// 成员流动登记角色集（组织委员 + 支书/副支书；单一源 constants.js，勿手写）
-const MEMBER_FLOW_ROLES = new Set(MEMBER_FLOW_ROLE_KEYS);
-
-function listTable(db, table) {
-  return db.prepare(`SELECT data FROM ${table}`).all().map((r) => JSON.parse(r.data));
-}
-
-function getRow(db, table, id) {
-  const row = db.prepare(`SELECT data FROM ${table} WHERE id = ?`).get(id);
-  return row ? JSON.parse(row.data) : null;
-}
-
-function writeRow(db, table, row) {
-  db.prepare(`INSERT OR REPLACE INTO ${table} (id, data) VALUES (?, ?)`).run(row.id, JSON.stringify(row));
-}
-
-
-/** 支部可调参数：积极分子 → 发展对象最短考察月数（缺省 12；0＝不设期限）（`D-887` / `SOP-B-27`） */
-function policyActivistMinMonths(db, branchId) {
-  try {
-    const row = db.prepare('SELECT data FROM branches WHERE id = ?').get(branchId);
-    const cfg = row ? JSON.parse(row.data).config : null;
-    const v = cfg && cfg.policyOverrides && cfg.policyOverrides.member
-      && cfg.policyOverrides.member.activistMinMonths;
-    return (Number.isInteger(v) && v >= 0 && v <= 60) ? v : 12;
-  } catch (_) { return 12; }
-}
+// 2026-12-02 批次 692：角色集 / 表原语 / 支部参数下沉 `services/member/member-route-helpers.js`。
+import {
+  ORG_COMMISSIONER_ROLES, MEMBER_FLOW_ROLES, listTable, getRow, writeRow, policyActivistMinMonths,
+} from '../services/member/member-route-helpers.js';
 
 
 export function createMemberRouter(db) {

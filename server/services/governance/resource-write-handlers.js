@@ -1,0 +1,630 @@
+// role: [工程师]+[AI]
+// server/services/governance/resource-write-handlers.js —— 通用资源写口处理器（POST/PATCH/DELETE）
+// 2026-12-02 批次 692：自 `routes/resources/resource-write-routes.js` 原样切出；
+//   函数体逐字保留（接收 db/name/table/req/res），路由只留注册与写门装配。
+import { randomUUID } from 'node:crypto';
+import { readCollectionVersions, bumpCollectionVersion, rebuildShadowTables } from '../../db.js';
+import { deleteUploadedFile } from '../core/file-store.js';
+import { afterResourceWrite } from '../mailer-hooks.js';
+import { ACTIVITY_SCOPES, ACTIVITY_COPY_LOCKED_FIELDS, COMMITTEE_OWNER_ID, isActivityEnded, isBranchLevelActivity, normalizeOrganizingScope, isPartyGroupLeaderRole, DEFAULT_BRANCH_ID } from '../../../docs/src/core/domain/constants.js';
+import {
+  TaskforceStatus, TASKFORCE_TERMINAL_STATUSES, isTaskforceStatus, workgroupStatusForTaskforce, isActivityClosed,
+} from '../../../docs/src/core/domain/domain.js';
+import { workgroupIdFor } from '../../../docs/src/data/seed/activity-workgroup-sync.js';
+import { validateAgendaStructure } from '../../../docs/src/services/activity/agenda-relations.js';
+import { RESOURCE_TABLES, ID_PREFIX, getRow, writeRow } from '../../data/store.js';
+import { validateResourceWrite, assertRowVersion } from '../../security/gates/write-validation.js';
+import { RESOURCE_WRITE_GATE, COMMISSIONER_WRITE_RESOURCES, _assertResourceWrite, _writeDenyMsg, ACTIVITY_WRITE_DENY_MSG, _assertActivityWrite, assertCommitteeMeetingWrite, COMMITTEE_MEETING_DENY_MSG, _ballotModeReject, BRANCH_COMMITTEE_ROLES, PARTY_STAFF_ROLE, _assertActivityBlockEnabled, _assertWorkflowBlockEnabled, _assertCapabilityPackageEnabled, activityBlockDisabledMsg, workflowBlockDisabledMsg, _inspectionDecisionDeny, _inspectionSourceKeyDeny, _inspectionImmutableKeyDeny, _inspectionPersonMembershipDeny, aggregateSubRecordWriteDeny } from '../../security/gates/gates.js';
+import { _activityApprovalGateDeny, _activityCreateGatePatch } from '../../security/gates/approval-gates.js';
+import { activityCreationDeny, activityOrganizerExceptionDeny, activityOperationAllowed, activityWorkgroupUpdate, attendanceWriteDeny, attendanceConfirmDeny, isAttendanceConfirmOnlyChange, createActivityWorkgroup, createTaskforceWorkgroup, syncActivityWorkgroup, taskforceScopeDeny, taskforceScopePatchDeny } from '../activity/workgroup-policy.js';
+import { actorBranchId, aggregateWriteDeny, branchForNewResource, mergeAggregateBody, recordBranchWriteDeny, requireAssignedBranch } from '../../data/branch-scope.js';
+import { DUPLICATE_SIGNUP_MSG, insertSignupRow, normalizeSignupCreate, normalizeSignupPatch, signupCreateDeny } from '../../security/gates/signup-write-guard.js';
+import { _archiveSnapshotForActor } from './archive-snapshot.js';
+import { stripPasswordHash } from '../../security/password.mjs';
+import { resolveFrozenVoterIds } from '../committee/committee-vote-service.js';
+import { deleteActivityCascade } from '../activity/activity-delete-cascade.js';
+import { _disabledActivityHistoryReadOnly } from './activity-capability-guard.js';
+
+export function handleResourceCreate(db, name, table, req, res) {
+        // P1-26 / v12：committee_broadcasts 已停止写入（送达由系统通知承担），保留存量只读。
+        if (name === 'committeeBroadcasts') {
+          return res.status(409).json({ error: '支委广播已停止写入（存量只读保留；送达由系统通知承担）' });
+        }
+        // 批次 536 Task 3：党委活动只走 /committee/activities（通用口按支部归属解析，写不进 pc-gsm）
+        if (name === 'activities' && req.body && typeof req.body === 'object'
+          && (req.body.ownerScope === 'committee' || req.body.branchId === COMMITTEE_OWNER_ID)) {
+          return res.status(400).json({ error: '党委活动请走 /committee/activities' });
+        }
+        // R4-D04：先判稳定父键，再判角色门——缺键给出可懂 400，而不是笼统 403。
+        if (name === 'inspections') {
+          const keyDeny = _inspectionSourceKeyDeny(req.body);
+          if (keyDeny) return res.status(400).json({ error: keyDeny });
+        }
+        if (!_assertResourceWrite(req.actor, name, 'post', req.body, req.params.id, db)) {
+          return res.status(403).json({ error: _writeDenyMsg(name) });
+        }
+        let row = req.body;
+        // D01：新增考察不得自带「确认/打回」态——recordedBy 由会话落定，自确认在 PATCH 面复算，
+        // 这里统一拒收，防「上传即已确认」绕过确认白名单。
+        if (name === 'inspections' && row && typeof row === 'object'
+          && (row.status === 'confirmed' || row.confirmedBy !== undefined
+            || row.returnedBy !== undefined || row.returnedAt !== undefined)) {
+          return res.status(403).json({ error: '不允许在上传考察时自带确认/打回状态' });
+        }
+        if (!row || typeof row !== 'object' || Array.isArray(row)) {
+          return res.status(400).json({ error: 'body 须为单条数据对象' });
+        }
+        if (name === 'signups') {
+          const deny = signupCreateDeny(db, req.actor, row);
+          if (deny) return res.status(deny === DUPLICATE_SIGNUP_MSG ? 409 : 403).json({ error: deny }); // B-552-6：重复报名回 409（文案不变）
+          row = normalizeSignupCreate(db, req.actor, row);
+        }
+        if (['actSubRecords', 'tfSubRecords'].includes(name)) {
+          const deny = aggregateWriteDeny(db, name, row.body || {}, req.actor) || aggregateSubRecordWriteDeny(db, name, row.body || {}, null, req.actor);
+          if (deny) return res.status(403).json({ error: deny });
+        }
+        // v11（批次 504）：待办必须能归属支部——解析不出就 400，不再靠 br-b1 兜底。
+        //   先于通用支部写门，保证党委未选支部时得到的是「待办须归属」而不是笼统 403。
+        if (name === 'todos' && !branchForNewResource(db, name, row, req.actor)) {
+          return res.status(400).json({ error: '待办须能归属到支部：请补来源父行或所属人员' });
+        }
+        if (!['users', 'branches', 'actSubRecords', 'tfSubRecords'].includes(name)) {
+          const branchId = branchForNewResource(db, name, row, req.actor);
+          const scopeDeny = recordBranchWriteDeny(db, name, { ...row, ...(branchId ? { branchId } : {}) }, req.actor);
+          if (scopeDeny) return res.status(403).json({ error: scopeDeny });
+        }
+        // v12：考察对象必须是父工作组成员（在角色门与支部门之后 ⇒ 越权仍得 403，非成员得可懂 400）。
+        if (name === 'inspections') {
+          const memberDeny = _inspectionPersonMembershipDeny(db, req.body);
+          if (memberDeny) return res.status(400).json({ error: memberDeny });
+        }
+        if (name === 'periodicArchives' && row.branchId && row.branchId !== (req.actor.branchId || DEFAULT_BRANCH_ID)) {
+          return res.status(403).json({ error: '无权限：周期归档只能归属当前支部' });
+        }
+        if (name === 'activities') {
+          const agendaCheck = validateAgendaStructure(row.agenda);
+          if (!agendaCheck.ok) return res.status(400).json({ error: agendaCheck.error });
+        }
+        // 活动写门：非支委层拒；组长限党小组会/主题党日（批准门开启档时直建的写入态见文件末 `_activityCreateGatePatch`）
+        if (name === 'activities' && !_assertActivityWrite(req.actor, row.type)) {
+          return res.status(403).json({ error: ACTIVITY_WRITE_DENY_MSG });
+        }
+        // 支委会写门（D-866）：建会只归支书 / 副支书（党委 party-staff 保留入口）。
+        if (name === 'activities' && !assertCommitteeMeetingWrite(req.actor, row)) {
+          return res.status(403).json({ error: COMMITTEE_MEETING_DENY_MSG });
+        }
+        if (name === 'activities') {
+          const scopeDeny = activityCreationDeny(db, req.actor, row);
+          if (scopeDeny) return res.status(403).json({ error: scopeDeny });
+          const organizerDeny = activityOrganizerExceptionDeny(db, row);
+          if (organizerDeny) return res.status(400).json({ error: organizerDeny });
+          if (!_assertCapabilityPackageEnabled(db, { ...req.actor, branchId: row.branchId || req.actor.branchId }, 'activity-organization')) {
+            return res.status(403).json({ error: '本支部已停用活动组织能力；不能新建活动' });
+          }
+        }
+        if (name === 'taskforces') {
+          const canCreateTaskforce = req.actor.role === 'org-commissioner' || req.actor.role === 'secretary' || req.actor.role === 'deputy-secretary';
+          if (!canCreateTaskforce) return res.status(403).json({ error: '无权限：独立工作组由组织委员扎口，支书/副书记统筹' });
+          if (typeof row.task !== 'string' || !row.task.trim()) return res.status(400).json({ error: '工作组须登记一项明确任务' });
+          if (row.status !== undefined && !isTaskforceStatus(row.status)) return res.status(400).json({ error: '专班状态无效' });
+          if (TASKFORCE_TERMINAL_STATUSES.includes(row.status)) return res.status(400).json({ error: '不能直接创建已结束工作组；请从在办状态按任务与产出收尾' });
+          if (row.branchId && row.branchId !== (req.actor.branchId || DEFAULT_BRANCH_ID)) return res.status(403).json({ error: '无权限：不能为其他支部创建工作组' });
+          if (row.activityId) return res.status(400).json({ error: '工作组围绕自身任务存在；活动关联请记录在具体任务或产出上' });
+          if (!_assertWorkflowBlockEnabled(db, req.actor, 'taskforce')) return res.status(403).json({ error: workflowBlockDisabledMsg('taskforce') });
+        }
+        if (name === 'attendances') {
+          const deny = attendanceWriteDeny(db, req.actor, row);
+          if (deny) return res.status(deny.status).json({ error: deny.error });
+          const activityRow = db.prepare('SELECT data FROM activities WHERE id = ?').get(row.activityId);
+          if (_disabledActivityHistoryReadOnly(db, activityRow ? JSON.parse(activityRow.data) : null)) {
+            return res.status(409).json({ error: '本支部已停用活动组织能力；已结束活动的考勤只读保留' });
+          }
+          const duplicate = db.prepare('SELECT id, data FROM attendances').all().map((r) => ({ id: r.id, ...JSON.parse(r.data) }))
+            .find((r) => r.activityId === row.activityId && r.personId === row.personId);
+          if (duplicate) return res.status(409).json({ error: '同一活动与人员只能有一条考勤记录', id: duplicate.id });
+        }
+        // 运行时面（批次 274）：**支部停用该块 ⇒ 服务端硬执行**（契约 §8.1；默认零影响，只在显式停用后生效）
+        if (name === 'activities' && !_assertActivityBlockEnabled(db, req.actor, row.type)) return res.status(403).json({ error: activityBlockDisabledMsg(row.type) });
+        // 计票方式强制校验（仅活动）：正式表决不得写 named；D-872 同时建会冻结表决名单
+        if (name === 'activities') {
+          const voteDeny = _activityVoteConfigDeny(db, row, req.actor);
+          if (voteDeny) return res.status(400).json({ error: voteDeny });
+        } const writeInvalid = validateResourceWrite(name, row, 'post'); if (writeInvalid) return res.status(422).json({ error: writeInvalid }); // T12：通用写口字段校验（写门之后；失败不落库）
+        const id = row.id || `${ID_PREFIX[name] || 'x'}-${randomUUID().slice(0, 8)}`; const nowIso = new Date().toISOString();
+        if (db.prepare(`SELECT id FROM ${table} WHERE id = ?`).get(id)) return res.status(409).json({ error: `记录 id 已存在：${id}` });
+        const data = {
+          ...row,
+          ...(!['users', 'branches', 'actSubRecords', 'tfSubRecords'].includes(name) ? {
+            ...(branchForNewResource(db, name, row, req.actor) ? { branchId: branchForNewResource(db, name, row, req.actor) } : {}),
+          } : null),
+          ...(name === 'activities' ? {
+            ...(row.branchId ? {} : { branchId: req.actor.branchId || DEFAULT_BRANCH_ID }),
+            // 2026-10-21 批次 502：组织落点只有两档，旧客户端 cross-group 入参在此归一并回写；
+            //   支部级法定会议不保留承办党小组。组织者例外说明随行保留。
+            organizingScope: normalizeOrganizingScope(row.organizingScope, row),
+            ...(isBranchLevelActivity(row) ? { hostGroupId: null, hostGroup: '' } : {}),
+            createdBy: req.actor.id,
+            workgroupId: workgroupIdFor('activity', id),
+            ..._activityCreateGatePatch(db, req.actor),
+          } : null),
+          ...(name === 'taskforces' ? {
+            branchId: req.actor.branchId || DEFAULT_BRANCH_ID,
+            status: row.status || TaskforceStatus.RECRUITING,
+            createdBy: req.actor.id,
+            workgroupId: workgroupIdFor('taskforce', id),
+          } : null),
+          ...(name === 'attendances' ? { recordedBy: req.actor.id, branchId: req.actor.branchId || DEFAULT_BRANCH_ID } : null),
+          // 考察记录人由会话决定（R4-D05：普通成员只可写自己组织的场次，不得代署记录人）
+          ...(name === 'inspections' ? { recordedBy: req.actor.id } : null),
+          ...(name === 'periodicArchives' ? { branchId: req.actor.branchId || DEFAULT_BRANCH_ID } : null),
+          id, updatedAt: nowIso,
+        };
+        if (name === 'periodicArchives') {
+          delete data.archivePolicySnapshot;
+          if (data.status === 'submitted') data.archivePolicySnapshot = _archiveSnapshotForActor(db, req.actor, data.submittedAt, data);
+        }
+        if (name === 'activities') {
+          const created = createActivityWorkgroup(db, req.actor, data);
+          if (!created.ok) return res.status(created.status || 400).json({ error: created.error });
+        } else if (name === 'taskforces') {
+          const scopeDeny = taskforceScopeDeny(db, req.actor, data);
+          if (scopeDeny) return res.status(400).json({ error: scopeDeny });
+          const created = createTaskforceWorkgroup(db, req.actor, data);
+          if (!created.ok) return res.status(created.status || 400).json({ error: created.error });
+        } else if (name === 'partyGroups') {
+          // 同名活党小组有部分唯一索引（db.js `ux_party_groups_branch_name`）：裸 INSERT，
+          // 唯一冲突回 409，不得用 `INSERT OR REPLACE` 静默替换既有行（判例 signup-write-guard.js:105-116）。
+          try {
+            db.prepare(`INSERT INTO ${table} (id, data) VALUES (?, ?)`).run(id, JSON.stringify(data));
+          } catch (e) {
+            if (/UNIQUE constraint failed/i.test(String(e && e.message))) {
+              return res.status(409).json({ error: '同一支部已存在同名党小组（请改名或先解散原组）' });
+            }
+            throw e;
+          }
+        } else {
+          if (name === 'signups') insertSignupRow(db, id, data); else db.prepare(`INSERT OR REPLACE INTO ${table} (id, data) VALUES (?, ?)`).run(id, JSON.stringify(data)); // B-552-6：报名用裸 INSERT，冲突抛 409（INSERT OR REPLACE 会静默替换冲突行）
+        }
+        // 邮件双通道（部署文档 §五）：通知发布/待办提醒/反馈汇报触发邮件，异步 fire-and-forget，
+        // 失败/未配置均不影响站内功能（降级不阻断）
+        afterResourceWrite(db, name, data).catch(() => {});
+        // R10-D02（批次 504）：语义写口必须推进集合版本，否则别的设备用旧 baseline 整表快照会把这一行删掉。
+        bumpCollectionVersion(db, name);
+        // v11 影子表：活动/专班写后重建（非权威源，只做双写比对）
+        if (name === 'activities' || name === 'taskforces') rebuildShadowTables(db);
+        res.status(201).json(stripPasswordHash(data));
+}
+
+export function handleResourcePatch(db, name, table, req, res) {
+      // P1-26 / v12：committee_broadcasts 已停止写入，存量只读。
+      if (name === 'committeeBroadcasts') {
+        return res.status(409).json({ error: '支委广播已停止写入（存量只读保留）' });
+      }
+      // R10-D16（批次 504）：支部配置只许走 /branches/:id/config（同一套净化＋逐键留痕），
+      //   通用 PATCH 不得旁路写 config。
+      if (name === 'branches' && req.body && typeof req.body === 'object'
+        && Object.prototype.hasOwnProperty.call(req.body, 'config')) {
+        return res.status(400).json({ error: '支部配置请走 /branches/:id/config（统一净化与留痕）' });
+      }
+      // R4-B03：非党委账号对 users 的通用 PATCH 只允许「role」一个字段（支委身份配置），拒绝 branchId / transferOut / studentId / developStage 等夹带；目标支部严格等值由写门判据负责。
+      if (name === 'users' && req.actor.role === 'party-staff' && req.body && typeof req.body === 'object' && !Array.isArray(req.body) && Object.prototype.hasOwnProperty.call(req.body, 'developStage')) return res.status(403).json({ error: '党委不得直接修改成员发展阶段，请提交名册提案' }); // 批次 536 Task 10：党委侧只提案（POST /committee/roster-proposals），阶段由支部确认链落库
+      if (name === 'users' && req.actor.role !== 'party-staff') {
+        const body = (req.body && typeof req.body === 'object' && !Array.isArray(req.body)) ? req.body : {};
+        const outside = Object.keys(body).filter((key) => key !== 'role');
+        if (outside.length > 0) {
+          return res.status(400).json({
+            error: `字段 ${outside[0]} 不在白名单（支书/副支书仅可配置本支部成员的支委身份 role）`,
+          });
+        }
+        if (!Object.prototype.hasOwnProperty.call(body, 'role')) {
+          return res.status(400).json({ error: '无可更新字段：此写口仅可配置成员角色 role' });
+        }
+      }
+      // R4-D04：先判父键/只读，再判角色门——legacy 与改写父键给出明确原因（而非笼统 403）。
+      if (name === 'inspections') {
+        const current = db.prepare(`SELECT data FROM ${table} WHERE id = ?`).get(String(req.params.id));
+        if (current) {
+          const prevJson = JSON.parse(current.data);
+          const keyDeny = _inspectionSourceKeyDeny(prevJson);
+          if (keyDeny) {
+            return res.status(prevJson.legacy === true ? 403 : 400).json({ error: keyDeny });
+          }
+          const immutableDeny = _inspectionImmutableKeyDeny(prevJson, req.body);
+          if (immutableDeny) return res.status(403).json({ error: immutableDeny });
+        }
+      }
+      if (!_assertResourceWrite(req.actor, name, 'patch', req.body, req.params.id, db)) {
+        return res.status(403).json({ error: _writeDenyMsg(name) });
+      }
+      const id = req.params.id;
+      const existing = db.prepare(`SELECT data FROM ${table} WHERE id = ?`).get(id);
+      if (!existing) return res.status(404).json({ error: 'not found' });
+      const previousRecord = JSON.parse(existing.data);
+      // 批次 536 Task 3：党委活动副本的内容字段只由原件维护（`ACTIVITY_COPY_LOCKED_FIELDS` 单一源）；
+      //   归属 / 来源 / 版本由服务端维护，任何直改一律拒绝。
+      if (name === 'activities' && previousRecord.sourceActivityId) {
+        const copyPatch = (req.body && typeof req.body === 'object' && !Array.isArray(req.body)) ? req.body : {};
+        const locked = ACTIVITY_COPY_LOCKED_FIELDS.find((key) => Object.prototype.hasOwnProperty.call(copyPatch, key));
+        if (locked) return res.status(422).json({ error: `副本内容字段 ${locked} 由党委活动维护，请走同步` });
+        const immutable = ['sourceActivityId', 'sourceVersion', 'ownerScope', 'branchId']
+          .find((key) => Object.prototype.hasOwnProperty.call(copyPatch, key));
+        if (immutable) return res.status(403).json({ error: `无权限：副本的 ${immutable} 不可修改` });
+      }
+      // 考察记录人不可代署/篡改（R4-D05：记录人=上传操作人）
+      if (name === 'inspections' && req.body
+        && Object.prototype.hasOwnProperty.call(req.body, 'recordedBy')
+        && req.body.recordedBy !== previousRecord.recordedBy) {
+        return res.status(403).json({ error: '无权限：不能伪造考察记录人' });
+      }
+      // R4-D04：前置已判稳定父键/legacy（写门之前），此处不再重复。
+      // D01：确认/打回另设白名单（纪检/支书/副支书）且禁止自确认——
+      // 写门只判「能否改考察」，这里判「能否以确认人身份落库」。
+      if (name === 'inspections') {
+        const decisionDeny = _inspectionDecisionDeny(req.actor, previousRecord, req.body);
+        if (decisionDeny) return res.status(403).json({ error: decisionDeny });
+      }
+      if (name === 'signups') {
+        const transition = normalizeSignupPatch(db, req.actor, previousRecord, req.body || {});
+        if (transition.error) return res.status(403).json({ error: transition.error });
+        req.body = transition.row;
+      }
+      if (['actSubRecords', 'tfSubRecords'].includes(name) && req.body && Object.prototype.hasOwnProperty.call(req.body, 'body')) {
+        const deny = aggregateWriteDeny(db, name, req.body.body, req.actor) || aggregateSubRecordWriteDeny(db, name, req.body.body, JSON.parse(existing.data).body || {}, req.actor);
+        if (deny) return res.status(403).json({ error: deny });
+        req.body = {
+          ...req.body,
+          body: mergeAggregateBody(db, name, JSON.parse(existing.data).body, req.body.body, req.actor),
+        };
+      }
+      if (!['users', 'branches', 'actSubRecords', 'tfSubRecords'].includes(name)) {
+        const previous = JSON.parse(existing.data);
+        const currentScopeDeny = recordBranchWriteDeny(db, name, previous, req.actor, { requireBranch: false });
+        if (currentScopeDeny) return res.status(403).json({ error: currentScopeDeny });
+        if (req.body && Object.prototype.hasOwnProperty.call(req.body, 'branchId')
+          && req.body.branchId !== (previous.branchId || actorBranchId(req.actor))) {
+          return res.status(403).json({ error: '记录的支部归属创建后不可修改' });
+        }
+        const nextScopeDeny = recordBranchWriteDeny(db, name, { ...previous, ...(req.body || {}) }, req.actor, { requireBranch: false });
+        if (nextScopeDeny) return res.status(403).json({ error: nextScopeDeny });
+      }
+      // 活动写门：按「本次改后的类型」判定（未携带 type 时取既有类型）；批准门状态转移门（批次 151）叠加其后
+      let legacyHostGroupCompleted = false;
+      if (name === 'activities') {
+        const prevRow = JSON.parse(existing.data);
+        const nextHostGroupId = req.body && Object.prototype.hasOwnProperty.call(req.body, 'hostGroupId')
+          ? (req.body.hostGroupId || null) : (prevRow.hostGroupId || null);
+        // 组织者默认来自承办党小组；编辑路径改组织者时同样要求他组说明（批次 502）。
+        if (req.body && Object.prototype.hasOwnProperty.call(req.body, 'organizer')) {
+          const organizerDeny = activityOrganizerExceptionDeny(db, { ...prevRow, ...req.body });
+          if (organizerDeny) return res.status(400).json({ error: organizerDeny });
+        }
+        // 2026-10-21 批次 499：历史「跨组且无责任党小组」行标 legacyHostGroup=true，
+        //   只在**补选责任组**这一种情况下允许改承办范围（不猜测归属，补选后清除标记）。
+        // 2026-10-21 批次 502：组织落点两档；旧客户端 cross-group 归一并回写。
+        const prevScope = normalizeOrganizingScope(prevRow.organizingScope, prevRow);
+        const requestedScope = req.body && req.body.organizingScope !== undefined
+          ? normalizeOrganizingScope(req.body.organizingScope, prevRow) : undefined;
+        legacyHostGroupCompleted = !!prevRow.legacyHostGroup && !!nextHostGroupId
+          && nextHostGroupId !== (prevRow.hostGroupId || null);
+        if (req.body && (
+          (requestedScope !== undefined && requestedScope !== prevScope)
+          || (nextHostGroupId !== (prevRow.hostGroupId || null))
+        ) && !legacyHostGroupCompleted) {
+          return res.status(400).json({ error: '活动承办范围与承办党小组在创建后不可修改' });
+        }
+        if (legacyHostGroupCompleted) {
+          const groupRow = db.prepare('SELECT data FROM party_groups WHERE id = ?').get(String(nextHostGroupId));
+          const group = groupRow ? JSON.parse(groupRow.data) : null;
+          if (!group || group.status !== 'active' || (group.branchId || DEFAULT_BRANCH_ID) !== (prevRow.branchId || DEFAULT_BRANCH_ID)) {
+            return res.status(400).json({ error: '补选的责任党小组无效或不属于本支部' });
+          }
+          // 历史待补行补选承办组；落点恒为两档中的 party-group（跨组只由 recruitmentScope 表达）。
+          req.body = { ...req.body, organizingScope: ACTIVITY_SCOPES.PARTY_GROUP };
+        }
+        // 2026-10-21 批次 499：组织委员可完成「历史待补责任党小组」这一件事，
+        //   但只允许改组织落点三字段，不因此获得活动其他写权。
+        const orgCommissionerLegacyFix = legacyHostGroupCompleted && req.actor.role === 'org-commissioner';
+        if (orgCommissionerLegacyFix) {
+          const allowedKeys = new Set(['hostGroupId', 'hostGroup', 'organizingScope']);
+          if (Object.keys(req.body || {}).some((key) => !allowedKeys.has(key))) {
+            return res.status(403).json({ error: '无权限：组织委员补选责任党小组时只能修改组织落点' });
+          }
+        }
+        const effType = (req.body && req.body.type) || prevRow.type;
+        // 支委会写门（D-866）：议程 / 决议 / 状态等任一改写只归支书 / 副支书。
+        if (!assertCommitteeMeetingWrite(req.actor, { ...prevRow, type: effType })) {
+          return res.status(403).json({ error: COMMITTEE_MEETING_DENY_MSG });
+        }
+        const actorCanWriteType = !isPartyGroupLeaderRole(req.actor.role) || _assertActivityWrite(req.actor, effType);
+        const gateDeny = actorCanWriteType && (activityOperationAllowed(db, req.actor, prevRow) || orgCommissionerLegacyFix)
+          ? _activityApprovalGateDeny(prevRow, req.body, req.actor) : (ACTIVITY_WRITE_DENY_MSG + '；且须具备本活动范围内的明确操作权限');
+        if (gateDeny) return res.status(403).json({ error: gateDeny });
+        if (_disabledActivityHistoryReadOnly(db, prevRow)) {
+          return res.status(409).json({ error: '本支部已停用活动组织能力；已结束活动只读保留' });
+        }
+        if (req.body && Object.prototype.hasOwnProperty.call(req.body, 'assignments')) {
+          return res.status(400).json({ error: '工作组成员关系请使用 /workgroups/:id/members 语义接口调整' });
+        }
+        // 停用后停止新开；在办事项仍可更新并走到办结，历史记录保持只读。
+        const typeChanged = !!req.body && Object.prototype.hasOwnProperty.call(req.body, 'type') && req.body.type !== prevRow.type;
+        const currentBlockEnabled = _assertActivityBlockEnabled(db, req.actor, prevRow.type);
+        const targetBlockEnabled = _assertActivityBlockEnabled(db, req.actor, effType);
+        if (typeChanged && (!currentBlockEnabled || !targetBlockEnabled)) {
+          return res.status(403).json({ error: activityBlockDisabledMsg(effType) });
+        }
+        if (!currentBlockEnabled && (isActivityClosed(prevRow))) {
+          return res.status(409).json({ error: '该能力包已停用，历史活动只读保留' });
+        }
+      }
+      // 计票方式强制校验（仅活动、且显式携带 voteConfig）：正式表决不得改为 named
+      if (name === 'activities' && req.body && req.body.voteConfig !== undefined) {
+        const ballotErr = _ballotModeReject(req.body.voteConfig);
+        if (ballotErr) return res.status(400).json({ error: ballotErr });
+      }
+      const merged = { ...previousRecord, ...(req.body || {}), id };
+      // v12：修改后的考察对象仍须是父工作组成员（personId / 父键被改时同样复算）。
+      if (name === 'inspections') {
+        const memberDeny = _inspectionPersonMembershipDeny(db, merged);
+        if (memberDeny) return res.status(400).json({ error: memberDeny });
+      }
+      if (name === 'activities') {
+        merged.organizingScope = normalizeOrganizingScope(merged.organizingScope, merged);
+        if (merged.organizingScope === ACTIVITY_SCOPES.BRANCH) {
+          merged.hostGroupId = null;
+          merged.hostGroup = '';
+        }
+      }
+      // D01：确认人/打回人一律取会话（不采信客户端自述），并落时间戳。
+      if (name === 'inspections' && req.body) {
+        if (req.body.status === 'confirmed') {
+          merged.confirmedBy = req.actor.id;
+          merged.confirmedAt = new Date().toISOString();
+        }
+        if (Object.prototype.hasOwnProperty.call(req.body, 'returnedBy')) {
+          merged.returnedBy = req.actor.id;
+          merged.returnedAt = new Date().toISOString();
+        }
+      }
+      if (name === 'periodicArchives') {
+        delete merged.archivePolicySnapshot;
+        if (previousRecord.archivePolicySnapshot) {
+          merged.archivePolicySnapshot = previousRecord.archivePolicySnapshot;
+        } else if (previousRecord.status !== 'submitted' && merged.status === 'submitted') {
+          merged.archivePolicySnapshot = _archiveSnapshotForActor(db, req.actor, merged.submittedAt, merged);
+        }
+      }
+      let relatedWorkgroupUpdate = null;
+      let taskforceScopeFilled = false;
+      if (name === 'taskforces') {
+        const current = JSON.parse(existing.data);
+        if (!_assertWorkflowBlockEnabled(db, req.actor, 'taskforce')
+          && TASKFORCE_TERMINAL_STATUSES.includes(current.status)) {
+          return res.status(409).json({ error: workflowBlockDisabledMsg('taskforce') });
+        }
+        if (req.actor.role !== 'org-commissioner' && req.actor.role !== 'secretary' && req.actor.role !== 'deputy-secretary') {
+          return res.status(403).json({ error: '无权限：当前角色不能管理该工作组' });
+        }
+        const scopePatchDeny = taskforceScopePatchDeny(db, req.actor, current, req.body || {});
+        if (scopePatchDeny) return res.status(400).json({ error: scopePatchDeny });
+        taskforceScopeFilled = !current.organizingScope && !!req.body?.organizingScope;
+        if (taskforceScopeFilled) {
+          Object.assign(merged, {
+            scopeFilledBy: req.actor.id,
+            scopeFilledAt: new Date().toISOString(),
+          });
+          delete merged.legacyScope;
+        }
+        if (req.body?.status !== undefined && !isTaskforceStatus(req.body.status)) {
+          return res.status(400).json({ error: '专班状态无效' });
+        }
+        if (req.body?.status && req.body.status !== current.status && TASKFORCE_TERMINAL_STATUSES.includes(req.body.status)) {
+          return res.status(409).json({ error: '工作组结束状态不能通过通用更新变更；请走工作组收尾接口或已排入的表决结论' });
+        }
+        if ((current.branchId || DEFAULT_BRANCH_ID) !== (req.actor.branchId || DEFAULT_BRANCH_ID) || (req.body && req.body.branchId && req.body.branchId !== current.branchId)) {
+          return res.status(403).json({ error: '无权限：不能跨支部更新工作组' });
+        }
+        if (req.body && (req.body.members !== undefined || req.body.activityId !== undefined || req.body.branchId !== undefined)) {
+          return res.status(400).json({ error: '成员与活动关联请使用工作组语义接口；支部归属创建后不可修改' });
+        }
+      }
+      if (name === 'attendances') {
+        const current = JSON.parse(existing.data);
+        const next = { ...current, ...(req.body || {}), id };
+        const activityRow = db.prepare('SELECT data FROM activities WHERE id = ?').get(next.activityId);
+        if (_disabledActivityHistoryReadOnly(db, activityRow ? JSON.parse(activityRow.data) : null)) {
+          return res.status(409).json({ error: '本支部已停用活动组织能力；已结束活动的考勤只读保留' });
+        }
+        // 2026-10-22（第八轮 2.8）：确认与上传留痕分离——只改确认字段时按确认权放行，
+        // 确认人一律取会话（不采信客户端自述），recordedBy 保持原值。
+        const wantsConfirm = !!req.body && ['confirmed', 'confirmedBy', 'confirmedAt']
+          .some((key) => Object.prototype.hasOwnProperty.call(req.body, key));
+        const confirmAt = new Date().toISOString();
+        const proposed = wantsConfirm
+          ? { ...current, ...(req.body || {}), confirmed: true, confirmedBy: req.actor.id, confirmedAt: confirmAt }
+          : next;
+        if (isAttendanceConfirmOnlyChange(current, proposed)) {
+          const confirmDeny = attendanceConfirmDeny(db, req.actor, current, proposed);
+          if (confirmDeny) return res.status(confirmDeny.status).json({ error: confirmDeny.error });
+          const at = confirmAt;
+          const confirmPatch = {
+            confirmed: true,
+            confirmedBy: req.actor.id,
+            confirmedAt: at,
+            updatedBy: req.actor.id,
+            updatedAt: at,
+          };
+          req.body = { ...current, ...confirmPatch };
+          Object.assign(merged, confirmPatch);
+        } else {
+          const deny = attendanceWriteDeny(db, req.actor, next);
+          if (deny) return res.status(deny.status).json({ error: deny.error });
+          const duplicate = db.prepare('SELECT id, data FROM attendances').all().map((r) => ({ id: r.id, ...JSON.parse(r.data) }))
+            .find((r) => r.id !== id && r.activityId === next.activityId && r.personId === next.personId);
+          if (duplicate) return res.status(409).json({ error: '同一活动与人员只能有一条考勤记录', id: duplicate.id });
+          if (next.recordedBy !== current.recordedBy && req.actor.role !== 'secretary' && req.actor.role !== 'deputy-secretary' && req.actor.role !== 'disc-commissioner') {
+            return res.status(403).json({ error: '无权限：不能伪造考勤记录人' });
+          }
+          req.body = { ...next, recordedBy: current.recordedBy, updatedBy: req.actor.id, updatedAt: new Date().toISOString() };
+        }
+      }
+      if (name === 'taskforces' && (merged.name !== JSON.parse(existing.data).name || merged.status !== JSON.parse(existing.data).status || taskforceScopeFilled)) {
+        const workgroup = db.prepare('SELECT data FROM workgroups WHERE id = ?').get(merged.workgroupId || workgroupIdFor('taskforce', id));
+        if (workgroup) {
+          const currentGroup = JSON.parse(workgroup.data);
+          relatedWorkgroupUpdate = {
+            ...currentGroup, name: merged.name || currentGroup.name,
+            status: workgroupStatusForTaskforce(merged.status || currentGroup.status),
+            ...(taskforceScopeFilled ? {
+              organizingScope: merged.organizingScope,
+              hostGroupId: merged.organizingScope === ACTIVITY_SCOPES.PARTY_GROUP ? (merged.hostGroupId || null) : null,
+              migrationState: 'ready',
+            } : {}),
+            updatedBy: req.actor.id, updatedAt: new Date().toISOString(),
+          };
+        }
+      }
+      if (name === 'activities' && req.body && Object.prototype.hasOwnProperty.call(req.body, 'branchId')
+        && req.body.branchId !== (JSON.parse(existing.data).branchId || DEFAULT_BRANCH_ID)) {
+        return res.status(403).json({ error: '活动的支部归属创建后不可修改' });
+      }
+      if (name === 'activities') {
+        const agendaCheck = validateAgendaStructure(merged.agenda);
+        if (!agendaCheck.ok) return res.status(400).json({ error: agendaCheck.error });
+        if (legacyHostGroupCompleted) delete merged.legacyHostGroup;
+        // R9 Task 4.3：活动改名 / 组织落点 / 招募范围 / 归档状态统一同步到活动工作组。
+        relatedWorkgroupUpdate = activityWorkgroupUpdate(db, merged, req.actor.id);
+        // 历史「待补承办组」补选完成后，工作组迁移态同步转 ready（其余编辑保留既有迁移态）。
+        if (relatedWorkgroupUpdate && legacyHostGroupCompleted) relatedWorkgroupUpdate.migrationState = 'ready';
+      } const patchInvalid = validateResourceWrite(name, req.body, 'patch'); if (patchInvalid) return res.status(422).json({ error: patchInvalid }); const rowVersionDeny = ['actSubRecords', 'tfSubRecords'].includes(name) ? null : assertRowVersion(previousRecord, req); if (rowVersionDeny) return res.status(rowVersionDeny.status).json(rowVersionDeny.body); merged.updatedAt = new Date().toISOString(); // T12：通用写口字段校验（既有语义校验之后；失败不落库）／Task 8：写路径统一盖 updatedAt／批次 564 Task 16：If-Match 置于全部业务门之后（越权仍得 403 / 400，不因缺版本头改判）
+      const save = db.transaction(() => {
+        db.prepare(`INSERT OR REPLACE INTO ${table} (id, data) VALUES (?, ?)`).run(id, JSON.stringify(merged));
+        if (relatedWorkgroupUpdate) {
+          db.prepare('INSERT OR REPLACE INTO workgroups (id, data) VALUES (?, ?)')
+            .run(relatedWorkgroupUpdate.id, JSON.stringify(relatedWorkgroupUpdate));
+          bumpCollectionVersion(db, 'workgroups');
+        }
+        bumpCollectionVersion(db, name);
+      });
+      save();
+      if (name === 'activities' || name === 'taskforces') rebuildShadowTables(db);
+      res.json(stripPasswordHash(merged));
+}
+
+export function handleResourceDelete(db, name, table, req, res) {
+      // P1-26 / v12：committee_broadcasts 已停止写入，存量只读（不删历史）。
+      if (name === 'committeeBroadcasts') {
+        return res.status(409).json({ error: '支委广播已停止写入（存量只读保留）' });
+      }
+      // R4-D04：历史考察（缺工作组键）只读——删除给出明确原因，不走「万金油」403。
+      if (name === 'inspections') {
+        const current = db.prepare(`SELECT data FROM ${table} WHERE id = ?`).get(String(req.params.id));
+        if (current) {
+          const keyDeny = _inspectionSourceKeyDeny(JSON.parse(current.data));
+          if (keyDeny) return res.status(403).json({ error: keyDeny });
+        }
+      }
+      if (!_assertResourceWrite(req.actor, name, 'delete', null, req.params.id, db)) {
+        return res.status(403).json({ error: _writeDenyMsg(name) });
+      }
+      if (['actSubRecords', 'tfSubRecords'].includes(name)) {
+        return res.status(403).json({ error: '聚合子记录根节点不可物理删除' });
+      }
+      if (name === 'signups') {
+        return res.status(409).json({ error: '报名记录须保留；请通过本人撤回、取消或作废流程留痕，不得物理删除' });
+      }
+      if (!['users', 'branches', 'actSubRecords', 'tfSubRecords'].includes(name)) {
+        const existing = db.prepare(`SELECT data FROM ${table} WHERE id = ?`).get(req.params.id);
+        if (existing) {
+          const scopeDeny = recordBranchWriteDeny(db, name, JSON.parse(existing.data), req.actor, { requireBranch: false });
+          if (scopeDeny) return res.status(403).json({ error: scopeDeny });
+        }
+      }
+      // 活动写门：删除同样受限（防普通成员清库）
+      if (name === 'activities') {
+        const actRow = db.prepare(`SELECT data FROM ${table} WHERE id = ?`).get(req.params.id);
+        const activity = actRow ? JSON.parse(actRow.data) : null;
+        if (activity && !_assertCapabilityPackageEnabled(db, { ...req.actor, branchId: activity.branchId || req.actor.branchId }, 'activity-organization')) {
+          return res.status(409).json({ error: '本支部已停用活动组织能力；活动记录与历史关联数据须保留' });
+        }
+        if (activity && !_assertActivityBlockEnabled(db, req.actor, activity.type)) {
+          return res.status(409).json({ error: '该能力包已停用：在办活动可继续办结，活动记录与历史关联数据须保留' });
+        }
+        if (activity && !assertCommitteeMeetingWrite(req.actor, activity)) {
+          return res.status(403).json({ error: COMMITTEE_MEETING_DENY_MSG });
+        }
+        if (activity && (!_assertActivityWrite(req.actor, activity.type)
+          || !activityOperationAllowed(db, req.actor, activity, 'activity.delete'))) {
+          return res.status(403).json({ error: ACTIVITY_WRITE_DENY_MSG });
+        }
+        const id = req.params.id;
+        const remove = deleteActivityCascade(db, id);
+        if (!remove.found) return res.status(404).json({ error: 'not found' });
+        rebuildShadowTables(db);
+        for (const filePath of remove.filePaths) deleteUploadedFile(filePath);
+        return res.status(200).json({ id, versions: remove.versions });
+      }
+      if (name === 'attendances') {
+        const current = db.prepare(`SELECT data FROM ${table} WHERE id = ?`).get(req.params.id);
+        if (current) {
+          const attendance = JSON.parse(current.data);
+          const activityRow = db.prepare('SELECT data FROM activities WHERE id = ?').get(attendance.activityId);
+          if (_disabledActivityHistoryReadOnly(db, activityRow ? JSON.parse(activityRow.data) : null)) {
+            return res.status(409).json({ error: '本支部已停用活动组织能力；已结束活动的考勤只读保留' });
+          }
+        }
+      }
+      if (name === 'taskforces') {
+        const found = db.prepare(`SELECT data FROM ${table} WHERE id = ?`).get(req.params.id);
+        if (!found) return res.status(404).json({ error: 'not found' });
+        return res.status(409).json({ error: '工作组记录及关联历史须保留；请使用撤销并留痕，不能物理删除' });
+      }
+      // 文件类资源（支部文件/文件空间记录/图片记录/档案归档）：删除记录前联动删除已上传的物理文件
+      // （支书 2026-08-18 裁决「连物理文件一起删」；T-304 D 档扩展至文件空间/图片记录；
+      //   B-499-8 补 archive_records 单删联动，杜绝孤儿文件）
+      if (name === 'branchDocs' || name === 'fileSpaceRecords' || name === 'imageRecords' || name === 'archiveRecords') {
+        const existing = db.prepare(`SELECT data FROM ${table} WHERE id = ?`).get(req.params.id);
+        if (existing) {
+          const doc = JSON.parse(existing.data);
+          if (doc.filePath) {
+            // 归档记录可能与文件空间/图片记录共用同一物理文件：仍有他处引用时保留文件。
+            const stillReferenced = name === 'archiveRecords'
+              && ['branch_docs', 'file_space_records', 'image_records']
+                .some((refTable) => db.prepare(`SELECT data FROM ${refTable}`).all()
+                  .some((row) => JSON.parse(row.data).filePath === doc.filePath));
+            if (!stillReferenced) deleteUploadedFile(doc.filePath);
+          }
+        }
+      }
+      const info = db.prepare(`DELETE FROM ${table} WHERE id = ?`).run(req.params.id);
+      if (info.changes === 0) return res.status(404).json({ error: 'not found' });
+      bumpCollectionVersion(db, name);
+      res.status(204).end();
+}
+
+const PUBLIC_FACE_FIELDS = ['publishScope', 'publishExpiresAt', 'publicSummary'];
+const PUBLIC_FACE_RESOURCES = new Set(['notices', 'branchDocs']);
+
+export function _publicFaceWriteDeny(actor, name, body) {
+  if (!PUBLIC_FACE_RESOURCES.has(name)) return null;
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
+  if (!PUBLIC_FACE_FIELDS.some((field) => Object.prototype.hasOwnProperty.call(body, field))) return null;
+  if (!actor || !PARTY_STAFF_ROLE.has(actor.role)) {
+    return { status: 403, error: '无权限：公开范围仅党委可设' };
+  }
+  return { status: 400, error: '请走 /committee/notices 或 /committee/documents 发布口' };
+}
+
+// D-872（L-16）：建会冻结表决名单 ＋ 计票方式硬校验（仅活动）。
+//   裁定：建会时按 users ＋ 组织归属算一次 `voteConfig.voterIds` 并冻结；会议期间不随组织变动，
+//   组织变动下次建会生效。客户端提交的名单一律不作数（名单是跨人 / 跨设备必须一致的事实，`CLAUDE.md H32`）。
+//   算法归表决域 `routes/committee.js::resolveFrozenVoterIds`；本函数只做「写前改数 ＋ 返回 400 文案」。
+//   ⚠ 置尾：不移动上文行号（README-server.md 以本文件行号为取证靶点）。
+export function _activityVoteConfigDeny(db, row, actor) {
+  if (!row.voteConfig) return null;
+  // 支部归属：本体还没落 branchId（POST 的 data 在其后才补），取「显式入参 → 写者支部 → 常量兜底」，
+  //   与同文件 `data.branchId` 的落库口径一致。
+  const frozen = resolveFrozenVoterIds(db, { ...row, branchId: row.branchId || (actor && actor.branchId) });
+  if (frozen.error) return frozen.error;
+  row.voteConfig = { ...row.voteConfig, voterIds: frozen.ids };
+  return _ballotModeReject(row.voteConfig);
+}

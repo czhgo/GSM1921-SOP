@@ -582,17 +582,17 @@ const NON_RESOURCE_ROWS = [
   {
     method: 'POST', path: '/api/v1/auth/iaaa/bind-branch', resource: 'auth',
     middleware: 'requireAuth', roleGate: '本人且尚未归属支部', ownership: 'self', fieldLocks: ['branchId → joinIntent（须待支部确认）'],
-    evidence: 'server/routes/iaaa.js#L202-L211; server/test/iaaa-onboarding.test.mjs', status: 'self-service',
+    evidence: 'server/routes/iaaa.js#L130; server/test/iaaa-onboarding.test.mjs', status: 'self-service',
   },
   {
     method: 'POST', path: '/api/v1/auth/iaaa/pending/:personId/approve', resource: 'auth',
     middleware: 'requireAuth', roleGate: 'canConfirm（支书/副支书/组织委员）+ 同支部', ownership: 'branch', fieldLocks: ['branchId（归属落定）', 'joinApprovedBy/At（服务端会话）'],
-    evidence: 'server/routes/iaaa.js#L231-L247; server/test/iaaa-onboarding.test.mjs', status: 'enforced',
+    evidence: 'server/routes/iaaa.js#L160; server/test/iaaa-onboarding.test.mjs', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/auth/iaaa/pending/:personId/reject', resource: 'auth',
     middleware: 'requireAuth', roleGate: 'canConfirm（支书/副支书/组织委员）+ 同支部', ownership: 'branch', fieldLocks: ['joinRejectedBy/At（服务端会话）'],
-    evidence: 'server/routes/iaaa.js#L231-L250; server/test/iaaa-onboarding.test.mjs', status: 'enforced',
+    evidence: 'server/routes/iaaa.js#L160; server/test/iaaa-onboarding.test.mjs', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/agenda-votes', resource: 'agendaVotes',
@@ -612,67 +612,67 @@ const NON_RESOURCE_ROWS = [
   {
     method: 'POST', path: '/api/v1/member-change-requests', resource: 'memberChangeRequests',
     middleware: 'requireCommissioner', roleGate: '支委层', ownership: 'branch', fieldLocks: ['status（服务端置 pending）'],
-    evidence: 'server/routes/member.js#L101; server/test/member-confirmation.test.mjs', status: 'enforced',
+    evidence: 'server/routes/member.js#L75; server/test/member-confirmation.test.mjs', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/member-change-requests/:id/approve', resource: 'memberChangeRequests',
     middleware: 'requireRole(ORG_COMMISSIONER_ROLES)', roleGate: '组织委员', ownership: 'branch', fieldLocks: ['approvedBy/At（服务端会话）'],
-    evidence: 'server/routes/member.js#L136', status: 'enforced',
+    evidence: 'server/routes/member.js#L110', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/member-change-requests/:id/confirm', resource: 'memberChangeRequests',
     middleware: "requireSecretaryAction(db, 'rosterStage')", roleGate: '支书；副支书按 role.deputySecretary.rosterStage', ownership: 'branch', fieldLocks: ['confirmedBy/At（服务端会话）'],
-    evidence: 'server/routes/member.js#L159', status: 'enforced',
+    evidence: 'server/routes/member.js#L132', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/member-change-requests/:id/annotate', resource: 'memberChangeRequests',
     middleware: 'requireCommissioner', roleGate: '支委层', ownership: 'branch', fieldLocks: ['批注字段（服务端追加）'],
-    evidence: 'server/routes/member.js#L207', status: 'enforced',
+    evidence: 'server/routes/member.js#L180', status: 'enforced',
   },
   {
     method: 'PATCH', path: '/api/v1/members/:id/profile', resource: 'users',
     middleware: 'requireAuth', roleGate: '组织委员 ∪ 本人（字段白名单不同）+ 同支部', ownership: 'self', fieldLocks: ['PROFILE_FIELDS（组织委员）', 'SELF_WRITE_FIELDS（本人）', 'selfProfile（服务端净化）'],
-    evidence: 'server/routes/member.js#L424-L490; server/test/self-profile.test.mjs', status: 'enforced',
+    evidence: 'server/routes/member.js#L397-L464; server/test/self-profile.test.mjs', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/members', resource: 'users',
     middleware: 'requireRole(ORG_COMMISSIONER_ROLES)', roleGate: '组织委员', ownership: 'branch', fieldLocks: ['role（固定 participant）', 'branchId（服务端会话）'],
-    evidence: 'server/routes/member.js#L492', status: 'enforced',
+    evidence: 'server/routes/member.js#L465', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/members/intake', resource: 'users',
     middleware: 'requireRole(MEMBER_FLOW_ROLES)', roleGate: '组织委员 + 支书/副支书', ownership: 'branch', fieldLocks: ['role（固定 participant）', 'branchId（服务端会话）'],
-    evidence: 'server/routes/member.js#L493; server/test/member-flow.test.mjs', status: 'enforced',
+    evidence: 'server/routes/member.js#L466; server/test/member-flow.test.mjs', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/members/:id/transfer-out', resource: 'users',
     middleware: 'requireRole(TRANSFER_OUT_ROLES)', roleGate: '组织委员 / 支书 / 副支书 + 同支部', ownership: 'branch', fieldLocks: ['transferOut/removedBy/At（服务端会话）'],
-    evidence: 'server/routes/member.js#L496-L516', status: 'enforced',
+    evidence: 'server/routes/member.js#L469-L489', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/members/:id/undo-transfer-out', resource: 'users',
     middleware: 'requireRole(TRANSFER_OUT_ROLES)', roleGate: '组织委员 / 支书 / 副支书 + 同支部', ownership: 'branch', fieldLocks: ['transferOut（清除软标记）'],
-    evidence: 'server/routes/member.js#L517', status: 'enforced',
+    evidence: 'server/routes/member.js#L490', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/members/:id/develop-stage', resource: 'users',
     middleware: "requireSecretaryAction(db, 'rosterStage')", roleGate: '支书；副支书按 role.deputySecretary.rosterStage', ownership: 'branch', fieldLocks: ['developStage（枚举）'],
-    evidence: 'server/routes/member.js#L243', status: 'enforced',
+    evidence: 'server/routes/member.js#L216', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/members/:id/account-rename', resource: 'users',
     middleware: 'requireRole(PARTY_STAFF_ROLES)', roleGate: 'party-staff', ownership: 'party-staff', fieldLocks: ['studentId（唯一业务键）'],
-    evidence: 'server/routes/member.js#L360; server/test/account-rename.test.mjs', status: 'enforced',
+    evidence: 'server/routes/member.js#L333; server/test/account-rename.test.mjs', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/members/:id/residence-status', resource: 'users',
     middleware: "requireSecretaryAction(db, 'rosterStage')", roleGate: '支书；副支书按 role.deputySecretary.rosterStage', ownership: 'branch', fieldLocks: ['residenceStatus（枚举）'],
-    evidence: 'server/routes/member.js#L403', status: 'enforced',
+    evidence: 'server/routes/member.js#L376', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/report/trigger', resource: 'report',
     middleware: 'requireRole(party-staff)', roleGate: 'party-staff', ownership: 'party-staff', fieldLocks: [],
-    evidence: 'server/routes/report.js#L23', status: 'enforced',
+    evidence: 'server/routes/report.js#L24', status: 'enforced',
   },
   {
     method: 'POST', path: '/api/v1/system-notices', resource: 'systemNotices',

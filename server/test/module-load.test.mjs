@@ -450,9 +450,7 @@ const DEP_BASELINE = Object.freeze({
     'docs/src/data/adapters/mock-adapter.js': 19,
     'docs/src/data/mock/thought-reports.js': 1,
   }),
-  serverServicesRoutes: Object.freeze({
-    'server/services/health-alerts.js': 1,
-  }),
+  serverServicesRoutes: Object.freeze({}),
 });
 
 /** 去注释后取 import 规格符（行注释 + 块注释），避免注释里的示例路径被误判。 */

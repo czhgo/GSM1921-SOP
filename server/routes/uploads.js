@@ -16,39 +16,11 @@ export { UPLOAD_DIR };
 
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
-// 按下载路径（如 /api/v1/uploads/xxx.pdf）删除物理文件；仅删 basename，杜绝路径穿越
-export function deleteUploadedFile(filePath) {
-  if (!filePath || typeof filePath !== 'string') return;
-  const name = path.basename(filePath);
-  if (!name || name === '.' || name === '..') return;
-  const full = path.join(UPLOAD_DIR, name);
-  try {
-    if (fs.existsSync(full)) fs.unlinkSync(full);
-  } catch (e) {
-    console.warn('[uploads] 物理文件删除失败：', e);
-  }
-}
+// 按下载路径删除物理文件（2026-12-02 批次 692：实现下沉 `services/core/file-store.js`，本文件再导出）。
+export { deleteUploadedFile } from '../services/core/file-store.js';
 
-// 文件名编码还原（2026-09-18 批次 80 · 修 P0-①）：
-// multer 1.x（busboy）按 latin1 解 multipart 文件名 ⇒ 中文名回读成「æµè¯ç§ç.png」。
-// 此处按 latin1→utf8 还原；纯 ASCII 名不变；转换后出现替换字符 U+FFFD ⇒ 原名并非 latin1 误解码，原样返回。
-function decodeOriginalName(name) {
-  if (typeof name !== 'string' || !name) return name;
-  const decoded = Buffer.from(name, 'latin1').toString('utf8');
-  return decoded.includes('\uFFFD') ? name : decoded;
-}
-
-// 允许上传的类型（与前端两处 accept 严格对齐；2026-09-18 批次 80 支书裁定「要收视频」）：
-//  · jpg/png/pdf/docx/xlsx —— 原有五类（docx＝Word、xlsx＝Excel 的现行格式）；
-//  · doc（application/msword）—— 材料标准「新闻稿：Word + PDF 双格式」，而系统自带的新闻稿模板
-//    就是 .doc（docs/src/entries/tabs/prop/archive-tab.js:367）⇒ 下载模板填完须能传回；
-//  · mp4（video/mp4）—— 材料标准视频一条明写「MP4 格式」（archive-tab.js:48）。
-// 不放：.xls（材料标准无此要求，两份 Excel 模板实为 CSV 下载，archive-tab.js:372）· .mov（材料标准只写 MP4）。
-const ALLOWED = { 'image/jpeg': '.jpg', 'image/png': '.png', 'application/pdf': '.pdf',
-  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': '.docx',
-  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': '.xlsx',
-  'application/msword': '.doc', 'video/mp4': '.mp4' };
-const MAX_SIZE = 10 * 1024 * 1024; // 10MB（spec §12 决策）
+// 2026-12-02 批次 692：类型白名单 / 大小上限 / 文件名还原下沉 `services/core/upload-policy.js`。
+import { ALLOWED, MAX_SIZE, decodeOriginalName } from '../services/core/upload-policy.js';
 
 const storage = multer.diskStorage({
   destination: UPLOAD_DIR,

@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 692（2026-12-02）· routes ≤6k 第 6 批：写口处理器与 health / iaaa / report 等末端下沉
+
+- **为什么**：`resource-write-routes.js` 665 行里 580 行是 POST / PATCH / DELETE 三段写循环；health / iaaa / report / member / branch-roster / leader-progress / committee-notices / uploads 仍各留一段纯判定。routes 实测 7,001 行，距 ≤6k 目标差 1,001 行。
+- **做法**：新增 `services/governance/resource-write-handlers.js`（631，保留 `(db,name,table,req,res)` 签名，路由只留 `writeAuth` ＋ 三个 wrapper）；`routes/resources/resource-write-routes.js` 压到 26 行。另新增 `core/{iaaa,health,report,file-store,upload-policy}.js`、`committee/{committee-vote,committee-notice}-service.js`、`member/{leader-progress,branch-roster,member-route-helpers}.js`、`governance/activity-capability-guard.js`；路由对外符号全部再导出。
+- **拿不准（3 处）**：① `_publicFaceWriteDeny` / `_activityVoteConfigDeny` 迁出后未导出 ⇒ 六个权限测试红，补 `export`；② `write-policy-matrix` evidence 的 member / iaaa / report 行号随文件缩短整体越界 ⇒ 全量重定位；③ `object-model-guard` O2/O3 与 `data-lifecycle-guard::⑭` 仍读旧路由 ⇒ 读点改 `services/governance/resource-write-handlers.js`。
+- **读数**：定向 14/14（对象模型 / 分支回落 / 写校验）；`test:daily` **270 全绿（141.0s）**；`test:guards` **112 全绿（203.6s）**；`module-load` 7/7（E6 / E7 绿）；`server/routes` **7,001 → 5,990 行**（**≤6,000 目标达成**，累计 −5,535）。
+- **边界**：端点方法 / 路径 / 中间件顺序 / 响应字段零变化；写处理器签名仍带 `req/res`（与计划「纯上下文」假设有偏差，行为零变化，后续可再拆）；不 push（`D-935`）。
+
 ## 批次 691（2026-12-02）· routes ≤6k 第 5 批：public-portal / resource-read / committee-proposals 下沉
 
 - **为什么**：公共门厅投影与下载限频、通用读口 SQL 下推 / 游标 / 行级投影、支委提案事件与校验都是纯判定；三件合计占路由 ~820 行。
@@ -51,6 +59,13 @@ status: active
 - **拿不准（5 处）**：① 根路由用的是 `./resources/...` 形式，首轮 grep 只搜了 `./store.js` ⇒ auth / committee / member / public-portal 等 13 处漏改（`ERR_MODULE_NOT_FOUND`）；② `branch-resolve` R1 基线里的 `branch-scope.js` 条目随文件移出扫描面 ⇒ 删条目、R2 读取路径改 `data/`；③ E7 的 `services/mailer-hooks → routes` 反向边归零 ⇒ 同批下调 DEP_BASELINE；④ `doc-consistency` S5/S14 直读 store 路径 ⇒ 改 `server/data/store.js`；⑤ `D-946` 落盘后 numbering-audit 与 `DECISION_LOG.md` 月度索引 119/945 需同批改 120/946；CLAUDE.md frontmatter 同步 2026-12-02。
 - **读数**：定向 74/74（权限 / 分支 / 状态枚举 / UX / 写校验）；`records-endpoints` 14/14；`test:daily` 270 全绿（132.7s）；`test:guards` 全绿（223.3s）；`module-load` 7/7（E7 绿）；`server/routes` **11,525 → 10,747 行**。
 - **边界**：路由方法 / 路径 / 中间件顺序 / 响应字段零变化；`mock-adapter.js` 冻结件注释未改；文档指代码只留 `README-server.md` / `ARCHITECTURE_EVOLUTION` / `DATA_CONSISTENCY_CHECKLIST` 的既有指针；不 push（`D-935`）。
+
+## 批次 686（2026-12-02）· P-10 修复：专班状态胶囊改传对象
+
+- **为什么**：`components/record/taskforce-view.js` 两处把 `t.status` 字符串传给期望对象的 `statusText`，页面显示「undefined」；支书授权修复（`D-946`）。
+- **做法**：两处改传整个对象（`statusText(t)` / `statusText(tf)`）；补 `server/test/taskforce-history-copy.test.mjs` 回归断言；`CLAUDE.md` 丙部 P-10 删除并归档。
+- **读数**：定向文案回归绿；`test:daily` 270 全绿；`test:guards` 全绿。
+- **边界**：仅文案取值来源，不改状态机与写口；不 push（`D-935`）。
 
 ## 批次 685（2026-12-02）· S4 第 20 批：references.js 1119→613（工具 ＋ 写入层两件）
 

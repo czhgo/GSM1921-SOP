@@ -29,61 +29,10 @@ import { requireAuth } from './auth.js';
 import { bumpCollectionVersion } from '../db.js';
 import { DEFAULT_BRANCH_ID, ROLE_KEYS } from '../../docs/src/core/domain/constants.js';
 
-/** 允许从名册写入的成员字段（其余忽略；治理/软删除标记不从文件来） */
-const MEMBER_FIELDS = [
-  'id', 'name', 'studentId', 'role', 'partyGroup', 'developStage', 'developStageSince',
-  'residenceStatus', 'residenceNote', 'email', 'phone',
-];
-/** 业务历史域（与 docs/src/services/member/person.js::_branchHasHistory 同口径） */
-const HISTORY_TABLES = ['activities', 'taskforces', 'thought_reports', 'branch_docs', 'appointment_records', 'review_requests'];
-const ROLE_SET = new Set(ROLE_KEYS);
-// 发展阶段服务端白名单（批次 541；与 member.js / semantic-routes.js 同一 `DEVELOP_STAGE_OPTIONS` 源）
-const DEVELOP_STAGE_SET = new Set(DEVELOP_STAGE_OPTIONS);
-
-const jsonRows = (db, table) => db.prepare(`SELECT id, data FROM ${table}`).all()
-  .map((row) => ({ id: String(row.id), ...JSON.parse(row.data) }));
-
-function branchHasHistory(db, branchId) {
-  for (const table of HISTORY_TABLES) {
-    const hit = db.prepare(
-      `SELECT 1 FROM ${table} WHERE IFNULL(json_extract(data,'$.branchId'),'${DEFAULT_BRANCH_ID}') = ? LIMIT 1`,
-    ).get(branchId);
-    if (hit) return true;
-  }
-  return false;
-}
-
-/** 单行净化：必填 id/name；role 仅允许非党委角色；branchId 一律取路径参数 */
-function cleanMemberRow(raw, branchId, existing = null) {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
-    return { error: '成员行须为对象' };
-  }
-  const id = String(raw.id ?? '').trim();
-  const name = String(raw.name ?? '').trim();
-  if (!id) return { error: '成员行缺少 id（学号/工号）' };
-  if (!name) return { error: `成员 ${id} 缺少姓名` };
-  // 未给 role 时保留既有角色（防止整表导入把现任支委静默降级为普通成员）
-  const role = raw.role === undefined || raw.role === null || String(raw.role).trim() === ''
-    ? (existing?.role || 'participant') : String(raw.role).trim();
-  if (!ROLE_SET.has(role)) return { error: `成员 ${id} 的角色无效：${role}` };
-  if (role === 'party-staff') return { error: `成员 ${id} 不能是党委组织员（组织级角色不属于支部）` };
-  // 批次 541：发展阶段只收服务端白名单值（非法 ⇒ 422，不静默落库）；空值沿用既有行为。
-  if (raw.developStage !== undefined && raw.developStage !== null && String(raw.developStage).trim() !== ''
-    && !DEVELOP_STAGE_SET.has(String(raw.developStage).trim())) {
-    return {
-      error: `成员 ${id} 的发展阶段无效：${String(raw.developStage).trim()}（须为 ${DEVELOP_STAGE_OPTIONS.join(' / ')}）`,
-      status: 422,
-    };
-  }
-  const out = { id, name, role };
-  for (const key of MEMBER_FIELDS) {
-    if (key === 'id' || key === 'name' || key === 'role') continue;
-    if (raw[key] !== undefined) out[key] = raw[key];
-  }
-  if (!out.studentId) out.studentId = existing?.studentId || id;
-  out.branchId = branchId;
-  return { row: out, base: existing };
-}
+// 2026-12-02 批次 692：字段净化与历史判定下沉 `services/member/branch-roster-service.js`。
+import {
+  MEMBER_FIELDS, jsonRows, branchHasHistory, cleanMemberRow,
+} from '../services/member/branch-roster-service.js';
 
 export function createBranchRosterRouter(db) {
   const router = Router();

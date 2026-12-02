@@ -239,7 +239,7 @@ test('C7 死表/半死表：issue_reveals 已删、committee_broadcasts 写口 4
   const tables = new Set(db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map((row) => row.name));
   assert.equal(tables.has('issue_reveals'), false, 'v12 必须 DROP issue_reveals');
   assert.equal(count('committee_broadcasts'), 0, 'committee_broadcasts 不得有种子/新写入');
-  const indexSource = fs.readFileSync(path.join(ROOT, 'server', 'routes', 'resources', 'resource-write-routes.js'), 'utf8');
+  const indexSource = fs.readFileSync(path.join(ROOT, 'server', 'services', 'governance', 'resource-write-handlers.js'), 'utf8');
   assert.match(indexSource, /支委广播已停止写入/, '通用写口必须显式拒绝 committeeBroadcasts');
   const memberSource = fs.readFileSync(path.join(ROOT, 'server', 'routes', 'member.js'), 'utf8');
   assert.doesNotMatch(memberSource, /writeRow\(db,\s*'committee_broadcasts'/, 'member.js 不得再写广播表');

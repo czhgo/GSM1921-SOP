@@ -27,53 +27,12 @@ import { today as todayLocal } from '../../services/reporting.js';
 // R10-D02：语义写口必须推进集合版本，否则别的设备用旧 baseline 整表快照会把这一行删掉。
 import { bumpCollectionVersion } from '../../db.js';
 
-/** 党委通知允许的发布范围（支部内部不适用：党委通知只面向登录成员或公开门厅） */
-export const COMMITTEE_NOTICE_SCOPES = Object.freeze(['login', 'public']);
-/** 编辑白名单（归属 / 来源 / 受众 / 类型 / 时间由服务端维护） */
-export const COMMITTEE_NOTICE_PATCH_FIELDS = Object.freeze([
-  'title', 'content', 'priority', 'publishScope', 'publishExpiresAt',
-]);
-
-/** 发布面快照（留痕 oldValue / newValue 用；缺省范围＝login） */
-function publicationSnapshot(row) {
-  return {
-    publishScope: (row && row.publishScope) || 'login',
-    publishExpiresAt: row && row.publishExpiresAt !== undefined ? row.publishExpiresAt : null,
-  };
-}
-
-/** 发布面校验：范围枚举 + public 须未来有效期（通过 → null） */
-function publicationError(row) {
-  const scope = (row && row.publishScope) || 'login';
-  if (!COMMITTEE_NOTICE_SCOPES.includes(scope)) {
-    return `publishScope 须为 ${COMMITTEE_NOTICE_SCOPES.join(' / ')} 之一`;
-  }
-  if (scope !== 'public') return null;
-  const raw = row.publishExpiresAt;
-  const ts = typeof raw === 'string' && raw.trim() ? Date.parse(raw) : NaN;
-  if (!Number.isFinite(ts) || ts <= Date.now()) {
-    return 'public 可见须设置未来的 publishExpiresAt（ISO 时间）';
-  }
-  return null;
-}
-
-/** 发布面变化：无变化 → null；否则给出留痕动作与旧值 / 新值 */
-function publicationChange(prev, next) {
-  const before = publicationSnapshot(prev);
-  const after = publicationSnapshot(next);
-  if (JSON.stringify(before) === JSON.stringify(after)) return null;
-  let action = 'update-scope';
-  if (before.publishScope !== 'public' && after.publishScope === 'public') action = 'publish';
-  else if (before.publishScope === 'public' && after.publishScope !== 'public') action = 'unpublish';
-  return { action, oldValue: before, newValue: after };
-}
-
-/** 读取一条党委通知；不存在 → null，非党委通知 → `false`（区分 404 与 403） */
-function readCommitteeNotice(db, id) {
-  const row = getRow(db, 'notices', String(id));
-  if (!row) return null;
-  return (row.branchId === COMMITTEE_OWNER_ID && row.source === 'committee') ? row : false;
-}
+// 2026-12-02 批次 692：发布面判定下沉 `services/committee/committee-notice-service.js`（本文件再导出）。
+import {
+  COMMITTEE_NOTICE_SCOPES, COMMITTEE_NOTICE_PATCH_FIELDS, publicationSnapshot,
+  publicationError, publicationChange, readCommitteeNotice,
+} from '../../services/committee/committee-notice-service.js';
+export { COMMITTEE_NOTICE_SCOPES, COMMITTEE_NOTICE_PATCH_FIELDS };
 
 /**
  * 注册党委公开通知端点。

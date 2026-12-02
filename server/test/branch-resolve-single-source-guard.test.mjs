@@ -37,14 +37,12 @@ const FALLBACK = /\|\|\s*DEFAULT_BRANCH(_ID)?\b/;
  */
 export const BRANCH_FALLBACK_BASELINE = Object.freeze({
   'server/routes/branch-roster.js': 2,
-  'server/routes/committee.js': 12,
+  'server/routes/committee.js': 10,
   'server/routes/iaaa.js': 2,
   'server/routes/leader-progress.js': 1,
   'server/routes/member.js': 2,
-  'server/routes/resources/activity-capability-guard.js': 1,
   'server/routes/resources/branch-config-routes.js': 3,
   'server/routes/resources/index.js': 1,
-  'server/routes/resources/resource-write-routes.js': 9,
   'server/routes/resources/issues-routes.js': 4,
   'server/routes/resources/semantic-appeals.js': 1,
   'server/routes/resources/semantic-audit-unread.js': 4,
