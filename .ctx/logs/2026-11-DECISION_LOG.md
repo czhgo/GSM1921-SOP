@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-946`，共 120 条**；下一条自 **`D-947`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-947`，共 121 条**；下一条自 **`D-948`**。
 
 ## 本月目录（2026-11）
 
@@ -140,6 +140,16 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 部署模板契约改为仓库自带静态机检（不引 systemd/nginx 环境依赖）；unit 唯一权威＝install.sh 内联段 | `D-944` | 2026-11-28 | 已落（批次 647） |
 | 安全加固：登录失败限流（8 次/5 分钟）＋ 安全响应头（nosniff/SAMEORIGIN/Referrer-Policy，不设 CSP）＋ 请求体 413 与生产禁演示回退入 daily 断言 | `D-945` | 2026-11-29 | 已落（批次 650） |
 | 全局收口：`server/routes` ≤6k 执行（纯模块下沉）＋ P-10 授权修复 ＋ 完成边界＝AI 侧完成、外部门挂账 | `D-946` | 2026-12-02 | 已落（批次 685–693） |
+| 批次合并：同类项必须合并；文件数不再是拆分理由；未推送跨层可用 `续`（同批最多 2 条）；验证预算按 smoke / changed / daily 分层 | `D-947` | 2026-12-02 | 已落（批次 694） |
+
+## D-947 2026-12-02 — 批次合并与验证预算：同类项合并 ＋ 按需调用
+
+> **评议 → 裁定 → 落点**：支书指出「批次颗粒度太细，批次次数急速膨胀；把住 harness 规则，适度合并同类项；测试效率太低、唤醒频次太高，无法按需调用」。实测：665–693 共 29 批，`server/routes` ≤6k 一个目标拆 6 批；daily 136s、guards 248s、module-load E4 55s；`test:changed` 对任一 `server/**` 改动回落全量 daily。
+> - **批次合并**：同一验收读数 / 同一 `D` / 同一目录族必须合并为一条 commit；**文件数不再是拆分理由**（软上限 60）；拆分只允许「已推送补救 / 未推送跨层且需独立回滚（`续`，同批最多 2 条）/ 独立发布点」；未命中一律 `amend`。
+> - **验证预算**：编辑循环＝`test:smoke` ＋ `test:changed --since <ref>`；批次收尾＝daily ＋ changed；全量 guards 只在 precommit / 推送前；`module-load` 编辑可 `MODULE_LOAD_SKIP_E4=1`（门禁禁止）。
+> - **机检**：`check-batch-commits.mjs` 对「相邻两条 `指令：` 完全相同且未标续」判红。
+> - **未选**：① 保持按文件拆批（批次号继续膨胀）；② 取消 `test:guards` 层（会丢静态判据）；③ 把所有测试压进 daily（墙钟与 flake 风险更高）。
+> - **落点**：`CLAUDE.md H20.3/H20.6/H25`、`server/scripts/check-batch-commits.mjs`、`server/scripts/run-smoke.mjs`、`server/scripts/run-changed.mjs`、`server/scripts/run-coverage.mjs`、`server/test/module-load.test.mjs`、`content/05_ai_coding/CONTEXT_MANAGEMENT.md`、`.ctx/evidence/2026-12-02/coverage.txt`。
 
 ## D-946 2026-12-02 — 全局收口裁定：routes ≤6k 执行 ＋ P-10 授权 ＋ 完成边界
 
@@ -1139,7 +1149,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-946`**（共 **120** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-947`**（共 **121** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 

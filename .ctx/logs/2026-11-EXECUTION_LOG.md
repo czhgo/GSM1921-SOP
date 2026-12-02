@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 694（2026-12-02）· 批次合并规则 ＋ 验证效率工具 ＋ 覆盖率读数
+
+- **为什么**：665–693 共 29 批，`server/routes` ≤6k 一个目标拆 6 批；daily 136s / guards 248s / module-load E4 55s，`test:changed` 对任一 `server/**` 改动回落全量 daily——批次与验证成本互相放大。
+- **做法**：`H20.6` 改为「同类项必须合并、文件数不再是拆分理由、未推送跨层可用 `续`（同批最多 2 条）」；`H25` 增「验证预算」四条；`check-batch-commits` 增「相邻两条 `指令：` 完全相同且未标续 ⇒ 判红」；新增 `run-smoke.mjs`（29.3s 快速集）与 `run-coverage.mjs`（Node 内置覆盖率）；`run-changed` 增 `--since` / `--dry-run` / 域映射 / 全局件回落；`module-load` 编辑可 `MODULE_LOAD_SKIP_E4=1`（`GITHUB_ACTIONS` / `PRECOMMIT` 下判红）。
+- **拿不准（3 处）**：① 本机 `CI=true`（Trae 环境）会让「CI 禁跳 E4」误伤 smoke ⇒ 改用 `GITHUB_ACTIONS` / `PRECOMMIT` 两个真正门禁信号，并在 `run-precommit` / `run-suite` 注入 `PRECOMMIT=1`；② `server/scripts/**` 等工具件无登记测试，若回落全量则按需调用失效 ⇒ 映射为「不跑结果判据」，收尾由 daily 兜底；③ smoke 首版 30.5s 略超 30s ⇒ 去掉 `db-integrity-guard`（daily 已覆盖）后 29.3s。
+- **读数**：`test:smoke` **29.3s / 44 tests（43 pass · 1 skip E4）**；`test:changed --dry-run --since e36f660df^` 49 改动 → **51 测试**（member 9 / committee 8 / health 4 / iaaa 3，非全量）；`check-batch --limit 8` **6 条历史告警**（687–692 同指令拆批，反例自证有效）；`test:coverage` daily 套件 **line 64.78% / branch 69.11% / funcs 44.40%**；`test:daily` **270 全绿（128.3s）**；`check-batch --limit 1` 违规 0。
+- **边界**：本 commit 不动产品行为；覆盖率口径＝daily 套件（非全仓）；`MODULE_LOAD_SKIP_E4` 只用于编辑循环；不 push（`D-935`）。
+
 ## 批次 693（2026-12-02）· 终局收口：E8 断言 ＋ 目标树 / 文档 / 台账改准
 
 - **为什么**：routes ≤6k 已由批次 687–692 实测达成（5,990），但目标树仍写「本轮执行」，且缺机检固化；终局批把数值目标写成守卫、把文档投影改成当前值，避免下一轮重新漂移。

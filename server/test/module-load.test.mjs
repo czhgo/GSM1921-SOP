@@ -178,7 +178,12 @@ test('E3 分层方向：服务层不得 import 组件（服务层不产 UI；组
 //    `data/data-adapter.js::setDataSource`（**唯一漏斗**，mock/api 两条分支都写），跨实例可读。
 //  ⚠ 非空转（本项的承重反证）：标记必须是**运行时写的**，不是 HTML 里的静态属性——
 //    故同时断言 `about.html` 的 HTML 源里没有静态 `data-source`，且该页实测标记 ≠ 'api'。
-test('E4 真机装配：登录后工作台页与 5 个独立页在真实浏览器里真的装配成 api', async () => {
+// E4 真机装配（约 55s）：编辑循环可 `MODULE_LOAD_SKIP_E4=1` 跳过；门禁环境不得设置（`D-947`）。
+const SKIP_E4 = process.env.MODULE_LOAD_SKIP_E4 === '1';
+if (SKIP_E4 && (process.env.GITHUB_ACTIONS === 'true' || process.env.PRECOMMIT === '1')) {
+  throw new Error('MODULE_LOAD_SKIP_E4 不得在 CI / precommit / full 设置：门禁不得跳过真机 E4');
+}
+test('E4 真机装配：登录后工作台页与 5 个独立页在真实浏览器里真的装配成 api', { skip: SKIP_E4 ? '编辑循环跳过真机 E4（MODULE_LOAD_SKIP_E4=1）' : false }, async () => {
   // 抽样取自 `docs/src/data/mock/accounts.js`（单一源）——personId 写在这里但**须真实存在**，否则红
   // 2026-11-19 批次 575（`D-887` / `SOP-B-44` 余项）：样本由「3 个工作台」扩到「工作台 ＋ 5 个独立页」——
   //   独立页此前只有 E2 的**静态**装配断言；`hydrateDataSource` 早退 / 模块实例分裂会静默退回 mock。

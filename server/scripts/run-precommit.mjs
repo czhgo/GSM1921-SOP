@@ -17,4 +17,4 @@ const guardsCode = await runTier('guards', guardsFiles);
 if (guardsCode !== 0) process.exit(1);
 
 // precommit 层含真机 e2e：串行跑（共享 :3000 与演示库数据，文件级并行会互踩）
-process.exit(await runTier('precommit', precommitFiles, { concurrency: 1 }));
+process.exit(await runTier('precommit', precommitFiles, { concurrency: 1, env: { PRECOMMIT: '1' } }));

@@ -20,6 +20,8 @@
     "acceptance": "node scripts/acceptance-server.mjs",
     "probe:scale": "node scripts/probe-scale.mjs",
     "test:guards": "node scripts/run-guards.mjs",
+    "test:smoke": "node scripts/run-smoke.mjs",
+    "test:coverage": "node scripts/run-coverage.mjs",
     "test:precommit": "node scripts/run-precommit.mjs",
     "test:changed": "node scripts/run-changed.mjs",
     "test:full:safe": "node scripts/test-full-safe.mjs",

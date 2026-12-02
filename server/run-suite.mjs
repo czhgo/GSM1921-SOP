@@ -77,7 +77,7 @@ function runChannel(tag, list, extraEnv, concurrency) {
     const child = spawn(
       process.execPath,
       ['--test', `--test-concurrency=${concurrency}`, ...list.map((f) => join(TEST_DIR, f))],
-      { stdio: ['inherit', 'pipe', 'pipe'], env: { ...process.env, ...extraEnv } },
+      { stdio: ['inherit', 'pipe', 'pipe'], env: { ...process.env, PRECOMMIT: '1', ...extraEnv } },
     );
     child.stdout.on('data', makePump(tag));
     child.stderr.on('data', makePump(tag));

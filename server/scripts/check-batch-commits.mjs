@@ -9,6 +9,8 @@
 //     防止下一轮重复探查同一结论。
 //   - **指令行**（H20.6，2026-11-25 `D-935`）：body 必须有一行 `指令：<一句话>`——一次支书指令一条
 //     commit；缺行判红（--limit 1），历史体检只告警。
+//   - **同指令拆批**（H20.6，2026-12-02 `D-947`）：相邻两条批次 commit 的 `指令：` 行完全相同、
+//     且两条都不是 `续 / 更正` ⇒ 判红；同一指令必须合并为一条 commit。
 //
 // 只检查「批次号开头」的提交；非批次号风格的历史提交一律跳过，避免误伤。
 // 默认（--limit 1）检查 HEAD 与 HEAD~1：五段、回填、同批重复三项都判红。
@@ -27,6 +29,7 @@ const USAGE = `用法：node scripts/check-batch-commits.mjs [--limit <N>] [--he
 判据：批次号开头的提交，message 必须五段（批次 N｜为什么｜改动面｜验证读数｜D/任务号）；
 body 必须写「资产命中：<EA §x / D-xxx>」（H80-6，避免重复探查）；
 body 必须写「指令：<一句话>」（H20.6，一次指令一条 commit）；
+相邻两条批次 commit 的「指令：」相同且未标「续 / 更正」⇒ 判为同一指令拆批（H20.6 / D-947）；
 带 a 后缀且含「回填 / 补记」的提交视为 hash 回填 commit，应并入主记录；
 同一批不得出现两条都以「批次 N｜」开头的提交（第二条须用「批次 N 续：/ 更正：」）。`;
 
@@ -80,6 +83,9 @@ function batchOf(subject) {
   return { id: m[1], backfillSuffix: m[2] === 'a' };
 }
 
+/** 取 body 里的「指令：」整行（去首尾空白）；缺行返回 null。 */
+const instructionOf = (body) => (String(body).split(/\r?\n/).find((line) => line.trim().startsWith('指令：')) || '').trim() || null;
+
 const violations = [];
 const warnings = [];
 const checked = commits.slice(0, limit);
@@ -128,6 +134,18 @@ for (let i = 0; i < checked.length; i += 1) {
           hash,
           subject,
           reason: `同批重复提交（批次 ${batch.id}）；第二条须用「批次 ${batch.id} 续：/ 更正：」`,
+        });
+      }
+    }
+    // 同指令拆批（H20.6 / D-947）：相邻两条的「指令：」完全相同、且都不是续 / 更正 ⇒ 应合并为一条。
+    if (!CONTINUATION.test(subject) && !CONTINUATION.test(parent.subject)) {
+      const curInstruction = instructionOf(body);
+      const parentInstruction = instructionOf(parent.body);
+      if (curInstruction && parentInstruction && curInstruction === parentInstruction) {
+        bucket.push({
+          hash,
+          subject,
+          reason: `同一指令拆成多批（与父提交的「指令：」完全相同）；应合并为一条，跨层独立回滚才用「批次 N 续」`,
         });
       }
     }
