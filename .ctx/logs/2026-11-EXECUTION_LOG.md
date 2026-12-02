@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 691（2026-12-02）· routes ≤6k 第 5 批：public-portal / resource-read / committee-proposals 下沉
+
+- **为什么**：公共门厅投影与下载限频、通用读口 SQL 下推 / 游标 / 行级投影、支委提案事件与校验都是纯判定；三件合计占路由 ~820 行。
+- **做法**：新增 `services/committee/public-portal-service.js`（~290）、`services/governance/resource-read-service.js`（~140）、`services/committee/committee-proposal-service.js`（~115）；`UPLOAD_DIR` 下沉 `data/paths.mjs`（解 services→routes 反向依赖）；路由只留注册与响应装配，对外符号由路由再导出。
+- **拿不准（2 处）**：① `public-portal-leak-guard` 直接扫 `routes/public-portal.js` 的投影函数体 ⇒ 函数体读服务件、res.json 读路由件；② `resource-write-validation::G3` 的 `pageSize` / `hasMore` 断言随分页实现下沉 ⇒ 读点拆到服务件。
+- **读数**：公共门厅 / 读口 / 提案 / 端点定向 **40/40**；`test:daily` **270 全绿（119.4s）**；`test:guards` **全绿（186.7s）**；`module-load` 7/7；`server/routes` **7,562 → 7,001 行**（累计 −4,524）。
+- **边界**：端点方法 / 路径 / 响应字段 / 限频语义零变化；`PUBLIC_*` 与投影函数仍可从路由导入；不 push（`D-935`）。
+
 ## 批次 690（2026-12-02）· routes ≤6k 第 4 批：todo-groups / system-notices 装配下沉 services
 
 - **为什么**：`todo-groups.js` 379 行里 302 行是 11 类实时组的读表 / 组装；`system-notices.js` 247 行里 96 行是来源解析与模型收口——都是纯服务端判定，路由只做注册与鉴权。

@@ -10,13 +10,10 @@ import { requireAssignedBranch, selectedBranchRequiredError } from '../data/bran
 // 党委角色单一源（勿手写）：下载做支部隔离时，党委（组织级、不属任何支部）跨支部可见
 import { PARTY_STAFF_ROLE as PARTY_STAFF_KEYS } from '../../docs/src/core/domain/constants.js';
 import { branchOrDefault } from '../data/branch-scope.js';
+// 2026-12-02 批次 691：上传目录下沉 `data/paths.mjs`（供 public-portal 服务共用）。
+import { UPLOAD_DIR } from '../data/paths.mjs';
+export { UPLOAD_DIR };
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-// 上传目录（2026-09-18 批次 80 · P1-③）：可由 env UPLOAD_DIR 配置；缺省值不变＝server/uploads。
-// 相对路径按进程启动目录解析（与 DB_PATH 同口径）；目录不存在时启动即建。
-export const UPLOAD_DIR = process.env.UPLOAD_DIR
-  ? path.resolve(process.env.UPLOAD_DIR)
-  : path.resolve(__dirname, '../uploads');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 // 按下载路径（如 /api/v1/uploads/xxx.pdf）删除物理文件；仅删 basename，杜绝路径穿越

@@ -84,12 +84,14 @@ test('G3 接线：POST / PATCH 落库前校验并返回 422；列表未分页按
   assert.match(srcWrite, /patchInvalid\) return res\.status\(422\)/, 'PATCH 校验失败必须返回 422');
 
   const srcRead = read('server/routes/resources/resource-read-routes.js');
+  // 2026-12-02 批次 691：分页实现下沉 `services/governance/resource-read-service.js` ⇒ 读点分两处。
+  const srcReadService = read('server/services/governance/resource-read-service.js');
   assert.match(srcRead, /LIST_PAGE_ROW_LIMIT/, 'resource-read-routes.js 未引入 LIST_PAGE_ROW_LIMIT');
   assert.match(srcRead, /res\.set\('X-Total-Count', String\(rows\.length\)\)/, '列表读口缺 X-Total-Count 信号');
   assert.match(srcRead, /X-Has-More/, '列表读口缺 X-Has-More 信号（不得静默截断）');
   assert.match(srcRead, /rows\.slice\(0, LIST_PAGE_ROW_LIMIT\)/, '列表读口未按 LIST_PAGE_ROW_LIMIT 截断');
-  assert.match(srcRead, /Math\.min\(LIST_PAGE_ROW_LIMIT, Number\(query\.pageSize\)/, 'pageSize 未用同一硬上限');
-  assert.match(srcRead, /hasMore: start \+ slice\.length < sorted\.length/, '分页响应缺 hasMore 字段');
+  assert.match(srcReadService, /Math\.min\(LIST_PAGE_ROW_LIMIT, Number\(query\.pageSize\)/, 'pageSize 未用同一硬上限');
+  assert.match(srcReadService, /hasMore: start \+ slice\.length < sorted\.length/, '分页响应缺 hasMore 字段');
 });
 
 test('G4 行为：乱码 status / 超长 title / 非法日期判 422 文案；合法值放行', () => {

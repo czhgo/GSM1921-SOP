@@ -23,6 +23,9 @@ process.env.UPLOAD_DIR = TMP_DIR;
 
 const SRC_PATH = path.resolve(import.meta.dirname, '../routes/public-portal.js');
 const SOURCE = fs.readFileSync(SRC_PATH, 'utf8');
+// 2026-12-02 批次 691：投影函数体下沉 `services/committee/public-portal-service.js` ⇒ 函数体扫描读服务件，
+//   路由件只留 res.json 组装（同一判据，读点改准）。
+const SERVICE_SOURCE = fs.readFileSync(path.resolve(import.meta.dirname, '../services/committee/public-portal-service.js'), 'utf8');
 
 const mod = await import('../routes/public-portal.js');
 
@@ -104,9 +107,9 @@ test('① 白名单常量存在且与 spec 一致', () => {
 
 test('② 静态扫描：投影函数体与 res.json 对象块不含敏感键', () => {
   const regions = {
-    projectPublicActivity: functionBody(SOURCE, 'projectPublicActivity'),
-    projectPublicNotice: functionBody(SOURCE, 'projectPublicNotice'),
-    projectPublicDocument: functionBody(SOURCE, 'projectPublicDocument'),
+    projectPublicActivity: functionBody(SERVICE_SOURCE, 'projectPublicActivity'),
+    projectPublicNotice: functionBody(SERVICE_SOURCE, 'projectPublicNotice'),
+    projectPublicDocument: functionBody(SERVICE_SOURCE, 'projectPublicDocument'),
     ...Object.fromEntries(jsonObjectBlocks(SOURCE).map((block, index) => [`res.json#${index + 1}`, block])),
   };
   for (const [name, block] of Object.entries(regions)) {
