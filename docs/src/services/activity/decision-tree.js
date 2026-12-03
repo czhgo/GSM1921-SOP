@@ -376,36 +376,57 @@ export async function writeActivityWithSOP(activityData, scenarioId, targetDate)
   ]);
   const gatePatch = pendingApprovalPatchOnWrite(activityApprovalMode());
 
-  // 1. 创建活动
-  const activity = await BranchService.createActivity(gatePatch ? { ...payload, ...gatePatch } : payload);
-  console.info('[DecisionTree] createActivity 成功, id=' + activity.id);
+  // 1.5（2026-12-03 批次 697 · Gate A 真机）创建与任务写入期间暂停防抖排程：创建会排一次 800ms
+  //   防抖快照，任务循环耗时可能超过它，导致快照在链路中途用旧版本基线抢先上传；随后系统通知
+  //   还会推进 notices 版本 ⇒ 成功提示被降级成「已被他人更新」假失败（实测：活动已创建却报失败）。
+  //   暂停期间只登记 waiter，链路收口显式 `flushSnapshot()` 一次，再恢复排程并发送通知。
+  //   动态引入以不动本文件既有行号。
+  const { suspendSnapshotScheduling, resumeSnapshotScheduling, flushSnapshot } =
+    await import('../../data/data-adapter.js?v=20261120a');
 
-  // 2. 实例化 SOP 任务节点
-  const taskNodes = instantiateSOP([scenarioId], targetDate);
-  console.info('[DecisionTree] instantiateSOP 生成 ' + taskNodes.length + ' 个任务节点');
-
-  // 3. 为每个任务节点创建 Task
+  let activity;
   let createdCount = 0;
-  for (const node of taskNodes) {
-    try {
-      await BranchService.createTask({
-        activityId: activity.id,
-        taskId: node.taskId || '',
-        title: node.title,
-        executor: node.executor,
-        supervisor: node.supervisor,
-        timeOffset: node.timeOffset,
-        // 2026-09-22 批次 143：不设固定提前量的任务无日期锚点（node.date = null）⇒ 落空串，
-        // 日历按「挂在活动当天」呈现（不显示假的具体日期）。
-        date: node.date instanceof Date ? _fmtDate(node.date) : (node.date || ''),
-        desc: node.desc || '',
-        status: 'pending',
-        scenarioId: node.scenarioId || scenarioId,
-      });
-      createdCount++;
-    } catch (taskErr) {
-      console.warn('[DecisionTree] createTask 失败: ' + node.title, taskErr);
+  suspendSnapshotScheduling();
+  try {
+    // 1. 创建活动
+    activity = await BranchService.createActivity(gatePatch ? { ...payload, ...gatePatch } : payload);
+    console.info('[DecisionTree] createActivity 成功, id=' + activity.id);
+
+    // 2. 实例化 SOP 任务节点
+    const taskNodes = instantiateSOP([scenarioId], targetDate);
+    console.info('[DecisionTree] instantiateSOP 生成 ' + taskNodes.length + ' 个任务节点');
+
+    // 3. 为每个任务节点创建 Task
+    for (const node of taskNodes) {
+      try {
+        await BranchService.createTask({
+          activityId: activity.id,
+          taskId: node.taskId || '',
+          title: node.title,
+          executor: node.executor,
+          supervisor: node.supervisor,
+          timeOffset: node.timeOffset,
+          // 2026-09-22 批次 143：不设固定提前量的任务无日期锚点（node.date = null）⇒ 落空串，
+          // 日历按「挂在活动当天」呈现（不显示假的具体日期）。
+          date: node.date instanceof Date ? _fmtDate(node.date) : (node.date || ''),
+          desc: node.desc || '',
+          status: 'pending',
+          scenarioId: node.scenarioId || scenarioId,
+        });
+        createdCount++;
+      } catch (taskErr) {
+        console.warn('[DecisionTree] createTask 失败: ' + node.title, taskErr);
+      }
     }
+
+    // 3.5 链路收口：一次把活动 / 任务写穿（失败不阻断创建；调用方后续 persist 会再试）
+    try {
+      await flushSnapshot();
+    } catch (e) {
+      console.warn('[DecisionTree] 活动写入后快照冲刷失败（后续写会自动重试）：', e);
+    }
+  } finally {
+    resumeSnapshotScheduling();
   }
 
   // 自动广播（混合模式落地）：活动创建后通知建核心群（现场协调在微信群）

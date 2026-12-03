@@ -32,6 +32,15 @@ let _flushDeferred = null;
 let _flushWaiters = new Set();
 /** 快照写穿防抖间隔（ms）：多次连续写合并为一次全量快照 */
 const SNAPSHOT_DEBOUNCE_MS = 800;
+/** 防抖排程暂停计数（批次 697）：>0 时 `scheduleSnapshot` 只登记 waiter、不排程；
+ *  供「语义写 + 系统通知」这类多步写入链在收口前显式 `flushSnapshot()`，避免防抖定时器
+ *  在链路中途用旧版本基线抢先上传（实测：活动创建成功却弹「已被他人更新」假失败）。 */
+let _snapshotSuspended = 0;
+
+/** 暂停防抖排程（可重入；必须与 `resumeSnapshotScheduling` 成对，见调用方 try/finally） */
+export function suspendSnapshotScheduling() { _snapshotSuspended += 1; }
+/** 恢复防抖排程（幂等下限 0） */
+export function resumeSnapshotScheduling() { if (_snapshotSuspended > 0) _snapshotSuspended -= 1; }
 /** domain.js mockDB 的缓存引用（init()/_flushSnapshot 加载后回写）：供 pagehide 同步冲刷使用 */
 let _cachedMockDB = null;
 
@@ -205,6 +214,7 @@ export function scheduleSnapshot() {
   _flushWaiters.add(waiter);
   if (!_snapshotTimer) _flushDeferred = waiter;
   trackWrite(promise);
+  if (_snapshotSuspended > 0) return;   // 暂停期：由调用方在链路收口时显式 flush
   if (_snapshotTimer) return;
   _snapshotTimer = setTimeout(() => { flushSnapshotInternal().catch(() => {}); }, SNAPSHOT_DEBOUNCE_MS);
 }

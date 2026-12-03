@@ -356,6 +356,7 @@ export { setDataSource, getDataSource, getAdapter, registerApiAdapter, notifyDat
 export { isDemoReadOnly, demoReadOnlyMessage } from './data-adapter-aux.js?v=20261120a';
 export {
   flushSnapshot, adoptCollectionFromServer, advanceVersionBaselineAfterWrite, refreshRemoteCollections,
+  suspendSnapshotScheduling, resumeSnapshotScheduling,
 } from './data-adapter-sync.js?v=20261120a';
 export {
   REMOTE_PROBE_PREF_KEY, isRemoteProbeEnabled, setRemoteProbeEnabled,

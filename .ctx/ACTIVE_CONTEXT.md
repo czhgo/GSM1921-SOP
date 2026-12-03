@@ -5,7 +5,7 @@ role: "[AI]"
 layer: active
 last_updated: "2026-12-03"
 last_verified: "2026-12-03"
-latest_decision: "D-950"
+latest_decision: "D-952"
 budget: "≤300 行 / ≤30KB"
 source: [CLAUDE.md, .ctx/SNAPSHOT.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/ACTIVE_RULINGS.md, .ctx/logs/2026-11-DECISION_LOG.md]
 status: active
@@ -71,6 +71,7 @@ status: active
 
 ### 下一批任务
 
+0. **Gate A 真机（批次 697）**：支书 / 组织委员 / 纪检三身份走查；已修「活动发布成功后假弹『已被他人更新』」（`D-951`，写链暂停防抖排程＋收口一次冲刷）；已验 发布 → 组织委员可见 → 考勤录入 19 条落库 → 材料与归档页「考勤 已收 19 条」。考察代录的例外承诺与写门不一致已由支书裁定（`D-952`：保留写门，弹窗文案指路「先在工作分工登记该同志」）；归档提交闸门已验（缺材料弹「仍要归档」）。**余项**：考察确认 / 归档的完整闭环仍需在工作组登记考察对象后逐场走通。审查库留有 3 场「诊断测试活动」（`data.review.db`，gitignore）。
 1. **结构 S4 ✅ ＋ 业务 D2 ✅**：批次 665–672 完成 8/8 枚举目标（`constants` / `calendar-tab` / `taskforce-tab` / `todo` / `archive-tab` / `settings-entry` / `activity-entry` / `data-adapter`；后者 1736→364，拆 state / aux / sync / probe，门面再导出不变）；批次 673 把 D2 对账规则 5→11（六个单集合页签真机 DOM 取证，D 维全站 46 页签 pass 11 / skip 0 / P0-P2 0）；批次 674–685 按 **数值目标**续拆 20 个近阈值文件（E6 存量 30→**12**，含 2 冻结件 ⇒ 目标达成；逐文件读数见 `STRUCTURE_TARGET §四`）。**余项＝外部门（需支书本人或授权）**；`server/routes` ≤6k 与 P-10 已于批次 686–692 闭环（routes 5,990 · `D-946`）。
 2. **外部门 5 项（不阻断本机合并，需支书本人或授权）**：`L-02` systemd / useradd / cron / nginx 真机段；`M-01` 手机三任务（`npm run acceptance` → `/mobile`）；`/signoff` 签收；SMTP 第三方实投（需 `SMTP_*`）；nightly 四片重跑（run `45528018581` 均止于 Playwright 安装步，环境类）。
 3. **backlog（触发即做）**：`L-13`（余 8 条，F-2 已按 `D-932` 落地）、`L-14`·`L-15`（方案见 `WORKFLOW_BLOCK_CONTRACT §8.5`，形态已按 `D-933` 定稿）、`L-17`（`probe:scale` 未触发）、`L-18`（组件散件随改动收敛）。
