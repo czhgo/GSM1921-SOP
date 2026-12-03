@@ -156,7 +156,7 @@ dynamic_role:
 | content/04_web_design/design-system/COMPONENT_SPEC.md | 2026-09-24 | — | [工程师]+[AI] | 🗑️ **已删除**（**2026-09-24 批次 172**：正文**整体并入** `content/04_web_design/design-syste |
 | content/04_web_design/module/ABOUT_PAGE_DESIGN.md | 2026-10-05 | — | [工程师]+[AI] | 🗑️ 已迁移 `archive/about/`（`D-950`） |
 | content/04_web_design/deploy/PKU_PARTY_INTEGRATION.md | 2026-09-20 | — | [工程师]+[AI] | 🗑️ **已删除**：正文**整体并入** `content/04_web_design/deploy/DEPLOYMENT_GUIDE.md` 的 **§六 |
-| content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md | 2026-12-02 | — | [工程师]+[AI] | 见日志批次 597；批次 662 快照投影指针改到 `resources/snapshot-routes.js`；批次 687 支部范围路径改到 `server/data/branch-scope.js` |
+| content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md | 2026-12-03 | — | [工程师]+[AI] | 见日志批次 597；批次 662 快照投影指针改到 `resources/snapshot-routes.js`；批次 687 支部范围路径改到 `server/data/branch-scope.js` |
 | content/04_web_design/evolution/archive/BRANCH_WORK_MAP.md | 2026-11-24 | — | [工程师]+[AI] | 支部工作地图档案（2026-10-28 页签命名改准） |
 | content/04_web_design/evolution/archive/DESIGN_METHODOLOGY.md | 2026-11-08 | — | [工程师]+[AI] | 方法论档案（2026-09-26 补行） |
 | content/04_web_design/contracts/PARTY_COMMITTEE_DESIGN.md | 2026-11-28 | — | [工程师]+[AI] | 党委治理契约；2026-11-23 批次 604 增 §2.7 对象挂靠单一源指针（`D-914`） |
@@ -225,7 +225,7 @@ dynamic_role:
 | server/routes/resources/index.js | 2026-11-19 | — | [工程师]+[AI] | 资源路由装配；活动删除保留报名与表决留痕（`D-876`）、其余子记录事务清理，并返回集合版本。**2026-11-14 批次 550（D-872）**：`POST /activities` 写库前冻结表决名单；**批次 552**：`D-876` 留痕口径；批次 569 考察读改请求级缓存；批次 578 版本读写走 `resolveVersionBranchId`（按支部命名空间）。
 | content/05_ai_coding/REVIEW_QUESTION_SET.md | 2026-11-26 | — | [工程师]+[AI] | 审查问题集：Q-01…Q-22（Q-22 为页签密度与信息经济的审查方法，执行工具指向 `TAB_AUDIT_PLAYBOOK.md`）；604 续 Q-01/12/13 守卫指针改归并件名（`GC-1`） |
 | content/05_ai_coding/QUESTION_HIT_MATRIX.md | 2026-11-03 | — | [工程师]+[AI] | 历史命中矩阵；Q-22 列新立，36 行历史记 `—`。 |
-| content/05_ai_coding/GUARD_INVENTORY.md | 2026-11-28 | — | [工程师]+[AI] | 守卫台账；历史总表停 66 件（已滞后），现行件数以 `test-tier-registry.mjs` 为准（去陈旧数字） |
+| content/05_ai_coding/GUARD_INVENTORY.md | 2026-12-03 | — | [工程师]+[AI] | 守卫台账；历史总表停 66 件（已滞后），现行件数以 `test-tier-registry.mjs` 为准（去陈旧数字） |
 | content/03_doc_system/CASES_INDEX.md | 2026-11-28 | — | [工程师]+[AI] | 判例总索引（design 46 / data 1 / institution 5 / ai-coding 13，合计 65）；计数与域归属以本表为查询入口。 |
 | .ctx/README.md | 2026-11-26 | — | [工程师]+[AI] | 三层分职与准入（provenance 按日分目录）；批次 642 补 evidence 分目录口径 |
 | .ctx/ACTIVE_CONTEXT.md | 2026-12-03 | — | [AI] | active 投影（≤300 行 / 30KB）：系统现状、现行裁定摘要、风险与下一步、文件地图、保鲜规则；latest_decision `D-950`；结构目标指针在 §1（`server/routes` ≤6k 已达成 5,990）；六维 78/80/76/73/73/70。 |

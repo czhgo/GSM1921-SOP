@@ -2,7 +2,7 @@
 title: "守卫清点与合并台账（72 → 77 → 68 件）"
 type: guide
 role: "[工程师]+[AI]"
-last_updated: "2026-11-28"
+last_updated: "2026-12-03"
 status: active
 ---
 
@@ -106,7 +106,7 @@ status: active
 | `workbench-revision-contract.test.mjs` | 页面 / 契约（工作台改版） | 32 | 45 | 是 | `workbench-audit-coverage`、`ui-first-screen-order` |
 | `write-path-guard.test.mjs` | 数据 / 写链 | 4 | 3 | — | `pending-writes`、`feedback-integrity`、`write-truth-guard` |
 | `write-truth-guard.test.mjs` | 数据（写成功可证 / 去 mock 回退） | 9 | 13 | — | `localstorage-key-guard`、`pending-writes`、`mock-api-parity` |
-| `branch-resolve-single-source-guard.test.mjs` | 数据 / 路由（支部解析单源：`server/routes/**` 新增 `\|\| DEFAULT_BRANCH(_ID)` 即红；存量按文件基线只减不增；历史兼容白名单每条须有 reason） | 3 | 15 | 是 | `branch-id-literal-guard`（字面量）、`branch-resource-isolation`（读隔离结果）、`multi-branch-five-proof`（五证） |
+| `branch-id-literal-guard.test.mjs` | 数据 / 路由（缺省支部字面量 ＋ 支部解析单源：`server/routes/**` 新增 `|| DEFAULT_BRANCH(_ID)` 即红；存量按文件基线只减不增；历史兼容白名单每条须有 reason） | 5 | 15 | 是 | `branch-resource-isolation`（读隔离结果）、`multi-branch-five-proof`（五证） |
 
 ## 二、本次合并掉的文件（5 → 3 个保留件）
 

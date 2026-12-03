@@ -17,7 +17,7 @@ const LOGIN_VISIBLE_SCOPES = new Set(PUBLISH_SCOPES.filter((scope) => scope !== 
  * 为什么需要白名单：多支部改造前的存量行没有 `branchId`，N=1 部署下必须仍可见
  *   （`§10.8-③` 五条读集合与 bootstrap 摘要逐字节不变）；枚举白名单而不「一律回落」，
  *   是为了让**未登记的新域**缺字段时 fail-closed，不再被静默并入 `br-b1`。
- * 纪律：每条必须写明存量证据（reason）；守卫 `branch-resolve-single-source-guard` 按本表核对，
+ * 纪律：每条必须写明存量证据（reason）；守卫 `branch-id-literal-guard` 按本表核对，
  *   新增条目须同批给出证据，删除条目须同批确认该域已无缺字段行。
  */
 export const LEGACY_DEFAULT_BRANCH_FALLBACK = Object.freeze({

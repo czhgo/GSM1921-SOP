@@ -297,7 +297,7 @@ related_files: [DATA_MODEL.md, SOP_WEBSITE_GUIDE.md, DEPLOYMENT_GUIDE.md, ../mod
 
 ### 10.10 T13 / T15 施工进度（2026-11-15 本批收口）
 
-> **本节回答**：`§10.9` 的五步做到哪一步、改了哪些文件、还剩哪些文件按「逐文件」节奏继续。判据＝双支部五证夹具全绿（`server/test/multi-branch-five-proof.test.mjs`）＋ 单源守卫绿（`server/test/branch-resolve-single-source-guard.test.mjs`）。
+> **本节回答**：`§10.9` 的五步做到哪一步、改了哪些文件、还剩哪些文件按「逐文件」节奏继续。判据＝双支部五证夹具全绿（`server/test/multi-branch-five-proof.test.mjs`）＋ 单源守卫绿（`server/test/branch-id-literal-guard.test.mjs`）。
 
 **已完成（本批）**
 
@@ -307,14 +307,14 @@ related_files: [DATA_MODEL.md, SOP_WEBSITE_GUIDE.md, DEPLOYMENT_GUIDE.md, ../mod
 | 2 | `server/routes/todo-groups.js` | 删 `_scopeBranchId` / `_belongsTo` 自带判据，改调上表两个函数；`_visibleTodos` 直接复用 `resourceRowsForActor`（与 `GET /todos` 同判） |
 | 3 | `server/data/branch-scope.js` | 删 `!targetBranchId ⇒ return rows` 失败开放；匿名 / 无支部上下文只放行 `publishScope='public'` 且未过期的党委行 |
 | 3 | `server/routes/report.js` | 三处 `actorBranchId(...) \|\| req.query.branchId \|\| null` 收敛为 `resolveBranchIdForActor`（口径不变） |
-| 5 | `server/test/branch-resolve-single-source-guard.test.mjs` | 常驻守卫：`server/routes/**` 新增 `\|\| DEFAULT_BRANCH(_ID)` 即红，存量按文件基线只减不增 |
+| 5 | `server/test/branch-id-literal-guard.test.mjs` | 常驻守卫：`server/routes/**` 新增 `\|\| DEFAULT_BRANCH(_ID)` 即红，存量按文件基线只减不增 |
 | 5 | `server/test/doc-lifecycle-guard.test.mjs` | 行号引用校验扩面到 `content/**`（复用 R1 同一解析；存量 26 条失效引用登记基线，只减不增） |
 
 **未完成（后续批次；按文件逐条替换，不一次性改全仓）**
 
 | 面 | 现状 | 处理 |
 |---|---|---|
-| `server/routes/**` 其余回落 | 13 文件 / 87 处（含 `branch-scope.js` 自身 7 处历史口径） | 按 `branch-resolve-single-source-guard::BRANCH_FALLBACK_BASELINE` 逐文件递减；改一处同批减一处 |
+| `server/routes/**` 其余回落 | 13 文件 / 87 处（含 `branch-scope.js` 自身 7 处历史口径） | 按 `branch-id-literal-guard::BRANCH_FALLBACK_BASELINE` 逐文件递减；改一处同批减一处 |
 | `docs/**` 回落 | 77 处 / 30 文件（页面侧投影） | 未经本批改动；待服务端读面收敛后另批 |
 | 步 4 党委 view 只读门 | 未做（T14） | 新增 `server/branch-view.js` 后同批登记 `write-policy-matrix` 141 → 143 |
 | `branch-roster.js::branchHasHistory` | SQL `IFNULL(..., 缺省支部)` 仍按缺省支部计历史（10.7-5） | 随 `branch-roster.js` 的 2 处回落一起改 |

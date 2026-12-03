@@ -112,7 +112,7 @@ export const DAILY_TEST_BUDGET = 267; // 批次 650：security-hardening +4（�
  *  2026-11-21 批次 587：新增 `status-palette-text-guard` / `badge-single-source-guard` / `button-height-guard`，实然 124 文件；按 124 登记（差 0）。
  *  2026-11-21 批次 589：新增 `todo-derive-instrument-guard`（派生兜底仪表 / 7 类对账全绿），实然 127 文件；按 127 登记（差 0）。
  *  2026-11-21 批次 591–595：新增 `form-field-guard` / `open-items-guard` / `bom-and-eol-guard` / `evidence-hygiene-guard`，实然 129 文件；按 129 登记（差 0）。 */
-export const GUARDS_FILE_BUDGET = 81;
+export const GUARDS_FILE_BUDGET = 80;
 
 /** guards 静态 `test(` / `it(` 调用点预算
  *  2026-11-08 波次 A：实测 788 断言，按 791 登记（断言留 3 条余量）。
@@ -236,8 +236,6 @@ export const TEST_TIERS = [
   ...group('guards', '静态结构 / UI / 路由 / 写链结构守卫', [
     'archive-action-guard.test.mjs',
     'branch-id-literal-guard.test.mjs',
-    // 2026-11-15 六维补齐 T15：支部解析单源（server/routes 新增 `|| DEFAULT_BRANCH(_ID)` 即红；存量按文件基线只减不增）
-    'branch-resolve-single-source-guard.test.mjs',
     'committee-adoption-ui.test.mjs',
     'committee-content-tab.test.mjs',
     'feedback-integrity.test.mjs',

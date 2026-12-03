@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 696（2026-12-03）· 守卫瘦身首片：branch-resolve 并入 branch-id
+
+- **为什么**：支书要求「守卫、测试还是有点臃肿，检查瘦身空间」；`branch-resolve-single-source-guard`（3 断言）与 `branch-id-literal-guard`（2 断言）同查缺省支部，维护两套扫描面无收益。
+- **做法**：把 branch-resolve 的 3 条断言与 `BRANCH_FALLBACK_BASELINE` 逐字并入 `branch-id-literal-guard.test.mjs`（IIFE 源件块，动态 import），删除原文件；`test-tier-registry` 删条目、`GUARDS_FILE_BUDGET` 81→80；文档引用改指 `branch-id-literal-guard`。
+- **组件出口审计**：`badges.js`（→ `badge.js` / `status-badge.js`）与 `forms.js`（→ `form-field.js` / `form-shell.js`）已是单一出口；`data-table.js` 本身即单文件出口。badge / forms / table 首片无需改代码；下一片留给 governance 的 vote / workgroup / issue 面板。
+- **读数**：合并后守卫 **5/5**；`test-tier-guard` **7/7**；`test:changed` **148/148（60.8s）**；`test:daily` **270 全绿（121.8s）**；guards 文件预算 **81→80**，断言数不减。
+- **边界**：不改任何产品行为；断言逐字保留；不 push（`D-935`）。
+
 ## 批次 695（2026-12-03）· About 隔离 ＋ 全仓时间定位
 
 - **为什么**：支书明确「about 不是删除，而是隔离出来，与整体系统脱钩」，并把主线收敛为「打磨一个可被使用的应用」；About 仍被两组守卫、help / 功能目录 / 文档指针绑在系统内，且证据目录存在 UTC / 本地日期混用。
