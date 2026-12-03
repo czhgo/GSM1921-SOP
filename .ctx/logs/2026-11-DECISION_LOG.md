@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-949`，共 123 条**；下一条自 **`D-950`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-950`，共 124 条**；下一条自 **`D-951`**。
 
 ## 本月目录（2026-11）
 
@@ -143,6 +143,15 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 批次合并：同类项必须合并；文件数不再是拆分理由；未推送跨层可用 `续`（同批最多 2 条）；验证预算按 smoke / changed / daily 分层 | `D-947` | 2026-12-02 | 已落（批次 694） |
 | 写门矩阵 evidence 由 `#L行号` 改为 `::符号` 锚；守卫行号引用必须为 0 | `D-948` | 2026-12-02 | 已落（批次 694 续） |
 | 五个 `.todo` 页签列表与详情合并为一张主从卡（5 块 → 4 块）；补详情区可访问名称 | `D-949` | 2026-12-02 | 已落（批次 694 续） |
+| About 不删除、整件隔离：迁 `archive/about/`，系统引用 / 守卫 / 页数全部脱钩 | `D-950` | 2026-12-03 | 已落（批次 695） |
+
+## D-950 2026-12-03 — About 隔离：保留文件、与系统脱钩
+
+> **评议 → 裁定 → 落点**：支书 2026-12-03 明确「about 不是删除，而是隔离出来，与整体系统脱钩」；此前 About 虽已撤路由，但仍被 `about-freeze` / `no-about-route` 两组守卫和 help / function-catalog / 文档指针绑在系统内。
+> - **裁定**：`about.html` / `about.css` / `about-entry.js` / `ABOUT_PAGE_DESIGN.md` 整体迁至 `archive/about/`；删除导航 / help 页面清单 / `function-catalog` 关于卡 / PRODUCT_IA 附节 / ARCHITECTURE / DOC_MAP / README / SNAPSHOT 指针；删除 `about-freeze` 与 `no-about-route` 两组守卫及其基线。
+> - **未选**：① 只撤链接、文件留在 docs（仍可直达，不算脱钩）；② 直接删除文件（支书明确要求保留）。
+> - **读数**：页面数 26→25；`audit-tabs` 仍 P0/P1/P2 0；E6 存量 12→11；hex 基线 811→743；`test:changed` 872/872（1 skip E4）。
+> - **落点**：`archive/about/`、`docs/help.html`、`docs/src/core/domain/function-catalog.js`、`server/test/{component-ratchet-guard,navigation-guard,color-ratchet-guard,style-ratchet-guard,module-load}.test.mjs`、`.ctx/SNAPSHOT.md`、`.ctx/TIMESTAMPS.md`。
 
 ## D-949 2026-12-02 — 待办五页签主从合卡：5 块 → 4 块
 
@@ -1168,7 +1177,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-949`**（共 **123** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-950`**（共 **124** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 

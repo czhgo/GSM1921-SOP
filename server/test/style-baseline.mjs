@@ -127,12 +127,6 @@ export const HEX_BASELINE = {
   'docs/login.html': { c: 3, v: [
       '#7a0010', '#9b0000', '#e5e7eb',
   ] },
-  'docs/src/about.css': { c: 50, v: [
-      '#14161a', '#1b1e24', '#22262d', '#33383f', '#3b3226', '#6c6254', '#756b5d',
-      '#7c5c14', '#7e7870', '#94897a', '#948e85', '#a80f1c', '#a9a398', '#aba191',
-      '#c9a227', '#ce1126', '#e3c24f', '#e6dfd2', '#e8e4dc', '#f0ebe2', '#f6f2eb',
-      '#faf8f4', '#fbe9e4', '#fdf1ea', '#fff', '#fff8ee', '#fffdf6',
-  ] },
   'docs/src/components/dashboard/activity-panel.js': { c: 2, v: [
       '#6b7280', '#f9fafb',
   ] },
@@ -241,10 +235,6 @@ export const HEX_BASELINE = {
   'docs/src/data/data-adapter.js': { c: 2, v: [
       '#f9fafb',
   ] },
-  'docs/src/entries/pages/about-entry.js': { c: 18, v: [
-      '#0e7490', '#0ea5e9', '#15803d', '#2563eb', '#64748b', '#6b7280', '#900',
-      '#b91c1c', '#c2410c', '#ce1126', '#fee', '#ffd700',
-  ] },
   // 2026-11-04 批次 534（Task 6.5）：类别色兜底改 var(--neutral-500)（仅用于 tone 判定）⇒ 5 → 4 处。
   'docs/src/entries/pages/activity-entry.js': { c: 4, v: [
       '#6b7280', '#a16207', '#ce1126', '#ffd700',
@@ -350,7 +340,7 @@ export const HEX_BASELINE = {
 //   `group-progress-reports.js` ⇒ 全站处数 814 → **812**（旧条目 c 6→1、新文件 c 3），逐值对照见 `HEX_MOVE_LEDGER`。
 // 2026-12-02 批次 685（S4）：references 拆分后按实况收基线 812 → **811**（纯搬移；文件 44 → 46，
 //   条数与三件文件合计同步）。只减不增，未放宽任何判红面。
-export const HEX_TOTAL_BASELINE = 811;
+export const HEX_TOTAL_BASELINE = 743;
 // 93 → 92（2026-09-25）：`docs/settings.html` 整体重做后其硬编码 hex 清零 ⇒ 该条目按收基线纪律删除，
 //   条目数随之 −1（H3 要求「基线条目数 ＝ 声明文件数」，两处必须同步动）。
 //   `HEX_TOTAL_BASELINE` **有意保持 2025**：它是「存量起点」，H4 会据此显示 ↓15 的缩减进度（该文件真少了 15 处）。
@@ -447,7 +437,7 @@ export const HEX_TOTAL_BASELINE = 811;
 //   处数 814→812、值数不变，逐值对照见 HEX_MOVE_LEDGER）。
 // 2026-12-01 批次 682（S4）：`tab-bar.js` 的 FALLBACK_ACCENT 与色板说明随骨架切到 `tab-bar-progress.js`
 //   ⇒ 条目按落点替换（tab-bar 删、progress 增），文件条目仍 **44**（处数 812 与值数 302 不变）。
-export const HEX_FILE_BASELINE = 46;
+export const HEX_FILE_BASELINE = 44;
 export const HEX_VALUE_BASELINE = 302;
 
 /** 搬移例外台账（**人工填写**；守卫**不自动放宽**）——2026-09-25 支书裁定「开搬移例外」。
@@ -742,45 +732,10 @@ export const DYNAMIC_SELECTOR_WHITELIST = [
     reason: '动效工具类库（批次 508）：按压内阴影的统一工具类，现有组件走聚合 `:is(...):active` 规则；'
       + '本类保留给动态生成的按钮（如 custom-select 的「显示更多」）使用。',
   },
-  {
-    name: 'ab-edge--task',
-    reason: '关于页工作流 SVG 连线：`docs/src/entries/pages/about-entry.js:637` 以 `` class: `ab-edge ab-edge--${e.type}` `` '
-      + '按 `e.type ∈ {task, info, file}` 拼接（`.ab-edge--task` 走此路生成，非游离死类）。',
-  },
-  {
-    name: 'ab-edge--info',
-    reason: '同 `ab-edge--task`：由 `about-entry.js:637` 的 `` ab-edge--${e.type} `` 拼接生成（`info` 档）。',
-  },
-  {
-    name: 'ab-edge--file',
-    reason: '同 `ab-edge--task`：由 `about-entry.js:637` 的 `` ab-edge--${e.type} `` 拼接生成（`file` 档）。',
-  },
-  {
-    name: 'ab-flow-line--task',
-    reason: '关于页镜组流程线：`docs/src/entries/pages/about-entry.js:699` 以模板串 ab-flow-line ab-flow-line--${f.type} '
-      + '按 `f.type ∈ {task, info, file}` 拼接（`.ab-flow-line--task` 走此路生成）。',
-  },
-  {
-    name: 'ab-flow-line--info',
-    reason: '同 `ab-flow-line--task`：由 `about-entry.js:699` 的 `` ab-flow-line--${f.type} `` 拼接生成（`info` 档）。',
-  },
-  {
-    name: 'ab-flow-line--file',
-    reason: '同 `ab-flow-line--task`：由 `about-entry.js:699` 的 `` ab-flow-line--${f.type} `` 拼接生成（`file` 档）。',
-  },
-  {
-    name: 'lenis-smooth',
-    reason: '第三方平滑滚动库 Lenis 在 `html` 上**运行时**追加的状态类（见 `docs/assets/vendor/lenis.min.js`；'
-      + '`docs/src/about.css:32` 消费它改写 `scroll-behavior`）——库产类，源码无字面量，删了会坏。',
-  },
-  {
-    name: 'lenis-stopped',
-    reason: '同 `lenis-smooth`：Lenis 运行时追加在 `html` 上的停止态类（`docs/src/about.css:33` 消费）。',
-  },
 ];
 
 /** 规模下限（非空转判据）：低于此值说明抽取口径失效或扫描面被削 */
-export const DEAD_SELECTOR_CSS_FILE_BASELINE = 5;   // styles.css + about.css + person-picker.css + help.html/login.html 页内 style
+export const DEAD_SELECTOR_CSS_FILE_BASELINE = 4;   // styles.css + person-picker.css + help.html/login.html 页内 style
 export const DEAD_SELECTOR_CLASS_BASELINE = 400;    // 全站 distinct 类选择器（实测 635）
 export const DEAD_SELECTOR_CORPUS_FILE_BASELINE = 120; // docs/**/*.{js,html} 引用比对面文件数（实测远超）
 
@@ -804,10 +759,8 @@ export const TYPE_TIER_ALLOWED = [11, 12, 13, 14, 15, 16, 18, 20, 22, 24];
 /** 档位表外存量：`文件 → { <px>: 处数 }`
  *  说明（逐类）：
  *   · 17 / 19 / 21 / 23 / 27：`html.font-size-large` 的 +3px 派生档（只许在覆盖段出现，不作为新代码档位）；
- *   · 32：`about.css` 冻结件的展示字号（about-freeze-guard 锁定，不参与收敛）；
  *   · 8 / 9.6 / 10 / 10.4 / 11.2 / 11.52 / 12.48 / 12.8 / 13.6：rem 派生的小字/微间距旧值，逐批收敛。 */
 export const TYPE_TIER_BASELINE = {
-  'docs/src/about.css': { 32: 2 },
   'docs/src/components/governance/views/notice-view.js': { 10: 1 },
   'docs/src/components/governance/panels/organizer-transfer.js': { 11.52: 1, 12.8: 1 },
   'docs/src/components/person-picker.css': { 10: 2 },
@@ -823,8 +776,8 @@ export const TYPE_TIER_BASELINE = {
     17: 2, 19: 1, 21: 1, 23: 1, 27: 1,
   },
 };
-export const TYPE_TIER_TOTAL_BASELINE = 51;
-export const TYPE_TIER_FILE_BASELINE = 11;
+export const TYPE_TIER_TOTAL_BASELINE = 49;
+export const TYPE_TIER_FILE_BASELINE = 10;
 
 /** styles.css 非令牌间距声明数（S5；2026-11-22 批次 603 实测 236，随顶栏／页脚改令牌同批下调） */
 export const SPACING_NON_TOKEN_BASELINE = 236;

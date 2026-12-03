@@ -2,7 +2,7 @@
 title: "设计系统 · 第三编 组件"
 type: design
 role: "[工程师]+[AI]"
-last_updated: "2026-11-28"
+last_updated: "2026-12-03"
 status: active
 related_files: [DESIGN_SYSTEM.md, DS_02_TYPE_AND_SIZE.md, DS_04_INTERACTION_AND_RESPONSIVE.md, DS_06_LAYOUT_AND_DENSITY.md, ../../../docs/src/styles.css, CASES.md]
 ---
@@ -747,7 +747,7 @@ icon('bell', { className: 'w-4 h-4' })
 
 #### 4.18.1 实测基线（阈值就是从这一列取的）
 
-| 指标（不含 `help.html` / `about.html` 两份文档页） | 中位 | p75 | p90 | 极值 |
+| 指标（不含 `help.html` 文档页） | 中位 | p75 | p90 | 极值 |
 |---|---|---|---|---|
 | 每屏**可见文案字符数** | 181 | 412 | 665 | 1161 |
 | 每屏**文案 ÷ 可操作控件** | 6.8 | 12.6 | 19.0 | 47.5 |
@@ -758,7 +758,7 @@ icon('bell', { className: 'w-4 h-4' })
 全站 77 个界面屏（**改前**普查）、可见文案合计 **23,186 字**（改前）、>80 字说明段 **16 条**（其中界面文案的提交日期
 **全部落在 2026-09-10 ~ 09-24**，其余为名单 / 计数类数据块）。上表与这两个数字是**阈值推导的取证底稿**，保留改前取值；
 现况由守卫 `copy-length-guard`（C1/C2/C5/C6）与 `copy-screen-guard`（C3/C4）按批收基线、自动打印缩减进度。
-`help.html`（**47,026 字**，2026-09-25 按 §4.18.5 口径真机复测）与 `about.html`（**3,313 字**，同口径）是**文档页**，**不受本节约束**——长文放那里是它的职责。
+`help.html`（**47,026 字**，2026-09-25 按 §4.18.5 口径真机复测）是**文档页**，**不受本节约束**——长文放那里是它的职责。
 形态分布（改前实测）：单屏同句复述 23 处（涉 12 屏，最重一屏同一句重复 10 次、单这一处就 290 字）、
 单句括注 ≥3 个 7 处、空态文案 4 处。
 
@@ -1493,7 +1493,7 @@ icon('bell', { className: 'w-4 h-4' })
 - 折叠用 `grid-template-rows` 取代 `max-height + padding`；进度用 `transform: scaleX()` 取代 `width`。
 - 不写裸毫秒（`0s` 除外）；循环动画用 `calc(var(--motion-emphasis) * N)` 表达周期。
 - `prefers-reduced-motion` 下 `transition-delay / animation-delay` 归零。
-- 关于页 `about.css` 的 0.9–1s 叙事长时长与 `rotateX` / `clip-path` / `scale()` **只登记不改**，不得扩散到产品页。
+- 关于页已隔离至 `archive/about/`（2026-12-03 `D-950`），其动效不进入产品页判据。
 - 守卫：`motion-guard` M1–M10（全 CSS + JS 内联 + 滚动出口）· 判例：CASE-DESIGN-009（SD-406）
 
 ### 12.14 活动类别与信息态色（批次 508）

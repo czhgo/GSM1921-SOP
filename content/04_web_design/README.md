@@ -2,7 +2,7 @@
 title: "网站设计层索引——网站系统的设计想法"
 type: index
 role: "[工程师]+[AI]"
-last_updated: "2026-11-26"
+last_updated: "2026-12-03"
 status: active
 ---
 
@@ -33,7 +33,7 @@ status: active
 | [design-system/README.md](design-system/README.md) | 设计系统正文与设计域判例入口 | 指针 → `design-system/DESIGN_SYSTEM.md`（唯一权威） |
 | [data/README.md](data/README.md) | 数据模型与数据流入口 | 指针 → `data/DATA_MODEL.md`（唯一权威） |
 | [deploy/README.md](deploy/README.md) | 部署路径、认证门控与对外对接入口 | 指针 → `deploy/DEPLOYMENT_GUIDE.md`（唯一权威） |
-| [module/README.md](module/README.md) | 页面/模块设计与 SOP-系统联动入口 | 指针 → `module/SOP_WEBSITE_GUIDE.md` / `module/ABOUT_PAGE_DESIGN.md` / `module/PUBLIC_ENTRANCE.md` |
+| [module/README.md](module/README.md) | 页面/模块设计与 SOP-系统联动入口 | 指针 → `module/SOP_WEBSITE_GUIDE.md` / `module/PUBLIC_ENTRANCE.md` |
 | [contracts/README.md](contracts/README.md) | 契约类载体入口：实现必须遵守的结构 / 版本 / 验收 | **是**——契约定义、状态词与变更规则；契约正文见 `contracts/WORKFLOW_BLOCK_CONTRACT.md` / `contracts/PARTY_COMMITTEE_DESIGN.md` |
 | [evolution/README.md](evolution/README.md) | 架构演进入口：活跃愿景 ＋ `archive/` 已落地档案 | 指针 → `evolution/ARCHITECTURE_EVOLUTION.md`（活跃愿景）；其余为档案 |
 | [PRODUCT_IA.md](PRODUCT_IA.md) | 产品 IA 派生索引：逐台逐页签的组 / 渲染入口 / 主对象 / 主操作 / 新落点（当前 46） | **派生索引**——由 `docs/src/capabilities/*` 与 `function-catalog.js` 派生，**不承担规范、禁止手改** |
@@ -55,7 +55,7 @@ status: active
 | [`design-system/`](design-system/) | 设计系统（视觉/色彩/组件/点击落点/布局密度） | [DESIGN_SYSTEM.md](design-system/DESIGN_SYSTEM.md)（父索引：哲学 ＋ 编目）· DS_01…DS_06 六编（色彩与主题 / 排版与尺寸 / 组件 / 交互与响应式 / 地图与速查 / 布局与密度）· [CASES.md](design-system/CASES.md)（设计域判例） |
 | [`data/`](data/) | 数据架构（模型/流） | [DATA_MODEL.md](data/DATA_MODEL.md)（数据模型与数据流） · [DATA_SEED_CONTRACT.md](data/DATA_SEED_CONTRACT.md)（种子契约） |
 | [`deploy/`](deploy/) | 部署与集成（路径/认证/外部对接） | [DEPLOYMENT_GUIDE.md](deploy/DEPLOYMENT_GUIDE.md)（《部署与对外对接》一份承全部：部署路径 + 对接 + 认证门控 + 微信协同 + 北大对接） · [SERVER_DEPLOY_MANUAL.md](deploy/SERVER_DEPLOY_MANUAL.md)（服务端操作手册） |
-| [`module/`](module/) | 页面/模块设计（UI 与 SOP 联动） | [SOP_WEBSITE_GUIDE.md](module/SOP_WEBSITE_GUIDE.md) · [MODULE_UI_DESIGN.md](module/MODULE_UI_DESIGN.md) · [ABOUT_PAGE_DESIGN.md](module/ABOUT_PAGE_DESIGN.md) · [AGENDA_AND_REFERENCE_DESIGN.md](module/AGENDA_AND_REFERENCE_DESIGN.md)（草案）· [PUBLIC_ENTRANCE.md](module/PUBLIC_ENTRANCE.md)（公共门厅，已裁定） |
+| [`module/`](module/) | 页面/模块设计（UI 与 SOP 联动） | [SOP_WEBSITE_GUIDE.md](module/SOP_WEBSITE_GUIDE.md) · [MODULE_UI_DESIGN.md](module/MODULE_UI_DESIGN.md) · [AGENDA_AND_REFERENCE_DESIGN.md](module/AGENDA_AND_REFERENCE_DESIGN.md)（草案）· [PUBLIC_ENTRANCE.md](module/PUBLIC_ENTRANCE.md)（公共门厅，已裁定） |
 | [`contracts/`](contracts/) | 契约类载体：实现必须遵守的结构 / 版本 / 兼容 / 验收 | [WORKFLOW_BLOCK_CONTRACT.md](contracts/WORKFLOW_BLOCK_CONTRACT.md)（L3 块封装契约） · [PARTY_COMMITTEE_DESIGN.md](contracts/PARTY_COMMITTEE_DESIGN.md)（党委两级治理契约） · [README.md](contracts/README.md)（契约定义、状态词、变更规则、守卫映射） |
 | [`evolution/`](evolution/) | 演进：活跃愿景 ＋ `archive/` 已落地档案（工程化评估已迁 `.ctx/ENGINEERING_ASSESSMENT.md`） | [ARCHITECTURE_EVOLUTION.md](evolution/ARCHITECTURE_EVOLUTION.md)（活跃愿景） · `archive/` → [BRANCH_WORK_MAP.md](evolution/archive/BRANCH_WORK_MAP.md) · [ROLE_PERMISSION_DESIGN.md](evolution/archive/ROLE_PERMISSION_DESIGN.md) · [DESIGN_METHODOLOGY.md](evolution/archive/DESIGN_METHODOLOGY.md) |
 
@@ -104,7 +104,6 @@ status: active
 | 文件 | 一句话说明 | 权威源 |
 |------|-----------|--------|
 | [SOP_WEBSITE_GUIDE.md](module/SOP_WEBSITE_GUIDE.md) | SOP-系统联动方法论（SOP 文档优化方法论 + 架构/数据/鉴权权威引用，2026-09-03 精简） | **唯一权威**——SOP 与系统的双向修改指南 |
-| [ABOUT_PAGE_DESIGN.md](module/ABOUT_PAGE_DESIGN.md) | About 页面设计系统（叙事册风：超参数设定原则/防风格疲劳/无竖线红线） | **唯一权威**——about 页设计的超参数设定原则 |
 | [MODULE_UI_DESIGN.md](module/MODULE_UI_DESIGN.md) | 模块界面设计：「党建」Tab 分组界面+日历功能模块（已落地 2026-09-03，设计论证档案） | **已落地**——与 SOP_WEBSITE_GUIDE/DESIGN_SYSTEM 重叠停更，权威源 = [DESIGN_SYSTEM.md](design-system/DESIGN_SYSTEM.md) §四 组件规范 + SOP_WEBSITE_GUIDE |
 | [AGENDA_AND_REFERENCE_DESIGN.md](module/AGENDA_AND_REFERENCE_DESIGN.md) | 会议议程与资料查询联动设计（会前草案关联/会后少重复录入/单一数据源） | **已落地的设计论证档案**；当前模型与行为以 `content/04_web_design/data/DATA_MODEL.md`、服务层和服务端路由为准；议程实现入口包括 `vote-config.js`、`vote-widget.js`、`inspector.js`、`vote-summary-panel.js`、`committee-vote.js`、`server/routes/committee.js`，资料入口见 `references.js` 与 `server/db.js` |
 | [PUBLIC_ENTRANCE.md](module/PUBLIC_ENTRANCE.md) | 学院党委公共门厅：未登录入口显示范围、登录后读面、公开权限与审计边界（V-11 已裁 D-858） | **approved-by-secretary**——未登录入口形态与公开内容边界的权威；角色权限条文归 `SYSTEM_ROLE_PERMISSION.md §9a.1` |

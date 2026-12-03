@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 695（2026-12-03）· About 隔离 ＋ 全仓时间定位
+
+- **为什么**：支书明确「about 不是删除，而是隔离出来，与整体系统脱钩」，并把主线收敛为「打磨一个可被使用的应用」；About 仍被两组守卫、help / 功能目录 / 文档指针绑在系统内，且证据目录存在 UTC / 本地日期混用。
+- **做法**：`about.html` / `about.css` / `about-entry.js` / `ABOUT_PAGE_DESIGN.md` 迁 `archive/about/`；删除 help 页面行、function-catalog 关于卡、PRODUCT_IA / ARCHITECTURE / DOC_MAP / README / SNAPSHOT 指针；删除 `about-freeze`（5 断言）与 `no-about-route`（5 断言）两组守卫及 `about-freeze-baseline.mjs`；`module-load` 的 E2 反证页改 `help.html`、E6 删 about-entry 行；color / style 基线同批下调。时间定位：active / TIMESTAMPS / EA 日期统一 2026-12-03，coverage 证据迁到 `evidence/2026-12-03/`。
+- **拿不准（3 处）**：① `color-ratchet` H3 的 hex 基线防呆下限 800 与删除后实况 743 冲突 ⇒ 下调为 700（判红项仍是 H1/H2）；② `FOCUS-4` CSS 文件下限 4 与删除后 3 冲突 ⇒ 下调为 3；③ PowerShell 写回产生双 BOM ⇒ 去掉 BOM 后 S13 恢复。
+- **读数**：`test:changed` **872/872（1 skip E4，312.1s）**；`module-load` **8/8**（E4 实跑）；`test:daily` **270 全绿（126.7s）**；页面 **26→25**；E6 存量 **12→11**；hex 基线 **811→743**；`audit-tabs` 仍 P0/P1/P2 0。
+- **边界**：文件移入 `archive/about/` 保留可追溯，但不再被构建 / 托管 / 测试读取；不 push（`D-935`）。
+
 ## 批次 694（2026-12-02）· 批次合并规则 ＋ 验证效率工具 ＋ 覆盖率读数
 
 - **为什么**：665–693 共 29 批，`server/routes` ≤6k 一个目标拆 6 批；daily 136s / guards 248s / module-load E4 55s，`test:changed` 对任一 `server/**` 改动回落全量 daily——批次与验证成本互相放大。

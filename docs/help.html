@@ -333,7 +333,7 @@
 
         <!-- 0.1 按角色找入口 -->
         <h3 class="doc-h3"><span class="doc-h3-badge">0.1</span>按角色找入口（谁从哪进）</h3>
-        <p class="doc-p">先认自己的身份，再按表进页面：<strong>登录后</strong>系统按角色直达对应工作台，具体工作都在台内页签里；<strong>未登录</strong>只能看公共门厅与公共页。站内地址默认不带 <code>.html</code>（如 <code>./about</code>），旧写法 <code>about.html</code> 同样能打开。页面与页签总数以 <code>docs/</code> 实测为准（当前实测 26 页 / 46 个页签）。</p>
+        <p class="doc-p">先认自己的身份，再按表进页面：<strong>登录后</strong>系统按角色直达对应工作台，具体工作都在台内页签里；<strong>未登录</strong>只能看公共门厅与公共页。站内地址默认不带 <code>.html</code>（如 <code>./notice</code>），旧写法 <code>notice.html</code> 同样能打开。页面与页签总数以 <code>docs/</code> 实测为准（当前实测 25 页 / 46 个页签）。</p>
         <div class="doc-table-wrap">
           <table class="doc-table">
             <thead><tr><th style="width:17%;">你的身份</th><th style="width:24%;">登录直达</th><th style="width:15%;">页签导览</th><th>进门先做什么</th></tr></thead>
@@ -370,7 +370,6 @@
               <tr><td><a href="./settings.html">设置</a></td><td>设置中心：外观（字号 / 明暗主题 / 主题色）、我的工作台页签顺序、支部治理（按登录角色分区，见本表下方说明）</td><td>公共可进；分区随登录角色显隐</td><td>侧边栏右下角「设置」</td></tr>
               <tr><td><a href="./wizard.html">换组织向导</a></td><td>换组织 / 初始化：组织信息、模块组合、角色分工、换壳工作单、验证与重置（30 分钟跑起来）</td><td>党委组织员（明确选定支部）/ 现任支书、副支书（本支部，副书同权）</td><td>支部设置页提供日常分区配置与可选引导入口；设置中心为支书 / 副支书的本支部入口（分步说明见第 6 章 6.2）</td></tr>
               <tr><td><a href="./activity-materials.html">材料与归档</a></td><td>单个活动的材料页：材料清单、上传与下载、归档状态；待批活动不对非支委层可见（不存在与无权同一提示）</td><td>需登录</td><td>活动详情页材料入口；工作台活动行</td></tr>
-              <tr><td>关于</td><td>关于本系统：理念与出处（独立文档页，内容按既定基线保留；不进入站内导航）</td><td>公共</td><td>独立访问，侧边栏不再挂入口</td></tr>
               <tr><td><a href="./branch-config.html">支部配置</a></td><td>单个支部的独立配置页：组织信息、成员名册、模块组合与分工、换组织引导入口；地址形如 <code>branch-config?branchId={支部ID}</code>，不默认打开首支部</td><td>党委组织员（从支部管理目录选定支部进入）/ 支书 / 副支书（经设置进入本支部）</td><td>党委台「支部管理」→ 选支部 →「支部设置」；设置 → 支部治理 → 支部信息与向导</td></tr>
               <tr><td><a href="./workspace/branch-readonly.html">支部只读视图</a></td><td>党委「进入支部」后的只读浏览视图：支部概况、成员与活动等按目录分区查看，<strong>不提供任何写口</strong>；顶栏常驻「正在查看 X 支部」与一键退出，进入 / 退出均写 <code>branch_visits</code> 留痕</td><td>党委组织员（须先选定一个支部）</td><td>党委台「支部管理」行内「只读查看该支部」；支部配置页同项按钮</td></tr>
             </tbody>

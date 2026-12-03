@@ -56,11 +56,6 @@ await (async () => {
       allowNew: false,
       reason: '帮助页＝文档页（DESIGN_SYSTEM §4.18.1 明确 help.html/about.html 是文档页），页内自带 `<style>` 文档样式体系与内联 style。2026-11-03 批次 533（B-522-2）已把可令牌化的 365 处改为 `var(--*)`（532 → 167 处）；剩余 167 处为徽标三联/二联、文档页暖纸色、角色色与 3 处渐变，**无全局同名令牌**，不得新造色。故本文件从「只计进度」改为**只减不增**：新增值由 H1 判红、处数上涨由 H2 判红，收基线时同批下调 `style-baseline.mjs::HEX_BASELINE` 的 `c` 与 `v`。',
     },
-    {
-      file: 'docs/src/about.css',
-      allowNew: false,
-      reason: '关于页＝文档页（DESIGN_SYSTEM §4.18.1 同条豁免）。该文件自带**作用域隔离**的 `--ab-*` 暖纸印刷色板（`.ab-about{--ab-paper-0:#FAF8F4;…--ab-red:#CE1126;--ab-gold:#C9A227}`，明注「不影响全局/help 页」）——其中与全局 `:root` 等值的少数几处（如 `#CE1126`）**正是它自己的令牌定义**，其余为暖纸 / 墨色专有色与深色态字面量，**无全局同名令牌**（§2.8 口径「不许新造色」⇒ 不可清）。2026-11-04 批次 534（spec unify-ui-signals Task 5.3）：About 是冻结件（`about-freeze-guard` 整文件哈希锁定），内容一字不改；本文件从「只计进度」改为**只减不增**——新增值由 H1 判红、处数上涨由 H2 判红，收基线时同批下调 `style-baseline.mjs::HEX_BASELINE` 的 `c` 与 `v`。',
-    },
   ];
   
   /** 递归收集扫描目标（相对仓库根的 posix 路径） */
@@ -233,7 +228,7 @@ await (async () => {
     // 2026-11-25 批次 638：todo-tab 的 #6B7280 随「退回/驳回」迁移到 openFormModal 清零 ⇒ 42 → 41，
     //   防呆下限同批下沉（只防台账被删空，不是放宽判红项）。
     assert.ok(HEX_FILE_BASELINE >= 41 && files.length >= 41, `hex 基线文件数过少（实测 ${files.length} / 声明 ${HEX_FILE_BASELINE}，下限 41）`);
-    assert.ok(HEX_TOTAL_BASELINE >= 800, `hex 基线处数过少（声明 ${HEX_TOTAL_BASELINE}，下限 800）`);
+    assert.ok(HEX_TOTAL_BASELINE >= 700, `hex 基线处数过少（声明 ${HEX_TOTAL_BASELINE}，下限 700）`);
     assert.ok(HEX_VALUE_BASELINE >= 280, `hex 基线值数过少（声明 ${HEX_VALUE_BASELINE}，下限 280）`);
     assert.equal(files.length, HEX_FILE_BASELINE, '基线条目数与声明的文件数不一致（台账被改动须同步声明值）');
     // ③ 僵尸登记：基线文件必须真实存在，且该文件仍应有 hex 命中
@@ -372,17 +367,16 @@ await (async () => {
   
   // ── H7 主题栏元信息（2026-11-03 批次 533 · R5A-34）──────────────────────
   // 病灶：全站页面缺 `<meta name="theme-color">`，移动端浏览器地址栏不随主题；补时又不能各写各的色值。
-  // 判据：除冻结件 `docs/about.html` 外，每个 `docs/**/*.html` 必须恰好一条 theme-color，且值为
+  // 判据：每个 `docs/**/*.html` 必须恰好一条 theme-color，且值为
   //   `styles.css :root` 的 `--party-red`（品牌统一层，不随支部主题变）。theme-color 必须写字面量，
   //   H1/H2 已把该元信息剥离，不重复计为界面硬编码。
-  test('H7 theme-color：每页恰一条，且等于 --party-red（about.html 冻结件除外）', () => {
+  test('H7 theme-color：每页恰一条，且等于 --party-red', () => {
     const css = readFileSync(join(ROOT, 'docs/src/styles.css'), 'utf8');
     const partyRed = /--party-red:\s*(#[0-9a-fA-F]{3,8})/.exec(css)?.[1]?.toLowerCase();
     assert.ok(partyRed, 'styles.css 缺 --party-red（无法校验 theme-color 单一源）');
   
     const problems = [];
     for (const file of scanFiles().filter((f) => f.endsWith('.html'))) {
-      if (file === 'docs/about.html') continue; // About 冻结件：原样保留
       const tags = readFileSync(join(ROOT, file), 'utf8').match(THEME_COLOR_META_RE) || [];
       if (tags.length !== 1) { problems.push(`${file} → theme-color ${tags.length} 条（须恰 1 条）`); continue; }
       const value = /content=["']([^"']+)["']/i.exec(tags[0])?.[1]?.toLowerCase();
@@ -1901,9 +1895,9 @@ await (async () => {
     }
   });
   
-  test('L8 help / about 锚点不得用蓝色或角色色作链接色', () => {
+  test('L8 help 锚点不得用蓝色或角色色作链接色', () => {
     const offenders = [];
-    for (const rel of ['docs/help.html', 'docs/about.html']) {
+    for (const rel of ['docs/help.html']) {
       for (const tag of anchors(read(rel))) {
         if (/\btext-(?:blue|sky|indigo)-\d{2,3}\b/.test(tag)
           || /color:\s*var\(--accent-/.test(tag)
@@ -2383,18 +2377,7 @@ await (async () => {
    * 纪律：① 条目必须在当前源码里真实命中，否则本守卫判红（防「白名单只增不减、迟早变空头」）；
    *       ② 白名单只免「SVG 生成点」（G1），**不免色值**——名单内文件的 SVG 片段仍按 G4 判（批次 541）。
    */
-  const SVG_SOURCE_WHITELIST = [
-    {
-      file: 'docs/src/about.css',
-      reason: '关于页暖纸 / 墨色噪点纹理由 `feTurbulence` data-URI 生成（非图标、无色值、无同名令牌），'
-        + '且 about 是冻结件（`about-freeze-guard` 整文件哈希锁定），本波次不动。',
-    },
-    {
-      file: 'docs/src/entries/pages/about-entry.js',
-      reason: '关于页关系图 / 环形公转是页面自绘的**数据图形**（`document.createElementNS(SVG_NS, …)`），'
-        + '不是图标；节点色取 `ROLE_COLORS`（身份色单一源），由 about 冻结件口径保护。',
-    },
-  ];
+  const SVG_SOURCE_WHITELIST = [];
   
   /** G5 尺寸白名单：`icon()` 允许传数字尺寸的位置（按文件登记，逐条给理由） */
   const DIMENSION_WHITELIST = [
@@ -2403,12 +2386,6 @@ await (async () => {
       sizes: [12],
       reason: '原生 `select` 的增强触发器和内嵌搜索框里，箭头 / 放大镜固定 12px（`.cs-chevron` / `.cs-search-icon`'
         + ' 只给颜色与动效、不给尺寸）；尺寸由属性写死在此一处，避免 CSS 类跨文件漂移。',
-    },
-    {
-      file: 'docs/src/entries/pages/about-entry.js',
-      sizes: [20, 28],
-      reason: '关于页顶部「向下滚动」提示箭头用**非 24×24 的自定义 viewBox**（`0 0 20 28`），尺寸由 SVG 属性'
-        + '而非 Tailwind 类表达；about 是冻结件（`about-freeze-guard` 哈希锁定），本波次不动其内容。',
     },
   ];
   

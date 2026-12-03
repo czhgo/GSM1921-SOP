@@ -2,7 +2,7 @@
 title: "系统快照"
 type: snapshot
 role: "[AI]"
-last_updated: "2026-11-22"
+last_updated: "2026-12-03"
 status: "ACTIVE"
 layer: reference
 date: "2026-10-23"
@@ -56,7 +56,7 @@ GSM1921-SOP/
 ## III. 核心文件清单
 
 - **治理文件**：`CLAUDE.md`（甲 / 乙 / 丙三部）、`content/03_doc_system/ARCHITECTURE.md`、`content/02_institution/SYSTEM_ROLE_PERMISSION.md`。
-- **前端页面实测 26=18 根+8 工作台（以 docs/ 实况为准）**：18 根（`index.html / notice.html / messages.html / help.html / login.html / about.html / archive.html / search.html / feedback.html / activity.html / activity-materials.html / party-committee-meeting.html / taskforce.html / wizard.html / branch-config.html / settings.html / person.html / thought-report.html`）＋ 8 工作台 / 只读视图（`workspace/` 7 ＋ 只读项目视图 1）。
+- **前端页面实测 25=17 根+8 工作台（以 docs/ 实况为准）**：17 根（`index.html / notice.html / messages.html / help.html / login.html / archive.html / search.html / feedback.html / activity.html / activity-materials.html / party-committee-meeting.html / taskforce.html / wizard.html / branch-config.html / settings.html / person.html / thought-report.html`）＋ 8 工作台 / 只读视图（`workspace/` 7 ＋ 只读项目视图 1）。
 - **逐页职责**：`docs/help.html §2` 与 `content/03_doc_system/DOC_MAP.md`（本文件不复述）。
 
 ## IV. 核心理论

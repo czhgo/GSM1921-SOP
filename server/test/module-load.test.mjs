@@ -102,13 +102,13 @@ test('E1 编辑完整性：docs/src 全部模块可加载（无语法/重复声�
 //     P0-2 唯一收敛点：内部 `registerApiAdapter` + `setDataSource('api')` + `init()`，且**有 token 时
 //     init 失败即显式失败、不再静默回落 mock**）。11 个独立页由「形甲手写复制」改为调它一处——
 //     **判据不弱化**：这一形比形甲更强（装配 + 失败即失败 + 形态可断言 `getRuntimeMode`）。
-// 白名单（免检；**逐条写明理由**）：`about.html`（纯说明页，不读业务数据）· `help.html`（纯说明页）·
+// 白名单（免检；**逐条写明理由**）：`help.html`（纯说明页）·
 //   `login.html`（登录页，登录前无支部数据可装配）。
 // ⚠ 本项（`E2`）只加这一条**静态**断言；**未扩 `page-sweep`、未把 `entries/**` 纳入 E1**。
 //   「运行时真装配」那一半已于 2026-09-28 批次 241 由 **`E4`**（真机装配断言）补上——收 `H-3`。
-test('E2 独立页数据源装配断言：每个 docs/*.html 的入口必须装配数据源（白名单 about/help/login）', () => {
+test('E2 独立页数据源装配断言：每个 docs/*.html 的入口必须装配数据源（白名单 help/login）', () => {
   const docsDir = fileURLToPath(new URL('../../docs/', import.meta.url));
-  const WHITELIST = new Set(['about.html', 'help.html', 'login.html']);
+  const WHITELIST = new Set(['help.html', 'login.html']);
   const pages = readdirSync(docsDir, { withFileTypes: true })
     .filter((e) => e.isFile() && e.name.endsWith('.html'))
     .map((e) => e.name)
@@ -266,16 +266,16 @@ test('E4 真机装配：登录后工作台页与 5 个独立页在真实浏览�
 
     // ③ 非空转（承重反证）：标记是运行时写的，不是 HTML 静态属性
     const docsDir = fileURLToPath(new URL('../../docs/', import.meta.url));
-    const aboutHtml = readFileSync(join(docsDir, 'about.html'), 'utf8');
-    assert.ok(!/data-source\s*=\s*["']api/i.test(aboutHtml),
-      'about.html 里不该有静态的 data-source="api"（否则本断言只是读了个写死的属性，恒真）');
+    const helpHtml = readFileSync(join(docsDir, 'help.html'), 'utf8');
+    assert.ok(!/data-source\s*=\s*["']api/i.test(helpHtml),
+      'help.html 里不该有静态的 data-source="api"（否则本断言只是读了个写死的属性，恒真）');
     const p = await browser.newPage();
     await p.route('**://cdn.tailwindcss.com/**', (r) => r.abort());
-    await p.goto(`${BASE}/about.html`, { waitUntil: 'domcontentloaded' });
+    await p.goto(`${BASE}/help.html`, { waitUntil: 'domcontentloaded' });
     await p.waitForTimeout(800);
-    const aboutMark = await p.evaluate(() => document.documentElement.dataset.dataSource ?? null);
-    assert.notEqual(aboutMark, 'api',
-      `免装配白名单页 about.html 实测标记为 ${aboutMark}——若它也成了 api，说明标记与「该页装配没装配」无关`);
+    const helpMark = await p.evaluate(() => document.documentElement.dataset.dataSource ?? null);
+    assert.notEqual(helpMark, 'api',
+      `免装配白名单页 help.html 实测标记为 ${helpMark}——若它也成了 api，说明标记与「该页装配没装配」无关`);
     await p.close();
   } finally {
     await browser.close();
@@ -417,7 +417,6 @@ const relRepoOf = (f) => relative(STRUCT_ROOT, f).replace(/\\/g, '/');
 const LARGE_FILE_BASELINE = Object.freeze({
   'docs/src/data/adapters/mock-adapter.js': 2991,
   'server/db.js': 1770,
-  'docs/src/entries/pages/about-entry.js': 1708,
   'docs/src/components/governance/wizard/org-setup-wizard.js': 1694,
   'docs/src/components/record/inspector.js': 1512,
   'docs/src/entries/tabs/disc/attendance-tab.js': 1494,

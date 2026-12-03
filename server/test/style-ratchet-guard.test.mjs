@@ -2247,7 +2247,6 @@ await (async () => {
   const CSS_FILES = [
     'docs/src/styles.css',
     'docs/src/components/person-picker.css',
-    'docs/src/about.css',
   ];
   const HTML_FILES = ['docs/help.html', 'docs/login.html'];
   
@@ -2565,7 +2564,6 @@ await (async () => {
   const CURSOR_STATE_EXEMPT = [
     { file: 'docs/src/styles.css', cls: 'todo-more__btn', why: '与 .btn-outline 同元素，状态由按钮族提供' },
     { file: 'docs/src/styles.css', cls: 'modal-fieldset__summary', why: '<summary> 元素，状态由全局 summary:hover/active 提供' },
-    { file: 'docs/src/about.css', cls: 'ab-tl-center', why: 'About 冻结件，整行承担展开态，待支书点头后单独补' },
   ];
   
   test('H8 声明 cursor:pointer 的类必须有 :hover 或 :active（反例：只有光标没有状态）', () => {
@@ -2963,15 +2961,12 @@ await (async () => {
   const RAW = read(STYLES_REL);
   const CSS = strip(RAW);
   
-  /** 产品 CSS（不含 About 冻结件） */
+  /** 产品 CSS */
   const PRODUCT_CSS = [
     STYLES_REL,
     'docs/src/components/person-picker.css',
     'docs/src/components/shell/tab-loading.css',
   ];
-  /** About 冻结件：只登记、不改（2026-10-31 P10） */
-  const ABOUT_CSS = 'docs/src/about.css';
-  const ABOUT_EXCEPTION = '关于页叙事动效冻结件（0.9–1s 级长时长 / rotateX / clip-path / scale 均登记，不得扩散到产品页）';
   
   const DECL_RE = /^\s*(?:-webkit-)?(?:transition|animation)(?:-duration)?\s*:\s*([^;]+);?\s*$/;
   const TRANSITION_PROP_RE = /^\s*(?:-webkit-)?transition(?:-property)?\s*:\s*([^;]+);?\s*$/;
@@ -3091,7 +3086,7 @@ await (async () => {
       `只解析到 ${transitions.length} 条 transition（下限 20）：声明解析或文件读取可能写坏`);
   });
   
-  test('M2 时长白名单：产品 CSS 只允许 var(--motion-*) / 0s，裸值逐条登记（About 全文件登记）', () => {
+  test('M2 时长白名单：产品 CSS 只允许 var(--motion-*) / 0s，裸值逐条登记', () => {
     const hits = [];
     for (const d of MOTION_DECLS) {
       const noVar = d.body.replace(/var\([^)]*\)/g, '');
@@ -3113,13 +3108,6 @@ await (async () => {
       (e) => !hits.some((h) => h.file === e.file && h.text === norm(e.decl)));
     assert.deepEqual(zombies.map((e) => `${e.file} ${e.decl}（${e.reason}）`), [],
       `M2 白名单存在僵尸条目（裸值已迁移，请删除）：\n  ${zombies.map((e) => `${e.file} ${e.decl}（${e.reason}）`).join('\n  ')}`);
-  
-    // About 冻结件整文件登记：仍存在裸值（含 0.9–1s 叙事长时长），但不得出现在产品 CSS。
-    const aboutHits = motionDecls(ABOUT_CSS);
-    const aboutBare = aboutHits.filter((d) => /(?:\d*\.?\d+)(?:ms|s)\b/.test(d.body.replace(/var\([^)]*\)/g, '')));
-    assert.ok(aboutBare.length > 0,
-      `${ABOUT_CSS} 登记项已失效（未解析到裸时长）：${ABOUT_EXCEPTION}`);
-    console.log(`[motion-guard] About 冻结件登记：${aboutBare.length} 条裸时长（只登记不改）`);
   });
   
   test('M3 属性白名单：不得过渡 all / 布局属性；例外逐条登记', () => {
@@ -3215,49 +3203,40 @@ await (async () => {
     assert.deepEqual(violations, [], `「太 fancy」手法回流：\n  ${violations.join('\n  ')}`);
   });
   
-  test('M8 JS 内联：不得写裸毫秒 transition/animation（about-entry.js 冻结登记）', () => {
+  test('M8 JS 内联：不得写裸毫秒 transition/animation', () => {
     const violations = [];
     const BARE_JS_DECL = /(?:transition|animation)(?:-duration)?\s*(?::|=)\s*(['"`])(?:(?!\1).)*?\d*\.?\d+(?:ms|s)\b/;
-    let aboutCount = 0;
     for (const rel of JS_FILES) {
       const src = read(rel);
-      if (rel.endsWith('about-entry.js')) {
-        aboutCount += (src.match(BARE_JS_DECL) || []).length;
-        continue;
-      }
       src.split('\n').forEach((line, idx) => {
         const code = line.replace(/^\s*(\/\/|\*|\/\*).*/, '');
         if (BARE_JS_DECL.test(code)) violations.push(`${rel}:${idx + 1} ${norm(line)}`);
       });
     }
     assert.deepEqual(violations, [], `JS 内联动效仍写裸毫秒（应走 var(--motion-*)）：\n  ${violations.join('\n  ')}`);
-    console.log(`[motion-guard] About 冻结件 JS 登记：${aboutCount} 处`);
   });
   
-  test('M9 滚动：禁止裸 behavior:\'smooth\'，必须走 smoothScroll()（about-entry.js 冻结登记）', () => {
+  test('M9 滚动：禁止裸 behavior:\'smooth\'，必须走 smoothScroll()', () => {
     const SMOOTH = /behavior\s*:\s*['"]smooth['"]/;
     const violations = [];
-    let aboutCount = 0;
     for (const rel of JS_FILES) {
       const lines = read(rel).split('\n');
       lines.forEach((line, idx) => {
         const code = line.replace(/^\s*(\/\/|\*|\/\*).*/, '');
         if (!SMOOTH.test(code)) return;
-        if (rel.endsWith('about-entry.js')) { aboutCount += 1; return; }
         violations.push(`${rel}:${idx + 1} ${norm(line)}`);
       });
     }
     assert.deepEqual(violations, [], `禁止裸 behavior:'smooth'（改调 core/base/utils.js::smoothScroll）：\n  ${violations.join('\n  ')}`);
-    assert.ok(aboutCount > 0, 'About 冻结件登记失效：未解析到 behavior:\'smooth\'');
     assert.match(read('docs/src/core/base/utils.js'), /export function smoothScroll\(/,
       'core/base/utils.js 缺 smoothScroll() helper');
   });
   
-  test('M10 滚动出口唯一：除 helper / about-entry 外不得直调 scrollIntoView/scrollTo/scrollBy', () => {
+  test('M10 滚动出口唯一：除 helper 外不得直调 scrollIntoView/scrollTo/scrollBy', () => {
     const CALL = /\.(scrollIntoView|scrollTo|scrollBy)\s*\(/;
     const violations = [];
     for (const rel of JS_FILES) {
-      if (rel.endsWith('about-entry.js') || rel.endsWith('core/base/utils.js')) continue;
+      if (rel.endsWith('core/base/utils.js')) continue;
       read(rel).split('\n').forEach((line, idx) => {
         const code = line.replace(/^\s*(\/\/|\*|\/\*).*/, '');
         if (!CALL.test(code)) return;

@@ -2,7 +2,7 @@
 title: "架构与单一事实源"
 type: architecture
 role: "[工程师]+[AI]"
-last_updated: "2026-12-02"
+last_updated: "2026-12-03"
 version: "7.5"
 status: active
 related_files: [CLAUDE.md, content/03_doc_system/DOC_MAP.md, content/02_institution/SYSTEM_ROLE_PERMISSION.md, content/04_web_design/]
@@ -123,7 +123,6 @@ Layer 7: 审计参考层（审计与参考）
 ├── docs/                              [工程师]+[AI] 前端代码层（根页面 + 工作台 + ESM 模块化源码，页面清单以 docs/ 实测为准）
 │   ├── index.html                     [用户]+[AI] 主页（通知/招募/活动日历/待办）
 │   ├── notice.html                    [用户]+[AI] 通知独立页
-│   ├── about.html                     [用户]+[AI] 支部的故事
 │   ├── archive.html                   [用户]+[AI] 归档库
 │   ├── search.html                    [用户]+[AI] 资料查询
 │   ├── feedback.html                  [用户]+[AI] 意见反馈
@@ -197,7 +196,7 @@ Layer 7: 审计参考层（审计与参考）
 │   ├── 04_web_design/                [工程师]+[AI] 网站设计层（设计理念与思路档案）
 │   │   ├── data/                      [工程师]+[AI] 数据权威（DATA_MODEL 数据模型与数据流）
 │   │   ├── design-system/             [工程师]+[AI] 全站通用规范（DESIGN_SYSTEM：设计哲学/色彩/排版/组件〔含浮窗体例、筛选形态〕/交互/响应式/深色/资产/点击落点〔含承载面唯一性〕）
-│   │   ├── module/                    [工程师]+[AI] 页面与模块设计（SOP_WEBSITE_GUIDE / MODULE_UI_DESIGN / ABOUT_PAGE_DESIGN / AGENDA_AND_REFERENCE_DESIGN / PUBLIC_ENTRANCE）
+│   │   ├── module/                    [工程师]+[AI] 页面与模块设计（SOP_WEBSITE_GUIDE / MODULE_UI_DESIGN / AGENDA_AND_REFERENCE_DESIGN / PUBLIC_ENTRANCE）
 │   │   ├── deploy/                    [工程师]+[AI] 部署与集成设计（DEPLOYMENT_GUIDE）
 │   │   ├── contracts/                 [工程师]+[AI] 契约类载体（WORKFLOW_BLOCK_CONTRACT / PARTY_COMMITTEE_DESIGN；状态词与变更规则见 contracts/README.md）
 │   │   ├── evolution/                 [工程师]+[AI] 演进愿景（ARCHITECTURE_EVOLUTION；工程化评估见 .ctx/ENGINEERING_ASSESSMENT.md）
