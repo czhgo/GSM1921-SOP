@@ -138,8 +138,10 @@ test('V5 防回潮：硬删只在支委层渲染；作废/删除只对落库组�
   // 缺省硬删**只**在支委层生效（非支委层不再渲染硬删）
   assert.match(shell, /\} else if \(isCommittee\) \{[\s\S]*?TodoStore\.delete\(t\.id\)/, '缺省硬删应被 isCommittee 守住（硬删只留支委层）');
   // 作废缺省流程：支委层 confirmVoid 直接生效 / 其余 requestVoid 走审批门
-  assert.match(shell, /TodoStore\.confirmVoid\(/, '支委层作废应走 confirmVoid（直接生效）');
-  assert.match(shell, /TodoStore\.requestVoid\(/, '非支委层作废应走 requestVoid（审批门）');
+  // 2026-12-04 批次 698：D-949 把作废流程下沉到 `todo-tab-realtime.js`。
+  const realtime = readFileSync(join(ROOT, 'docs/src/components/record/todo-tab-realtime.js'), 'utf8');
+  assert.match(realtime, /TodoStore\.confirmVoid\(/, '支委层作废应走 confirmVoid（直接生效）');
+  assert.match(realtime, /TodoStore\.requestVoid\(/, '非支委层作废应走 requestVoid（审批门）');
 
   const list = readFileSync(join(ROOT, 'docs/src/components/record/todo-list.js'), 'utf8');
   assert.match(list, /const canDelete = g\.persisted && typeof onDeleteTodo === 'function'/, '硬删键应只在落库待办组渲染（实时组无 id，渲染即空转）');

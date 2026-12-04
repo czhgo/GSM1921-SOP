@@ -75,7 +75,20 @@ if (!existsSync(join(ROOT, LR))) {
   must('logrotate', LR, lr, /backups\/backup\.log/, '至少覆盖 backups/backup.log');
 }
 
-// ── ⑤ systemd 备份定时器 ─────────────────────────────────────────
+// ── ⑤ env 模板赋值行：不得带行内注释（批次 698）────────────────────
+// 为什么：systemd `EnvironmentFile=` 不支持行内 `#`，值会把空格与注释一起算进去；
+//   在 shell 里 source 却会把它当注释 ⇒ 这种写法只在真机出错、CI 全绿。
+for (const file of ['deploy/install.sh', 'deploy/env.production.example']) {
+  const lines = read(file).split(/\r?\n/);
+  lines.forEach((line, index) => {
+    if (/^[A-Za-z_][A-Za-z0-9_]*=.*\s#/.test(line)) {
+      problems.push(`【env 模板】${file}:${index + 1} 赋值行含行内注释（systemd EnvironmentFile 会算进值）`);
+    }
+  });
+  okList.push(`env 模板：${file} 无行内注释`);
+}
+
+// ── ⑥ systemd 备份定时器 ─────────────────────────────────────────
 for (const f of ['deploy/systemd/gsm-backup.service', 'deploy/systemd/gsm-backup.timer']) {
   if (!existsSync(join(ROOT, f))) problems.push(`【systemd backup】缺 ${f}`);
 }

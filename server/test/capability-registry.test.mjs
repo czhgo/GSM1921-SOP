@@ -144,7 +144,9 @@ test('requiredRoles 门禁被 workspace-shell 消费（先按角色查；两查�
     'workspace-shell 须按 viewer 角色查能力（requiredRoles 的消费点）');
   assert.doesNotMatch(src, /getCapabilities\(\{ scope \}\)\.find\(c => c\.id === capId\)\s*\n\s*;\s*\n\s*const rawTabs/,
     '不得退回「只按 scope 查」的单查写法');
-  assert.match(src, /if \(!cap\) \{\s*_renderCapabilityDenied\(/,
+  // 2026-12-04 批次 698：S4（批次 674）已把渲染实现下沉到 `workspace-shell-transfer.js::renderCapabilityDenied`，
+  //   本文件只保留调用点；断言随单一源改签（判据不变：两查皆空必须渲染显式提示，不得静默空壳）。
+  assert.match(src, /if \(!cap\) \{[\s\S]{0,240}?renderCapabilityDenied\(/,
     '能力两查皆空须渲染显式提示（不得静默空壳）');
   // 兜底放行门须在注释里指名单一源（防后来者误当「绕过门禁」而删）。
   // 2026-10-06 批次 433/436（D-807④ / D-808）：isArchiveFallbackPage 与 isOrganizerFallbackPage

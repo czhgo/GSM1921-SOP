@@ -66,7 +66,7 @@ function mobilePage(taskState = {}) {
   return page('移动端三任务验收', `<h1>移动端三任务验收（M-01）</h1>
 <p>请在手机上依次完成三个任务；点「完成」会记录本机读数（视口 / UA / 时间）。已记录：${Object.keys(taskState).length}/3。</p>
 ${cards}
-<p class="muted">读数自动写入 <code>.ctx/evidence/&lt;日期&gt;/mobile-acceptance.md</code>；同时并把自动化 375 / 390 读数作为对照栏。</p>
+<p class="muted">读数自动写入 <code>.ctx/evidence/&lt;日期&gt;/mobile-acceptance.md</code>。宽视口（&gt;480px）会标「手机档＝否」，不作为 M-01 通过依据；375 / 390 的自动化对照读数另见 <code>mobile-auto.md</code>（不替代真机）。</p>
 <script>
 const base = location.protocol + '//' + location.hostname + ':${APP_PORT}';
 document.querySelectorAll('[data-open]').forEach((a) => { a.href = base + a.dataset.open; a.target = '_blank'; });
@@ -125,8 +125,12 @@ const server = http.createServer(async (req, res) => {
     const body = await readBody(req);
     const task = TASKS.find((item) => item.key === body.task);
     if (!task) return send(400, 'application/json', JSON.stringify({ error: 'unknown task' }));
+    // 手机档判定（批次 698）：视口宽 320–480 才算手机档；宽屏读数保留但不作为 M-01 通过依据。
+    const width = Number(body.viewport?.w) || 0;
+    const phoneViewport = width >= 320 && width <= 480;
     append('mobile-acceptance.md', [
-      `| ${new Date().toISOString()} | ${task.label} | 人类完成动作：是 | 视口 ${body.viewport?.w}×${body.viewport?.h} @${body.viewport?.dpr}x`
+      `| ${new Date().toISOString()} | ${task.label} | 人类完成动作：是 | 手机档=${phoneViewport ? '是' : '否'}`
+        + ` · 视口 ${body.viewport?.w}×${body.viewport?.h} @${body.viewport?.dpr}x`
         + ` · 屏幕 ${body.screen?.w}×${body.screen?.h} · 本页无横滚=${body.noHScroll} | ${String(body.ua || '').slice(0, 90)} |`,
       '',
     ].join('\n'));
@@ -135,6 +139,14 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'POST' && req.url === '/api/signoff') {
     const body = await readBody(req);
     const walked = (body.pages || []).filter((row) => row.walked).map((row) => row.page);
+    // 批次 698：签收必须有人、有日期、至少走过 1 页；不满足不写证据（不制造假签收）。
+    const account = String(body.account || '').trim();
+    const date = String(body.date || '').trim();
+    if (!account || !/^\d{4}-\d{2}-\d{2}$/.test(date) || walked.length < 1) {
+      return send(400, 'application/json', JSON.stringify({
+        error: '签收需填写账号、YYYY-MM-DD 日期，并至少勾选 1 个已走页面',
+      }));
+    }
     append('signoff.md', [
       `## 签收 ${body.date || today()} · 账号 ${body.account || '-'}`,
       '',

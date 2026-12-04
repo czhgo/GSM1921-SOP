@@ -110,7 +110,8 @@ test('G3 未 READY 时读路径仍走 JSON：路由层无影子子表读', () =>
     }
     assert.deepEqual(offenders, [], `NOT_READY 期间任何读路径都不得读影子子表（实测：${offenders.join(' / ')}）`);
     // 快照路由仍写 JSON 主表 + 仍只把影子表当「重建目标」
-    const snapshot = fs.readFileSync(path.join(ROOT, 'routes', 'resources', 'snapshot-versions.js'), 'utf8');
+    // 2026-12-04 批次 698：S4 已把快照版本逻辑下沉到 `data/snapshot-versions.js`（routes 只剩调用）。
+    const snapshot = fs.readFileSync(path.join(ROOT, 'data', 'snapshot-versions.js'), 'utf8');
     assert.ok(snapshot.includes('recordSnapshotConflicts'), '409 埋点应挂在快照版本冲突分支');
   } finally { db.close(); }
 });

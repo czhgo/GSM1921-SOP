@@ -17,9 +17,10 @@ const root = fileURLToPath(new URL('../..', import.meta.url)); // 仓库根
 
 // SCENARIO_TO_CATEGORY 为模块内私有常量（非导出），文本求值其纯字面量
 function grabScenarioToCategory() {
-  const src = readFileSync(`${root}docs/src/core/domain/constants.js`, 'utf8');
-  const m = /const SCENARIO_TO_CATEGORY = ([\s\S]*?);\s*\/\*\*/.exec(src);
-  assert.ok(m, 'constants.js 未找到 SCENARIO_TO_CATEGORY');
+  // 2026-12-04 批次 698：S4 已把分类映射迁到 `core/domain/theme.js`（constants 只留注释指针）。
+  const src = readFileSync(`${root}docs/src/core/domain/theme.js`, 'utf8');
+  const m = /const SCENARIO_TO_CATEGORY = ([\s\S]*?);/.exec(src);
+  assert.ok(m, 'theme.js 未找到 SCENARIO_TO_CATEGORY');
   return new Function(`return (${m[1]})`)();
 }
 

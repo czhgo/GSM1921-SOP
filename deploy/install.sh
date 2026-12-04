@@ -57,8 +57,9 @@ else
   fi
 fi
 mkdir -p "$APP_DIR" "$APP_DIR/server/uploads" "$APP_DIR/server/backups"
-rsync -a --delete --exclude 'node_modules' --exclude 'data.db*' --exclude 'uploads/' --exclude '.browsers' "$HERE"/ "$APP_DIR"/ 2>/dev/null \
-  || cp -a "$HERE"/. "$APP_DIR"/
+# 不用 `cp -a` 兜底：cp 无法可靠排除 data.db / uploads，兜底会把生产库覆盖进安装目录。
+command -v rsync >/dev/null || die "未找到 rsync——安装脚本靠它排除 data.db / uploads；请先装 rsync"
+rsync -a --delete --exclude 'node_modules' --exclude 'data.db*' --exclude 'uploads/' --exclude '.browsers' "$HERE"/ "$APP_DIR"/
 if [ "$NO_SERVICE" = "1" ]; then
   echo "  INSTALL_NO_SERVICE=1：跳过 chown"
 else
@@ -78,12 +79,14 @@ else
   cat > "$ENV_FILE" <<EOF
 # 光华党支部管理引擎 · 生产环境（由 deploy/install.sh 生成）
 # ⚠ 必改：LOGIN_PASSWORD（全站账号共用口令；**生产未设 ⇒ 启动即拒**）
+# 注：systemd EnvironmentFile 不支持行内注释，赋值行后面不得再写 # 说明；
+#     口令留空时启动会被 server.js 拒绝（这是故意的）。
 APP_ENV=production
 PORT=3000
-LOGIN_PASSWORD=${ENV_PASSWORD}            # ${ENV_PASSWORD:+由 INSTALL_LOGIN_PASSWORD 注入（演练用）}${ENV_PASSWORD:-← 改成强口令后再启动}
+LOGIN_PASSWORD=${ENV_PASSWORD}
 DB_PATH=$APP_DIR/server/data.db
 UPLOAD_DIR=$APP_DIR/server/uploads
-SEED_FALLBACK=0            # 关断前端三域演示回退
+SEED_FALLBACK=0
 EOF
   chmod 600 "$ENV_FILE" 2>/dev/null || true
   if [ -n "$ENV_PASSWORD" ]; then

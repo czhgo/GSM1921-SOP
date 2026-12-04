@@ -39,15 +39,17 @@ test('S1 待办窄屏：390 列表先于详情、未选中不渲染详情列，�
   const src = read(TODO_SHELL);
   // 源码顺序＝列表列 → 详情列：390（<lg 单列）按源码顺序落位 ⇒ 列表在首屏、详情在后。
   // 不再要求历史 `order-first` / `order-last` 类名（阶段一已改为源码顺序 + 未选中不渲染详情列）。
-  const tpl = /container\.innerHTML\s*=\s*`([\s\S]*?)`;/.exec(src)?.[1] || '';
-  assert.ok(tpl, '未找到待办壳整卡模板（container.innerHTML）');
-  const listAt = tpl.indexOf('${listColHtml}');
-  const detailAt = tpl.indexOf('${detailColHtml}');
+  // 2026-12-04 批次 698：D-949 已把列表与详情合并为 `mergedCardHtml` 一张主从卡，
+  //   不再有 listColHtml/detailColHtml 两个变量；顺序判据不变（列表渲染先于详情块）。
+  const tpl = /const mergedCardHtml = `([\s\S]*?)`;/.exec(src)?.[1] || '';
+  assert.ok(tpl, '未找到待办主从卡模板（mergedCardHtml）');
+  const listAt = tpl.indexOf('${_urgencySummaryHtml(urgency.summary)}');
+  const detailAt = tpl.indexOf('data-ws-todo-detail');
   assert.ok(listAt >= 0 && detailAt > listAt, '390 源码顺序应为「列表列 → 详情列」（列表先于详情）');
   // 未选中且窄屏 ⇒ 不渲染详情列（[data-ws-todo-detail] 不存在）；桌面有列表时保留选择提示。
   assert.match(src, /const showDetail = !!selectedTodo \|\| \(hasAnyGroup && isDesktopLayout\);/,
     '详情列渲染条件应＝已选中 或（有列表且桌面双栏）');
-  assert.match(src, /const detailColHtml = showDetail[\s\S]{0,160}?\$\{detailCardHtml\}[\s\S]{0,40}?: '';/,
+  assert.match(src, /showDetail \? `<div[^`]*data-ws-todo-detail[\s\S]*?: ''/,
     '未选中（窄屏）时不得输出详情列（[data-ws-todo-detail] 应不存在）');
   // 桌面仍双栏：3 列栅格（列表 2/3 + 详情 1/3）。
   assert.match(tpl, /grid grid-cols-1 lg:grid-cols-3 gap-4/, '桌面应保持 3 列栅格（双栏）');

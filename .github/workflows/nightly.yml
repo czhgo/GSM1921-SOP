@@ -48,7 +48,22 @@ jobs:
           cache-dependency-path: server/package-lock.json
       - run: npm ci
       - name: 安装 Playwright 浏览器（chromium）
-        run: npx playwright install --with-deps chromium
+        # 批次 698：历史多次止步于此步（下载源抖动 / apt 依赖镜像慢）。
+        # 重试 3 次、间隔 15s；三次仍失败则 step 失败（不 continue-on-error，不假绿）。
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if npx playwright install --with-deps chromium; then
+              echo "Playwright 安装成功（第 ${attempt} 次）"
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "第 ${attempt} 次安装失败，15s 后重试…"
+              sleep 15
+            fi
+          done
+          echo "Playwright 安装连续 3 次失败"
+          exit 1
       - name: 起服务（:3000）
         # 片 1 的 click-cost 与片 4 的 mock-integrity 是 fixtureClass=external-read：
         # 连 localhost:3000 只读审计（其余 e2e 自托管 listen(0)，不依赖本服务）。

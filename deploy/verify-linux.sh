@@ -140,10 +140,9 @@ ok "preflight --strict 通过（阻断 0 · 警告 0）"
 
 # ── ⑥ package 出包 ＋ 包内断言 ─────────────────────────────────
 say "⑥ package 出包 ＋ 包内断言"
-# package.mjs 的 --out 是相对仓库根解析的（path.join(ROOT, out)），故先算相对路径。
-PKG_REL="$(node -e 'const p=require("node:path");process.stdout.write(p.relative(process.argv[1], process.argv[2]))' \
-  "$(native_path "$REPO_ROOT")" "$TMP_WIN/pkg")"
-node deploy/package.mjs --out "$PKG_REL" || die "打包失败"
+# 批次 698：`--out` 支持绝对路径；Windows 下临时目录可能与仓库不同盘，
+# 再算相对路径会退化成绝对路径并被拼到仓库根下（实测 `D:\repo\C:\...`）。
+node deploy/package.mjs --out "$TMP_WIN/pkg" || die "打包失败"
 TARBALL="$(ls "$TMP"/pkg/*.tar.gz 2>/dev/null | head -1 || true)"
 [ -n "$TARBALL" ] || die "未生成发布包（$TMP/pkg）"
 tar -tzf "$TARBALL" >"$TMP/pkg-list.txt"

@@ -8,7 +8,7 @@
 // 确认唯一位=考勤管理/考察管理页），补课回执交接行=「去补课制度」跳转——本文件无逻辑改动。
 
 import { seedTodos } from '../../../services/governance/todo.js?v=20261120a';
-import { createTodoTab } from '../../../components/record/todo-tab-shell.js?v=20261202a';
+import { createTodoTab } from '../../../components/record/todo-tab-shell.js?v=20261120a';
 // 2026-11-01 批次 524（#7）：主行动落点由动作表声明，页签切换走统一导航（删写死 workspace URL）
 // 2026-11-10 批次 540 波次 1：失败落点由导航层给可见提示（不再只 toast）；分段预置后仍走同一出口。
 import { resolveTodoAction } from '../../../core/domain/todo-actions.js?v=20261120a';

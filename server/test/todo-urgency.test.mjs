@@ -33,9 +33,11 @@ const TODO_TABS = [
 ];
 
 test('① 壳体四数摘要为纯中文：逾期 / 今日 / 本周 / 待处理', () => {
+  // 2026-12-04 批次 698：D-949 把摘要模板下沉到 `todo-tab-realtime.js`，壳只保留调用与分组。
   const shell = read('docs/src/components/record/todo-tab-shell.js');
+  const realtime = read('docs/src/components/record/todo-tab-realtime.js');
   for (const word of ['逾期', '今日', '本周', '待处理']) {
-    assert.ok(shell.includes(`'${word}'`), `壳体摘要应包含「${word}」`);
+    assert.ok(realtime.includes(`'${word}'`) || realtime.includes(`>${word}<`), `摘要模板应包含「${word}」`);
   }
   assert.match(shell, /buildUrgencySections\(/, '摘要数值应与列表共用四档分组数据');
   assert.match(shell, /_urgencySummaryHtml\(urgency\.summary\)/, '摘要带应由同一批分组结果渲染');

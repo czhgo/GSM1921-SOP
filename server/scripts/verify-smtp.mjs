@@ -17,6 +17,43 @@ const REPO = path.resolve(HERE, '..', '..');
 const today = todayLocal();
 const OUT = path.join(REPO, '.ctx', 'evidence', today, 'smtp.md');
 
+// ── `--remote`：第三方服务商实投（批次 698 补；EA 早已写「加 --remote 复跑」）──
+// 缺任一变量直接非 0 退出并打印清单——不假发、不写「通过」。
+const REMOTE = process.argv.includes('--remote');
+if (REMOTE) {
+  const NEED = ['SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS', 'SMTP_FROM', 'SMTP_TO'];
+  const missing = NEED.filter((key) => !String(process.env[key] || '').trim());
+  if (missing.length) {
+    console.error(`[verify-smtp] --remote 缺少环境变量：${missing.join(', ')}`);
+    console.error('  例：SMTP_HOST=smtp.example.edu.cn SMTP_PORT=465 SMTP_USER=... SMTP_PASS=... SMTP_FROM="支部系统 <noreply@example.edu.cn>" SMTP_TO=secretary@example.edu.cn');
+    process.exit(2);
+  }
+  process.env.MAIL_ENABLED = 'true';
+  const started = Date.now();
+  const mailer = await import(`../services/mailer.js?remote=${Date.now()}`);
+  const sent = await mailer.sendMail({
+    to: process.env.SMTP_TO,
+    subject: '上线前 SMTP 实投验证',
+    text: `这是一封上线前通道验证邮件（${new Date().toISOString()}）。收到即表示第三方 SMTP 实投可用。`,
+  });
+  const elapsed = Date.now() - started;
+  const ok = sent.ok === true;
+  const lines = [
+    '',
+    `## 远端实投（${today}）`,
+    '',
+    `- 命令：\`cd server; node scripts/verify-smtp.mjs --remote\``,
+    `- 结果：**${ok ? '通过' : '未通过'}** · 收件 ${String(process.env.SMTP_TO).replace(/^(.{2}).*(@.*)$/, '$1***$2')} · ${elapsed}ms`,
+    `- 服务端：${process.env.SMTP_HOST}:${process.env.SMTP_PORT} · TLS=${process.env.SMTP_TLS || '(缺省)'}`,
+    `- 错误：${ok ? '无' : (sent.error || '未知')}`,
+    '',
+  ];
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.appendFileSync(OUT, lines.join('\n'));
+  console.log(`[verify-smtp] 远端实投 ${ok ? '通过' : '未通过'} · ${elapsed}ms · 证据 ${path.relative(REPO, OUT)}`);
+  process.exit(ok ? 0 : 1);
+}
+
 const sink = await startSink({ user: 'ci', pass: 'ci-pass' });
 
 function setEnv(extra) {
@@ -79,7 +116,7 @@ const lines = [
   '|---|---|---|',
   ...results.map((row) => `| ${row.name} | ${row.ok ? '✅' : '❌'} | ${row.detail} |`),
   '',
-  `- 服务商实投复跑：\`MFTP=...\`（提供 \`SMTP_HOST/PORT/USER/PASS/TLS\` 后重跑同一脚本，结果追加本表）。`,
+  `- 服务商实投复跑：提供 \`SMTP_HOST/PORT/USER/PASS/FROM\` 与 \`SMTP_TO\` 后执行 \`node scripts/verify-smtp.mjs --remote\`（结果追加本页「远端实投」段）。`,
   '',
 ];
 fs.mkdirSync(path.dirname(OUT), { recursive: true });

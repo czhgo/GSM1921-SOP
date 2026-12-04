@@ -3,7 +3,7 @@ title: "工程化评估与改造行动线"
 type: audit_report
 role: "[工程师]+[AI]"
 created: 2026-09-03
-last_updated: "2026-12-03"
+last_updated: "2026-12-04"
 status: active
 layer: reference
 related_files: [content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md, content/04_web_design/contracts/WORKFLOW_BLOCK_CONTRACT.md, content/04_web_design/contracts/PARTY_COMMITTEE_DESIGN.md, content/04_web_design/module/SOP_WEBSITE_GUIDE.md, content/04_web_design/deploy/DEPLOYMENT_GUIDE.md, .ctx/REVIEW_QUEUE.md, CLAUDE.md, content/03_doc_system/DOC_MAP.md, content/insights/README.md, content/insights/工程与AI协作的全栈实践.md, server/README.md, docs/help.html]
@@ -28,7 +28,7 @@ related_files: [content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md, conte
 | 最小三成本体验（含前端与交互） | **76 / 100** | 46 页签 **P0 0 / P1 0 / P2 0 / exception 34**（2026-12-03 全站复跑）；F1–F8 全绿；跳转 fail-closed、活动详情四段、卡头单源、三份前端契约；页签 IA **A 40 / B 6 / C 0**；手机验收台把真人动作压到 3 次点击。**2026-12-02 `D-949`**：五个 `.todo` 页签列表与详情合卡（5→4），超 4 块页签 **14→9**。残项：真人签收未完成、9 个超 4 块页签均登记例外。 |
 | 测试与发布质量 | **73 / 100** | daily **32 文件 / 267 断言**；guards **80 文件 / 915 断言**（静态 `test()` 调用点口径）；四层 runner 由 registry 单一源驱动；CI run `45573630775`（daily / deploy-verify / install-linux 三 job success，push `f3c94848b`）。**2026-12-02 `D-947`**：`test:coverage` 首次读数 **line 64.78% / branch 69.11% / funcs 44.40%**；`test:smoke` 29.3s；`test:changed --since` 域映射（692 场景 49 改动 → 51 测试）。残项：full 刚恢复全绿（本批修掉 12 处夹具/守卫漂移，说明测试维护长期滞后）、nightly 四片 run `45528018581` 均止于 Playwright 安装步（环境类，断言未执行）、审计脚本不进 daily。 |
 | 架构与可维护性（原「架构复杂度与变更成本」） | **73 / 100** | `write-policy-matrix` 为写权限唯一机读源；契约落 `content/04_web_design/contracts/`；四层 runner 单源；壳层尺寸已单表（`DS_03 §12.7`）。**2026-12-02 `D-948`**：矩阵行号证据 **35→0**，全部改 `::符号` 锚（守卫行号引用为 0）。残项：双适配器未收敛、组件散件触发制（`B-541-7`）、守卫台账与代码同步成本仍高（符号锚已消行号漂移）。 |
-| 运行、部署与跨组织复用 | **70 / 100** | 换轨逐表 sha256 一致（批次 527）；生产空库 `preflight-cutover --strict` exit 0 / 警告 0；迁移前备份；`start:review` 独立库；`deploy/verify-linux.sh` 6/6；Linux CI `install-linux` 全链绿（run `45479385134`）；备份 `integrity_check=ok`；`npm audit --omit=dev` **0**。残项：systemd / useradd / cron / nginx 真机段未验。 |
+| 运行、部署与跨组织复用 | **70 / 100** | 换轨逐表 sha256 一致（批次 527）；生产空库 `preflight-cutover --strict` exit 0 / 警告 0；迁移前备份；`start:review` 独立库；`deploy/verify-linux.sh` 7/7；Linux CI `install-linux` 全链绿（run `45573630775`）；备份 `integrity_check=ok`；`npm audit --omit=dev` **0**。残项：systemd / useradd / cron / nginx 真机段未验。 |
 
 ### 评分锚点
 
@@ -95,7 +95,7 @@ related_files: [content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md, conte
 
 ### 2.6 运行、部署与跨组织复用 —— 70/100
 
-**证据**：换轨闭环实测逐表行数与 sha256 一致（批次 527）；生产空库首启补 6 角色账号后 `preflight-cutover --strict` **exit 0 / 警告 0**；`user_version` 拒绝降级；迁移前备份；`start:review` 隔离演示库；production 单支部断言；`deploy/verify-linux.sh` **6/6**。
+**证据**：换轨闭环实测逐表行数与 sha256 一致（批次 527）；生产空库首启补 6 角色账号后 `preflight-cutover --strict` **exit 0 / 警告 0**；`user_version` 拒绝降级；迁移前备份；`start:review` 隔离演示库；production 单支部断言；`deploy/verify-linux.sh` **7/7**。
 **残项**：`L-02` 的 systemd / useradd / cron / nginx 真机段未验（CI 已覆盖无 systemd 安装/更新）；nightly 四片 run `45528018581` 止于 Playwright 安装步（环境类）；附件 / 会话按 runbook 另搬；多支部开关未开（读面已接线，见 2.2）。备份 `integrity_check=ok`、`npm audit --omit=dev` 0。
 **下一改进项**（`B-603-6`）：`L-02` 真机四段按 `CUTOVER_RUNBOOK §12` 逐条取读数；nightly 在 main push 后按定时补 run id；多支部开关另需支书裁定（`D-849` / `D-889`）。复评触发：真机任一段跑通。
 
@@ -216,7 +216,7 @@ related_files: [content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md, conte
 
 | 编号 | 残项 | 状态 | 下一动作 / 指针 |
 |---|---|---|---|
-| L-02 | Linux 真机 `install.sh` / `update.sh` 未验 | 外部门 | 见下表；容器侧 `deploy/verify-linux.sh` 6/6 |
+| L-02 | Linux 真机 `install.sh` / `update.sh` 未验 | 外部门 | 见下表；容器侧 `deploy/verify-linux.sh` 7/7 |
 | L-13 | 页签 IA **A 40 / B 6 / C 0** | backlog | 按 `.ctx/evidence/2026-11-08/tab-review-ledger.md §四` 排批（剩余 8 条；F-2 待支书裁定 `P-5`） |
 | L-14 / L-15 | 工作流块停用 / 画布 UI | backlog | 先出方案（`WORKFLOW_BLOCK_CONTRACT §8.4`）；批次 618 的配置面改法已按 `D-921` 回滚 |
 | L-17 | SQLite 宽表与索引 | backlog | `cd server; npm run probe:scale`（现读数：最大 679 行 / p95 ≤ 5.2ms，未触发）；单表 ≥ 1 万行或 p95 > 200ms 触发 `MIGRATIONS v2` |
@@ -231,11 +231,11 @@ related_files: [content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md, conte
 
 | 编号 | 事项 | 责任人 | 证据口径 | 复评触发 |
 |---|---|---|---|---|
-| L-02 | Linux 真机跑 `install.sh` / `install.ps1`（WSL 或测试机）/ `update.sh` | 支书授权，AI 出命令 | **批次 607 已取**：Windows 本机 exit 0 ＋ `/login.html` 200 ＋ uploads 可写；Linux CI `install-linux` job 全链成功（run `45573630775`，读数 `.ctx/evidence/2026-11-23/deploy-l02.md`）；systemd / useradd / cron / nginx 反代仍待真机 | 每次改动 `deploy/**` 或发布包白名单后 |
-| CI | 首次 GitHub Actions run id（daily ＋ nightly 四片） | 支书提供仓库访问 | **daily ＋ deploy-verify ＋ install-linux 已取 run id `45573630775`（三 job success，2026-11-25 push `f3c94848b`）**；nightly 四片 run `45528018581` 四 job 均止于「安装 Playwright 浏览器」步（环境类，待重跑） | 首次 push 后；此后每次 workflow 改动 |
-| 签收 | 真人（支书 / 支委）在 review 档完整走一遍上线路径并签收 | 支书 | 签收记录（日期 ＋ 账号 ＋ 走过页面清单）写 `.ctx/evidence/`；**批次 607 已备 `/signoff` 页**（勾选即写入证据，含 UA / 视口） | 每轮候选发布前 |
-| SMTP | 真实邮件服务器实投（非 mock） | 支书提供凭据 | **批次 607 已取本机真实 SMTP 协议读数**（正常投递 / 认证失败 535 / 连接超时，`.ctx/evidence/2026-11-24/smtp.md`）；第三方服务商实投仍待支书提供 `SMTP_*` 后加 `--remote` 复跑 | 邮件通道配置或 `mailer*` 改动后 |
-| M-01 | 移动端三任务：看通知并回执 / 表决投票 / 查看考勤（375 / 390 两档） | 支书提供真机 | 三任务各走通一次；无横向滚动、可交互文字 ≥13px、命中区 ≥44。**批次 607 已备手机验收台**（`cd server; npm run acceptance` → 手机打开 `/mobile`，自动记录 UA / 视口 / 时间）；批次 617 复启 `:3100`（`http://10.7.191.182:3100/mobile`）。已记 3 条本机浏览器读数（`.ctx/evidence/2026-11-24/mobile-acceptance.md`，视口 1542×705 非手机档，不构成 M-01 通过）；真机点击仍待支书完成 | 每次改动移动端布局或 `.vote-btn` 命中区后 |
+| L-02 | Linux 真机跑 `install.sh` / `install.ps1`（WSL 或测试机）/ `update.sh` | 支书授权，AI 出命令 | **批次 607 已取**：Windows 本机 exit 0 ＋ `/login.html` 200 ＋ uploads 可写；Linux CI `install-linux` job 全链成功（run `45573630775`，读数 `.ctx/evidence/2026-11-23/deploy-l02.md`）。**批次 698 代码审查**：env 模板 4 处行内注释已移行（systemd `EnvironmentFile` 不支持行内注释）；`cp -a` 兜底可能覆盖 data.db ⇒ 改无 rsync 明确失败；`package.mjs --out` 支持绝对路径（Windows 跨盘）；本机 `verify-linux` **7/7**、模板契约 **24 项**。systemd / useradd / cron / nginx 反代仍待真机 | 每次改动 `deploy/**` 或发布包白名单后 |
+| CI | 首次 GitHub Actions run id（daily ＋ nightly 四片） | 支书提供仓库访问 | **daily ＋ deploy-verify ＋ install-linux 已取 run id `45573630775`（三 job success，2026-11-25 push `f3c94848b`）**；nightly 四片 run `45528018581` 四 job 均止于「安装 Playwright 浏览器」步（环境类）。**批次 698 代码审查**：安装步加 3 次重试；`suite-shard` **4/4**；本机片 1 实跑 **895s**（读数 `.ctx/evidence/2026-12-04/nightly-shard1.md`；红项均归陈旧路径 / 行号 / 断言，逐文件复验绿）；真实四片 run id 仍待 push 后取 | 首次 push 后；此后每次 workflow 改动 |
+| 签收 | 真人（支书 / 支委）在 review 档完整走一遍上线路径并签收 | 支书 | 签收记录（日期 ＋ 账号 ＋ 走过页面清单）写 `.ctx/evidence/`；**批次 607 已备 `/signoff` 页**（勾选即写入证据，含 UA / 视口）；**批次 698** 增必填校验（账号 / YYYY-MM-DD / ≥1 页；不满足 400 且不写证据），GET 200、空签收 400 已验 | 每轮候选发布前 |
+| SMTP | 真实邮件服务器实投（非 mock） | 支书提供凭据 | **批次 607 已取本机真实 SMTP 协议读数**（正常投递 / 认证失败 535 / 连接超时，`.ctx/evidence/2026-11-24/smtp.md`）；**批次 698** `--remote` 已实现（缺 `SMTP_HOST/PORT/USER/PASS/FROM` 或 `SMTP_TO` 时非 0 并打印清单；本地三样本 3/3，`.ctx/evidence/2026-12-04/smtp.md`）；第三方实投仍待支书提供凭据 | 邮件通道配置或 `mailer*` 改动后 |
+| M-01 | 移动端三任务：看通知并回执 / 表决投票 / 查看考勤（375 / 390 两档） | 支书提供真机 | 三任务各走通一次；无横向滚动、可交互文字 ≥13px、命中区 ≥44。**批次 607 已备手机验收台**（`cd server; npm run acceptance` → 手机打开 `/mobile`，自动记录 UA / 视口 / 时间）；批次 617 复启 `:3100`（`http://10.7.191.182:3100/mobile`）。已记 3 条本机浏览器读数（`.ctx/evidence/2026-11-24/mobile-acceptance.md`，视口 1542×705 非手机档，不构成 M-01 通过）；**批次 698** 验收台增「手机档」判定（宽 320–480 才算）；375/390 自动化对照：验收台 / 登录 / 组长台 / 通知页**均无横向滚动**（`.ctx/evidence/2026-12-04/mobile-auto.md`），命中区存在 <44（登录按钮 36 / 输入 40 / 组长页签 22）⇒ 登记 `P-12` 待裁；真机点击仍待支书完成 | 每次改动移动端布局或 `.vote-btn` 命中区后 |
 
 **执行顺序**：① 外部门五项由支书授权后一次性补齐（只阻断上线）；② backlog 只登记、触发即做；③ 本表只归总残项与顺序，不改 §一 / §二 / §五 的评分与论证。
 
@@ -266,7 +266,7 @@ related_files: [content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md, conte
 | 最小三成本体验 | §2.3 ＋ 46 页签审计读数 ＋ `.ctx/evidence/2026-11-21/density-8pages.md` | 不设数字目标：调色板状态文字（291 处 / 56 文件）与手拼徽章（43 文件）逐文件不超基线、不出现新文件（`B-603-3`） |
 | 测试与发布质量 | §2.5 读数（daily 267 断言 / guards 915 断言）＋ `test-tier-registry.mjs` ＋ 批次 617 full 三通道绿 | EA 读数 ≡ registry 已收口（`evaluation-asset-guard::⑤`）；余 CI run id（外部门） |
 | 架构与可维护性 | §2.4 ＋ `D-888` 键级隔离 ＋ 三份契约 ＋ `STRUCTURE_TARGET.md`（批次 643） | 对象模型单一源已收口（同 2.1）；结构 S1–S4 已完成（批次 665–685，8/8 枚举目标 ＋ 数值目标 E6 12 条达成）；`server/routes` **11,525 → 5,990（≤6k 达成，E8 固化；批次 687–692）**；余 `B-541-7` 组件散件随改动收敛 |
-| 运行、部署与跨组织复用 | §2.6 ＋ 批次 527 换轨读数 ＋ `deploy/verify-linux.sh` 6/6 | `L-02` 真机三步 ＋ `deploy-verify` run id（外部门） |
+| 运行、部署与跨组织复用 | §2.6 ＋ 批次 527 换轨读数 ＋ `deploy/verify-linux.sh` 7/7 | `L-02` 真机三步 ＋ `deploy-verify` run id（外部门） |
 | 前端美学专项 | `D-893` ＋ `D-896`~`D-898` ＋ `card-consistency-guard` / `spacing-ratchet-guard` / 三份新守卫基线 | 不设数字目标；逐文件不超基线、不出现新文件；8 页读数复尺 |
 | 台账与投影 | `ACTIVE_CONTEXT §3` ＋ `REVIEW_QUEUE` ＋ `.ctx/TIMESTAMPS.md` | 已作废项不得在任何 open 列表复现（批次 580 `D-892` 对账结论） |
 

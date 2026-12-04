@@ -14,7 +14,7 @@ import { showToast, escHtml as esc, flashHighlight, smoothScroll } from '../../.
 //   inspection / attendance 统一）；本文件只保留落点出口 `executeTodoAction`。
 import { resolveTodoAction } from '../../../core/domain/todo-actions.js?v=20261120a';
 import { executeTodoAction, goToWorkspaceTab } from '../../../core/session/workspace-nav.js?v=20261120a';
-import { createTodoTab, createUrgeController } from '../../../components/record/todo-tab-shell.js?v=20261202a';
+import { createTodoTab, createUrgeController } from '../../../components/record/todo-tab-shell.js?v=20261120a';
 // 本位 nudge 单一源（2026-09-27：材料催办 → 组织委员为本位；支书 / 副支书催办属例外代办）
 import { confirmNudge } from '../../../components/ui/modal.js?v=20261120a';
 import { TodoStore, seedTodos, TodoCategory, REALTIME_GROUP_DOMAIN, WORK_DOMAIN } from '../../../services/governance/todo.js?v=20261120a';

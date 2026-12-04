@@ -6,7 +6,7 @@
 //    node deploy/package.mjs                 # 生成到 dist/（**不带** node_modules；目标机跑 npm ci --omit=dev）
 //    node deploy/package.mjs --with-deps     # 连 node_modules 一起打（目标机无外网时用）
 //    node deploy/package.mjs --keep-mock     # **保留**演示名单（只用于内部演示包；生产**不要**加）
-//    node deploy/package.mjs --out <目录>
+//    node deploy/package.mjs --out <目录>    # 相对路径按仓库根解析；绝对路径原样使用（批次 698 修跨盘）
 //
 //  为什么要有它（2026-09-29 批次 269–270 · 部署前筹备）：
 //    ① **应用根＝仓库根**：`server/app.js` 同源托管 `../docs` ⇒ `docs/` 与 `server/` **必须是兄弟目录**，
@@ -29,7 +29,10 @@ const argv = process.argv.slice(2);
 const WITH_DEPS = argv.includes('--with-deps');
 const KEEP_MOCK = argv.includes('--keep-mock');
 const outArg = argv.indexOf('--out');
-const OUT_DIR = path.join(ROOT, outArg === -1 ? 'dist' : argv[outArg + 1]);
+const outValue = outArg === -1 ? 'dist' : argv[outArg + 1];
+// 绝对路径原样使用：Windows Git Bash 下临时目录可能在另一盘，path.relative 会退化成绝对路径，
+// 若再拼 ROOT 就得到 `D:\repo\C:\...`（批次 698 实测）。相对路径仍按仓库根解析，默认 dist/ 不变。
+const OUT_DIR = path.isAbsolute(outValue) ? outValue : path.join(ROOT, outValue);
 
 // ── 白名单：包内**只允许**这些（相对仓库根）──────────────────────
 const INCLUDE = [

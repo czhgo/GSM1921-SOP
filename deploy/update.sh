@@ -29,6 +29,7 @@ say() { printf '\n\033[1m== %s\033[0m\n' "$*"; }
 
 [ -n "$NEW_PKG" ] || die "用法：bash deploy/update.sh <新包解包目录>"
 [ -f "$NEW_PKG/server/server.js" ] || die "新包不完整（找不到 $NEW_PKG/server/server.js）"
+command -v rsync >/dev/null || die "未找到 rsync——更新脚本靠它排除 data.db / uploads / backups；请先装 rsync"
 say "① 新包：$NEW_PKG"
 
 say "② 备份（先备份再动，A.2 第 6 条）"

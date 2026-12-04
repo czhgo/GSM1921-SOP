@@ -2,13 +2,29 @@
 title: "2026年11月执行日志"
 type: execution_log
 role: "[工程师]+[AI]"
-last_updated: "2026-12-02"
+last_updated: "2026-12-04"
 status: active
 ---
 
 # 2026年11月执行日志
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
+
+## 批次 698（2026-12-04）· 外部门先做代码审查：部署跨盘 / nightly / SMTP / 验收台 ＋ Gate A 闭环
+
+- **为什么**：支书要求「外部门能用代码测试的，先用代码审查与自动执行检查」。五项里只有真实 Linux systemd/useradd/nginx、第三方邮件账号、真人手机与真人签收不可代做；其余先在代码面验。
+- **部署（L-02）**：发现 `install.sh` 与 `env.production.example` 把 `#` 注释写在赋值行末尾——systemd `EnvironmentFile` 不支持行内注释，真机会把空格与注释算进口令（CI 用 shell source 却会当注释，故一直绿）。已把 4 处注释移到上一行；`verify-templates` 新增「赋值行不得含行内 `#`」断言（24 项）。`install.sh` 的 `cp -a` 兜底无法排除 data.db，改为无 rsync 明确失败；`update.sh` 同加 rsync 检查。
+- **Windows 跨盘**：`verify-linux.sh` 第⑥步在 C 盘临时目录 + D 盘仓库时，`path.relative` 退化为绝对路径，`package.mjs` 再拼仓库根 ⇒ `D:\repo\C:\...`。`package.mjs --out` 改为绝对路径直用；verify-linux 直接传 `$TMP_WIN/pkg`。**复跑 7/7**。
+- **nightly**：Playwright 安装步加 3 次重试（15s 间隔，失败仍红）；`suite-shard` **4/4**；本机片 1 实跑 **895s**（读数 `.ctx/evidence/2026-12-04/nightly-shard1.md`）。同时修一条陈旧断言：`capability-registry` 仍匹配 S4 前的 `_renderCapabilityDenied`，改为当前单一源 `renderCapabilityDenied`（判据不变）。
+- **SMTP**：`verify-smtp.mjs` 增 `--remote`（读 `SMTP_HOST/PORT/USER/PASS/FROM` ＋ `SMTP_TO`；缺项非 0 并打印清单；齐备才发 1 封并追加证据）。本地三样本 **3/3**；无凭据 `--remote` 退出 **2**（不假发）。
+- **验收台**：`/api/mobile` 增「手机档」判定（宽 320–480 才算）；页面删掉未实现的「自动化 375/390」承诺；`/api/signoff` 增必填校验（账号 / YYYY-MM-DD / ≥1 页，不满足 400 且不写证据）。GET `/mobile` `/signoff` 200、空签收 400。
+- **M-01 自动化对照**：375/390 打开验收台 / 登录 / 组长台 / 通知页，**两档均无横向滚动**（`.ctx/evidence/2026-12-04/mobile-auto.md`）；命中区有 <44（登录按钮 36 / 输入 40 / 组长页签 22），登记 `P-12` 待裁，未改 UI。
+- **Gate A 闭环**：一次性脚本（不入库）走通 支书建活动 → 工作分工登记考察对象 → 纪检上传考察 → 支书确认 → 支书归档；5 步全 2xx，考察 `confirmed`、活动 `archived`、该活动任务全 `completed`、归档记录在（`.ctx/evidence/2026-12-04/gate-a-loop.md`）。
+- **真机片 1 发现的第二类缺陷**：`activity.html` / `taskforce.html` / `messages.html` 等 6 页的 `<link rel="modulepreload">` 仍指 S4 前的 `components/governance/pickers.js`、`organizer-transfer.js`、`signup-panel.js`、`vote-widget.js`、`workgroup-member-editor.js`，全部 404；`form-loop-sweep` 把「未捕获脚本错误」判红。`link-integrity` 最终列出 **8 页 19 处**（含 `index` / `wizard` / `branch-config` / `person` / `party-committee-meeting`）全部 404；已改到实际路径（`panels/` / `pickers/` / `views/` / `wizard/`）。同轮还修 `MODULE_UI_DESIGN.md` 指向已隔离的 `ABOUT_PAGE_DESIGN.md`（`D-950` 漏改）。`link-integrity` 复跑 **5/5**。
+- **版本戳单一源**：`version-stamp::S3/S6/S7` 实测 2 个活动戳——批次 694（`D-949`）只把 6 个 `entries/tabs/*/todo-tab.js` 的 shell import 改成 `?v=20261202a`，而实际加载链（六个 `capabilities/*-workspace.js`）与全仓其余 **1824 处**仍是 `?v=20261120a`。已把 6 处改回 `20261120a`（不改产品行为；缓存失效仍由发布前 `release:stamp` 全链 bump 负责），`version-stamp` 复跑 **21/21**。
+- **片 1 红项单跑复验**：`version-stamp` **21/21** · `link-integrity` **5/5** · `form-loop-sweep`（`FORM_LOOP_TABS=通知发布` 降频，S0–S7 全跑）**12/12** · `doc-lifecycle` **54/54**。按 `H25`「红项先单跑定位」未重跑整片；全片复跑留给 push 前 / 夜间四片。
+- **读数**：`test:changed -- --since HEAD` **64 个测试文件全绿（228.5s；39 个改动文件选中）**；`test:daily` **270 全绿（139.8s）**；`doc-consistency` **23/23**。
+- **边界**：不放宽写门、不改产品页面形态；一次性脚本与 Playwright 均不入库；不 push（`D-935`）。
 
 ## 批次 697（2026-12-03）· Gate A 真机：活动发布假失败修复
 

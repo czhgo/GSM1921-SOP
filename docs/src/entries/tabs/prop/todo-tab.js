@@ -5,7 +5,7 @@
 // 确认位唯一化 = 交接到本台的待办行内「确认接收」（现行交接类型均不指向宣传台，本分支为兜底）。
 
 import { showToast, flashHighlight, smoothScroll } from '../../../core/base/utils.js?v=20261120a';
-import { createTodoTab } from '../../../components/record/todo-tab-shell.js?v=20261202a';
+import { createTodoTab } from '../../../components/record/todo-tab-shell.js?v=20261120a';
 import { tryDirectJump } from '../../../components/record/todo-jump.js?v=20261120a';
 import { HandoffStore } from '../../../services/governance/handoff.js?v=20261120a';
 // 2026-11-01 批次 524（#7）：主行动落点由动作表声明，页签切换走统一导航；

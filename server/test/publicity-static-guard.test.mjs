@@ -44,7 +44,8 @@ function stripJsComments(src) {
 const PUBLIC_HTML = ['docs/index.html', 'docs/login.html', 'docs/help.html'];
 /** 面②：三份**用户可见面**的 JS（注释行跳过） */
 const VISIBLE_JS = [
-  'docs/src/entries/pages/about-entry.js',
+  // 2026-12-04 批次 698：About 已按 D-950 隔离到 archive/about/，不在站点可见面内。
+
   'docs/src/components/shell/workspace-shell.js',
   'docs/src/data/data-adapter.js',
 ];
