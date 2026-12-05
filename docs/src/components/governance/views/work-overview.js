@@ -59,6 +59,7 @@ import { PROP_TASKS_SEED } from '../../../data/mock/prop.js?v=20261120a';
 import { getBranchIdOfPerson, getBranchWorkforce } from '../../../services/branch/branch.js?v=20261120a';
 import { ROLE_OVERVIEW_CONFIG, _gap, _daysOverdue, _isTaskforceGroup, _isGroupActivity, _roleLabel, _groupDomain } from './work-overview-config.js?v=20261120a';
 import { renderSubordinateStrip, renderSecretaryTaskInfo } from './work-overview-secretary.js?v=20261120a';
+import { renderRoleInfo, renderTaskInfoGrid } from './work-overview-role-info.js?v=20261120a';
 
 // 在办下钻详情目标（支书 2026-08-10 裁定：概况「在办」可下钻到活动/专班只读详情）
 let _woDetail = null; // { kind: 'activity' | 'taskforce', id } | null
@@ -241,6 +242,12 @@ async function _renderOverviewContent(container, { role, personId, accent = '#B9
     ? `已过截止 ${totals.pastDeadline}（进行中待办，未计入逾期）`
     : '';
 
+  // 2026-12-05 批次 702：其余五台的任务流卡与信息流卡共用一个 grid（块数仍为基线值）。
+  const taskCardHtml = `<section id="wo-actions" class="card rounded-xl card-standard" data-wo-layer="actions" aria-label="待我处理">
+        ${renderCardHeader({ title: ACTIONS_TITLE })}
+        ${myActionsHtml}
+      </section>`;
+
   container.innerHTML = `
     <div class="stack-page" data-wo-role="${esc(role)}">
 
@@ -256,7 +263,12 @@ async function _renderOverviewContent(container, { role, personId, accent = '#B9
 
       ${isSecretary
         ? renderSecretaryTaskInfo({ myActionsHtml, subordinateGroups: ctx.subordinateGroups, extraSections, ctx, personId })
-        : ''}
+        : renderTaskInfoGrid({
+          taskCardHtml,
+          infoCardHtml: renderRoleInfo({ role, ctx }),
+          infoFirst: role === 'org-commissioner' || role === 'leader',
+          role,
+        })}
 
       <div id="wo-lines" class="card rounded-xl card-standard stack-section card--static" data-wo-layer="lines">
         ${renderCardHeader({ title: '工作分工' })}
@@ -274,13 +286,6 @@ async function _renderOverviewContent(container, { role, personId, accent = '#B9
           </table>
         </div>
       </div>
-
-      ${isSecretary
-        ? ''
-        : `<div id="wo-actions" class="card rounded-xl card-standard stack-section card--static" data-wo-layer="actions">
-        ${renderCardHeader({ title: ACTIONS_TITLE })}
-        ${myActionsHtml}
-      </div>`}
 
       ${doneItems.length ? `<div class="card rounded-xl card-standard stack-section card--static disclosure-host" data-wo-layer="done">
         ${renderCardHeader({ title: '我已处理', titleId: 'wo-done-title', meta: `共 ${doneItems.length} 条` })}

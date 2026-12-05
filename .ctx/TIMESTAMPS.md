@@ -331,7 +331,7 @@ dynamic_role:
 
 | 文件路径 | last_updated | 移入归档日 | 角色 | 备注 |
 | --------- | ------------- | -------- | ------ | ------ |
-| docs/src/styles.css | 2026-11-25 | — | [工程师]+[AI] | 全站样式单一源；批次 603 SD-513 壳层两档；批次 604 补 `touch-action` / 抽屉 `overscroll-behavior`（`D-914`）；批次 638 增 `.modal-note` / `.detail-signup-cta` |
+| docs/src/styles.css | 2026-11-25 | — | [工程师]+[AI] | 全站样式单一源；批次 604 补 `touch-action` / 抽屉 `overscroll-behavior`（`D-914`）；批次 638 增 `.modal-note` / `.detail-signup-cta` |
 | docs/src/about.css | 2026-09-28 | — | [工程师]+[AI] | 🗑️ 已迁移 `archive/about/`（`D-950`） |
 
 ### docs/scripts/
@@ -511,5 +511,6 @@ dynamic_role:
 | docs/src/components/governance/views/work-overview.js | 2026-12-05 | — | [工程师]+[AI] | 六台工作概况唯一渲染源 |
 | docs/src/components/governance/views/work-overview-config.js | 2026-12-05 | — | [工程师]+[AI] | 批次 701 |
 | docs/src/components/governance/views/work-overview-secretary.js | 2026-12-05 | — | [工程师]+[AI] | 批次 701 |
+| docs/src/components/governance/views/work-overview-role-info.js | 2026-12-05 | — | [工程师]+[AI] | 批次 702 |
 | docs/src/entries/tabs/org/taskforce-tab-review.js | 2026-12-05 | — | [工程师]+[AI] | 批次 701 |
 | docs/src/components/feedback/issue-detail.js | 2026-09-28 | — | [工程师]+[AI] | **（2026-09-28 批次 225：存量色彩清理——` |
