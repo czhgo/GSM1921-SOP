@@ -37,7 +37,7 @@ dynamic_role:
 
 | 文件路径 | last_updated | 移入归档日 | 角色 | 备注 |
 | --------- | ------------- | -------- | ------ | ------ |
-| README.md | 2026-11-26 | — | [用户]+[AI] | 产品 README：是什么 / 给谁用 / 三分钟试用 / 部署 / 去哪深入 ＋ 附录（功能地图 · 真机台账 · 开发路径指针）；批次 642 重排 |
+| README.md | 2026-12-05 | — | [用户]+[AI] | 产品 README（是什么 / 给谁用 / 试用 / 部署 / 附录）；批次 700 真机台账改 136 校验点 / 104 可自动化 / 60 条真机闭环 |
 | README-members.md | 2026-10-16 | — | [用户]+[AI] | 支部成员版说明；匿名反馈为登录后的支部内闭环，处置权不含揭名权（`D-824`）。 |
 | README-server.md | 2026-12-02 | — | [用户]+[AI] | 后端对接说明书；括注符号（`D-922`）＋ 测试读数指针（批次 642）＋ 数据/安全路径改到 `server/data` / `security/gates`（批次 687–688） |
 | CLAUDE.md | 2026-12-04 | — | [工程师]+[AI] | 宪法＋路由：`H10.4` 判例转规范须给判据（`D-930`）· `H25` 机检只定位（`D-941`）· `H20.3-7` 人工核三列呈现（`D-942`）；`H20.5` / `H40.4` / `H30` 见 `D-923`；丙部 P-10/P-11 已归档（D-946/D-952），P-12 待裁 |
@@ -131,7 +131,7 @@ dynamic_role:
 | content/03_doc_system/ARCHITECTURE.md | 2026-12-03 | — | [工程师]+[AI] | 核心架构与单一事实源（2026-09-25 三份合一）；结构树与白名单对齐；批次 693 补 `server/data` / `security` 三行。 |
 | content/03_doc_system/STRUCTURE_TARGET.md | 2026-12-02 | — | [工程师]+[AI] | 结构目标 ADR（`D-942`）：设计原则 / 目标树 / 迁移批次与验收；批次 693 E8 与 routes 5,990 改准。 |
 | content/03_doc_system/DOC_MAP.md | 2026-12-03 | — | [工程师]+[AI] | 全局文档导航：五类载体索引 ＋ 目录作用表；批次 693 目录表补 `server/data` / `security`。 |
-| content/03_doc_system/NUMBERING_REGISTRY.md | 2026-12-05 | — | [工程师]+[AI] | 编号注册表（全仓唯一分配器）：SD 71 条清单 ＋ 分配流水；规则正文在 `OPERATIONS_GUIDE §9.6/§9.7`；机检 `numbering-audit`；D 下一号 954（批次 699 落 D-953）；SD 下一号 607（批次 699 立 SD-606） |
+| content/03_doc_system/NUMBERING_REGISTRY.md | 2026-12-05 | — | [工程师]+[AI] | 编号注册表（全仓唯一分配器）：SD 71 条清单 ＋ 分配流水；规则正文在 `OPERATIONS_GUIDE §9.6/§9.7`；机检 `numbering-audit`；D 下一号 955（批次 700 落 D-954）；SD 下一号 607（批次 699 立 SD-606） |
 | content/03_doc_system/SSOT_REGISTRY.md | 2026-11-29 | — | [工程师]+[AI] | SSOT 事实登记表：允许重复＝「有对账 ∧ 已登记」；5 条在册 ＋ 5 条不登记理由；机检 `ssot-audit`（S23）；批次 644 改准 §三 第 5 条措辞。 |
 | content/03_doc_system/TERMINOLOGY.md | 2026-11-24 | — | [工程师]+[AI] | 术语表（全仓唯一术语定义源）：20 条 × 9 字段；`OPERATIONS_GUIDE §19` 与 `sop/INDEX.md` 只留指针。 |
 | content/03_doc_system/SSOT_INDEX.md | 2026-09-15 | — | [工程师]+[AI] | 🗑️ **已删除**（**2026-09-25 批次 179（`P.16` 第三批）**：正文**整体并入** `content/03_doc_system/ |

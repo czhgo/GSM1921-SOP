@@ -72,10 +72,11 @@
 //   唯一残留是 `leader-my-dispatch-detail-comment`（原「我的处置」）⇒ 改落「待办」页「我经办的反馈」区，
 //   稳定钩子 `[data-todo-dispatch]` 由 `components/record/todo-tab-shell.js` 输出；**成功路径三判据一条未删**
 //   （填对 → 触发 → 成功提示「评论已添加」＋ 评论真出现在 `#mydispatch-detail`）。台账/流程条数不变。
-export const SITES_BASELINE = 135;
+// 批次 700（D-954）：目录行内任命新增 1 处校验点 + 1 条真机流程 ⇒ 136 / 60。
+export const SITES_BASELINE = 136;
 // 批次 323（2026-10-01）：补 `secretary-calendar-write-inline-grant`（覆盖批次 303 登记却漏纳入流程的
 //   「写入活动·内嵌项目赋权」两处 `machine:true`）⇒ 真机流程 **实有 56 → 57**，基线同批改准为 **57**。
-export const FLOWS_BASELINE = 59;
+export const FLOWS_BASELINE = 60;
 
 // ── 全站字段级必填校验点台账 ────────────────────────────────────────────
 // 字段：{ file, line, field, flow, machine, msg, reason? }
@@ -242,9 +243,9 @@ export const VALIDATION_SITES = [
   // ── 组织委员台 ──
   // 2026-10-03 批次 366（`#10` 单一轴 甲档）：原独立「考察上传」页签降为「人才库」页内折叠动作位
   //   ⇒ `flow` 改「org/人才库·录入考察」；该文件顶部新增 JSDoc（+6 行）⇒ 下列 `line` 同批 +6（`S6` 精确命中）。
-  { file: SRC + 'entries/tabs/org/inspection-tab.js', line: 61, field: '专班', flow: 'org/人才库·录入考察', machine: true, msg: '请选择专班' },
-  { file: SRC + 'entries/tabs/org/inspection-tab.js', line: 294, field: '人员', flow: 'org/人才库·录入考察', machine: true, msg: '请选择人员' },
-  { file: SRC + 'entries/tabs/org/inspection-tab.js', line: 303, field: '考察内容（逐人）', flow: 'org/人才库·录入考察', machine: true, msg: '的考察内容' },
+  { file: SRC + 'entries/tabs/org/inspection-tab.js', line: 64, field: '专班', flow: 'org/人才库·录入考察', machine: true, msg: '请选择专班' },
+  { file: SRC + 'entries/tabs/org/inspection-tab.js', line: 297, field: '人员', flow: 'org/人才库·录入考察', machine: true, msg: '请选择人员' },
+  { file: SRC + 'entries/tabs/org/inspection-tab.js', line: 306, field: '考察内容（逐人）', flow: 'org/人才库·录入考察', machine: true, msg: '的考察内容' },
   // 2026-09-25（赋权按对象归位）：本台 `taskforce` tab 追加「情景③ 专班赋权」分区 ⇒ 该文件上文行号整体 +8
   //   （新增 import / 挂载宿主 / 挂载调用），下列行号按新实况改准（S6：行号须落在文案那一行）。
   // 2026-10-02 批次 343（D 档写口纪律）：该文件 `.taskforce` 私有字段手术改走 `SignupStore.deleteBySource()` ⇒
@@ -259,7 +260,7 @@ export const VALIDATION_SITES = [
   { file: SRC + 'entries/tabs/org/taskforce-tab-blocks.js', line: 413, field: '要代录的成员', flow: 'org/专班管理·代录贡献', machine: true, msg: '请选择要代录的成员' },
   { file: SRC + 'entries/tabs/org/taskforce-tab-blocks.js', line: 573, field: '材料名称', flow: 'org/专班管理·材料', machine: true, msg: '请填写材料名称' },
   { file: SRC + 'entries/tabs/org/taskforce-tab-blocks.js', line: 675, field: '进度说明', flow: 'org/专班管理·添加进度', machine: true, msg: '请填写进度说明' },
-  { file: SRC + 'entries/tabs/org/taskforce-tab-blocks.js', line: 734, field: '专班复盘内容', flow: 'org/专班管理·提交复盘', machine: true, msg: '请填写专班复盘内容' },
+  { file: SRC + 'entries/tabs/org/taskforce-tab-blocks.js', line: 738, field: '专班复盘内容', flow: 'org/专班管理·提交复盘', machine: true, msg: '请填写专班复盘内容' },
 
   // ── 宣传委员台 ──
   { file: SRC + 'entries/tabs/prop/weekly-tab.js', line: 161, field: '归档期次名称', flow: 'prop/档案归档·新增期次', machine: true, msg: '请填写归档期次名称' },
@@ -282,9 +283,11 @@ export const VALIDATION_SITES = [
   { file: SRC + 'entries/tabs/prop/archive-tab-photo.js', line: 272, field: '图片', flow: 'prop/照片墙', machine: true, msg: '请先选择图片' }, // 2026-11-01 Task 5（归档页收敛 ≤4）⇒ 1335 → 1373；批次 564 后按实况改准 ⇒ 1387
 
   // ── 党委台 ──
-  { file: SRC + 'entries/tabs/party-committee/branches-tab.js', line: 287, field: '支部名称', flow: 'party-committee/支部管理·新建', machine: true, msg: '请填写支部名称' },
+  { file: SRC + 'entries/tabs/party-committee/branches-tab.js', line: 381, field: '支部名称', flow: 'party-committee/支部管理·新建', machine: true, msg: '请填写支部名称' },
   { file: SRC + 'entries/pages/branch-config-entry.js', line: 126, field: '支部名称', flow: 'party-committee/支部管理·改名', machine: true, msg: '支部名称不能为空' },
   { file: SRC + 'entries/pages/branch-config-entry.js', line: 150, field: '新任支书', flow: 'party-committee/支部管理·任命', machine: true, msg: '请选择新任支书' },
+  // P-13（批次 700 · D-954）：目录做操作台——运行中支部行内任命（未选人就确认）。
+  { file: SRC + 'entries/tabs/party-committee/branches-tab.js', line: 160, field: '新任支书', flow: 'party-committee/支部管理·行内任命', machine: true, msg: '请选择新任支书' },
   { file: SRC + 'entries/tabs/party-committee/dispatch-tab.js', line: 210, field: '目标支部', flow: 'party-committee/下发通知', machine: true, msg: '请选择至少一个目标支部' },
   { file: SRC + 'entries/tabs/party-committee/dispatch-tab.js', line: 211, field: '标题与正文', flow: 'party-committee/下发通知', machine: true, msg: '请填写标题与正文' },
   // 批次 47-P（2026-09-16）：**党委台 · 上报审批 · 驳回意见**——本条是「**改种子解锁一条**」的首个样本。
@@ -669,6 +672,22 @@ export const MACHINE_FLOWS = [
     submit: [{ click: '#branch-secretary-save' }],
     expect: [
       { file: SRC + 'entries/pages/branch-config-entry.js', field: '新任支书', msg: '请选择新任支书', carrier: '#branch-secretary-picker' },
+    ],
+  },
+  {
+    // P-13（批次 700 · D-954）：目录做操作台——运行中支部行内任命。
+    //   覆盖「未选人就确认」的字段级校验；写链仍复用 appointSecretary。
+    id: 'pc-branch-appoint-inline',
+    page: 'party-committee',
+    tab: '支部管理',
+    open: [
+      { click: '[data-branch-appoint-toggle]' },
+      { waitFor: '[data-branch-appoint-picker] .person-picker-trigger' },
+    ],
+    ready: '[data-branch-appoint-confirm]',
+    submit: [{ click: '[data-branch-appoint-confirm]' }],
+    expect: [
+      { file: SRC + 'entries/tabs/party-committee/branches-tab.js', field: '新任支书', msg: '请选择新任支书', carrier: '[data-branch-appoint-picker]' },
     ],
   },
   {

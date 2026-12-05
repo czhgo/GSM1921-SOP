@@ -266,7 +266,7 @@ mindmap
 
 ## 真机台账与测试
 
-真机表单闭环的校验点由台账登记、由守卫逐条对账（`server/test/form-loop-sweep.test.mjs` 的 `S0–S6` 台账守卫 ＋ `server/test/form-loop-registry.mjs` 的 `SITES_BASELINE`）：台账 `form-loop-registry.mjs` 共 **135** 处校验点（`SITES_BASELINE`）、其中 `machine:true` **103** 条可自动化、`machine:false` **32** 条非自动化逐条写明 reason；台账另有真机流程 **59 条真机闭环**（`FLOWS_BASELINE`）与 17 条真机成功路径。
+真机表单闭环的校验点由台账登记、由守卫逐条对账（`server/test/form-loop-sweep.test.mjs` 的 `S0–S6` 台账守卫 ＋ `server/test/form-loop-registry.mjs` 的 `SITES_BASELINE`）：台账 `form-loop-registry.mjs` 共 **136** 处校验点（`SITES_BASELINE`）、其中 `machine:true` **104** 条可自动化、`machine:false` **32** 条非自动化逐条写明 reason；台账另有真机流程 **60 条真机闭环**（`FLOWS_BASELINE`）与 17 条真机成功路径。
 
 ### 测试
 
@@ -276,7 +276,7 @@ mindmap
 - 性能守卫：`perf-guard.test.mjs`
 - 成员确认/报送：`member-confirmation.test.mjs` / `reset-tier.test.mjs` / `reset-tier-init.test.mjs` / `thought-review.test.mjs` / `roster.test.mjs` / `roster-ui-logic.test.mjs` / `group-view.test.mjs`
 - 治理/审计：`resolution-followup.test.mjs` / `workforce-gate.test.mjs` / `link-integrity.test.mjs`（死链与页面定位）/ `catalog-sync.test.mjs`（**清单类口径同步**：功能目录结构 T1 · 链路键集 T2 · 功能地图 T3 · 表决枚举 T4 · 官方制度链接 T5）
-- **真机普查 / 同类病灶规模守卫**：`page-sweep.test.mjs`（**七台 × 全部 tab 真机普查** ＋ 真机尺规 ＋ 二级视图审次 ＋ 自建列表分页；S0–S3 非空转）· `form-loop-sweep.test.mjs`（**S0–S6** 台账守卫 ＋ **59 条真机闭环** ＋ **17 条真机成功路径**）· `validation-site-coverage.test.mjs`（`V1` **漏登记增量检测**，只降不升）
+- **真机普查 / 同类病灶规模守卫**：`page-sweep.test.mjs`（**七台 × 全部 tab 真机普查** ＋ 真机尺规 ＋ 二级视图审次 ＋ 自建列表分页；S0–S3 非空转）· `form-loop-sweep.test.mjs`（**S0–S6** 台账守卫 ＋ **60 条真机闭环** ＋ **17 条真机成功路径**）· `validation-site-coverage.test.mjs`（`V1` **漏登记增量检测**，只降不升）
 - 口径 / 单一源 / 说明文件守卫（**凡 `DATA_CONSISTENCY_CHECKLIST.md §0.2` 索引引用的守卫都必须登记在本清单**，由 `doc-consistency.test.mjs::S10` 常驻断言——守卫存在却没人看得见＝半个没做）：`filter-row.test.mjs`（S1–S13 + D1–D3）/ `relation-matrix.test.mjs`（S1–S6）/ `party-group.test.mjs`（S1–S4）/ `version-stamp.test.mjs`（S1–S7 + D1–D11）/ `doc-consistency.test.mjs`（S1–S23）/ `doc-lifecycle-guard.test.mjs`（`R-83` F1–F3 ＋ `README-server.md` 引用取证 R1–R6 ＋ 台账备注列预算 N1–N7）/ `ux-guard.test.mjs` / `inspection-loop-e2e.test.mjs` / `member-flow.test.mjs` / `member-persist.test.mjs` / `permission-gate.test.mjs` / `person-consistency.test.mjs`（S1–S4 + D1–D5）/ `id-uniqueness.test.mjs`（S1–S3 + D1–D4）/ `notice-audience.test.mjs`（N1–N8）/ `issue-branch.test.mjs`（S1–S4 + D1–D3）/ `issue-anonymity.test.mjs` / `issue-mock-identity.test.mjs` / `module-load.test.mjs`（E1–E4）/ `click-cost.test.mjs`（C1–C5）/ `mock-integrity.test.mjs`（M1–M2）/ `member-progress.test.mjs` / `pending-writes.test.mjs`（W1–W9）/ `color-ratchet-guard.test.mjs`（H1–H5）/ `style-ratchet-guard.test.mjs`（T1–T4） / `navigation-guard.test.mjs`（L1–L7）/ `import-path-guard.test.mjs`（G1–G3）/ `copy-guard.test.mjs`（N1–N4 · L1–L6 · F1/F2）/ `copy-screen-guard.test.mjs`（M1–M4）/ `copy-anchor-guard-e2e.test.mjs`（A1–A3）/ `mock-api-parity.test.mjs`（S0 / P1–P3）/ `mock-api-parity-structure.test.mjs`（S1–S5 / C3）/ `seed-contract-guard.test.mjs`（C1–C10）/ `seed-drift.test.mjs`（D1–D4）/ `db-migration.test.mjs`（M1–M6）/ `backup-restore.test.mjs`（B1）/ `db-integrity-guard.test.mjs`（G1–G6）/ `policy-config.test.mjs`（R1–R3）/ `block-orchestration.test.mjs`（O1–O5）/ `date-canon-guard.test.mjs`（D1–D2）
 - 测试机制守卫：`suite-shard.test.mjs`（`G1`–`G4`——**分片池并集 ≡ 磁盘全部 e2e 文件**（双向）· 片内文件存在且确为 e2e · 无重叠 · `SHARD_PAGES` 取值域 ≡ 真机 `flow.page` 出现过的页名；**新增 e2e 未归片即红**）
 

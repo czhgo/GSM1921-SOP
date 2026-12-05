@@ -70,7 +70,7 @@ related_files: [CLAUDE.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/logs/]
 
 | ID | 一句话 | 触发条件 | 权威指针 |
 |---|---|---|---|
-| B-541-2 | `L-13` 页签 IA 未闭项（**A 42 / B 4 / C 0**；超 4 块页签已登记例外） | 余 4 条：#1 首屏统计 / #2 超 4 块例外 / #9 任命入口待裁 `P-13` / #10 考察筛选条例外 | `.ctx/evidence/2026-11-08/tab-review-ledger.md §四 / §六` |
+| B-541-2 | `L-13` 页签 IA 未闭项（**A 44 / B 2 / C 0**；超 4 块页签已登记例外） | 余 3 条：#1 工作概况定位 / #2 超 4 块例外 / #10 考察筛选条例外 | `.ctx/evidence/2026-11-08/tab-review-ledger.md §四 / §六` |
 | B-541-4 | `L-15` ＋ `H-24` 画布 UI 与「块决定 tab」（与 `allowedPages` 身份门、页签计数守卫相交） | 支书逐项书面指令 + 原则/规则/判例指针齐备后才编码；定稿前不排批（批次 618 实现已按 `D-921` 回滚） | `content/04_web_design/contracts/WORKFLOW_BLOCK_CONTRACT.md §8.5` |
 | B-541-6 | `L-17` SQLite JSON 宽表、无跨表外键、无业务字段索引 | 任一表行数接近万行，或真机出现慢查询读数（E1 类）时启动 `MIGRATIONS v2` 与索引评估；平时只登记 | `.ctx/ENGINEERING_ASSESSMENT.md §一 阻断级风险 5`；`server/README.md §部署前必知限制 #2` |
 | B-541-7 | `L-18` 单一源组件出口仍有零星散件（徽章 / 选择器等） | 下次改动到该组件域时同批收敛（一改具改）；未动到的散件不提前合并 | `.ctx/ENGINEERING_ASSESSMENT.md §3.3 复核保留` |

@@ -5,6 +5,10 @@ import { mockDB } from '../../../core/domain/domain.js?v=20261120a';
 // 每次渲染现读（members 覆盖层即时吃到），不缓存在模块顶层
 import { PersonStore } from '../../../services/member/person.js?v=20261120a';
 import { createBranch } from '../../../services/branch/branch.js?v=20261120a';
+import { appointSecretary } from '../../../services/branch/appointment.js?v=20261120a';
+import { PersonPicker } from '../../../components/governance/pickers/pickers.js?v=20261120a';
+import { confirmDanger } from '../../../components/ui/modal.js?v=20261120a';
+import { textInput } from '../../../components/ui/forms.js?v=20261120a';
 import { getRosterStats } from '../../../services/member/roster.js?v=20261120a';
 import { showToast, escHtml as esc, getBasePath } from '../../../core/base/utils.js?v=20261120a';
 // T3：运维健康读数失败时按既有单一源翻译成一句人话（`workbench-revision-contract` 钉住上一行 import 形态，故单列一行）
@@ -83,6 +87,95 @@ function branchRosterRow(branchId) {
   row.dataset.branchRosterFor = branchId;
   row.innerHTML = `<td colspan="10" class="bg-gray-50 p-3">${renderBranchRosterRows(branchId)}</td>`;
   return row;
+}
+
+// P-13（批次 700 · `D-954`）：目录做操作台——运行中支部可在目录行内任命支书。
+// 写链仍只复用 `services/branch/appointment.js::appointSecretary`；改名 / 状态 / 名册导入仍留在支部设置页。
+let branchAppointPicker = null;
+
+function clearBranchAppointPicker() {
+  branchAppointPicker?.destroy();
+  branchAppointPicker = null;
+}
+
+/** 目录只取「现任支书」一个人名，不引入成员档案读链（守住「目录不展示个人明细」） */
+function branchPersonName(personId) {
+  if (!personId) return '';
+  return PersonStore.getMembers().find((person) => person.id === personId)?.name || personId;
+}
+
+/** 目录行「任命」：展开 / 收起行内浮窗（一次只开一个，与行内名册同一插入行形态） */
+async function toggleBranchAppoint(button) {
+  const branchRow = button.closest('[data-branch-card]');
+  const branchId = button.dataset.branchId;
+  if (!branchRow || !branchId) return;
+  const openRow = branchRow.nextElementSibling;
+  if (openRow && openRow.classList.contains('branch-appoint-row')) {
+    clearBranchAppointPicker();
+    openRow.remove();
+    button.setAttribute('aria-expanded', 'false');
+    return;
+  }
+  branchRow.parentElement?.querySelectorAll('.branch-appoint-row').forEach((row) => row.remove());
+  clearBranchAppointPicker();
+  button.setAttribute('aria-expanded', 'true');
+  await ensureBranchMembersLoaded(branchId);
+  if (!branchRow.isConnected) return;
+  if (branchRow.nextElementSibling?.classList.contains('branch-appoint-row')) return;
+
+  const branch = (mockDB.branches || []).find((b) => b.id === branchId);
+  const current = branch?.secretaryId ? branchPersonName(branch.secretaryId) : '待任命';
+  const row = document.createElement('tr');
+  row.className = 'branch-appoint-row';
+  row.id = `branch-appoint-${branchId}`;
+  row.dataset.branchAppointFor = branchId;
+  row.innerHTML = `<td colspan="10" class="bg-gray-50 p-3">
+    <div class="max-w-xl">
+      <p class="text-sm font-semibold text-gray-800">任命支书 · ${esc(branch?.config?.headerTitle || branch?.name || branchId)}</p>
+      <p class="mt-1 text-xs text-gray-500">现任：${esc(current)}。任命后新支书即获权限，原支书降回成员。</p>
+      <div id="branch-appoint-picker-${esc(branchId)}" data-branch-appoint-picker class="mt-2"></div>
+      <label class="mt-2 block text-xs text-gray-600" for="branch-appoint-note-${esc(branchId)}">任命说明</label>
+      ${textInput({ id: `branch-appoint-note-${branchId}`, placeholder: '如换届选举及日期', className: 'mt-1 w-full' })}
+      <div class="mt-2 flex flex-wrap gap-2">
+        <button type="button" class="btn-accent px-3 py-2 text-sm font-medium" data-branch-appoint-confirm data-branch-id="${esc(branchId)}">确认任命</button>
+        <button type="button" class="btn-outline px-3 py-2 text-sm" data-branch-appoint-cancel data-branch-id="${esc(branchId)}">取消</button>
+      </div>
+    </div>
+  </td>`;
+  branchRow.insertAdjacentElement('afterend', row);
+
+  branchAppointPicker = new PersonPicker({
+    mode: 'single',
+    placeholder: '搜索本支部成员姓名或学号',
+    filter: (person) => person.branchId === branchId && person.role !== 'party-staff',
+  });
+  branchAppointPicker.render(row.querySelector(`#branch-appoint-picker-${branchId}`));
+}
+
+/** 目录行内任命确认：与支部设置页同一服务入口，不复制写链 */
+async function confirmBranchAppoint(button) {
+  const branchId = button.dataset.branchId;
+  const row = button.closest('.branch-appoint-row');
+  const personId = (branchAppointPicker?.getSelected() || [])[0] || '';
+  if (!personId) { showToast('error', '请选择新任支书'); return; }
+  const branch = (mockDB.branches || []).find((b) => b.id === branchId);
+  if (personId === branch?.secretaryId) { showToast('info', '所选成员已经是现任支书'); return; }
+  const name = branchPersonName(personId);
+  if (!await confirmDanger({
+    id: 'branch-appoint-secretary',
+    title: `任命 ${name} 为支书`,
+    bodyHtml: `<p class="text-sm text-gray-700">把本支部书记换成 ${esc(name)}。<br>影响：${esc(name)} 即获支书权限；现任支书降回成员，相关待办与权限随之转移。<br>可恢复：可再次任命换回（每次任命都记入任期留痕）。</p>`,
+    confirmLabel: '任命',
+  })) return;
+  try {
+    const note = (row?.querySelector(`#branch-appoint-note-${branchId}`)?.value || '').trim();
+    await appointSecretary({ branchId, personId, note });
+    clearBranchAppointPicker();
+    showToast('success', `已任命 ${name}，任期记录已更新`);
+    renderContent();
+  } catch (error) {
+    showToast('error', `任命失败：${error?.message || error}`);
+  }
 }
 
 /**
@@ -178,6 +271,7 @@ async function toggleBranchRoster(button) {
 export async function renderContent() {
   const el = document.getElementById('party-committee-tab-content');
   if (!el) return;
+  clearBranchAppointPicker();
   el.dataset.currentTab = 'branches'; // 跨 tab 共享容器约定（同 today/group-progress/insight-view 体例）：登记当前 tab，防 party-config 守卫读到陈旧标记而残留
   const apiMode = document.documentElement.dataset.dataSource === 'api';
   // 支部筛选共用件（stateKey=pc-branches）：API 模式选择随 URL 走，mock 模式随模块自持。
@@ -242,7 +336,7 @@ export async function renderContent() {
             <td data-label="活动" class="tabular-nums">${activityText}</td><td data-label="专班" class="tabular-nums">${taskforceText}</td><td data-label="通知" class="tabular-nums">${noticeText}</td>
             <td data-label="待批复" class="tabular-nums">${pendingCell}</td>
             <td data-label="组织提醒">${missingSecretary ? '<span class="text-sm text-[var(--status-warning-text)]">待任命支书</span>' : '<span class="text-sm text-gray-500">—</span>'}</td>
-            <td data-label="操作"><div class="flex flex-wrap gap-2"><button type="button" class="btn-outline whitespace-nowrap px-3 py-2 text-sm" data-branch-roster-toggle data-branch-id="${esc(bid)}" aria-expanded="false" aria-controls="branch-roster-${esc(bid)}">名册</button><a class="btn-accent inline-flex whitespace-nowrap px-3 py-2 text-sm font-medium" href="${configureUrl}">支部设置</a><button type="button" class="btn-outline branch-readonly-enter whitespace-nowrap px-3 py-2 text-sm" data-branch-id="${esc(bid)}">只读查看</button></div></td>
+            <td data-label="操作"><div class="flex flex-wrap gap-2"><button type="button" class="btn-outline whitespace-nowrap px-3 py-2 text-sm" data-branch-roster-toggle data-branch-id="${esc(bid)}" aria-expanded="false" aria-controls="branch-roster-${esc(bid)}">名册</button>${isActive ? `<button type="button" class="btn-outline whitespace-nowrap px-3 py-2 text-sm" data-branch-appoint-toggle data-branch-id="${esc(bid)}" aria-expanded="false" aria-controls="branch-appoint-${esc(bid)}">任命</button>` : ''}<a class="btn-accent inline-flex whitespace-nowrap px-3 py-2 text-sm font-medium" href="${configureUrl}">支部设置</a><button type="button" class="btn-outline branch-readonly-enter whitespace-nowrap px-3 py-2 text-sm" data-branch-id="${esc(bid)}">只读查看</button></div></td>
           </tr>`;
         }).join('')}
         </tbody></table></div>` : `<p class="mt-4 py-8 text-sm text-gray-600" role="status">尚无支部。创建支部后，再进入其配置页完成组织设置。</p>`}
@@ -298,8 +392,18 @@ export async function renderContent() {
   if (!el.dataset.branchRosterBound) {
     el.dataset.branchRosterBound = '1';
     el.addEventListener('click', (event) => {
-      const button = event.target.closest?.('[data-branch-roster-toggle]');
-      if (button) void toggleBranchRoster(button);
+      const rosterBtn = event.target.closest?.('[data-branch-roster-toggle]');
+      if (rosterBtn) { void toggleBranchRoster(rosterBtn); return; }
+      const appointBtn = event.target.closest?.('[data-branch-appoint-toggle]');
+      if (appointBtn) { void toggleBranchAppoint(appointBtn); return; }
+      const appointConfirm = event.target.closest?.('[data-branch-appoint-confirm]');
+      if (appointConfirm) { void confirmBranchAppoint(appointConfirm); return; }
+      const appointCancel = event.target.closest?.('[data-branch-appoint-cancel]');
+      if (appointCancel) {
+        clearBranchAppointPicker();
+        appointCancel.closest('.branch-appoint-row')?.remove();
+        el.querySelector(`[data-branch-appoint-toggle][data-branch-id="${appointCancel.dataset.branchId}"]`)?.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 

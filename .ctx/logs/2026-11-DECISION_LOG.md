@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-953`，共 127 条**；下一条自 **`D-954`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-954`，共 128 条**；下一条自 **`D-955`**。
 
 ## 本月目录（2026-11）
 
@@ -147,6 +147,17 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 活动发布假失败：语义写链路暂停防抖排程、收口一次冲刷，成功后不得再弹「已被他人更新」 | `D-951` | 2026-12-03 | 已落（批次 697） |
 | 考察代录：保留「对象须在工作组」写门，例外弹窗改文案指路「先登记工作分工」 | `D-952` | 2026-12-03 | 已落（批次 697） |
 | P-12 移动端登录主操作 ≤480 抬 44（页签已 44 不动）；L-13 #7/#8 收口；#9 行内任命与守卫冲突登记 `P-13` | `D-953` | 2026-12-05 | 已落（批次 699） |
+| 党委支部目录做操作台：运行中支部可行内任命支书；改名 / 状态 / 名册导入仍在支部设置页 | `D-954` | 2026-12-05 | 已落（批次 700） |
+
+## D-954 2026-12-05 — 党委支部目录做操作台：行内任命支书，改名 / 状态 / 名册导入不前置
+
+> **评议 → 裁定 → 落点**：P-13 在批次 699 因守卫 `party-branch-directory-context`「目录只创建和选择」回滚并待裁。支书 2026-12-05 经产品向追问选 **②「目录做操作台，行内任命」**。
+> - **裁定**：党委「支部管理」目录行内提供「任命」入口（运行中支部）；写链只复用 `appointSecretary`，不复制第二套；改名 / 状态 / 名册导入仍只在 `branch-config.html` 的所选支部上下文。
+> - **授权出处（H40.4 三件）**：① 支书 AskUserQuestion ② 原话；② 规则指针 `H40.4` ＋ 守卫 `party-branch-directory-context`（本批改口径：允许 `appointSecretary` / `branch-appoint`，仍禁 `renameBranch|setBranchActive|branch-rename|branch-status-toggle|branch-roster-file`）；③ 本条 `D-954`。
+> - **未选**：① 任命只在设置页（目录保持纯目录）；③ 目录只给深链、不给写入。
+> - **影响**：目录与设置页的写入口边界从「单一维护页」改为「任命可前置、其余维护仍在设置页」；成员选择器只出现在任命浮窗，目录表不新增个人明细列。
+> - **读数**：`party-branch-directory-context` / `validation-site-coverage` / `workbench-revision-contract` / `component-ratchet` / `copy-guard` / `style-ratchet` 全绿（288 断言）；真机读数见 `.ctx/evidence/2026-12-05/p13-branch-appoint-inline.md`。
+> - **落点**：`docs/src/entries/tabs/party-committee/branches-tab.js`；`server/test/party-branch-directory-context.test.mjs`；`server/test/form-loop-registry.mjs`（`pc-branch-appoint-inline`）；IA 台账 #9；`CLAUDE.md` 丙部删 `P-13`。
 
 ## D-953 2026-12-05 — P-12 手机档命中区＋ L-13 三条收口；行内任命与守卫冲突不自选
 
@@ -1208,7 +1219,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-953`**（共 **127** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-954`**（共 **128** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 
