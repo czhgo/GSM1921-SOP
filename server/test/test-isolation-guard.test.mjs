@@ -8,7 +8,9 @@
 //       I2 external-write 必须「临时库」或「finally 清理证据」——纯函数审计，含故障注入；
 //       I3 连 `:3000` 的测试必须标 external-*，且测试源码不得指向 `server/data.db`；
 //       I4 可运行检查：自托管临时库登录只写临时库，运行库 sessions / uploads 不增长。
-//   判据不放宽：新增测试若把数据写进运行库，I2/I3/I4 任一即红。
+//       I5（2026-12-05 批次 703）测试残留清理与校验：诊断 / [HARNESS] 活动及其派生行可精确删除、
+//          演示种子不动；`--verify` 与 harness-run 包装器是收尾门禁的机检入口。
+//   判据不放宽：新增测试若把数据写进运行库，I2/I3/I4/I5 任一即红。
 // 运行：`node --test test/test-isolation-guard.test.mjs`（纯 node，不需要外部 :3000）
 // ════════════════════════════════════════════════════════════════
 import { test } from 'node:test';
@@ -19,6 +21,8 @@ import { tmpdir } from 'node:os';
 import Database from 'better-sqlite3';
 import { createApp } from '../app.js';
 import { seedBaseline } from '../seed-baseline.js';
+import { planTestResidue, applyTestResidue } from '../scripts/cleanup.mjs';
+import { HARNESS_TITLE_PREFIX, isHarnessTitle } from './harness-markers.mjs';
 import {
   FIXTURE_CLASSES, fixtureClassOf, filesByFixtureClass,
 } from '../test-tier-registry.mjs';
@@ -154,6 +158,40 @@ test('I4 可运行检查：自托管临时库登录只写临时库，运行库 s
   } finally {
     await new Promise((resolve) => server.close(resolve));
     try { app.locals.db.close(); } catch { /* 已关闭 */ }
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('I5 测试残留清理：诊断 / [HARNESS] 活动及派生行精确删除，种子不动；verify 可当门禁', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'gsm-residue-'));
+  const app = createApp({ dbPath: join(dir, 'data.db') });
+  const db = app.locals.db;
+  try {
+    const insert = db.prepare('INSERT INTO activities (id, data) VALUES (?, ?)');
+    insert.run('act-abcdef12', JSON.stringify({ title: `${HARNESS_TITLE_PREFIX} 清理样本` }));
+    insert.run('act-1699999999', JSON.stringify({ title: '真实活动样本' }));
+    db.prepare('INSERT INTO attendance_rosters (id, data) VALUES (?, ?)')
+      .run('atr-act-abcdef12', JSON.stringify({ activityId: 'act-abcdef12' }));
+
+    assert.equal(isHarnessTitle(`${HARNESS_TITLE_PREFIX} 清理样本`), true, '标记判定必须命中');
+    assert.equal(isHarnessTitle('真实活动样本'), false, '无标记不得命中');
+
+    const plan = planTestResidue(db);
+    assert.ok(plan.total >= 2, `诊断残留至少应命中活动 + 名册 2 行，实测 ${plan.total}`);
+    applyTestResidue(db, plan);
+    assert.equal(db.prepare("SELECT COUNT(*) c FROM activities WHERE id = 'act-abcdef12'").get().c, 0, '标记活动必须被删');
+    assert.equal(db.prepare("SELECT COUNT(*) c FROM attendance_rosters WHERE id = 'atr-act-abcdef12'").get().c, 0, '派生名册必须被删');
+    assert.equal(db.prepare("SELECT COUNT(*) c FROM activities WHERE id = 'act-1699999999'").get().c, 1, '真实活动不得被误删');
+    assert.equal(planTestResidue(db).total, 0, '清理后残留计划必须归零（--verify 的依据）');
+
+    const cleanupSrc = readFileSync(join(TEST_DIR, '..', 'scripts', 'cleanup.mjs'), 'utf8');
+    assert.match(cleanupSrc, /--verify/, 'cleanup 必须提供 --verify 门禁开关');
+    assert.match(cleanupSrc, /HARNESS_TITLE_PREFIX/, 'cleanup 必须识别 harness 标记');
+    const wrapperSrc = readFileSync(join(TEST_DIR, '..', 'scripts', 'harness-run.mjs'), 'utf8');
+    assert.match(wrapperSrc, /harness-markers\.mjs/, 'harness-run 必须复用统一标记模块');
+    assert.match(wrapperSrc, /applyTestResidue/, 'harness-run 必须在结束后调用清理');
+  } finally {
+    try { db.close(); } catch { /* 已关闭 */ }
     rmSync(dir, { recursive: true, force: true });
   }
 });

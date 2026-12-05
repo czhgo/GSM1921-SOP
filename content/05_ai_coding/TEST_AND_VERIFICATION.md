@@ -2,7 +2,7 @@
 title: "测试验证纪律"
 type: governance
 role: "[工程师]+[AI]"
-last_updated: "2026-11-26"
+last_updated: "2026-12-05"
 status: active
 related_files: [CLAUDE.md, DATA_CONSISTENCY_CHECKLIST.md, content/03_doc_system/OPERATIONS_GUIDE.md, docs/scripts/bump-version.mjs]
 ---
@@ -401,4 +401,19 @@ UI-2 通知点击响应修复时，首次基于"函数名直观判断"将 click 
 
 **生效条件**：任何判例核对、任何「把判例转成守卫」的批次。
 
+## 测试数据收尾（批次 703）
+
+**问题**：真机走查 / 一次性 harness 经 API 往 review 库写活动、通知、专班、考勤、考察等业务数据；脚本失败或中断即留残留，而旧 `cleanup --test-residue` 只认历史前缀，实测 56 行漏检。
+
+**做法**：
+- 标题统一 `[HARNESS]` 前缀（`server/test/harness-markers.mjs`），`description` 写同标记；收尾清理与残留校验都认这个标记。
+- 一次性脚本经 `node scripts/harness-run.mjs -- <cmd>` 执行：包装器记录启动前后的活动 / 通知 / 专班 id 基线，结束后只删「本次新增 ∩ 标记 ∩ 时间窗」的活动及派生行，再做残留校验。
+- `cleanup.mjs` 增 `--verify`（有残留退出码 1）；批次收尾与 `test:precommit` 把它当门禁。
+- 清理只删「可证明是测试创建」的行；演示种子（51 人 / `act-\d+` / `tf-\d{3}`）硬隔离。
+
+**判据**：清理前后计数（activities / notices / tasks / attendances / attendance_rosters）；`users` 不变；`test-isolation-guard::I5` 覆盖精确删除、种子不动与 `--verify`。
+
+**判例（批次 703）**：review 库 3 场「诊断测试活动 12-03」及派生共 56 行；补 `诊断测试活动` 前缀与 10 类派生表后一次清空，`--verify` 归零。
+
+**生效条件**：任何写业务数据的测试 / harness；批次收尾与 precommit。
 

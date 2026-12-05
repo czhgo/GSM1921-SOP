@@ -2,7 +2,7 @@
 title: "守卫清点与合并台账（72 → 77 → 68 件）"
 type: guide
 role: "[工程师]+[AI]"
-last_updated: "2026-12-03"
+last_updated: "2026-12-05"
 status: active
 ---
 
@@ -93,7 +93,7 @@ status: active
 | `state-enum-guard.test.mjs` | 数据 / 代码（状态枚举） | 9 | 16 | — | `handoff-state-guard`、`doc-consistency::S14` |
 | `tab-alias-guard.test.mjs` | 页面 / 路由（页签别名） | 3 | 8 | — | `page-title-guard`、`tab-nav` |
 | `test-tier-guard.test.mjs` | 测试机制（分层 / 预算） | 8 | 6 | 是 | `doc-consistency::S16`、`suite-shard` |
-| `test-isolation-guard.test.mjs` | 测试机制（测试数据面四类 / 运行库零残留） | 4 | 8 | — | `test-tier-guard`、`cleanup --test-residue`、`seed-baseline` |
+| `test-isolation-guard.test.mjs` | 测试机制（测试数据面四类 / 运行库零残留 / 测试残留精确清理与 `--verify`） | 5 | 8 | — | `test-tier-guard`、`cleanup --test-residue`、`seed-baseline` |
 | `component-ratchet-guard.test.mjs` | 组件 / 交互（390 触控命中区六类 / 相邻不重叠 / 表单错误 aria 成对 / 确认弹窗 Esc；真机读数由 `scripts/touch-target-audit.mjs` 产出） | 7 | 6 | 是 | `modal-guard`、`ui-control-system-guard`、`density-spacing-guard` |
 | `color-ratchet-guard.test.mjs` | token（7 主题色板 / 功能色层 / 僵尸 token） | 15 | 9 | 是 | `ui-contrast-guard`、`hex-hardcode-guard`、`ui-color-semantics` |
 | `color-ratchet-guard.test.mjs` | token（对比度） | 6 | 3 | 是 | `theme-palette-guard::T2`、`link-color-guard` |
@@ -259,7 +259,7 @@ status: active
 | 守卫 | 检查对象 | 断言数 | 覆盖文件数 | 非空转证据（实读） |
 |---|---|---:|---:|---|
 | `seed-contract-guard.test.mjs`（新） | 种子契约 / schema v12 结构 | 10 | 18 | C1 九类必须种子源 branchId 非空且＝默认支部（含故障注入）；C2 播种后十张业务表 branchId 非空、考勤 / 考察与父行同支部；C3 `INSERT INTO todos(id,data)` 后 `branch_id` 与 JSON 一致、手写列报错；C4 四组唯一索引存在且重复写入被 SQLite 拒绝；C5 `contributions` 全对象数组、影子表无字符键、篡改 mismatch>0；C6 考察对象 ∈ 父工作组（种子 0 违规）；C7 `issue_reveals` 已删 / `committee_broadcasts` 写口 409；C8–C10 文档登记、四类口径、`SEED_MANIFEST` |
-| `test-isolation-guard.test.mjs`（新） | 测试数据面四类 / 运行库零残留 | 4 | 8 | I1 实扫 **≥250** 个测试文件且 `fixtureClass` 合法；I2 `external-write` 必须有临时库或 `finally` 清理（含故障注入）；I3 连 `:3000` 必标 `external-*`、测试源码不得指向 `server/data.db`；I4 临时库登录后运行库 `sessions` / `uploads` 不增长 |
+| `test-isolation-guard.test.mjs`（新） | 测试数据面四类 / 运行库零残留 / 测试残留精确清理 | 5 | 8 | I1 实扫 **≥250** 个测试文件且 `fixtureClass` 合法；I2 `external-write` 必须有临时库或 `finally` 清理（含故障注入）；I3 连 `:3000` 必标 `external-*`、测试源码不得指向 `server/data.db`；I4 临时库登录后运行库 `sessions` / `uploads` 不增长；I5 诊断 / `[HARNESS]` 活动及派生行精确删除、种子不动、`--verify` 可当门禁 |
 | `write-truth-guard.test.mjs`（新） | 写成功可证 / 去 mock 回退 | 9 | 13 | A1 六个读口（活动 / 考勤 / 考察 / 通知 / 报名 / 待办）api 闸门在种子常量之前；A2 `SNAPSHOT_COVERED_COLLECTIONS`（24 集合）与 `_buildSnapshotPayload` 逐键一致、`committeeBroadcasts` 标 temp；A3 flush 四类分流；A4 outbox 重试 / 放弃；B1–B5 假适配器真跑快照 / 语义端点 / 失败入队 / 本机未同步 |
 | `demo-window-guard.test.mjs`（新） | 演示窗口 / 月份与状态覆盖 | 5 | 17 | W1 `DEMO_WINDOW` 精确 2026-08-01–2026-11-30、7 月末 / 12 月初判窗口外；W2 28 个种子集合的日期字段全在窗口内（7 条白名单逐条有理由）；W3 四个月均有活动（实读 **38**：8 月 18 / 9 月 9 / 10 月 8 / 11 月 3），11 月只 draft/published 且无考勤 / 复盘；W4 复盘五态 / 考勤四态 / 专班三态齐；W5 级联顺序不早于活动日 |
 

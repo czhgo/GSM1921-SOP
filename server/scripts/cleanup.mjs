@@ -14,18 +14,22 @@
 //     ③ 旧备份：backups/ 下保留最近 N 份（`--keep`，默认 14），其余列为可删（基础设施维护，不触业务表）。
 //
 //  B. 测试残留清理（`--test-residue`）：
-//     清 `act-b31-*` / `att-b31-*` / `mk-b31-*` / `act-ce46b61e` / `todo_seed_7` /
+//     清 `act-b31-*` / `att-b31-*` / `mk-b31-*` / `act-ce46b61e` /
+//     `act-<8hex>`（标题 `用户任务走查` / `诊断测试活动` / `[HARNESS]`）/ `todo_seed_7` /
 //     测试通知 `ntc-*` / 2026-10-21 `【进度汇报】` 测试议题，及其派生的
-//     tasks / notices / workgroups / workgroup_members / issue_unread。
+//     tasks / notices / workgroups / workgroup_members / issue_unread / attendance_rosters /
+//     inspections / assignments / activity_reviews / signups / agenda_votes / archive_records /
+//     file_space_records / image_records / act_sub_records。
 //     安全条件＝「ID 前缀 ＋ 标题/日期」双条件；真实业务行不动。
 //     可选 `--sessions-before <ISO日期>`：删除该日期之前的 sessions（默认不删）。
+//     可选 `--verify`：只读检测，发现残留即退出码 1（收尾门禁用）。
 //
 // ⚠ 业务表及其中的真实业务行永不自动删除；测试残留档只删双条件命中的测试行，
 //   不按时间或数量批量删业务数据。
 // 用法：
 //   node scripts/cleanup.mjs [--db <data.db>] [--uploads <dir>] [--backups <dir>] [--keep 14] [--apply]
-//   node scripts/cleanup.mjs --test-residue [--apply] [--sessions-before 2026-10-01]
-// 退出码：0 成功（含无事可做）；1 参数/环境错误。
+//   node scripts/cleanup.mjs --test-residue [--apply] [--verify] [--sessions-before 2026-10-01]
+// 退出码：0 成功（含无事可做）；1 参数/环境错误或 `--verify` 命中残留。
 // ════════════════════════════════════════════════════════════════
 import fs from 'node:fs';
 import path from 'node:path';
@@ -43,18 +47,23 @@ const SEED_TODO_TITLE = '设置第三党小组组长';
 //   双条件：活动＝`act-<8 位 hex>` 且标题以「用户任务走查」开头；通知＝`ntc-*` 且标题含该前缀。
 //   单条命中不删（防真实业务行被同名标题误伤）。
 const WALKTHROUGH_TITLE_PREFIX = '用户任务走查';
+// 2026-12-05 批次 703：harness / 走查脚本写入的测试活动统一前缀（标题与 description 双字段标记）。
+//   诊断测试活动是历史遗留前缀，保留识别；新脚本一律用 `[HARNESS]`。
+const DIAGNOSTIC_TITLE_PREFIX = '诊断测试活动';
+const HARNESS_TITLE_PREFIX = '[HARNESS]';
 const WALKTHROUGH_ACTIVITY_ID_RE = /^act-[0-9a-f]{8}$/;
 
 function parseArgs(argv) {
-  const out = { apply: false, keep: 14, testResidue: false, sessionsBefore: null };
+  const out = { apply: false, keep: 14, testResidue: false, verify: false, sessionsBefore: null };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--apply') { out.apply = true; continue; }
     if (arg === '--test-residue') { out.testResidue = true; continue; }
+    if (arg === '--verify') { out.verify = true; continue; }
     if (!arg.startsWith('--')) throw new Error(`未知参数：${arg}`);
     const key = arg.slice(2);
     if (!['db', 'uploads', 'backups', 'keep', 'sessions-before'].includes(key)) {
-      throw new Error(`未知参数：${arg}（可用：--db --uploads --backups --keep --test-residue --sessions-before --apply）`);
+      throw new Error(`未知参数：${arg}（可用：--db --uploads --backups --keep --test-residue --verify --sessions-before --apply）`);
     }
     const value = argv[i + 1];
     if (value === undefined || value.startsWith('--')) throw new Error(`参数 --${key} 缺值`);
@@ -160,6 +169,28 @@ export function planCleanup({ db, uploadsDir, backupsDir, keep = 14 }) {
 //  测试残留（`--test-residue`）：ID 前缀 ＋ 标题/日期 双条件
 // ════════════════════════════════════════════════════════════════
 const idsIn = (rows, predicate) => rows.filter((row) => predicate(row)).map((row) => row.id);
+const hasTable = (db, table) => !!db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?").get(table);
+
+/** 递归收集 JSON 里的字符串值（含对象键），用于「data 引用测试活动 id」的派生行判定。 */
+function collectIdStrings(value, out) {
+  if (typeof value === 'string') { out.add(value); return; }
+  if (!value || typeof value !== 'object') return;
+  if (Array.isArray(value)) { for (const item of value) collectIdStrings(item, out); return; }
+  for (const [key, item] of Object.entries(value)) {
+    out.add(key);
+    collectIdStrings(item, out);
+  }
+}
+
+/** 表存在且有 data 列时，返回 data 中任一字符串命中 idSet 的行 id。 */
+function referencingIds(db, table, idSet) {
+  if (!hasTable(db, table) || !tableHasDataColumn(db, table)) return [];
+  return idsIn(readDataRows(db, table), (row) => {
+    const strings = new Set();
+    collectIdStrings(row.data, strings);
+    return [...strings].some((value) => idSet.has(value));
+  });
+}
 
 /**
  * 只读规划测试残留删除（不写库）。
@@ -175,12 +206,14 @@ export function planTestResidue(db, { sessionsBefore = null } = {}) {
 
   // ① 测试活动：双条件（id 前缀/固定 id ＋ 标题）
   const activities = readDataRows(db, 'activities');
-  const testActivityIds = add('activities', idsIn(activities, (row) =>
-    (String(row.id).startsWith('act-b31-') && row.data.title === TEST_ACTIVITY_TITLE)
-    || (row.id === 'act-ce46b61e' && row.data.title === CROSS_GROUP_ACTIVITY_TITLE)
-    || (WALKTHROUGH_ACTIVITY_ID_RE.test(row.id)
-      && String(row.data.title || '').startsWith(WALKTHROUGH_TITLE_PREFIX))
-  ), '测试活动（act-b31-* / act-ce46b61e / act-<8hex> 走查，标题同时匹配）');
+  const testActivityIds = add('activities', idsIn(activities, (row) => {
+    const title = String(row.data.title || '');
+    return (String(row.id).startsWith('act-b31-') && title === TEST_ACTIVITY_TITLE)
+      || (row.id === 'act-ce46b61e' && title === CROSS_GROUP_ACTIVITY_TITLE)
+      || (WALKTHROUGH_ACTIVITY_ID_RE.test(row.id)
+        && [WALKTHROUGH_TITLE_PREFIX, DIAGNOSTIC_TITLE_PREFIX, HARNESS_TITLE_PREFIX]
+          .some((prefix) => title.startsWith(prefix)));
+  }), '测试活动（act-b31-* / act-ce46b61e / act-<8hex> 且标题为走查 / 诊断 / [HARNESS]）');
   const activityIdSet = new Set(testActivityIds);
 
   // ② 测试议题：标题 ＋ 日期 双条件（`issue-102` 无 createdAt，不命中）
@@ -193,14 +226,15 @@ export function planTestResidue(db, { sessionsBefore = null } = {}) {
 
   // ③ 测试考勤 / 补课任务：ID 前缀 ＋ 指向测试活动
   const attendances = readDataRows(db, 'attendances');
+  // 批次 703：不再要求 `att-b31-*` 前缀——凡 activityId 指向测试活动的考勤都属派生行。
   add('attendances', idsIn(attendances, (row) =>
-    String(row.id).startsWith('att-b31-') && activityIdSet.has(row.data.activityId)
-  ), '测试考勤（att-b31-*，指向测试活动）');
+    activityIdSet.has(row.data.activityId)
+  ), '派生考勤（activityId 指向测试活动）');
 
   const makeupTasks = readDataRows(db, 'makeup_tasks');
   add('makeup_tasks', idsIn(makeupTasks, (row) =>
-    String(row.id).startsWith('mk-b31-') && activityIdSet.has(row.data.activityId)
-  ), '测试补课任务（mk-b31-*，指向测试活动）');
+    activityIdSet.has(row.data.activityId)
+  ), '派生补课任务（activityId 指向测试活动）');
 
   // ④ 活动派生：任务 / 工作组 / 组成员
   const tasks = readDataRows(db, 'tasks');
@@ -254,6 +288,16 @@ export function planTestResidue(db, { sessionsBefore = null } = {}) {
   add('todos', idsIn(todos, (row) => row.id === SEED_TODO_ID && row.data.title === SEED_TODO_TITLE),
     '测试待办（todo_seed_7 ＋ 标题同时匹配）');
 
+  // ⑧-b 活动派生行（批次 703）：按「data 里任何字符串命中测试活动 id」删除；
+  //   覆盖旧清单漏掉的考勤名册 / 考察 / 分工 / 复盘 / 报名 / 表决 / 归档 / 文件 / 图片 / 子记录。
+  const derivedTables = [
+    'attendance_rosters', 'inspections', 'assignments', 'activity_reviews', 'signups',
+    'agenda_votes', 'archive_records', 'file_space_records', 'image_records', 'act_sub_records',
+  ];
+  for (const table of derivedTables) {
+    add(table, referencingIds(db, table, activityIdSet), `派生行（${table}，data 引用测试活动）`);
+  }
+
   // ⑨ 可选：sessions 早于指定日期（默认不删）
   if (sessionsBefore) {
     const rows = db.prepare('SELECT token FROM sessions WHERE created_at < ?').all(sessionsBefore);
@@ -262,7 +306,7 @@ export function planTestResidue(db, { sessionsBefore = null } = {}) {
 
   // 子表先删、父表后删
   const order = ['workgroup_members', 'workgroups', 'tasks', 'notices', 'issue_unread', 'issues',
-    'makeup_tasks', 'attendances', 'activities', 'todos', 'sessions'];
+    ...derivedTables, 'makeup_tasks', 'attendances', 'activities', 'todos', 'sessions'];
   plans.sort((a, b) => order.indexOf(a.table) - order.indexOf(b.table));
 
   return {
@@ -325,6 +369,14 @@ async function main() {
       console.log(`[cleanup]     ${table}: ${ids.length} 行 — ${reason}\n        ${preview}`);
     }
     if (!args.sessionsBefore) console.log('[cleanup]   sessions：未删除（默认保留；确需清理请加 --sessions-before <日期>）');
+    if (args.verify) {
+      if (plan.total) {
+        console.error(`[cleanup] ✖ 残留校验未通过：仍有 ${plan.total} 行测试残留（先跑 --apply 清理）`);
+        process.exit(1);
+      }
+      console.log('[cleanup] ✔ 残留校验通过：0 行测试残留。');
+      return;
+    }
     if (!plan.total) {
       console.log('[cleanup]   未发现测试残留。');
       return;
@@ -383,7 +435,12 @@ async function main() {
   console.log('[cleanup] 未触碰任何业务表记录。');
 }
 
-main().catch((e) => {
-  console.error('[cleanup] ✖ 失败：', e && e.message ? e.message : e);
-  process.exit(1);
-});
+// 批次 703：被 harness-run.mjs import 时不得执行 CLI（否则会按对方的 argv 解析参数）。
+const invokedDirectly = process.argv[1]
+  && path.resolve(process.argv[1]).toLowerCase() === fileURLToPath(import.meta.url).toLowerCase();
+if (invokedDirectly) {
+  main().catch((e) => {
+    console.error('[cleanup] ✖ 失败：', e && e.message ? e.message : e);
+    process.exit(1);
+  });
+}

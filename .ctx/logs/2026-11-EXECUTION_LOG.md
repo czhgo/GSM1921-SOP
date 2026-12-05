@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 703（2026-12-05）· 全站 UI 一致性审查 ＋ 测试数据收尾机制
+
+- **为什么**：支书指出 UI 设计出现“自由自便”，要求多路独立探查原则 / 规则 / 判例，并给出一致 / 不一致 / 冲突 / 无规则四类结果；同时强调测试数据必须在结束后清除。本批先落 harness 层（审查报告 ＋ 测试数据机制），UI 明确违规修复放在同批 `703 续`。
+- **审查**：五个独立 lens（版式 / 组件 / 视觉 / 无障碍 / 规则完备性）只读并行，覆盖 46 个注册页签 ＋ 25 个独立页；合计 **一致 46 / 不一致 45 / 冲突 19 / 无规则 17**，P0=0、P1=38。总表与分 lens 证据落 `.ctx/evidence/2026-12-05/ui-consistency/`；12 条待裁进 `REVIEW_QUEUE B-703-1…12`。
+- **测试数据**：`cleanup.mjs` 增 `诊断测试活动` / `[HARNESS]` 前缀与 10 类派生表，补 `--verify`；新增 `test/harness-markers.mjs` 与 `scripts/harness-run.mjs`（基线 → 跑 → finally 按标记清 → verify）；`run-precommit` 加 review 库残留门禁；`test-isolation-guard` 增 I5。
+- **读数**：review 库残留 **56 行**（activities 3 / tasks 27 / workgroups 3 / notices 3 / attendances 19 / attendance_rosters 1）已清，`--verify` 0 行；activities 45→42、notices 12→9、users 51 不变；备份 `server/backups/pre-703/data.db`。`test-isolation-guard` 5/5；`doc-lifecycle ＋ doc-consistency ＋ test-tier ＋ data-lifecycle` 100 绿；`test:daily` 270 绿 140.7s。
+- **拿不准**：① 一次性走查脚本不在仓库内，只能靠标记 + 包装器约束后续；② `--verify` 放在 precommit 与批次收尾，不进 daily，避免日常开发被历史残留卡住；③ 派生表采用“data 里任意字符串命中测试活动 id”的保守规则，宁可少删不错删。
+- **边界**：冲突 / 无规则项只报告不改；不 bump `?v=`；不 push。UI 明确违规修复与守卫补强见同批 `703 续`。
+
 ## 批次 702（2026-12-05）· 工作概况其余五台分角色版式（六台齐）
 
 - **为什么**：`D-955` 定六台「每台独立版式」，批次 701 只落支书 / 副支书；本批按计划 C 规格补齐组织 / 宣传 / 纪检 / 组长 / 成员五台，避免六台仍是同一骨架只换数据。
