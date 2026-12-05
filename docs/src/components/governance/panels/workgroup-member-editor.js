@@ -5,6 +5,7 @@ import { describeWriteError } from '../../../core/base/utils.js?v=20261120a';
 import { WORKGROUP_PERMISSION_LABELS, WORKGROUP_ROLE_LABELS, workgroupPermissionTemplates } from '../../../core/domain/workgroup-policy.js?v=20261120a';
 
 import { emptyStateHtml } from '../../ui/empty-state.js?v=20261120a';
+import { renderSectionHeader } from '../../shell/page-frame.js?v=20261120a';
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const permissionName = (key) => WORKGROUP_PERMISSION_LABELS[key] || key;
 
@@ -93,7 +94,7 @@ export function renderWorkgroupMemberEditor({
   const crossMembers = activeMembers.filter((row) => row.crossGroup);
   return `<section class="mt-6" data-workgroup-member-editor="${esc(workgroupId)}" data-workgroup-kind="${activity ? 'activity' : 'taskforce'}" aria-labelledby="wg-editor-title-${esc(workgroupId)}">
     <div class="flex flex-wrap items-end justify-between gap-2 border-b border-gray-100 pb-2">
-      <div><h3 id="wg-editor-title-${esc(workgroupId)}" class="text-sm font-semibold text-gray-800">${title}（${activeMembers.length}）</h3></div>
+      <div>${renderSectionHeader({ title: `${title}（${activeMembers.length}）`, titleId: `wg-editor-title-${workgroupId}`, level: 3 })}</div>
     </div>
     ${activity && crossMembers.length ? `<p class="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-body-sm text-amber-900">跨党小组深度参与者 ${crossMembers.length} 人：${crossMembers.map((row) => esc(row.name || getPersonById(row.personId)?.name || row.personId)).join('、')}。须由组织委员协调；协调进度见组织台「跨组招募待协调」。</p>` : ''}
     <div class="mt-3 space-y-2" data-wg-member-list>

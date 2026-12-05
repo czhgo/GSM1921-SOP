@@ -80,7 +80,7 @@ import { openFormModal } from '../../components/ui/modal-form.js?v=20261120a';
 import { IssueStore } from '../../services/governance/issues.js?v=20261120a';
 import { bindReportInbox } from '../../components/record/reporting.js?v=20261120a';
 import { emptyStateHtml } from '../../components/ui/empty-state.js?v=20261120a';
-import { renderCardHeader } from '../../components/shell/page-frame.js?v=20261120a';
+import { renderCardHeader, renderSectionHeader } from '../../components/shell/page-frame.js?v=20261120a';
 import { cardEl, ACTIVITY_TYPE_COLORS, currentUser, myId, selectedBranchId, ACTIVITY_PAGE_STATE } from './activity-entry-context.js?v=20261120a';
 import { _openConfirm, _openNotePrompt, _openEmphasisComposer, _mountWaPicker, _renderWorkAssignments, _bindWorkAssignments, _nextStepRowHtml, _closureStepperHtml, statusBadge } from './activity-entry-widgets.js?v=20261120a';
 import { renderTaskforce } from './activity-entry-taskforce.js?v=20261120a';
@@ -478,7 +478,7 @@ async function renderActivity(id) {
     <!-- ② 参与（2026-11-25 批次 638 · D-937）：报名区在顶部内联；名单只显示该场真实的一份
          （正式会议＝应到名单；可报名活动＝报名名单），不再并列空视图。 -->
     <div class="mt-4 border-t border-gray-100 pt-4">
-      <h3 id="activity-participation-title" class="text-sm font-semibold text-gray-800 mb-2">参与</h3>
+      ${renderSectionHeader({ title: '参与', titleId: 'activity-participation-title', level: 3 })}
       ${signupClosed ? '<p class="mb-2 text-xs text-gray-500">报名已关闭</p>' : ''}
       ${signupInlineHtml}
       ${participationTabsHtml}
@@ -491,13 +491,13 @@ async function renderActivity(id) {
 
     <!-- ③ 议程（无议程时不占段：不造空标题；有议程时按只读列表 / 线上异步表决两形态） -->
     ${agendaList.length > 0 ? `<section class="mt-4 border-t border-gray-100 pt-4" aria-labelledby="activity-agenda-title">
-      <h3 id="activity-agenda-title" class="text-sm font-semibold text-gray-800 mb-2">议程</h3>
+      ${renderSectionHeader({ title: '议程', titleId: 'activity-agenda-title', level: 3 })}
       ${agendaBodyHtml}
     </section>` : ''}
 
     <!-- ④ 收口（材料 · 考勤 · 复盘 · 归档） -->
     <section class="mt-4 border-t border-gray-100 pt-4" aria-labelledby="activity-closure-title">
-      <h3 id="activity-closure-title" class="text-sm font-semibold text-gray-800 mb-2">收口</h3>
+      ${renderSectionHeader({ title: '收口', titleId: 'activity-closure-title', level: 3 })}
       ${_closureStepperHtml({
         photos: closurePhotos.length,
         attendance: closureAttendance.length,

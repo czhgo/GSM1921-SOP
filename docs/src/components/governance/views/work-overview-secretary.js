@@ -8,10 +8,13 @@
 import { listRowHtml, listGroupHtml } from '../../ui/list-row.js?v=20261120a';
 import { emptyStateHtml } from '../../ui/empty-state.js?v=20261120a';
 import { badgeHtml } from '../../ui/badges.js?v=20261120a';
-import { escHtml as esc, todayLocal } from '../../../core/base/utils.js?v=20261120a';
+import { escHtml as esc, todayLocal, docAnchorHref } from '../../../core/base/utils.js?v=20261120a';
 import { objectDetailHref } from '../../../core/domain/object-route.js?v=20261120a';
 import { resolveDocumentUrl } from '../../../core/base/page-url.js?v=20261120a';
 import { NoticeStore } from '../../../services/governance/notice.js?v=20261120a';
+import { renderCardHeader } from '../../shell/page-frame.js?v=20261120a';
+import { readonlyMeta } from '../../../core/domain/view-capability.js?v=20261120a';
+import { buildActivityRows } from './work-overview-role-info.js?v=20261120a';
 
 /** 结论带下方的「下位角色」条：组织 / 宣传 / 纪检 / 党小组，点锚点跳到任务流分组 */
 export function renderSubordinateStrip(groups = []) {
@@ -20,7 +23,7 @@ export function renderSubordinateStrip(groups = []) {
     const overdue = group.overdueCount
       ? `<span class="text-[var(--status-warning-text)]">逾期 ${group.overdueCount}</span>`
       : '';
-    return `<a class="inline-flex items-center gap-1 rounded-full border border-[var(--neutral-200)] px-2 py-1 text-[12px] text-[var(--neutral-700)] hover:border-[var(--app-accent-soft-border)] hover:text-[var(--app-accent-soft-text)]" href="#wo-sub-${esc(group.role)}">
+    return `<a class="inline-flex items-center gap-1 rounded-full border border-[var(--neutral-200)] px-2 py-1 text-[12px] text-[var(--neutral-700)] hover:border-[var(--app-accent-soft-border)] hover:text-[var(--app-accent-soft-text)]" href="${esc(docAnchorHref(`#wo-sub-${group.role}`))}">
       <span class="font-medium">${esc(group.label)}</span>
       <span class="text-[var(--neutral-500)]">在办 ${group.openCount}</span>
       ${overdue}
@@ -36,8 +39,14 @@ function _subordinateRows(group) {
       : '';
     const meta = [group.label, item.deadline ? `截止 ${item.deadline}` : '无截止', item.flow || '']
       .filter(Boolean).join(' · ');
+    // 只有能定位到对象来源的待办才可点；无来源的保持展示行，文案不再承诺“点标题可到”。
+    const data = item.actionData || {};
+    const href = (data.scope === 'activity' || data.scope === 'taskforce') && data.sourceId
+      ? objectDetailHref(data.scope, data.sourceId, { entry: 'workspace-aggregate' })
+      : '';
     return listRowHtml({
-      rowType: 'display',
+      rowType: href ? 'nav' : 'display',
+      href: href || undefined,
       leading: `<span class="w-2 h-2 rounded-full flex-shrink-0" style="background:${item.overdueDays ? 'var(--status-warning)' : 'var(--neutral-300)'};"></span>`,
       title: item.title || '未命名待办',
       meta,
@@ -48,7 +57,8 @@ function _subordinateRows(group) {
 
 function _subordinateGroupsHtml(groups = []) {
   if (!groups.length) return '';
-  const intro = '<p class="text-[12px] text-[var(--neutral-500)] mt-4 mb-1">下位待办只读督办：不代替该角色处理，点标题可到相关对象。</p>';
+  const readOnly = readonlyMeta('insight', { role: 'secretary' });
+  const intro = `<p class="text-[12px] text-[var(--neutral-500)] mt-4 mb-1">下位待办${esc(readOnly)}督办：不代替该角色处理；有对象来源的条目可点开详情。</p>`;
   return intro + groups.map((group) => {
     const rows = _subordinateRows(group);
     const body = rows.length
@@ -64,27 +74,23 @@ function _subordinateGroupsHtml(groups = []) {
   }).join('');
 }
 
+function _localIso(date) {
+  const pad = (value) => String(value).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
 function _activityRows(ctx) {
   const today = todayLocal();
   const end = new Date(`${today}T00:00:00`);
   if (Number.isNaN(end.getTime())) return [];
   const start = new Date(end);
   start.setDate(start.getDate() - 7);
-  const startIso = start.toISOString().slice(0, 10);
-  const rows = (ctx.activities || [])
+  // 本地日期加减后直接拼 YYYY-MM-DD；不用 toISOString（Asia/Shanghai 会把零点回退到前一天，窗口变 8 天）。
+  const startIso = _localIso(start);
+  const recent = (ctx.activities || [])
     .filter((a) => a && a.date && a.date >= startIso && a.date <= today)
-    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
-    .slice(0, 3)
-    .map((activity) => {
-      const href = objectDetailHref('activity', activity.id, { entry: 'workspace-aggregate' });
-      return listRowHtml({
-        rowType: href ? 'nav' : 'display',
-        href: href || undefined,
-        title: activity.title || '未命名活动',
-        meta: `${activity.date || ''}${activity.type ? ` · ${activity.type}` : ''}`,
-      });
-    });
-  return rows;
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  return buildActivityRows(recent, 3);
 }
 
 function _infoFlowHtml(ctx, personId, extraSections) {
@@ -116,11 +122,8 @@ function _infoFlowHtml(ctx, personId, extraSections) {
     ? `<details class="mt-3"><summary class="text-[12px] font-medium text-[var(--neutral-700)] cursor-pointer">知情查看（活动 / 专班工作组）</summary><div class="mt-2">${infoExtras}</div></details>`
     : '';
 
-  return `<section class="card rounded-xl card-standard" aria-labelledby="wo-info-title">
-    <div class="flex items-center justify-between gap-2 mb-3">
-      <h3 id="wo-info-title" class="text-sm font-semibold text-[var(--neutral-800)]">信息流</h3>
-      <span class="text-[12px] text-[var(--neutral-500)]">近 7 天</span>
-    </div>
+  return `<section class="card rounded-xl card-standard" aria-labelledby="wo-info-title" data-wo-layer="info">
+    ${renderCardHeader({ title: '信息流', titleId: 'wo-info-title', meta: '近 7 天' })}
     <div class="text-[12px] text-[var(--neutral-500)] mb-1">活动 / 会议</div>
     ${activityHtml}
     <div class="mt-3">${listGroupHtml([noticeRow])}</div>
@@ -139,11 +142,8 @@ export function renderSecretaryTaskInfo({ myActionsHtml, subordinateGroups = [],
     .join('');
   return `<div class="stack-section" data-wo-layer="task-info">
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
-      <section id="wo-actions" class="card rounded-xl card-standard" aria-labelledby="wo-task-title">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <h3 id="wo-task-title" class="text-sm font-semibold text-[var(--neutral-800)]">任务流</h3>
-          <span class="text-[12px] text-[var(--neutral-500)]">我的 + 下位</span>
-        </div>
+      <section id="wo-actions" class="card rounded-xl card-standard" data-wo-layer="actions" aria-labelledby="wo-task-title">
+        ${renderCardHeader({ title: '任务流', titleId: 'wo-task-title', meta: '我的 + 下位' })}
         <div class="text-[12px] text-[var(--neutral-500)] mb-1">我的待办</div>
         ${myActionsHtml}
         ${taskExtras}

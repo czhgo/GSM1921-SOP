@@ -26,6 +26,9 @@ const OVERVIEW = read('docs/src/components/governance/views/work-overview.js');
 // 判据覆盖面不变——涉及配置 / 指标定义的断言改读「入口 ＋ 配置」合并文本。
 const CONFIG = read('docs/src/components/governance/views/work-overview-config.js');
 const ALL = `${OVERVIEW}\n${CONFIG}`;
+// 批次 703：新拆件必须纳入守卫面（否则可在新文件里自由改版而恒绿）。
+const SECRETARY = read('docs/src/components/governance/views/work-overview-secretary.js');
+const ROLE_INFO = read('docs/src/components/governance/views/work-overview-role-info.js');
 const STYLES = read('docs/src/styles.css');
 
 test('W1 三层骨架：结论带 / 工作分工表 / 待我处理标记齐备', () => {
@@ -226,5 +229,25 @@ test('W10 功能色：缺口 / 超期 / 缺勤取 status 文字档，纯计数 n
   assert.ok(cellBlock, '未找到待处理格渲染函数');
   assert.doesNotMatch(cellBlock[0], /text-accent/, '缺口入口不得再用主题色文字');
   // 「待我处理」主行动仍保留主题色（动作 / 导航 / 选中态用主题色）
-  assert.match(OVERVIEW, /class="btn-outline btn-sm text-accent flex-shrink-0"/, '待我处理主行动须保留主题色');
+  assert.match(OVERVIEW, /class="btn-accent-soft btn-sm flex-shrink-0"/, '待我处理主行动须保留主题色 soft 三件套');
+});
+
+test('W11 新拆件骨架：支书任务流/信息流 + 五台信息流卡，卡头与锚点走单一源', () => {
+  for (const token of ['任务流', '信息流', '下位', 'data-wo-layer="actions"']) {
+    assert.ok(SECRETARY.includes(token), `work-overview-secretary.js 缺「${token}」`);
+  }
+  assert.match(SECRETARY, /docAnchorHref\(/, '下位条 #wo-sub-* 须经 docAnchorHref');
+  assert.match(SECRETARY, /readonlyMeta\('insight'/, '只读文案须由 readonlyMeta 派生');
+  assert.match(SECRETARY, /renderCardHeader\(/, '卡头须走 renderCardHeader');
+  assert.doesNotMatch(SECRETARY, /<h3\b/, '不得再手写卡头 H3');
+  assert.match(SECRETARY, /buildActivityRows/, '活动行须复用单一实现');
+
+  for (const title of ['运行摘要', '项目与归档', '异常与进度', '本组动态', '我的动态']) {
+    assert.ok(ROLE_INFO.includes(title), `work-overview-role-info.js 缺角色信息流「${title}」`);
+  }
+  assert.match(ROLE_INFO, /data-wo-layer="info"/, '信息流卡须带 data-wo-layer="info"');
+  assert.match(ROLE_INFO, /renderCardHeader\(/, '信息流卡头须走 renderCardHeader');
+  assert.doesNotMatch(ROLE_INFO, /<h3\b/, '不得再手写卡头 H3');
+  assert.match(ROLE_INFO, /readonlyMeta\('insight'/, '只读速览须由 readonlyMeta 派生');
+  assert.match(ROLE_INFO, /export function buildActivityRows/, '活动行须有单一实现');
 });

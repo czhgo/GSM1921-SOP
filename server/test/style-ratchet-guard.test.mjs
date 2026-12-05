@@ -3630,13 +3630,20 @@ await (async () => {
       if (rel(file) === 'docs/src/components/shell/page-frame.js') continue;
       if (STATIC_ALLOW.has(rel(file))) continue;
       const src = readFileSync(file, 'utf8');
-      for (const m of src.matchAll(/<h3 class="([^"]*)"/g)) {
+      // 批次 703：属性顺序可能写成 `<h3 id=… class=…>`，判据必须覆盖任意属性顺序。
+      for (const m of src.matchAll(/<h3\b[^>]*class="([^"]*)"/g)) {
         const cls = m[1];
+        // `.disclosure__title` 是折叠组件自有标题（非卡头），不属 renderCardHeader 管辖。
+        if (cls.includes('disclosure__title')) continue;
         if (!/(text-base|text-sm)/.test(cls) || !/font-semibold/.test(cls)) continue;
         bad.push(`${rel(file)} → ${cls}`);
       }
     }
     assert.deepEqual(bad, [], `手写卡头仍未迁移到 renderCardHeader（页面级 / variant:'panel'）：\n  ${bad.join('\n  ')}`);
+    // 反例自证：`<h3 id=… class=…>` 必须被新正则命中（旧正则只认 `<h3 class=`）。
+    const probe = '<h3 id="x" class="text-sm font-semibold">x</h3>';
+    assert.equal([...probe.matchAll(/<h3\b[^>]*class="([^"]*)"/g)].length, 1,
+      '反例：属性顺序在前的卡头未被新正则命中');
   });
   
   test('③ 两个卡厚度出口必须在 styles.css 定义', () => {

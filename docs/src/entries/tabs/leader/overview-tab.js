@@ -1,10 +1,7 @@
 // role: [工程师]+[AI]
 // 组长工作台 Tab：工作概况（T-279 M2 拆分）
-// 支书 2026-08-10 裁定：全部角色新增——汇报/卡点/在办三区总览，个人视角。
-// IA-C2 收敛（2026-09-06）：概况顶部挂「待答复 n · 去处理」直达条；
-// 组长收件位 = 本组组员汇报（组员进展 tab 行内答复）。
-// 2026-10-18 繁专项 Task 6：work-overview 汇报区已降为只读摘要 +「去我的处置」，
-// 顶部直达条属重复动作 ⇒ 外壳不再挂条，只保留骨架占位。
+// 2026-12-05 批次 702/703：版式＝结论带 + 任务流＋信息流（信息优先在左）+ 条线表 + 已处理；
+//   页内另有支部提案卡与活动日历折叠卡。
 // U3（2026-09-07）：先 beginOverviewShell 骨架/槽位占位 → 原地渲染概况（不推挤正文）。
 
 import { renderWorkOverview } from '../../../components/governance/views/work-overview.js?v=20261120a';
@@ -16,11 +13,13 @@ import { PROPOSAL_STATUS_LABELS, PROPOSAL_TYPE_LABELS, PROPOSAL_SOURCE_LABELS } 
 import { openModal, closeModal } from '../../../components/ui/modal.js?v=20261120a';
 import { textInput, selectInput, textareaField } from '../../../components/ui/forms.js?v=20261120a';
 import { emptyStateHtml } from '../../../components/ui/empty-state.js?v=20261120a';
+import { badgeHtml } from '../../../components/ui/badges.js?v=20261120a';
+import { renderCardHeader } from '../../../components/shell/page-frame.js?v=20261120a';
 import { showToast, escHtml } from '../../../core/base/utils.js?v=20261120a';
 
 
 function _badge(status) {
-  return `<span class="text-[11px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-700">${escHtml(PROPOSAL_STATUS_LABELS[status] || status)}</span>`;
+  return badgeHtml(escHtml(PROPOSAL_STATUS_LABELS[status] || status), 'neutral');
 }
 
 async function _renderProposalCard(host, ctx) {
@@ -28,11 +27,12 @@ async function _renderProposalCard(host, ctx) {
   const me = currentUserId();
   const rows = await CommitteeProposalStore.list({ role: 'leader', personId: me });
   host.innerHTML = `
-    <section class="card rounded-xl p-4" aria-labelledby="leader-proposal-title">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <h3 id="leader-proposal-title" class="font-title-cn text-sm font-bold text-gray-700">支部提案</h3>
-        <button type="button" id="leader-proposal-new" class="btn-accent-soft px-3 py-2">新建提案</button>
-      </div>
+    <section class="card rounded-xl card-standard" aria-labelledby="leader-proposal-title">
+      ${renderCardHeader({
+        title: '支部提案',
+        titleId: 'leader-proposal-title',
+        actions: '<button type="button" id="leader-proposal-new" class="btn-accent-soft btn-sm">新建提案</button>',
+      })}
       <div id="leader-proposal-list" class="flex flex-col gap-2">
         ${rows.length ? rows.map((row) => `
           <div class="flex items-center justify-between gap-2 rounded-lg border border-gray-200 px-3 py-2">

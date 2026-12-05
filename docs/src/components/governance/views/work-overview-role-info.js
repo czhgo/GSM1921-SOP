@@ -1,7 +1,7 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
 //  work-overview-role-info.js — 组织 / 宣传 / 纪检 / 组长 / 成员五台的「信息流」
-//  2026-12-05 批次 702：按支书「每台独立版式」口径，五台各用一组只读速览；
+//  2026-12-05 批次 702：按支书「每台独立版式」口径，五台各用一组信息流速览；
 //  与 task 卡共用同一 grid 容器，块数与既有基线一致（不新增顶层 stack-section）。
 // ════════════════════════════════════════════════════════════════
 
@@ -12,6 +12,8 @@ import { escHtml as esc } from '../../../core/base/utils.js?v=20261120a';
 import { objectDetailHref } from '../../../core/domain/object-route.js?v=20261120a';
 import { getPersonName } from '../../../services/member/person.js?v=20261120a';
 import { WORK_DOMAIN } from '../../../services/governance/todo.js?v=20261120a';
+import { renderCardHeader } from '../../shell/page-frame.js?v=20261120a';
+import { readonlyMeta } from '../../../core/domain/view-capability.js?v=20261120a';
 
 const INFO_TITLE = {
   'org-commissioner': '运行摘要',
@@ -40,7 +42,8 @@ function _section(title, rows, emptyText) {
   </div>`;
 }
 
-function _activityRows(activities = [], limit = 3) {
+/** 活动行单一实现（秘书版与五台信息流共用）；limit 由调用方给，时间窗在调用方筛。 */
+export function buildActivityRows(activities = [], limit = 3) {
   return activities.slice(0, limit).map((activity) => {
     const href = objectDetailHref('activity', activity.id, { entry: 'workspace-aggregate' });
     return listRowHtml({
@@ -50,6 +53,10 @@ function _activityRows(activities = [], limit = 3) {
       meta: `${activity.date || ''}${activity.type ? ` · ${activity.type}` : ''}`,
     });
   });
+}
+
+function _activityRows(activities = [], limit = 3) {
+  return buildActivityRows(activities, limit);
 }
 
 function _taskforceRows(taskforces = [], limit = 3) {
@@ -143,15 +150,13 @@ const BUILDERS = {
   visitor: _visitorInfo,
 };
 
-/** 角色信息流卡（只读速览）。角色未登记时返回空串，不猜内容。 */
+/** 角色信息流卡。角色未登记时返回空串，不猜内容。 */
 export function renderRoleInfo({ role, ctx }) {
   const build = BUILDERS[role];
   if (!build) return '';
+  const readOnly = readonlyMeta('insight', { role });
   return `<section class="card rounded-xl card-standard" aria-labelledby="wo-info-title" data-wo-layer="info">
-    <div class="flex items-center justify-between gap-2 mb-3">
-      <h3 id="wo-info-title" class="text-sm font-semibold text-[var(--neutral-800)]">${esc(INFO_TITLE[role] || '信息流')}</h3>
-      <span class="text-[12px] text-[var(--neutral-500)]">只读速览</span>
-    </div>
+    ${renderCardHeader({ title: INFO_TITLE[role] || '信息流', titleId: 'wo-info-title', meta: `${esc(readOnly)}速览` })}
     ${build(ctx)}
   </section>`;
 }

@@ -139,7 +139,7 @@ export function _openTfDetail(tfId, ctx, triggerEl = null) {
   panel.innerHTML = `
     <div class="flex items-start justify-between gap-3 mb-2">
       <div class="min-w-0">
-        <h3 id="tf-detail-title" class="font-title-cn text-base font-semibold text-gray-800">${esc(tf.name)}</h3>
+        ${renderCardHeader({ title: tf.name || '专班详情', titleId: 'tf-detail-title' })}
         <p class="mt-1 text-[13px] leading-5 text-gray-500">${esc(tf.task)}</p>
       </div>
       <button type="button" id="tf-detail-close" class="btn-outline px-3 py-1.5 text-xs flex-shrink-0" aria-label="关闭专班详情">关闭</button>

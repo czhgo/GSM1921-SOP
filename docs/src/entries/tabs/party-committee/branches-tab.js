@@ -141,8 +141,8 @@ async function toggleBranchAppoint(button) {
       <label class="mt-2 block text-xs text-gray-600" for="branch-appoint-note-${esc(branchId)}">任命说明</label>
       ${textInput({ id: `branch-appoint-note-${branchId}`, placeholder: '如换届选举及日期', className: 'mt-1 w-full' })}
       <div class="mt-2 flex flex-wrap gap-2">
-        <button type="button" class="btn-accent px-3 py-2 text-sm font-medium" data-branch-appoint-confirm data-branch-id="${esc(branchId)}">确认任命</button>
-        <button type="button" class="btn-outline px-3 py-2 text-sm" data-branch-appoint-cancel data-branch-id="${esc(branchId)}">取消</button>
+        <button type="button" class="btn-accent btn-sm" data-branch-appoint-confirm data-branch-id="${esc(branchId)}">确认任命</button>
+        <button type="button" class="btn-outline btn-sm" data-branch-appoint-cancel data-branch-id="${esc(branchId)}">取消</button>
       </div>
     </div>
   </td>`;
@@ -296,16 +296,16 @@ export async function renderContent() {
       ${renderSectionHeader({
         title: '支部目录',
         description: `${branches.length} 个支部`,
-        actions: '<button id="branch-add-toggle" type="button" class="btn-accent px-3 py-2 text-sm font-medium" aria-expanded="false" aria-controls="branch-form-wrap">新建支部</button>',
+        actions: '<button id="branch-add-toggle" type="button" class="btn-accent btn-sm" aria-expanded="false" aria-controls="branch-form-wrap">新建支部</button>',
         level: 3,
       })}
       <div id="pc-branches-branch-filter" class="mb-4 mt-4"></div>
       <div id="branch-form-wrap" role="group" class="mt-4 rounded-lg border border-gray-200 bg-gray-50 p-4" aria-label="新建支部" hidden>
         <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
-          <div><label class="mb-1 block text-xs text-gray-600" for="branch-name-input">支部名称</label><input id="branch-name-input" type="text" class="input-flat w-full" placeholder="支部全称" /></div>
-          <div><label class="mb-1 block text-xs text-gray-600" for="branch-type-input">类型</label><input id="branch-type-input" type="text" class="input-flat w-full" placeholder="如本科生、硕士生" /></div>
+          <div>${textInput({ id: 'branch-name-input', label: '支部名称', placeholder: '支部全称', className: 'w-full' })}</div>
+          <div>${textInput({ id: 'branch-type-input', label: '类型', placeholder: '如本科生、硕士生', className: 'w-full' })}</div>
         </div>
-        <div class="mt-3 flex justify-end gap-2"><button id="branch-form-cancel" type="button" class="btn-outline px-3 py-2 text-sm">取消</button><button id="branch-form-submit" type="button" class="btn-accent px-3 py-2 text-sm font-medium">创建支部</button></div>
+        <div class="mt-3 flex justify-end gap-2"><button id="branch-form-cancel" type="button" class="btn-outline btn-sm">取消</button><button id="branch-form-submit" type="button" class="btn-accent btn-sm">创建支部</button></div>
       </div>
       ${branches.length ? `<div class="pc-table-scroll pc-table-scroll--branches mt-4"><table class="data-table data-table--compare" data-responsive="cards">
         <caption class="visually-hidden">支部目录：按支部比较运行状态、在册人数和维护入口</caption>
@@ -335,21 +335,21 @@ export async function renderContent() {
           const missingSecretary = isActive && !b.secretaryId;
           return `<tr data-branch-card="${esc(bid)}">
             <td data-label="支部"><div class="font-semibold text-gray-900">${esc(b.config?.headerTitle || b.name)}</div><div class="mt-0.5 text-xs text-gray-500">${esc(b.type || '支部')}</div></td>
-            <td data-label="状态"><span class="text-sm ${isActive ? 'text-green-700' : 'text-gray-500'}">${isActive ? '运行中' : '已停用'}</span></td>
+            <td data-label="状态"><span class="text-sm ${isActive ? 'text-[var(--status-success-text)]' : 'text-gray-500'}">${isActive ? '运行中' : '已停用'}</span></td>
             <td data-label="成员" class="tabular-nums">${memberCount}${memberCount === '—' ? '' : ' 人'}</td><td data-label="在册党员" class="tabular-nums">${partyCount}${partyCount === '—' ? '' : ' 人'}</td>
             <td data-label="活动" class="tabular-nums">${activityText}</td><td data-label="专班" class="tabular-nums">${taskforceText}</td><td data-label="通知" class="tabular-nums">${noticeText}</td>
             <td data-label="待批复" class="tabular-nums">${pendingCell}</td>
             <td data-label="组织提醒">${missingSecretary ? '<span class="text-sm text-[var(--status-warning-text)]">待任命支书</span>' : '<span class="text-sm text-gray-500">—</span>'}</td>
-            <td data-label="操作"><div class="flex flex-wrap gap-2"><button type="button" class="btn-outline whitespace-nowrap px-3 py-2 text-sm" data-branch-roster-toggle data-branch-id="${esc(bid)}" aria-expanded="false" aria-controls="branch-roster-${esc(bid)}">名册</button>${isActive ? `<button type="button" class="btn-outline whitespace-nowrap px-3 py-2 text-sm" data-branch-appoint-toggle data-branch-id="${esc(bid)}" aria-expanded="false" aria-controls="branch-appoint-${esc(bid)}">任命</button>` : ''}<a class="btn-accent inline-flex whitespace-nowrap px-3 py-2 text-sm font-medium" href="${configureUrl}">支部设置</a><button type="button" class="btn-outline branch-readonly-enter whitespace-nowrap px-3 py-2 text-sm" data-branch-id="${esc(bid)}">只读查看</button></div></td>
+            <td data-label="操作"><div class="flex flex-wrap gap-2"><button type="button" class="btn-outline btn-sm whitespace-nowrap" data-branch-roster-toggle data-branch-id="${esc(bid)}" aria-expanded="false" aria-controls="branch-roster-${esc(bid)}">名册</button>${isActive ? `<button type="button" class="btn-outline btn-sm whitespace-nowrap" data-branch-appoint-toggle data-branch-id="${esc(bid)}" aria-expanded="false" aria-controls="branch-appoint-${esc(bid)}">任命</button>` : ''}<a class="btn-accent btn-sm inline-flex whitespace-nowrap" href="${configureUrl}">支部设置</a><button type="button" class="btn-outline btn-sm branch-readonly-enter whitespace-nowrap" data-branch-id="${esc(bid)}">只读查看</button></div></td>
           </tr>`;
         }).join('')}
-        </tbody></table></div>` : `<p class="mt-4 py-8 text-sm text-gray-600" role="status">尚无支部。创建支部后，再进入其配置页完成组织设置。</p>`}
+        </tbody></table></div>` : emptyStateHtml({ text: '尚无支部。先创建支部，再进入配置页完成组织设置。', variant: 'panel' })}
       </section>
       <section class="card card-standard" aria-label="运维健康">
         ${renderSectionHeader({
           title: '运维健康',
           description: '服务进程、数据库与备份目录的当前状态；异常时向支书发站内通知与邮件。',
-          actions: '<button id="pc-ops-health-refresh" type="button" class="btn-outline px-3 py-2 text-sm">重新检查</button>',
+          actions: '<button id="pc-ops-health-refresh" type="button" class="btn-outline btn-sm">重新检查</button>',
           level: 3,
         })}
         <div id="pc-ops-health-body" class="mt-3" role="status" aria-live="polite"></div>

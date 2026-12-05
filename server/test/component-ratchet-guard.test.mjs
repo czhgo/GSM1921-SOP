@@ -940,7 +940,8 @@ await (async () => {
     // 2026-12-02 批次 685：references 拆分前后文本控件同为 9 个（HEAD 11 个标签 − checkbox/file 2 个），
     //   全站实测 187；下限按实况校准 190 → 187（只防扫描面被写坏，不是放宽控件白名单）。
     //   2026-12-05 批次 701：taskforce 复盘裸 textarea 改走 textareaField ⇒ 字面控件少 1，下限 187 → 186。
-    assert.ok(total >= 186, `扫描到的控件只有 ${total} 个（下限 186）：SD-301 的扫描面被写坏`);
+    //   2026-12-05 批次 703：branches 两个裸 input 改走 textInput ⇒ 再少 2，下限 186 → 184。
+    assert.ok(total >= 184, `扫描到的控件只有 ${total} 个（下限 184）：SD-301 的扫描面被写坏`);
     // 白名单本身就是口径的一部分：每条至少命中一次，否则是僵尸白名单
     for (const [token, n] of whitelistHits) {
       assert.ok(n >= 1, `SD-301 白名单「${token}」一次都没命中（僵尸白名单，应删或改判据）`);
@@ -1952,18 +1953,6 @@ await (async () => {
       reason: '今天页清单行（w-full + text-left）整行点击跳转；hover 底（左条已退出）',
     },
     {
-      rel: 'docs/src/entries/tabs/disc/overview-tab.js',
-      max: 1,
-      marker: 'w-full',
-      reason: '概况条线缺口行升级为整行导航载体（w-full + text-left）；hover 底由 .btn-ghost:hover 提供',
-    },
-    {
-      rel: 'docs/src/entries/tabs/prop/overview-tab.js',
-      max: 1,
-      marker: 'w-full',
-      reason: '宣传概况「待归档」行升级为整行导航载体（w-full + text-left）；hover 底由 .btn-ghost:hover 提供',
-    },
-    {
       rel: 'docs/src/entries/tabs/disc/attendance-tab.js',
       max: 1,
       marker: 'hover:bg-[var(--surface-hover)]',
@@ -2016,7 +2005,8 @@ await (async () => {
       assert.equal(n, w.max, `${w.rel} 的 btn-ghost 处数应为 ${w.max}（实测 ${n}）；新增/减少都必须同步白名单并写理由`);
     }
     const totalRows = [...hits.values()].reduce((a, b) => a + b, 0);
-    assert.ok(totalRows >= 5, `只扫描到 ${totalRows} 个行载体（下限 5）：V4 的扫描面被写坏`);
+    // 批次 703：disc/prop 概况的 DOM 补丁死代码删除 ⇒ 白名单与实测同步少 2，下限 5 → 4。
+    assert.ok(totalRows >= 4, `只扫描到 ${totalRows} 个行载体（下限 4）：V4 的扫描面被写坏`);
     console.log(`[ui-control-system-guard] V4 btn-ghost 仅剩非动作行载体 ${totalRows} 处（白名单 ${GHOST_ROW_WHITELIST.length} 文件）`);
     assert.deepEqual(offenders, [],
       `btn-ghost 不得再承担动作按钮（动作请改 .btn-outline / .btn-accent / .btn-danger）：\n  ${offenders.join('\n  ')}`);

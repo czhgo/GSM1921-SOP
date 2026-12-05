@@ -536,7 +536,34 @@ test('A10 section 语义：现有页面全部有可访问名称且不嵌套（�
     { label: '支书台·全局概况', open: async (page) => {
       await openWorkspace(page, '2300010001', 'secretary');
       await page.locator('.secretary-tab-btn[data-secretary-tab="overview"]').click();
-      await page.waitForSelector('#secretary-insight-card', { timeout: 30000 });
+      // 批次 703：知情查看已并入信息流 <details>（默认折叠）⇒ 用任务流卡作为就绪标记。
+      await page.waitForSelector('#wo-actions', { timeout: 30000 });
+    } },
+    // 批次 703：六台工作概况全部纳入 A10（此前只覆盖支书台，其他台卡内 section 可自由嵌套）。
+    { label: '组织台·工作概况', open: async (page) => {
+      await openWorkspace(page, '2400012355', 'org');
+      await page.locator('.org-tab-btn[data-org-tab="overview"]').click();
+      await page.waitForSelector('#wo-actions', { timeout: 20000 });
+    } },
+    { label: '宣传台·工作概况', open: async (page) => {
+      await openWorkspace(page, '2400012356', 'prop');
+      await page.locator('.prop-tab-btn[data-prop-tab="overview"]').click();
+      await page.waitForSelector('#wo-actions', { timeout: 20000 });
+    } },
+    { label: '纪检台·工作概况', open: async (page) => {
+      await openWorkspace(page, '2400012354', 'disc');
+      await page.locator('.disc-tab-btn[data-disc-tab="overview"]').click();
+      await page.waitForSelector('#wo-actions', { timeout: 20000 });
+    } },
+    { label: '组长台·工作概况', open: async (page) => {
+      await openWorkspace(page, '2400012346', 'leader');
+      await page.locator('.leader-tab-btn[data-leader-tab="overview"]').click();
+      await page.waitForSelector('#wo-actions', { timeout: 20000 });
+    } },
+    { label: '成员台·工作概况', open: async (page) => {
+      await openWorkspace(page, '2400012347', 'visitor');
+      await page.locator('.visitor-tab-btn[data-visitor-tab="overview"]').click();
+      await page.waitForSelector('#wo-actions', { timeout: 20000 });
     } },
     { label: '组织台·专班管理', open: async (page) => {
       await openWorkspace(page, '2400012355', 'org');

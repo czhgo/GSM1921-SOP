@@ -265,7 +265,8 @@ test('F10 活动详情：对象头 + 事项轴，写口宿主与首屏块数守�
   //    这样模板重排 / 缩进变化不会让计数失真，新增一个裸块也会被数出来（批次 541 · G-8）。
   const blockMarkers = [
     ['对象头', /<section[^>]*aria-label="活动基本信息"/g],
-    ['参与', /<div[^>]*>\s*<h3 id="activity-participation-title"/g],
+    // 批次 703：分区标题改走 renderSectionHeader 单一源，标记同步为组件调用。
+    ['参与', /renderSectionHeader\(\{ title: '参与', titleId: 'activity-participation-title'/g],
     ['议程', /<section[^>]*aria-labelledby="activity-agenda-title"/g],
     ['收口', /<section[^>]*aria-labelledby="activity-closure-title"/g],
     ['管理动作', /<details id="activity-manage-section"/g],

@@ -418,11 +418,15 @@ test('F12 只读由权限派生：canWriteResource / readonlyMeta 角色矩阵�
     ['docs/src/components/record/taskforce-view.js', /readonlyMeta\('taskforce'/],
     ['docs/src/components/record/activity-view.js', /readonlyMeta\('activity'/],
     ['docs/src/components/record/insight-view.js', /readonlyMeta\('insight'/],
+    // 批次 703：工作概况新拆件的只读卡头也必须派生。
+    ['docs/src/components/governance/views/work-overview-secretary.js', /readonlyMeta\('insight'/],
+    ['docs/src/components/governance/views/work-overview-role-info.js', /readonlyMeta\('insight'/],
   ];
   for (const [rel, re] of derived) {
     const src = read(rel);
     assert.match(src, re, `${rel} 的只读约束未走 readonlyMeta（仍写死字符串？）`);
     assert.doesNotMatch(src, /[本全]支部 · 只读/, `${rel} 仍写死「…支部 · 只读」字面量`);
+    assert.doesNotMatch(src, /只读督办|只读速览/, `${rel} 仍写死「只读督办 / 只读速览」`);
   }
 
   // 反例：把组长塞进工作组写角色 / 把 insight 登记为可写，必须与断言口径冲突（证明矩阵不是恒真）

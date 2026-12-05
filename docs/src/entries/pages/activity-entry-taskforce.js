@@ -84,7 +84,7 @@ import { IssueStore } from '../../services/governance/issues.js?v=20261120a';
 import { renderReportInboxHtml, bindReportInbox, filterReportsByScope } from '../../components/record/reporting.js?v=20261120a';
 
 import { emptyStateHtml } from '../../components/ui/empty-state.js?v=20261120a';
-import { renderCardHeader } from '../../components/shell/page-frame.js?v=20261120a';
+import { renderCardHeader, renderSectionHeader } from '../../components/shell/page-frame.js?v=20261120a';
 import { cardEl, currentUser, myId, selectedBranchId } from './activity-entry-context.js?v=20261120a';
 import { statusBadge } from './activity-entry-widgets.js?v=20261120a';
 
@@ -202,7 +202,7 @@ export async function renderTaskforce(tf) {
     ${grantsError ? `<p class="mt-2 text-xs text-red-700" role="status">${esc(grantsError)}。为避免覆盖现有授权，成员编辑暂不可用。</p>` : ''}
 
     <section class="mt-4 border-t border-gray-100 pt-4" aria-labelledby="taskforce-work-title">
-      <h3 id="taskforce-work-title" class="text-sm font-semibold text-gray-800">登记任务（${tasks.length}）</h3>
+      ${renderSectionHeader({ title: `登记任务（${tasks.length}）`, titleId: 'taskforce-work-title', level: 3 })}
       ${workDataError ? `<p class="mt-2 text-xs text-red-700" role="status">${esc(workDataError)}。下方仅显示当前缓存结果。</p>` : ''}
       ${tasks.length ? `<ul class="mt-2 space-y-2">${tasks.map((task) => `<li class="rounded-lg bg-gray-50 px-3 py-2">
         <div class="flex flex-wrap items-center gap-2"><span class="text-sm font-medium text-gray-800">${esc(task.title || task.name || '未命名任务')}</span><span class="rounded-full bg-white px-2 py-0.5 text-xs text-gray-600">${esc(taskStatus[task.status] || task.status || '未设状态')}</span></div>
@@ -210,14 +210,14 @@ export async function renderTaskforce(tf) {
       </li>`).join('')}</ul>` : emptyStateHtml({ variant: 'inline', text: '暂无登记任务', actionHtml: taskEmptyActionHtml, className: 'mt-2' })}
     </section>
     <section class="mt-4 border-t border-gray-100 pt-4" aria-labelledby="taskforce-output-title">
-      <h3 id="taskforce-output-title" class="text-sm font-semibold text-gray-800">工作产出（${outputs.length}）</h3>
+      ${renderSectionHeader({ title: `工作产出（${outputs.length}）`, titleId: 'taskforce-output-title', level: 3 })}
       ${outputs.length ? `<ul class="mt-2 space-y-2">${outputs.map((output) => `<li class="rounded-lg bg-gray-50 px-3 py-2">
         <div class="flex flex-wrap items-center gap-2"><span class="text-sm font-medium text-gray-800">${esc(output.title || '未命名产出')}</span><span class="rounded-full bg-white px-2 py-0.5 text-xs text-gray-600">${esc(outputStatus[output.status] || '已登记')}</span></div>
         ${output.activityId ? `<p class="mt-1 text-xs text-gray-500">关联活动：${esc(mockDB.activities.find((row) => row.id === output.activityId)?.title || output.activityId)}</p>` : ''}
       </li>`).join('')}</ul>` : emptyStateHtml({ variant: 'inline', text: '暂无登记产出', className: 'mt-2' })}
     </section>
     <section class="mt-4 border-t border-gray-100 pt-4" aria-labelledby="taskforce-appraisal-title">
-      <h3 id="taskforce-appraisal-title" class="text-sm font-semibold text-gray-800">工作考察（${inspectionRecords.length}）</h3>
+      ${renderSectionHeader({ title: `工作考察（${inspectionRecords.length}）`, titleId: 'taskforce-appraisal-title', level: 3 })}
       ${inspectionRecords.length ? `<ul class="mt-2 space-y-2">${inspectionRecords.map((record) => `
         <li class="rounded-lg bg-gray-50 px-3 py-2">
           <div class="flex flex-wrap items-center gap-2">

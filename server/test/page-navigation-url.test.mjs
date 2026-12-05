@@ -118,6 +118,7 @@ test('工作台 skip link 在 <base> 下必须落回当前文档（不得指向 
 test('概况 / 组长任务 / 支部只读页的 # 锚点必须经 docAnchorHref 运行时归一', () => {
   const sources = [
     ['工作概况 #wo-*', '../../docs/src/components/governance/views/work-overview.js', /href="#wo-/],
+    ['支书概况下位条 #wo-sub-*', '../../docs/src/components/governance/views/work-overview-secretary.js', /href="#wo-sub-/],
     ['组长「我的任务」', '../../docs/src/entries/tabs/leader/my-tasks-section.js', /href="#leader-activity-lists"/],
     ['支部只读目录', '../../docs/src/entries/pages/branch-readonly-entry.js', /href="#branch-overview"/],
   ];

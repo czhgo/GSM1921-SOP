@@ -18,6 +18,9 @@ status: active
 - **读数**：review 库残留 **56 行**（activities 3 / tasks 27 / workgroups 3 / notices 3 / attendances 19 / attendance_rosters 1）已清，`--verify` 0 行；activities 45→42、notices 12→9、users 51 不变；备份 `server/backups/pre-703/data.db`。`test-isolation-guard` 5/5；`doc-lifecycle ＋ doc-consistency ＋ test-tier ＋ data-lifecycle` 100 绿；`test:daily` 270 绿 140.7s。
 - **拿不准**：① 一次性走查脚本不在仓库内，只能靠标记 + 包装器约束后续；② `--verify` 放在 precommit 与批次收尾，不进 daily，避免日常开发被历史残留卡住；③ 派生表采用“data 里任意字符串命中测试活动 id”的保守规则，宁可少删不错删。
 - **边界**：冲突 / 无规则项只报告不改；不 bump `?v=`；不 push。UI 明确违规修复与守卫补强见同批 `703 续`。
+- **703 续（UI 明确违规修复 + 守卫）**：支书/副支书 slot 去 section / 去卡中卡（周期归档与知情查看改为卡内 H4 分区）；任务流卡补 `data-wo-layer="actions"`、信息流卡补 `data-wo-layer="info"`；下位行按对象来源改 nav / display 并修正导语；`#wo-sub-*` 走 `docAnchorHref`；卡头统一 `renderCardHeader`；只读文案走 `readonlyMeta`；组织考察标签 / 状态改 `badgeHtml`、可点行补 Enter/Space、CTA 与按钮族归一、逐人 textarea 补 aria-label；党委目录空态 / 输入 / 按钮族归一；活动详情与材料页分区标题改 `renderSectionHeader`；清 prop/disc 概况的 DOM 补丁死代码；去重活动行实现并修正本地日期窗口。
+- **读数（续）**：`work-overview-layers` 11/11；component 128、color / module-load / workbench / party-branch / validation 113、doc 77、date / ui-first-screen / evidence 14、copy-screen 11 全绿；真机六台 overview：task/info 两卡在位、左右顺序符合规格、section 嵌套 0 / 无名 0、0 console error；`audit-tabs --all` P0/P1/P2=0（exception 34）；`test:daily` 270 绿 123.9s。`test:changed` 仅剩 A9「首页日历今天停点」（演示窗口止 11-30，真实今天 12-05；登记 `B-703-13` 待裁，非本批改动面）。
+- **未修（按裁定口径）**：12 条规则冲突 / 无规则只报告；全站存量调色板文字 / `.5` 间距 / `text-[12px]` 等棘轮存量不在本批扩面；A9 属演示档日期口径待裁。
 
 ## 批次 702（2026-12-05）· 工作概况其余五台分角色版式（六台齐）
 

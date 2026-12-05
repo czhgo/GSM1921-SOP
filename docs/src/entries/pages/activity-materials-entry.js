@@ -23,6 +23,7 @@ import { isActivityArchived } from '../../core/domain/constants.js?v=20261120a';
 import { getBasePath, escHtml as esc, showToast, describeWriteError, smoothScroll } from '../../core/base/utils.js?v=20261120a';
 import { pageHref } from '../../core/base/page-url.js?v=20261120a';
 import { resolveMaterialHref, resolveMaterialHandoff, resolveMaterialRoleNote } from '../../core/domain/material-links.js?v=20261120a';
+import { renderSectionHeader } from '../../components/shell/page-frame.js?v=20261120a';
 // 材料页可见性单一源（C11）：与活动列表 / 详情页同判据，待批活动不能凭 id 被非支委层读到
 import { isActivityVisibleTo } from '../../services/core/visibility.js?v=20261120a';
 import { emptyStateHtml } from '../../components/ui/empty-state.js?v=20261120a';
@@ -142,7 +143,7 @@ function render() {
 
     <section class="mt-6" aria-labelledby="materials-list-title">
       <div class="flex items-center justify-between mb-2">
-        <h3 id="materials-list-title" class="text-sm font-semibold text-gray-800">① 材料清单</h3>
+        ${renderSectionHeader({ title: '① 材料清单', titleId: 'materials-list-title', level: 3 })}
         <span class="text-xs text-gray-500">按类核对，缺项直接去补充</span>
       </div>
       <div class="space-y-2">
@@ -162,7 +163,7 @@ function render() {
     </section>
 
     <section class="mt-6" aria-labelledby="materials-check-title">
-      <h3 id="materials-check-title" class="text-sm font-semibold text-gray-800 mb-2">② 核对材料</h3>
+      ${renderSectionHeader({ title: '② 核对材料', titleId: 'materials-check-title', level: 3 })}
       <div class="rounded-xl border border-gray-100 bg-white px-4 py-3 text-xs text-gray-600 leading-6">
         ${esc(resolveMaterialRoleNote({ role: me.role, isOrganizer }))}
         三类核心材料（宣传材料 / 考勤 / 考察）齐全后即可提交归档；归档后仍可补交材料。
@@ -176,7 +177,7 @@ function render() {
     </section>
 
     <section class="mt-6" id="materials-archive-section" aria-labelledby="materials-archive-title">
-      <h3 id="materials-archive-title" class="text-sm font-semibold text-gray-800 mb-2">③ 提交归档</h3>
+      ${renderSectionHeader({ title: '③ 提交归档', titleId: 'materials-archive-title', level: 3 })}
       ${archived ? `
         <div class="rounded-xl border border-green-100 bg-white px-4 py-3">
           <p class="text-sm text-green-800">本场已归档。</p>

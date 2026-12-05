@@ -205,7 +205,7 @@ async function _renderOverviewContent(container, { role, personId, accent = '#B9
     leading: `<span class="w-2 h-2 rounded-full flex-shrink-0" style="background:${item.overdue ? 'var(--status-warning)' : 'var(--neutral-300)'};"></span>`,
     title: item.title,
     meta: item.reason,
-    trailing: `<button type="button" class="btn-outline btn-sm text-accent flex-shrink-0" ${item.attrs}${_targetAttrs(item.target)}>${esc(item.actionLabel)}<span aria-hidden="true">›</span></button>`,
+    trailing: `<button type="button" class="btn-accent-soft btn-sm flex-shrink-0" ${item.attrs}${_targetAttrs(item.target)}>${esc(item.actionLabel)}<span aria-hidden="true">›</span></button>`,
   }));
   // 溢出行：筛选后仍保留「共 N 项 · 去待办」，N 取当前可见条数
   if (visibleActions.length > _MAX_INLINE || (_metricFilter && actionItems.length > _MAX_INLINE)) {
@@ -257,7 +257,7 @@ async function _renderOverviewContent(container, { role, personId, accent = '#B9
         <section class="metric-band metric-band--interactive metric-band--cards metric-band--cards--content" data-wo-layer="summary" aria-label="工作概况结论">
           ${summaryHtml}
         </section>
-        ${bandNote ? `<p class="text-sm text-gray-500" style="margin: 0;" data-wo-layer="summary-note">${esc(bandNote)}</p>` : ''}
+        ${bandNote ? `<p class="text-xs text-[var(--neutral-500)] mt-2" data-wo-layer="summary-note">${esc(bandNote)}</p>` : ''}
         ${isSecretary ? renderSubordinateStrip(ctx.subordinateGroups) : ''}
       </div>
 
@@ -819,7 +819,7 @@ async function _renderOverviewDetail(container, detail, accent, onBack) {
     <div class="card rounded-xl card-standard card--static">
       <div class="flex items-center justify-between gap-3 mb-3">
         <button type="button" class="btn-outline btn-sm wo-detail-back">← 返回工作概况</button>
-        <span class="text-body-sm text-gray-500">${detail.kind === 'activity' ? '活动详情' : '专班详情'}</span>
+        <span class="text-xs text-[var(--neutral-500)]">${detail.kind === 'activity' ? '活动详情' : '专班详情'}</span>
       </div>
       <div id="wo-detail-host"></div>
     </div>`;

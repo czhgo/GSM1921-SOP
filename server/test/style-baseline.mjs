@@ -849,7 +849,6 @@ export const RAW_INPUT_BASELINE = {
   'docs/src/entries/tabs/org/taskforce-tab-blocks.js': 3,
   'docs/src/entries/tabs/org/taskforce-tab-cards.js': 2,
   'docs/src/entries/tabs/org/taskforce-tab-recruit.js': 4,
-  'docs/src/entries/tabs/party-committee/branches-tab.js': 2,
   'docs/src/entries/tabs/party-committee/review-tab.js': 1,
   'docs/src/entries/tabs/prop/tasks-tab.js': 4,
   'docs/src/entries/tabs/prop/weekly-tab.js': 4,
@@ -867,10 +866,11 @@ export const RAW_INPUT_BASELINE = {
   'docs/src/entries/tabs/visitor/thought-report-tab.js': 2,
   'docs/src/services/governance/review.js': 2,
 };
-export const RAW_INPUT_TOTAL_BASELINE = 188;
+// 2026-12-05 批次 703：branches 两个裸 input 改 textInput ⇒ 总数 188 → 186。
+export const RAW_INPUT_TOTAL_BASELINE = 186;
 // 2026-11-29 批次 667（S4）：`taskforce-tab.js` 拆为 3 个含裸输入的模块 ⇒ 文件数 56 → **58**（处数 189 不动）。
 // 2026-11-29 批次 670（S4）：`activity-entry.js` 5 处随工作分工块落 widgets（4）＋ 主件（0）⇒ 总处数 189 → 188；文件数不变。
-export const RAW_INPUT_FILE_BASELINE = 58;
+export const RAW_INPUT_FILE_BASELINE = 57;
 
 /* ════════════════════════════════════════════════════════════════
    页签顶层区块数基线（2026-11-01 · spec consolidate-tab-density-and-filter-bars Task 1）
@@ -920,7 +920,7 @@ export const TAB_BLOCK_BASELINE = {
   },
   'org.overview': {
     blocks: 6,
-    reason: '共享三层骨架 5 块 + 页内「活动日历」折叠卡（承接原活动日历页签）',
+    reason: '批次 702：页头 + 结论带 + 任务流/信息流（信息优先在左）+ 工作分工表 + 我已处理 + 页内「活动日历」折叠卡',
   },
   'org.roster': { blocks: 3, reason: '' },
   'org.talent': { blocks: 4, reason: '' },
@@ -937,7 +937,7 @@ export const TAB_BLOCK_BASELINE = {
   },
   'prop.overview': {
     blocks: 6,
-    reason: '共享三层骨架 5 块 + 页内「活动日历」折叠卡',
+    reason: '批次 702：页头 + 结论带 + 任务流/信息流 + 工作分工表 + 我已处理 + 页内「活动日历」折叠卡',
   },
   'prop.kanban': {
     blocks: 5,
@@ -956,7 +956,7 @@ export const TAB_BLOCK_BASELINE = {
   },
   'disc.overview': {
     blocks: 6,
-    reason: '共享三层骨架 5 块 + 页内「活动日历」折叠卡',
+    reason: '批次 702：页头 + 结论带 + 任务流/信息流 + 工作分工表 + 我已处理 + 页内「活动日历」折叠卡',
   },
   // 2026-11-08 波次 C（IA-E05）：撤「确认与录入 / 数据查看」二级切换，矩阵与总表合为「考勤数据」一卡
   //   （共用一条筛选条 ⇒ 同页不再有第二条 .lf-bar）⇒ 段落结构＝页头 + 分段条 + 待确认 + 申诉 + 会议录入 + 考勤数据。
@@ -976,8 +976,8 @@ export const TAB_BLOCK_BASELINE = {
     reason: '主从合卡（列表 + 详情同卡；`D-949`）',
   },
   'leader.overview': {
-    blocks: 6,
-    reason: '共享三层骨架 5 块 + 页内「活动日历」折叠卡',
+    blocks: 7,
+    reason: '批次 702：页头 + 结论带 + 任务流/信息流（信息优先在左）+ 工作分工表 + 我已处理 + 支部提案卡 + 页内「活动日历」折叠卡',
   },
   'leader.write': { blocks: 3, reason: '' },
   'leader.attendance': { blocks: 2, reason: '' },
@@ -994,7 +994,7 @@ export const TAB_BLOCK_BASELINE = {
   },
   'visitor.overview': {
     blocks: 5,
-    reason: '无页内折叠卡，但共享骨架本身 5 块（含「我已处理」折叠）',
+    reason: '批次 702：页头 + 结论带 + 任务流/信息流 + 工作分工表 + 我已处理；无页内附加卡',
   },
   'visitor.activities': { blocks: 3, reason: '' },
   'visitor.projects': { blocks: 3, reason: '' },

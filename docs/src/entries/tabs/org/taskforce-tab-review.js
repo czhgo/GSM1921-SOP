@@ -114,8 +114,8 @@ export function _tfRenderReviewBlock(panel, tf, ctx, refresh = () => {}) {
         <div class="mt-2 text-[12px] text-[var(--status-error-text)]">纪检委员已打回，请修改后重新提交。</div>
         ${textareaField({ id: 'tf-review-content', label: '复盘内容', value: tfReviewRecord.reviewContent || '', placeholder: '专班任务完成情况、工作成果与不足', rows: 3, compact: true })}
         <div class="flex items-center gap-2 mt-2">
-          ${textInput({ id: 'tf-review-issues', placeholder: '待改进问题（选填，多条用；分隔）', className: 'flex-1', value: (tfReviewRecord.issues || []).join('；') })}
-          <button id="btn-submit-tf-review" class="btn-accent-soft text-[12px] px-3 py-2 flex-shrink-0">重新提交复盘</button>
+          ${textInput({ id: 'tf-review-issues', ariaLabel: '待改进问题', placeholder: '待改进问题（选填，多条用；分隔）', className: 'flex-1', value: (tfReviewRecord.issues || []).join('；') })}
+          <button id="btn-submit-tf-review" class="btn-accent-soft btn-sm flex-shrink-0">重新提交复盘</button>
         </div>` : ''}
       </div>`;
     mount.querySelector('#btn-submit-tf-review')?.addEventListener('click', submitReview);
@@ -130,8 +130,8 @@ export function _tfRenderReviewBlock(panel, tf, ctx, refresh = () => {}) {
       </div>
       ${textareaField({ id: 'tf-review-content', label: '复盘内容', placeholder: '专班任务完成情况、工作成果与不足', rows: 3, compact: true })}
       <div class="flex items-center gap-2 mt-2">
-        ${textInput({ id: 'tf-review-issues', placeholder: '待改进问题（选填，多条用；分隔）', className: 'flex-1' })}
-        <button id="btn-submit-tf-review" class="btn-accent-soft text-[12px] px-3 py-2 flex-shrink-0" >提交复盘</button>
+        ${textInput({ id: 'tf-review-issues', ariaLabel: '待改进问题', placeholder: '待改进问题（选填，多条用；分隔）', className: 'flex-1' })}
+        <button id="btn-submit-tf-review" class="btn-accent-soft btn-sm flex-shrink-0" >提交复盘</button>
       </div>
     </div>`;
 

@@ -78,7 +78,8 @@ export async function renderContent(ctx = {}) {
       // 2026-10-25 IA 62→45：原「知情查看」页签降为本页卡（活动工作组 / 专班工作组两段只读）。
       // 批次 701：并入信息流右栏（slot=info），不再单列顶层卡。
       slot: 'info',
-      html: '<section id="secretary-insight-card" class="card rounded-xl card-standard stack-section card--static" aria-label="知情查看"></section>',
+      // 批次 703：注入信息流卡内部，必须是卡内分区（div + H4），不得再套 section / card（SD-313、卡中卡）。
+      html: '<div id="secretary-insight-card" class="mt-4" data-wo-layer="insight"></div>',
       mount: (host) => _mountInsightCard(host.querySelector('#secretary-insight-card'), ctx),
     }],
   }).then(() => {
@@ -95,11 +96,13 @@ let _insightMounted = false;
 function _mountInsightCard(host, ctx = {}) {
   if (!host) return;
   if (!host.querySelector('#secretary-insight-body')) {
-    // 2026-10-25 Task 4（同屏纵向一致）：卡头用 renderCardHeader 单一源；H3 带范围与权限，
-    //   不再用右侧 meta 复述下面两枚分段按钮的标签。
-    // 批次 524（C/#3 #8）：内层子组件改 embedded 形态，卡头只此一处。
-    host.innerHTML = `${renderCardHeader({ title: '活动工作组与专班工作组', meta: readonlyMeta('insight', AuthStore.getCurrentUser()) })}
-      <div id="secretary-insight-body"></div>`;
+    // 批次 703：本块已是信息流卡内分区，标题降为 H4（不再用卡头 H3，避免卡中卡）。
+    const meta = readonlyMeta('insight', AuthStore.getCurrentUser());
+    host.innerHTML = `<div class="flex items-center justify-between gap-2 mb-1">
+      <h4 class="text-sm font-semibold text-[var(--neutral-800)]">活动工作组与专班工作组</h4>
+      <span class="text-[12px] text-[var(--neutral-500)]">${esc(meta)}</span>
+    </div>
+    <div id="secretary-insight-body"></div>`;
   }
   const body = host.querySelector('#secretary-insight-body');
   if (!body) {
@@ -147,8 +150,11 @@ function _periodicReviewSectionHtml(reports) {
       dataAttrs: { 'data-periodic-archive-id': report.id },
     });
   });
-  return `<section class="card rounded-xl card-standard stack-section card--static" data-wo-layer="periodic-review" aria-label="周期归档待审核">
-    ${renderCardHeader({ title: '周期归档待审核', meta: `共 ${(reports || []).length} 条` })}
+  return `<div class="mt-4" data-wo-layer="periodic-review" aria-label="周期归档待审核">
+    <div class="flex items-center justify-between gap-2 mb-1">
+      <h4 class="text-sm font-semibold text-[var(--neutral-800)]">周期归档待审核</h4>
+      <span class="text-[12px] text-[var(--neutral-500)]">共 ${(reports || []).length} 条</span>
+    </div>
     ${rows.length
       ? listGroupHtml(rows)
       : emptyStateHtml('暂无待审周期归档', {
@@ -158,7 +164,7 @@ function _periodicReviewSectionHtml(reports) {
         //   → `goToWorkspaceTab('todo')`），不再整页跳 `workspace/secretary.html?tab=todo`。
         actionHtml: '<button type="button" class="btn-outline btn-sm text-accent" data-wo-goto-tab="todo">去待办（代归档）<span aria-hidden="true">›</span></button>',
       })}
-  </section>`;
+  </div>`;
 }
 
 /** 绑定待审卡：通过直接写；退回先经浮窗填一句说明（不用 window.prompt） */

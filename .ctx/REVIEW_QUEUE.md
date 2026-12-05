@@ -86,6 +86,7 @@ related_files: [CLAUDE.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/logs/]
 | B-703-10 | SD-502 判例指针错配、SD-314 与 SD-511 矛盾 | 支书裁定「修正规则文本 / 保留登记」后执行 | 同上 §三 |
 | B-703-11 | 下位待办粒度：逐条 vs 聚合计数 | 支书裁定「聚合计数＋入口 / 逐条前 3 标共 N」后执行 | 同上 §三 |
 | B-703-12 | 信息流 / 任务流术语与卡头命名 | 支书裁定「六台统一 / 角色化命名」后执行 | 同上 §三 |
+| B-703-13 | 演示档日历默认月与 DEMO_WINDOW 末日不一致（真实今天 2026-12-05，窗口止 11-30 ⇒ A9「今天停点」红） | 裁定「演示档按 `demoTodayDate()` 派生默认月 / 测试注入 now / 保持现状登记环境红」后执行 | `.ctx/evidence/2026-12-05/ui-consistency/summary.md`；`server/test/a11y-tree.test.mjs:393` |
 
 > **2026-11-22 `D-912` 复核**：`B-541-2/4/6/7` 触发条件均未到，保持登记、不提前开工。`B-541-10` **作废**：复查 `server/package.json` 全部为 `node scripts/*.mjs` 调用，无 PowerShell / Windows 专有语法；表达式索引已并入 `B-541-6`。
 >

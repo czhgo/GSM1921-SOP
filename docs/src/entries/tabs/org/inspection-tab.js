@@ -22,6 +22,7 @@ import { mockDB } from '../../../core/domain/domain.js?v=20261120a';
 import { renderFilteredList, personKeyword, personFacets, roleLabelOf } from '../../../components/ui/list-filter.js?v=20261120a';
 
 import { renderCardHeader } from '../../../components/shell/page-frame.js?v=20261120a';
+import { badgeHtml } from '../../../components/ui/badges.js?v=20261120a';
 // 私有状态（随模块自持，不污染入口）
 let _orgInspFormVisible = false;
 let _orgInspPickerInstance = null;
@@ -71,27 +72,28 @@ export function renderContent(ctx, container) {
       </div>
       <div id="org-insp-content-rows" class="mb-3"></div>
       <div class="flex items-center gap-3">
-        <button id="org-insp-form-submit" class="btn-accent text-sm px-4 py-1.5" style="cursor:pointer">提交考察</button>
-        <button id="org-insp-form-cancel" class="btn-outline text-sm px-4 py-1.5" style="cursor:pointer;">取消</button>
+        <button id="org-insp-form-submit" class="btn-accent btn-sm">提交考察</button>
+        <button id="org-insp-form-cancel" class="btn-outline btn-sm">取消</button>
       </div>
     </div>
   ` : '';
 
-  const tagColor = { 'activity': 'bg-blue-50 text-blue-600', 'taskforce': 'bg-green-50 text-green-700' };
-  const statusColor = { 'confirmed': 'bg-green-100 text-green-700', 'pending': 'bg-orange-100 text-orange-700' };
+  // 批次 703：标签 / 状态一律走 badgeHtml（不再用 Tailwind 调色板文字）。
+  const tagTone = { 'activity': 'info', 'taskforce': 'neutral' };
+  const statusTone = { 'confirmed': 'success', 'pending': 'warning' };
 
   container.innerHTML = `
     <div class="card rounded-xl card-standard">
       <div class="flex items-center justify-between mb-4">
         ${renderCardHeader({ title: `考察记录（活动 / 专班）` })}
-        <button class="btn-md" id="btn-org-upload-insp" style="background:var(--app-accent-soft-bg);color:var(--app-accent-soft-text);border:1px solid var(--app-accent-soft-border);">${_orgInspFormVisible ? '收起表单' : '录入事项考察'}</button>
+        <button class="btn-accent-soft btn-sm" id="btn-org-upload-insp">${_orgInspFormVisible ? '收起表单' : '录入事项考察'}</button>
       </div>
-      <div class="text-xs text-gray-500 mb-3">仅为制度、议程或事项明确要求的专班录入考察；工作组成员名单不会自动生成考察名单。提交后由纪检委员确认。</div>
       ${formHtml}
       <div class="overflow-x-auto ${_orgInspFormVisible ? 'mt-4 pt-3 border-t border-gray-100' : ''}">
         <div id="org-insp-list-host"></div>
         <div id="org-insp-detail" class="hidden mt-3"></div>
       </div>
+      <p class="text-xs text-gray-500 mt-3">仅为制度、议程或事项明确要求的专班录入考察；工作组成员名单不会自动生成考察名单。提交后由纪检委员确认。</p>
       ${returnedRecords.length > 0 ? `
       <div class="mt-4 pt-3 border-t border-gray-100">
         <div class="text-xs font-bold text-gray-600 mb-2">纪检打回 · 待你确认（${returnedRecords.length}）</div>
@@ -101,7 +103,7 @@ export function renderContent(ctx, container) {
             <div class="flex items-center gap-2 p-2 rounded-lg bg-white border border-amber-100">
               <span class="text-xs font-medium text-gray-800 min-w-[60px]">${esc(getPersonName(r.personId))}</span>
               <span class="text-xs text-gray-500 flex-1 min-w-0 truncate" title="${esc(r.returnReason || '')}">${esc(r.sourceName || '专班已下架')}${r.returnReason ? ` · ${esc(r.returnReason)}` : ''}</span>
-              <button type="button" class="btn-accent org-return-confirm text-xs px-3 py-1.5 flex-shrink-0" data-id="${r.id}" style="cursor:pointer">确认并提交</button>
+              <button type="button" class="btn-accent btn-sm org-return-confirm flex-shrink-0" data-id="${r.id}">确认并提交</button>
             </div>`).join('')}
         </div>
       </div>
@@ -166,9 +168,9 @@ export function renderContent(ctx, container) {
             <tr class="cursor-pointer" data-interactive="true" tabindex="0" data-insp-detail="${esc(i.id)}" title="点击查看考察详情">
               <td data-label="姓名" class="font-medium text-gray-800"><a href="${getBasePath()}person.html?id=${encodeURIComponent(i.personId)}" class="hover:text-[var(--app-accent-soft-text)] transition-colors" title="查看完整档案">${esc(getPersonName(i.personId))}</a></td>
               <td data-label="来源" class="text-gray-600">${esc(i.source)}</td>
-              <td data-label="标签"><span class="px-1.5 py-0.5 rounded text-xs ${tagColor[i.sourceTypeRaw] || 'bg-gray-50 text-gray-500'}">${i.sourceTypeRaw === 'activity' ? '活动' : '专班'}</span></td>
+              <td data-label="标签">${badgeHtml(i.sourceTypeRaw === 'activity' ? '活动' : '专班', tagTone[i.sourceTypeRaw] || 'neutral')}</td>
               <td data-label="考察内容" class="text-gray-600">${esc(i.content)}</td>
-              <td data-label="状态"><span class="px-1.5 py-0.5 rounded-full text-xs ${statusColor[i.status] || 'bg-gray-100 text-gray-600'}">${i.status === 'confirmed' ? '已确认' : '待确认'}</span></td>
+              <td data-label="状态">${badgeHtml(i.status === 'confirmed' ? '已确认' : '待确认', statusTone[i.status] || 'neutral')}</td>
             </tr>`,
   });
 
@@ -194,8 +196,8 @@ export function renderContent(ctx, container) {
       // 用 CSS 变量跟随主题——原 bg-gray-50/60 深色模式下无覆盖看不清；
       // 行列分隔线提升可读性，不再用高饱和实底+白字）
       const statusBadge = rec.status === 'confirmed'
-        ? '<span class="px-1.5 py-0.5 rounded-full bg-green-100 text-green-700 font-medium">已确认</span>'
-        : '<span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-[var(--status-warning-text)] font-medium">待确认</span>';
+        ? badgeHtml('已确认', 'success')
+        : badgeHtml('待确认', 'warning');
       detailEl.innerHTML = `
         <div class="rounded-lg p-3" style="background:var(--neutral-50);border:1px solid var(--neutral-200);">
           <div class="flex items-center justify-between mb-2 pb-2" style="border-bottom:1px solid var(--neutral-200);">
@@ -221,6 +223,15 @@ export function renderContent(ctx, container) {
       anchorDetailToTrigger(detailEl, row);
       detailEl.dataset.openId = rec.id;
     }
+  });
+
+  // 批次 703：可点行必须键盘可达（Enter / Space 等效点击），不能只绑 click。
+  listHost.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const row = e.target.closest('[data-insp-detail]');
+    if (!row || e.target.closest('a')) return;
+    e.preventDefault();
+    row.click();
   });
 
   // 纪检打回：上传方重新确认（批次 119 · 与考勤打回同规）——清打回痕、回「待确认」交纪检复核
@@ -369,7 +380,7 @@ function _renderOrgInspContentRows(selectedIds) {
         return `
           <div class="flex items-start gap-2">
             <span class="text-xs font-medium text-gray-700 min-w-[3rem] pt-2">${name}</span>
-            <textarea id="org-insp-content-${pid}" class="input-flat-sm w-full resize-none" rows="2" placeholder="请填写考察内容描述">${esc(kept[pid] || '')}</textarea>
+            <textarea id="org-insp-content-${pid}" class="input-flat-sm w-full resize-none" rows="2" aria-label="${esc(name)}的考察内容" placeholder="请填写考察内容描述">${esc(kept[pid] || '')}</textarea>
           </div>
         `;
       }).join('')}
