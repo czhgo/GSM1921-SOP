@@ -134,6 +134,8 @@ export function renderContent(ctx, container) {
     const m = getPersonById(r.personId) || {};
     return {
       ...long,
+      // inspectionToLong 已把 sourceType 转成中文标签；标签颜色与「活动 / 专班」判断必须用原始值。
+      sourceTypeRaw: r.sourceType,
       personId: r.personId,
       name: getPersonName(r.personId),
       partyGroup: m.partyGroup || '',
@@ -164,7 +166,7 @@ export function renderContent(ctx, container) {
             <tr class="cursor-pointer" data-interactive="true" tabindex="0" data-insp-detail="${esc(i.id)}" title="点击查看考察详情">
               <td data-label="姓名" class="font-medium text-gray-800"><a href="${getBasePath()}person.html?id=${encodeURIComponent(i.personId)}" class="hover:text-[var(--app-accent-soft-text)] transition-colors" title="查看完整档案">${esc(getPersonName(i.personId))}</a></td>
               <td data-label="来源" class="text-gray-600">${esc(i.source)}</td>
-              <td data-label="标签"><span class="px-1.5 py-0.5 rounded text-xs ${tagColor[i.sourceType] || 'bg-gray-50 text-gray-500'}">${i.sourceType === 'activity' ? '活动' : '专班'}</span></td>
+              <td data-label="标签"><span class="px-1.5 py-0.5 rounded text-xs ${tagColor[i.sourceTypeRaw] || 'bg-gray-50 text-gray-500'}">${i.sourceTypeRaw === 'activity' ? '活动' : '专班'}</span></td>
               <td data-label="考察内容" class="text-gray-600">${esc(i.content)}</td>
               <td data-label="状态"><span class="px-1.5 py-0.5 rounded-full text-xs ${statusColor[i.status] || 'bg-gray-100 text-gray-600'}">${i.status === 'confirmed' ? '已确认' : '待确认'}</span></td>
             </tr>`,

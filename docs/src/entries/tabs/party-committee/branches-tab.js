@@ -116,6 +116,10 @@ async function toggleBranchAppoint(button) {
     button.setAttribute('aria-expanded', 'false');
     return;
   }
+  // 只允许一个任命浮窗：先复位所有按钮的展开态，再移除旧行（否则 A 支部仍显示 aria-expanded=true）。
+  branchRow.parentElement?.querySelectorAll('[data-branch-appoint-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-expanded', 'false');
+  });
   branchRow.parentElement?.querySelectorAll('.branch-appoint-row').forEach((row) => row.remove());
   clearBranchAppointPicker();
   button.setAttribute('aria-expanded', 'true');

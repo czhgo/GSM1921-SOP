@@ -2250,6 +2250,8 @@ await (async () => {
   //   动作 / 导航 / 选中态继续主题色。工作台结论带 6 处「待…」指标与「组员汇报」原本都是
   //   `--app-accent-soft-text`，逾期是唯一的 warning ⇒ 主题色即「正常」，功能色反而不显眼。
   const WORK_OVERVIEW = join(ROOT, 'docs', 'src', 'components', 'governance', 'views', 'work-overview.js');
+  // 批次 701：角色配置与 METRIC_TONE 自 work-overview.js 切出（文件行数上限），判据合并两件。
+  const WORK_OVERVIEW_CONFIG = join(ROOT, 'docs', 'src', 'components', 'governance', 'views', 'work-overview-config.js');
   const DISPATCH_BAR = join(ROOT, 'docs', 'src', 'components', 'governance', 'views', 'overview-dispatch-bar.js');
   
   /** 指标声明抽取：同一行内 `label: '…'` 之后跟随 `color:`（字面 token 或 METRIC_TONE.x 引用） */
@@ -2294,14 +2296,15 @@ await (async () => {
   
   test('C6 工作台结论带：待处理 / 逾期指标只取功能色，出现 --app-accent 即红', () => {
     const src = readFileSync(WORK_OVERVIEW, 'utf8');
+    const config = readFileSync(WORK_OVERVIEW_CONFIG, 'utf8');
     // 2026-11-10 批次 540 波次 5：纯计数档由 `--neutral-800` 改准 `--neutral-600`（计数不争重心）。
-    assert.match(src, /const METRIC_TONE = \{\s*\n\s*pending:\s*'var\(--status-info-text\)',\s*\n\s*overdue:\s*'var\(--status-warning-text\)',\s*\n\s*normal:\s*'var\(--neutral-600\)',/,
-      'work-overview.js 缺 METRIC_TONE 单一源（pending / overdue / normal 三档）');
-    const sites = metricToneSites(src).filter((s) => isStatusMetricLabel(s.label));
+    assert.match(config, /const METRIC_TONE = \{\s*\n\s*pending:\s*'var\(--status-info-text\)',\s*\n\s*overdue:\s*'var\(--status-warning-text\)',\s*\n\s*normal:\s*'var\(--neutral-600\)',/,
+      'work-overview-config.js 缺 METRIC_TONE 单一源（pending / overdue / normal 三档）');
+    const sites = metricToneSites(config).filter((s) => isStatusMetricLabel(s.label));
     assert.ok(sites.length >= 8, `指标色抽取只命中 ${sites.length} 处（应 ≥8：逾期 / 待办 / 待答复 / 待赋权 / 待归档 / 待补课 / 组员汇报 / 待汇报）`);
-    assert.deepEqual(metricToneViolations(src), [],
-      `以下指标仍用主题色（判据：仅允许 --status-*-text / --neutral-*）：\n  ${metricToneViolations(src).join('\n  ')}`);
-    assert.doesNotMatch(src, /--app-accent/, 'work-overview.js 不得再用 --app-accent*（动作 / 导航用 .text-accent 类，不写死变量）');
+    assert.deepEqual(metricToneViolations(config), [],
+      `以下指标仍用主题色（判据：仅允许 --status-*-text / --neutral-*）：\n  ${metricToneViolations(config).join('\n  ')}`);
+    assert.doesNotMatch(`${src}\n${config}`, /--app-accent/, 'work-overview 两件不得再用 --app-accent*（动作 / 导航用 .text-accent 类，不写死变量）');
   });
   
   test('C7 待答复直达条：动作入口取主题 soft 三件套，不再用 info 状态底色（D-925 改判）', () => {

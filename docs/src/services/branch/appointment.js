@@ -20,8 +20,13 @@ import {
 } from '../../core/domain/constants.js?v=20261120a';
 
 function _syncBranch(next) {
-  const idx = (mockDB.branches || []).findIndex(b => b.id === next.id);
-  if (idx >= 0) mockDB.branches = [...mockDB.branches.slice(0, idx), next, ...mockDB.branches.slice(idx + 1)];
+  const rows = mockDB.branches || [];
+  const idx = rows.findIndex(b => b.id === next.id);
+  if (idx < 0) return;
+  // 语义端点只回书记/角色/任期字段；`summary` / `config` 等目录投影由前端缓存持有，
+  // 整体替换会把成员/活动/专班计数冲成「—」（批次 701 真机复现）。按 id 合并，服务端字段优先。
+  const merged = { ...rows[idx], ...next };
+  mockDB.branches = [...rows.slice(0, idx), merged, ...rows.slice(idx + 1)];
 }
 
 function _syncUserRole(personId, role) {

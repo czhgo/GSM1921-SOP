@@ -508,5 +508,8 @@ dynamic_role:
 | docs/src/components/shell/tab-bar.js | 2026-10-22 | — | [工程师]+[AI] | 标签栏组件（tab 声明 / 懒加载渲染 / **陈旧渲染纠 |
 | docs/src/components/record/todo-list.js | 2026-10-05 | — | [工程师]+[AI] | 待办列表组件（E2 flow 内嵌小字） |
 | docs/src/components/governance/panels/signup-panel.js | 2026-10-17 | — | [工程师]+[AI] | 活动/专班共用报名面板；主题党日组织者/深度参与者需明确线下 |
-| docs/src/components/governance/views/work-overview.js | 2026-10-05 | — | [工程师]+[AI] | **（2026-09-26 批次 205–207：本表原无其 |
+| docs/src/components/governance/views/work-overview.js | 2026-12-05 | — | [工程师]+[AI] | 六台工作概况唯一渲染源 |
+| docs/src/components/governance/views/work-overview-config.js | 2026-12-05 | — | [工程师]+[AI] | 批次 701 |
+| docs/src/components/governance/views/work-overview-secretary.js | 2026-12-05 | — | [工程师]+[AI] | 批次 701 |
+| docs/src/entries/tabs/org/taskforce-tab-review.js | 2026-12-05 | — | [工程师]+[AI] | 批次 701 |
 | docs/src/components/feedback/issue-detail.js | 2026-09-28 | — | [工程师]+[AI] | **（2026-09-28 批次 225：存量色彩清理——` |

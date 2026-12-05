@@ -70,10 +70,14 @@ export async function renderContent(ctx = {}) {
     title: '全局概况',
     // 附加区块：由本页持有呈现与交互，work-overview 只负责放进统一 .stack-page 骨架
     extraSections: [{
+      // 批次 701：支书版式把周期归档并入任务流（slot=task），不再单列顶层卡。
+      slot: 'task',
       html: _periodicReviewSectionHtml(pendingReports),
       mount: (host) => _mountPeriodicReview(host, personId, ctx),
     }, {
       // 2026-10-25 IA 62→45：原「知情查看」页签降为本页卡（活动工作组 / 专班工作组两段只读）。
+      // 批次 701：并入信息流右栏（slot=info），不再单列顶层卡。
+      slot: 'info',
       html: '<section id="secretary-insight-card" class="card rounded-xl card-standard stack-section card--static" aria-label="知情查看"></section>',
       mount: (host) => _mountInsightCard(host.querySelector('#secretary-insight-card'), ctx),
     }],

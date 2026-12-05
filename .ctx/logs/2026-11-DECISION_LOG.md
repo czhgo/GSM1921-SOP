@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-954`，共 128 条**；下一条自 **`D-955`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-955`，共 129 条**；下一条自 **`D-956`**。
 
 ## 本月目录（2026-11）
 
@@ -148,6 +148,17 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 考察代录：保留「对象须在工作组」写门，例外弹窗改文案指路「先登记工作分工」 | `D-952` | 2026-12-03 | 已落（批次 697） |
 | P-12 移动端登录主操作 ≤480 抬 44（页签已 44 不动）；L-13 #7/#8 收口；#9 行内任命与守卫冲突登记 `P-13` | `D-953` | 2026-12-05 | 已落（批次 699） |
 | 党委支部目录做操作台：运行中支部可行内任命支书；改名 / 状态 / 名册导入仍在支部设置页 | `D-954` | 2026-12-05 | 已落（批次 700） |
+| 工作概况六台各用独立版式（共享原子）；支书/副支书任务流纳入下位委员与组长只读待办；#2 由 7 块降 5 块，支书先行 | `D-955` | 2026-12-05 | 已落（批次 701，其余五台 702–704） |
+
+## D-955 2026-12-05 — 工作概况分角色：六台独立版式、支书纳入下位待办、支书先行落地
+
+> **评议 → 裁定 → 落点**：批次 701 按支书产品向 grill 的三项回答裁定工作概况改造口径。
+> - **裁定**：① 六台采用**每台独立版式**，做法＝独立组合、共享原子（结论带 / 任务流 / 信息流 / 条线表 / 已处理仍是共享出口，不复制六套 DOM）；② 支书 / 副支书的任务流包含**本人 ＋ 下位（组织 / 宣传 / 纪检 / 党小组组长）待办**，下位行只读督办、不复制写动作，也不抬高结论带「待办」数；③ #2 `secretary.overview` 由 7 块降为 5 块（周期归档并入任务流、知情查看并入信息流）；④ #10 `disc.attendance` 6 / `disc.inspection` 5 **保留例外**。
+> - **授权出处（H40.4 三件）**：① 支书 AskUserQuestion 选「③ 每台独立版式」、答「看自己和下位的其他委员乃至于党小组组长的待办」、明确「功能 / 美学有自信时允许特例尝试」；② 规则指针 `H10.1` 最小三成本、`DS_06`、`TAB_BLOCK_BASELINE`、`D-921`；③ 本条 `D-955`。
+> - **未选**：① 六台共用同一骨架只换数据（身份差异表达不足）；② 支书只看本人待办（督办面缺失）；③ 为压到 ≤4 强拆纪检考勤 / 考察（把不同心智塞进同卡）。
+> - **影响**：`work-overview.js` 拆出 `work-overview-config.js`（角色配置 / 指标色）与 `work-overview-secretary.js`（支书任务流＋信息流）；`TAB_BLOCK_BASELINE` `secretary.overview` 7 → 5；L-13 #1 / #2 闭环。其余五台按计划 702–704 分批。
+> - **读数**：`work-overview-layers` 10/10；`test:changed --since HEAD` **671 绿 172.4s**；`test:daily` **270 绿 124.0s**；真机 `workspace/secretary.html?tab=overview` 出现「任务流 / 信息流」＋ 组织 / 宣传 / 纪检 / 党小组组长四胶囊，控制台 0 error（仅 Tailwind CDN 警告）。
+> - **落点**：`docs/src/components/governance/views/work-overview-config.js`、`work-overview-secretary.js`、`work-overview.js`；`docs/src/entries/tabs/secretary/overview-tab.js`；`server/test/work-overview-layers.test.mjs`、`style-baseline.mjs`、`copy-screen-guard.test.mjs`、`color-ratchet-guard.test.mjs`、`component-ratchet-guard.test.mjs`、`workbench-revision-contract.test.mjs`；IA 台账 #1 / #2。
 
 ## D-954 2026-12-05 — 党委支部目录做操作台：行内任命支书，改名 / 状态 / 名册导入不前置
 
@@ -1219,7 +1230,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-954`**（共 **128** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-955`**（共 **129** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 

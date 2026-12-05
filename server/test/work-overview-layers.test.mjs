@@ -22,6 +22,10 @@ const ROOT = join(import.meta.dirname, '..', '..');
 const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 
 const OVERVIEW = read('docs/src/components/governance/views/work-overview.js');
+// 2026-12-05 批次 701：角色配置与指标色切到 work-overview-config.js（拆行数），
+// 判据覆盖面不变——涉及配置 / 指标定义的断言改读「入口 ＋ 配置」合并文本。
+const CONFIG = read('docs/src/components/governance/views/work-overview-config.js');
+const ALL = `${OVERVIEW}\n${CONFIG}`;
 const STYLES = read('docs/src/styles.css');
 
 test('W1 三层骨架：结论带 / 工作分工表 / 待我处理标记齐备', () => {
@@ -56,10 +60,10 @@ test('W4 六个角色键与四数齐备（四数同为数字卡）', () => {
     'secretary', 'org-commissioner', 'prop-commissioner', 'disc-commissioner', 'leader', 'visitor',
   ]) {
     const key = /^[a-z]/.test(role) && role.includes('-') ? `'${role}'` : role;
-    assert.ok(OVERVIEW.includes(`${key}: {`), `ROLE_OVERVIEW_CONFIG 缺角色键 ${role}`);
+    assert.ok(ALL.includes(`${key}: {`), `ROLE_OVERVIEW_CONFIG 缺角色键 ${role}`);
   }
   for (const label of ['在办', '逾期', '待我处理', '待答复']) {
-    assert.ok(OVERVIEW.includes(`'${label}'`), `四数缺「${label}」`);
+    assert.ok(ALL.includes(`'${label}'`), `四数缺「${label}」`);
   }
   // 2026-11-03 批次 530（B-520-3）：上限数字收口到 constants.js::DASHBOARD_LIMITS，
   //   本件只允许引用常量（判据仍是「上限为 3 且只有一份」）。
@@ -67,15 +71,15 @@ test('W4 六个角色键与四数齐备（四数同为数字卡）', () => {
     '待我处理上限须引用 DASHBOARD_LIMITS.overviewInlineActions（不得回写字面量）');
   assert.match(read('docs/src/core/domain/constants.js'), /overviewInlineActions:\s*3\b/,
     'DASHBOARD_LIMITS.overviewInlineActions 须为 3（上限单一源）');
-  assert.match(OVERVIEW, /lineOf\(item\)/, '每台配置须声明 lineOf(...)');
+  assert.match(ALL, /lineOf\(item\)/, '每台配置须声明 lineOf(...)');
   // 2026-10-28「四个数统一为卡片数字」：原「在办 = 存量指标，降为 muted 脚注级（muted: true / 16px /
   //   neutral-500）」的判据随实现改到卡面结构——四数同级、同为数字卡。原三条 muted 断言按下列映射保留：
   //   ① 在办仍是滚动类指标（原 kind 语义）→ 断言 key/kind 同行且 kind 为 scroll；
   //   ② 原「须标记 muted」「须输出 --muted 数值档」→ 改为否定断言（防 muted 脚注档回潮）；
   //   ③ 原 muted 档 16px / neutral-500 的 CSS 判据 → 改判逾期 warning 文字档（见本节末两条）。
-  assert.match(OVERVIEW, /key: 'active', label: '在办'[^\n]*kind: 'scroll'/, '在办须为滚动类指标（kind: scroll）');
-  assert.doesNotMatch(OVERVIEW, /muted: true/, '四数同级数字卡：在办不得回潮 muted 脚注级');
-  assert.doesNotMatch(OVERVIEW, /metric-band__value--muted/, '四数同级数字卡：不得回潮 muted 数值档');
+  assert.match(ALL, /key: 'active', label: '在办'[^\n]*kind: 'scroll'/, '在办须为滚动类指标（kind: scroll）');
+  assert.doesNotMatch(ALL, /muted: true/, '四数同级数字卡：在办不得回潮 muted 脚注级');
+  assert.doesNotMatch(ALL, /metric-band__value--muted/, '四数同级数字卡：不得回潮 muted 数值档');
   assert.doesNotMatch(STYLES, /\.metric-band__value--muted\s*\{/, 'styles.css 不得保留 muted 数值档（四数同级）');
   // 四数落点＝卡网格：父级 .metric-band--cards，两条渲染分支（筛选 / 滚动）都取同一套卡面类。
   assert.match(OVERVIEW, /<section class="metric-band metric-band--interactive metric-band--cards(?: metric-band--cards--content)?"/,
@@ -98,7 +102,7 @@ test('W4 六个角色键与四数齐备（四数同为数字卡）', () => {
   assert.match(cardBlock[0], /--tint:\$\{color\}/, '图标浅底须由 --tint 派生（既有语义色）');
   assert.doesNotMatch(cardBlock[0], /#(?:[0-9a-f]{3,8})\b/i, '指标卡不得写硬编码 hex（颜色只取语义 token）');
   // 逾期：warning 文字档（非 error 色）——随数字组改名到 .stat-card__value--warning。
-  assert.match(OVERVIEW, /warning: true/, '逾期指标须标记 warning');
+  assert.match(ALL, /warning: true/, '逾期指标须标记 warning');
   assert.match(OVERVIEW, /stat-card__value--warning/, '逾期 > 0 须输出 warning 数值档');
   assert.match(STYLES, /\.stat-card__value--warning\s*\{[^}]*color:\s*var\(--status-warning-text\)/, '逾期数值须为 warning 文字档');
   assert.doesNotMatch(STYLES, /\.stat-card__value--warning\s*\{[^}]*--status-(?:error|danger)/, '逾期数值不得用 error 色');
@@ -151,7 +155,7 @@ test('W8 结论带两种控件（数字卡形态）：筛选卡（aria-pressed�
   assert.doesNotMatch(OVERVIEW, /<span class="[^"]*\bmetric-band__item\b/, '指标不得退化为不可点的纯 span 载体');
   assert.match(OVERVIEW, /<span class="metric-band__jump" aria-hidden="true">›<\/span>/, '滚动卡须保留 › 定位线索');
   for (const key of ['overdue', 'actions', 'active', 'fourth']) {
-    assert.ok(OVERVIEW.includes(`key: '${key}'`), `指标缺 data-metric 键「${key}」`);
+    assert.ok(ALL.includes(`key: '${key}'`), `指标缺 data-metric 键「${key}」`);
   }
   assert.match(OVERVIEW, /let _metricFilter = null/, '须有 _metricFilter 状态');
   assert.match(OVERVIEW, /_metricFilter === 'overdue'/, '逾期点击须切换筛选');
@@ -192,10 +196,10 @@ test('W9 跳转统一：动作只经 goToWorkspaceTab，条线声明目标项，
   assert.match(OVERVIEW, /target: typeof line\.targetOf === 'function' \? line\.targetOf\(ctx\) : null/,
     '条线须声明 targetOf，把「去活动管理 / 去待办」落到具体行 / 组');
   // 去活动管理（组织条线）与去待办（宣传 / 纪检条线）都必须带目标项
-  assert.match(OVERVIEW, /key: 'org'[\s\S]{0,1200}targetOf/, '组织条线（去活动管理）缺目标项');
-  assert.match(OVERVIEW, /key: 'prop'[\s\S]{0,600}targetOf/, '宣传条线（去待办）缺目标项');
+  assert.match(ALL, /key: 'org'[\s\S]{0,1200}targetOf/, '组织条线（去活动管理）缺目标项');
+  assert.match(ALL, /key: 'prop'[\s\S]{0,600}targetOf/, '宣传条线（去待办）缺目标项');
   // 待赋权：direct 直达活动详情（赋权位在详情页），走对象详情路由单一源
-  assert.match(OVERVIEW, /gapAction: 'auth'/, '待赋权缺口须标记 gapAction=auth');
+  assert.match(ALL, /gapAction: 'auth'/, '待赋权缺口须标记 gapAction=auth');
   assert.match(OVERVIEW, /function _openActivityDetailForAuth\(target\)/, '须有「待赋权直达活动详情」出口');
   assert.match(OVERVIEW, /objectDetailHref\('activity', id, \{ entry: 'workspace-aggregate' \}\)/,
     '活动详情 href 须经 objectDetailHref（不得手拼 activity.html?id=）');
@@ -207,8 +211,8 @@ test('W9 跳转统一：动作只经 goToWorkspaceTab，条线声明目标项，
 
 test('W10 功能色：缺口 / 超期 / 缺勤取 status 文字档，纯计数 neutral-600，条线表无主题色文字', () => {
   // 纯计数：METRIC_TONE.normal 取 --neutral-600（不是状态色）
-  assert.match(OVERVIEW, /normal: 'var\(--neutral-600\)'/, '纯计数须取 --neutral-600');
-  assert.match(OVERVIEW, /key: 'active', label: '在办'[^\n]*color: METRIC_TONE\.normal/, '在办指标须取纯计数色');
+  assert.match(ALL, /normal: 'var\(--neutral-600\)'/, '纯计数须取 --neutral-600');
+  assert.match(ALL, /key: 'active', label: '在办'[^\n]*color: METRIC_TONE\.normal/, '在办指标须取纯计数色');
   // 缺口文字：超期 / 逾期 / 缺勤 / 滞留取 warning，其余取 info，且只取 -text 档
   assert.match(OVERVIEW, /function _gapTextHtml\(gap\)/, '缺口文字须有统一取色函数');
   assert.match(OVERVIEW, /\/超期\|逾期\|缺勤\|滞留\//, '超期 / 逾期 / 缺勤 / 滞留须单列 warning 档');

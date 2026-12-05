@@ -50,7 +50,8 @@ import { objectDetailHref } from '../../../core/domain/object-route.js?v=2026112
 import { emptyStateHtml } from '../../../components/ui/empty-state.js?v=20261120a';
 
 import { getTfOpenId, setTfOpenId, getTfDetailCtx, setTfDetailCtx, _tfById, _tfAssignsOf, _tfLegacyRowsOf } from './taskforce-tab-core.js?v=20261120a';
-import { _tfRenderRolesBlock, _tfRenderTasksBlock, _tfRenderWorkBlock, _tfRenderVerifyBlock, _tfRenderContribBlock, _tfRenderSignupBlock, _tfRenderSubsBlock, _tfRenderProgressBlock, _tfRenderReviewBlock } from './taskforce-tab-blocks.js?v=20261120a';
+import { _tfRenderRolesBlock, _tfRenderTasksBlock, _tfRenderWorkBlock, _tfRenderVerifyBlock, _tfRenderContribBlock, _tfRenderSignupBlock, _tfRenderSubsBlock, _tfRenderProgressBlock } from './taskforce-tab-blocks.js?v=20261120a';
+import { _tfRenderReviewBlock } from './taskforce-tab-review.js?v=20261120a';
 
 let _tfEscBound = false;
 let _tfDetailTrigger = null;
@@ -178,7 +179,8 @@ export function _openTfDetail(tfId, ctx, triggerEl = null) {
   _tfRenderSignupBlock(panel, tf, ctx);
   _tfRenderSubsBlock(panel, tf, ctx);
   _tfRenderProgressBlock(panel, tf, ctx);
-  _tfRenderReviewBlock(panel, tf, ctx);
+  const refreshReview = () => _tfRenderReviewBlock(panel, tf, ctx, refreshReview);
+  _tfRenderReviewBlock(panel, tf, ctx, refreshReview);
   _syncTfSections(panel);
   panel.querySelector('#tf-detail-close')?.addEventListener('click', _closeTfDetail);
 

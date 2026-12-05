@@ -897,8 +897,8 @@ export const TAB_BLOCK_BASELINE = {
   'secretary.today': { blocks: 3, reason: '' },
   'secretary.todo': { blocks: 4, reason: '' },
   'secretary.overview': {
-    blocks: 7,
-    reason: '共享骨架 5 块（页头 / 结论带 / 条线表 / 待我处理 / 我已处理）+ 支书专属「周期归档待审核」「知情查看」两卡',
+    blocks: 5,
+    reason: '批次 701 支书版式：页头 / 结论带 / 任务流＋信息流 / 条线表 / 我已处理；周期归档并入任务流、知情查看并入信息流',
   },
   'secretary.calendar': { blocks: 3, reason: '' },
   'secretary.committee-meeting': { blocks: 3, reason: '' },

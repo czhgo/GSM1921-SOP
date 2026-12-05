@@ -509,3 +509,19 @@ test('侧栏导航图标语义唯一：消息=mail、意见反馈=message，同�
   assert.ok(icons.length >= 5, `导航图标抽取过少（${icons.length}），守卫可能空转`);
   assert.equal(new Set(icons).size, icons.length, `同一导航数组内出现重复图标：${icons.join(', ')}`);
 });
+
+test('批次 701 代码审查：考察标签 raw sourceType、复盘 reviewStatus、任命合并与 aria 复位、下位待办', async () => {
+  const inspection = await read('../../docs/src/entries/tabs/org/inspection-tab.js');
+  assert.match(inspection, /sourceTypeRaw: r\.sourceType/, '考察行须保留原始 sourceType');
+  assert.match(inspection, /i\.sourceTypeRaw === 'activity'/, '活动 / 专班标签须按原始值判断');
+
+  const overview = await read('../../docs/src/components/governance/views/work-overview.js');
+  assert.match(overview, /record\.reviewStatus !== ReviewStatus\.CONFIRMED/, '复盘统计须读 reviewStatus');
+  assert.match(overview, /ctx\.subordinateGroups = \[/, '支书概况须聚合下位角色待办');
+
+  const appointment = await read('../../docs/src/services/branch/appointment.js');
+  assert.match(appointment, /const merged = \{ \.\.\.rows\[idx\], \.\.\.next \}/, '任命后须合并 branch 行，保留 summary / config');
+
+  const branches = await read('../../docs/src/entries/tabs/party-committee/branches-tab.js');
+  assert.match(branches, /querySelectorAll\('\[data-branch-appoint-toggle\]'\)\.forEach/, '切换任命浮窗时须复位其他按钮的 aria-expanded');
+});
