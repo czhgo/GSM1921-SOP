@@ -13,8 +13,8 @@ import { TaskForceRecordStore, isTaskforceOrganizer } from '../../../services/ac
 import { legacyParticipantAssignmentRows, workgroupMembers } from '../../../services/activity/workgroup-members.js?v=20261120a';
 import { SignupStore, resolveSignupReviewer, SignupStatus, SIGNUP_ROLE_LABELS, SIGNUP_STATUS_LABELS } from '../../../services/activity/signup.js?v=20261120a';
 import { AuthStore } from '../../../services/core/auth.js?v=20261120a';
-import { loadTaskforceReviews, addTaskforceReview } from '../../../services/governance/review.js?v=20261120a';
-import { TodoStore, TodoSourceType, TodoCategory, TodoActionType } from '../../../services/governance/todo.js?v=20261120a';
+import { loadTaskforceReviews, addTaskforceReview, updateReviewById } from '../../../services/governance/review.js?v=20261120a';
+import { TodoStore, TodoSourceType, TodoCategory, TodoActionType, TodoStatus } from '../../../services/governance/todo.js?v=20261120a';
 import { NoticeStore } from '../../../services/governance/notice.js?v=20261120a';
 import { mockDB, ReviewStatus, isTaskforceTerminalStatus, isTaskforceActiveStatus, TASKFORCE_TERMINAL_STATUSES, TASK_TERMINAL_STATUSES, OUTPUT_TERMINAL_STATUSES } from '../../../core/domain/domain.js?v=20261120a'; // IA-C3 收敛单写入口 2026-09-06：ParticipationLevel 随考察写入口移除
 import { persist } from '../../../data/data-adapter.js?v=20261120a';
@@ -27,7 +27,7 @@ import { renderWorkgroupPermissionEditor, readWorkgroupPermissionEditor } from '
 import { renderWorkgroupMemberEditor, bindWorkgroupMemberEditor } from '../../../components/governance/panels/workgroup-member-editor.js?v=20261120a';
 import { getAdapter } from '../../../data/data-adapter.js?v=20261120a';
 // 批次 524（F · 输入单一源）：recordFormShell ＋ 布局中立的控件积木（只出控件本体，不套 label / 外边距）
-import { recordFormShell, textInput, selectInput } from '../../../components/ui/forms.js?v=20261120a';
+import { recordFormShell, textInput, selectInput, textareaField } from '../../../components/ui/forms.js?v=20261120a';
 import { listActiveGroups } from '../../../services/member/party-group.js?v=20261120a';
 // 「本位」nudge 确认弹窗（2026-09-23 支书裁定 · 单一源 = components/ui/modal.js::confirmNudge）
 // U-05：招募浮窗原为手写 overlay/panel（无 dialog 语义 / 无焦点接管）→ 改走同一组件的 openModal。
@@ -691,26 +691,111 @@ export function _tfRenderProgressBlock(panel, tf, ctx) {
   });
 }
 
-// ── 写块⑦专班复盘（提交 → 纪检委员批注闭环；未提交时含 textarea 草稿） ──
+// ── 写块⑦专班复盘（提交 → 纪检委员批注闭环；未提交 / 被打回时含 textarea 草稿） ──
+const TF_REVIEW_STATUS_META = {
+  [ReviewStatus.UPLOADED]: { label: '待纪检批注', cls: 'bg-amber-50 text-[var(--status-warning-text)]' },
+  [ReviewStatus.ANNOTATING]: { label: '批注中', cls: 'bg-amber-50 text-[var(--status-warning-text)]' },
+  [ReviewStatus.CONFIRMED]: { label: '已确认', cls: 'bg-green-50 text-[var(--status-success-text)]' },
+  [ReviewStatus.REJECTED]: { label: '已打回', cls: 'text-[var(--status-error-text)]' },
+};
+
+/** 提交 / 重新提交后给纪检委员派生一条待批注待办（同源已有未完成条则不重复建） */
+function _ensureTaskforceReviewTodo(tf) {
+  const open = TodoStore.getBySource(TodoSourceType.TASKFORCE, tf.id)
+    .some((t) => !t.voided && t.status !== TodoStatus.COMPLETED
+      && (t.actionKey || t.actionType) === 'taskforce-review');
+  if (open) return;
+  TodoStore.create({
+    title: `批注专班复盘「${tf.name}」`,
+    description: '组织委员已提交专班复盘，请批注后确认或打回。',
+    role: 'disc-commissioner',
+    category: TodoCategory.REVIEW,
+    priority: 'normal',
+    deadline: null,
+    sourceType: TodoSourceType.TASKFORCE,
+    sourceId: tf.id,
+    actionType: TodoActionType.REVIEW,
+    actionKey: 'taskforce-review',
+    actionData: { taskforceId: tf.id, sourceName: tf.name },
+    flow: '专班复盘 → 纪检委员批注',
+  });
+}
+
 export function _tfRenderReviewBlock(panel, tf, ctx) {
   const mount = panel.querySelector('#tf-sec-review');
   if (!mount) return;
-  const { accent, accentBorder } = ctx;
-  const currentUserId = AuthStore.getCurrentUser()?.personId || '';
   if (tf.status !== 'active') { mount.innerHTML = ''; return; }
 
+  const currentUserId = AuthStore.getCurrentUser()?.personId || '';
   const tfReviewRecord = loadTaskforceReviews().find(r => r.sourceType === 'taskforce' && r.sourceName === tf.name) || null;
   const tfHasReview = !!tfReviewRecord && (tfReviewRecord.reviewContent || tfReviewRecord.reviewStatus !== ReviewStatus.NOT_SUBMITTED);
+
+  // 提交复盘（T-209：组织委员提交 → 纪检委员批注全栈闭环）——成功仅刷新本容器。
+  // 被打回后的「重新提交」走同一入口：有记录则按 id 更新并清空上轮批注，不新增重复记录。
+  const submitReview = () => {
+    const contentEl = mount.querySelector('#tf-review-content');
+    const content = (contentEl?.value || '').trim();
+    if (!content) { showToast('error', '请填写专班复盘内容'); return; }
+    // P1-11：复盘组织者必须是真实登录人；失效会话不写（原 u_org 是幽灵系统账号）。
+    if (!currentUserId) { showToast('error', '登录态已失效，请重新登录'); return; }
+    const issues = (mount.querySelector('#tf-review-issues')?.value || '').split(/[；;]/).map(s => s.trim()).filter(Boolean);
+    if (tfReviewRecord) {
+      const updated = updateReviewById(tfReviewRecord.id, {
+        reviewContent: content,
+        issues,
+        reviewStatus: ReviewStatus.UPLOADED,
+        submittedAt: new Date().toISOString(),
+        annotation: '',
+      });
+      if (!updated) { showToast('error', '复盘记录不存在'); return; }
+    } else {
+      addTaskforceReview({
+        id: generateId('tfrev'),
+        sourceType: 'taskforce',
+        sourceName: tf.name,
+        // P1-05/M2：专班复盘必须落稳定父键（改名不断链）。
+        workgroupId: tf.workgroupId || `wg-taskforce-${tf.id}`,
+        taskforceId: tf.id,
+        organizerId: currentUserId,
+        progress: '进行中',
+        overdue: false,
+        reviewStatus: ReviewStatus.UPLOADED,
+        reviewContent: content,
+        issues,
+        submittedAt: new Date().toISOString(),
+      });
+    }
+    _ensureTaskforceReviewTodo(tf);
+    showToast('success', '专班复盘已提交，待纪检委员批注');
+    _refreshTfBlock('tf-sec-review');
+  };
+
   if (tfHasReview) {
+    const statusMeta = TF_REVIEW_STATUS_META[tfReviewRecord.reviewStatus]
+      || { label: tfReviewRecord.reviewStatus || '已提交', cls: 'bg-green-50 text-[var(--status-success-text)]' };
+    const rejected = tfReviewRecord.reviewStatus === ReviewStatus.REJECTED;
+    const annotation = (tfReviewRecord.annotation || '').trim();
     mount.innerHTML = `
       <div class="mt-3">
         <div class="flex items-center justify-between mb-2">
           <h4 class="font-title-cn text-sm font-semibold text-gray-700">专班复盘</h4>
-          <span class="text-xs px-1.5 py-0.5 rounded-full bg-green-50 text-green-700">已提交</span>
+          <span class="text-xs px-1.5 py-0.5 rounded-full ${statusMeta.cls}">${statusMeta.label}</span>
         </div>
-        <p class="text-body-sm text-gray-600">${tfReviewRecord.reviewContent || '（已提交，待纪检委员批注）'}</p>
-        ${tfReviewRecord.issues?.length ? `<p class="text-[11px] text-[var(--status-warning-text)] mt-1">问题：${tfReviewRecord.issues.join('；')}</p>` : ''}
+        <p class="text-body-sm text-gray-600">${esc(tfReviewRecord.reviewContent || '（已提交，待纪检委员批注）')}</p>
+        ${tfReviewRecord.issues?.length ? `<p class="text-[11px] text-[var(--status-warning-text)] mt-1">问题：${esc(tfReviewRecord.issues.join('；'))}</p>` : ''}
+        ${annotation ? `<div class="mt-2 p-2 rounded-lg bg-amber-50 border border-amber-100">
+          <div class="text-[11px] text-[var(--status-warning-text)] font-bold mb-1">纪检委员批注${tfReviewRecord.annotatedBy ? ` · ${esc(getPersonName(tfReviewRecord.annotatedBy))}` : ''}</div>
+          <div class="text-xs text-[var(--status-warning-text)]">${esc(annotation)}</div>
+        </div>` : ''}
+        ${rejected ? `
+        <div class="mt-2 text-xs text-[var(--status-error-text)]">纪检委员已打回，请修改后重新提交。</div>
+        ${textareaField({ id: 'tf-review-content', label: '复盘内容', value: tfReviewRecord.reviewContent || '', placeholder: '专班任务完成情况、工作成果与不足', rows: 3, compact: true })}
+        <div class="flex items-center gap-2 mt-2">
+          ${textInput({ id: 'tf-review-issues', placeholder: '待改进问题（选填，多条用；分隔）', className: 'flex-1', value: (tfReviewRecord.issues || []).join('；') })}
+          <button id="btn-submit-tf-review" class="btn-accent-soft text-xs px-3 py-2 flex-shrink-0">重新提交复盘</button>
+        </div>` : ''}
       </div>`;
+    mount.querySelector('#btn-submit-tf-review')?.addEventListener('click', submitReview);
     return;
   }
 
@@ -727,32 +812,7 @@ export function _tfRenderReviewBlock(panel, tf, ctx) {
       </div>
     </div>`;
 
-  // 提交复盘（T-209：组织委员提交 → 纪检委员批注全栈闭环）——成功仅刷新本容器
-  mount.querySelector('#btn-submit-tf-review')?.addEventListener('click', () => {
-    const contentEl = mount.querySelector('#tf-review-content');
-    const content = (contentEl?.value || '').trim();
-    if (!content) { showToast('error', '请填写专班复盘内容'); return; }
-    // P1-11：复盘组织者必须是真实登录人；失效会话不写（原 u_org 是幽灵系统账号）。
-    if (!currentUserId) { showToast('error', '登录态已失效，请重新登录'); return; }
-    const issues = (mount.querySelector('#tf-review-issues')?.value || '').split(/[；;]/).map(s => s.trim()).filter(Boolean);
-    addTaskforceReview({
-      id: generateId('tfrev'),
-      sourceType: 'taskforce',
-      sourceName: tf.name,
-      // P1-05/M2：专班复盘必须落稳定父键（改名不断链）。
-      workgroupId: tf.workgroupId || `wg-taskforce-${tf.id}`,
-      taskforceId: tf.id,
-      organizerId: currentUserId,
-      progress: '进行中',
-      overdue: false,
-      reviewStatus: ReviewStatus.UPLOADED,
-      reviewContent: content,
-      issues,
-      submittedAt: new Date().toISOString(),
-    });
-    showToast('success', '专班复盘已提交，待纪检委员批注');
-    _refreshTfBlock('tf-sec-review');
-  });
+  mount.querySelector('#btn-submit-tf-review')?.addEventListener('click', submitReview);
 }
 
 export function _refreshTfBlock(blockId) {

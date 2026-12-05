@@ -2,7 +2,7 @@
 title: "设计域判例库"
 type: design
 role: "[工程师]+[AI]"
-last_updated: "2026-11-28"
+last_updated: "2026-12-05"
 status: active
 related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/03_doc_system/OPERATIONS_GUIDE.md]
 ---
@@ -535,6 +535,18 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **对应规范编号**：SD-512（`DS_06_LAYOUT_AND_DENSITY.md` 行动行排布节）。
 - **守卫**：`action-row-wrap-guard::W1–W7`（新增 W6 指标卡等分、W7 `.card-head__actions` 与 `.form-actions` 双层 nowrap）。
 - **证据指针**：`docs/src/styles.css`（`.card-head__actions` / `.form-actions`）；`docs/src/entries/tabs/secretary/group-progress-tab.js`（右栏三段一次一段、左栏两行）；`D-927`。
+
+---
+
+## CASE-DESIGN-047 手机档登录页命中区不足：主操作 36 / 输入 40；页签其实已是 44
+
+- **编号**：CASE-DESIGN-047
+- **场景（真实发生）**：批次 698 在 375 / 390 两档实测，登录页「统一身份认证」「登录」按钮 36 高、两个输入框 40 高；台账同时记「组长台页签 22」。2026-12-05 复核实测：组长台 `role="tab"` 六枚均为 44×44（`min-h-11` ＋ `.tab-btn::after`），「22」来自页签行外的文字动作，不是页签本身。
+- **结论**：只对宽度 ≤480 的「手机档」把登录流程主操作与输入框抬到 44；桌面按钮 36 / 输入 40 的既有档位不变。范围只含统一身份认证、账号密码登录、支部确认刷新与两个输入框，不改颜色 / 圆角 / 边框 / 间距。
+- **边界**：① 组长台页签不动——`SD-113` 已是视觉 44、命中 44×44，且明文「两档一致，不做只改移动端分叉」；② 移动端三任务（通知回执 / 表决 / 看考勤）已由 2026-11-15 T9 在 ≤640 抬到 44，不重复改；③ 跳过链接（键盘聚焦才显示）、开发模式勾选框（仅开发档）、「返回主页」文字链不纳入本档；④ 桌面与 481–640 的登录控件维持 36 / 40。
+- **对应规范编号**：SD-606（正文见 `DS_03_COMPONENTS.md §12.7`）。
+- **守卫**：`component-ratchet-guard`（T3 命中区探测）＋ `scripts/touch-target-audit.mjs`（390×844 命中区 <44 计数）；本次实测读数见 `.ctx/evidence/2026-12-05/p12-mobile-touch.md`。
+- **证据指针**：`docs/src/styles.css`（文件末 `@media (max-width: 480px)` 登录页段）；`docs/login.html`；`docs/src/components/shell/tab-bar.js`（页签 44 与 `::after`）；`D-953`。
 
 ---
 

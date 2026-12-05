@@ -2,7 +2,7 @@
 title: "判例库总索引"
 type: index
 role: "[工程师]+[AI]"
-last_updated: "2026-11-28"
+last_updated: "2026-12-05"
 status: active
 related_files: [OPERATIONS_GUIDE.md, DOC_MAP.md, content/04_web_design/design-system/CASES.md, content/02_institution/CASES.md, content/05_ai_coding/CASES.md]
 ---
@@ -70,6 +70,7 @@ related_files: [OPERATIONS_GUIDE.md, DOC_MAP.md, content/04_web_design/design-sy
 | CASE-DESIGN-044 | 顶栏控件梯：六成员两档（36/44）；指示件与内联件为例外 | design | [CASES.md](../04_web_design/design-system/CASES.md) | SD-513（正文 §12.7） | 2026-11-22（批次 603） |
 | CASE-DESIGN-045 | 等尺寸指标卡收窄过度（1440 下 132–150px、空白 44%–50%、不等高、行高 1）；改为容器等分等高、行高 1.25 | design | [CASES.md](../04_web_design/design-system/CASES.md) | SD-509 ＋ `DS_03 §4.21.2` | 2026-11-25（批次 627） |
 | CASE-DESIGN-046 | 按钮组「该一行时不在一行」：守卫只锁外层；定三层算法（页头组间 / 卡头组内 / 表单按钮恒同组） | design | [CASES.md](../04_web_design/design-system/CASES.md) | SD-512 | 2026-11-25（批次 629） |
+| CASE-DESIGN-047 | 手机档登录页主操作 36 / 输入 40 命中区不足；定 ≤480 抬到 44，页签已 44 不动 | design | [CASES.md](../04_web_design/design-system/CASES.md) | SD-606 | 2026-12-05（批次 699） |
 | CASE-DATA-001 | api 形态不得回退 mock；本地 resolve 不算写成功 | data | [CASES.md](../04_web_design/design-system/CASES.md) | SD-603 | 批次 513 |
 | CASE-INST-001 | 匿名反馈改裁为支部内闭环、无系统揭名入口 | institution | [CASES.md](../02_institution/CASES.md) | `SYSTEM_ROLE_PERMISSION §9j`（SR 待编号） | 2026-10-16（D-824） |
 | CASE-INST-002 | 意见处置与品牌认定归支委会，支书主持 | institution | [CASES.md](../02_institution/CASES.md) | `SYSTEM_ROLE_PERMISSION §9j`（SR 待编号） | 2026-09-18 |

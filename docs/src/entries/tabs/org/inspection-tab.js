@@ -42,6 +42,9 @@ export function renderContent(ctx, container) {
 
   const allRecords = loadInspectionRecords();
   const tfInspection = allRecords.filter(r => r.sourceType === SourceType.TASKFORCE);
+  // L-13 #8（批次 699）：组织台是考察建档汇总位，接收面必须覆盖纪检提交的全部考察记录——
+  //   活动类与专班类都可见，不能只显示专班一半。打回重提仍只收专班（上传方是专班负责人 / 组织委员）。
+  const visibleRecords = allRecords;
 
   // 批次 119（支书定案二「与纪检对齐，可打回」）：纪检打回 → 交上传方（专班负责人 / 组织委员）重新确认。
   // 专班考察无成员侧申诉口（申诉队列按活动登记），此处只承载「记录被打回」这一条回退态。
@@ -80,7 +83,7 @@ export function renderContent(ctx, container) {
   container.innerHTML = `
     <div class="card rounded-xl card-standard">
       <div class="flex items-center justify-between mb-4">
-        ${renderCardHeader({ title: `专班事项考察记录` })}
+        ${renderCardHeader({ title: `考察记录（活动 / 专班）` })}
         <button class="btn-md" id="btn-org-upload-insp" style="background:var(--app-accent-soft-bg);color:var(--app-accent-soft-text);border:1px solid var(--app-accent-soft-border);">${_orgInspFormVisible ? '收起表单' : '录入事项考察'}</button>
       </div>
       <div class="text-xs text-gray-500 mb-3">仅为制度、议程或事项明确要求的专班录入考察；工作组成员名单不会自动生成考察名单。提交后由纪检委员确认。</div>
@@ -126,7 +129,7 @@ export function renderContent(ctx, container) {
 
   // 统一检索引擎（table 模式：rowHtml 返回 <tr>，避免把 <div> 塞进 <tbody>）——
   // 关键词（姓名/学号）+ 分面（党小组/发展阶段/角色/在册）；≤8 行引擎自动不渲染检索条
-  const inspRows = tfInspection.map((r) => {
+  const inspRows = visibleRecords.map((r) => {
     const long = inspectionToLong([r])[0];
     const m = getPersonById(r.personId) || {};
     return {
@@ -145,13 +148,13 @@ export function renderContent(ctx, container) {
     keyword: personKeyword(),
     facets: personFacets({ roleLabel: roleLabelOf }),
     countUnit: '条',
-    emptyMessage: '暂无专班考察记录',
+    emptyMessage: '暂无考察记录',
     table: {
       colSpan: 5,
       responsive: true,
       headHtml: `<tr>
             <th scope="col">姓名</th>
-            <th scope="col">专班</th>
+            <th scope="col">来源</th>
             <th scope="col">标签</th>
             <th scope="col">考察内容</th>
             <th scope="col">状态</th>
@@ -160,8 +163,8 @@ export function renderContent(ctx, container) {
     rowHtml: (i) => `
             <tr class="cursor-pointer" data-interactive="true" tabindex="0" data-insp-detail="${esc(i.id)}" title="点击查看考察详情">
               <td data-label="姓名" class="font-medium text-gray-800"><a href="${getBasePath()}person.html?id=${encodeURIComponent(i.personId)}" class="hover:text-[var(--app-accent-soft-text)] transition-colors" title="查看完整档案">${esc(getPersonName(i.personId))}</a></td>
-              <td data-label="专班" class="text-gray-600">${esc(i.source)}</td>
-              <td data-label="标签"><span class="px-1.5 py-0.5 rounded text-xs ${tagColor[i.sourceType] || 'bg-gray-50 text-gray-500'}">专班</span></td>
+              <td data-label="来源" class="text-gray-600">${esc(i.source)}</td>
+              <td data-label="标签"><span class="px-1.5 py-0.5 rounded text-xs ${tagColor[i.sourceType] || 'bg-gray-50 text-gray-500'}">${i.sourceType === 'activity' ? '活动' : '专班'}</span></td>
               <td data-label="考察内容" class="text-gray-600">${esc(i.content)}</td>
               <td data-label="状态"><span class="px-1.5 py-0.5 rounded-full text-xs ${statusColor[i.status] || 'bg-gray-100 text-gray-600'}">${i.status === 'confirmed' ? '已确认' : '待确认'}</span></td>
             </tr>`,
@@ -175,7 +178,7 @@ export function renderContent(ctx, container) {
     const row = e.target.closest('[data-insp-detail]');
     if (!row) return;
     {
-      const rec = tfInspection.find(r => r.id === row.dataset.inspDetail);
+      const rec = visibleRecords.find(r => r.id === row.dataset.inspDetail);
       const detailEl = container.querySelector('#org-insp-detail');
       if (!rec || !detailEl) return;
       const isOpen = detailEl.dataset.openId === rec.id;
@@ -200,7 +203,7 @@ export function renderContent(ctx, container) {
           <div class="text-xs">
             <div class="grid grid-cols-2 gap-x-6 py-1.5" style="border-bottom:1px solid var(--neutral-200);">
               <p style="color:var(--neutral-700);">姓名 <a href="${getBasePath()}person.html?id=${encodeURIComponent(rec.personId)}" class="hover:text-[var(--app-accent-soft-text)] transition-colors" style="color:var(--neutral-800);font-weight:500;" title="查看完整档案">${esc(long.name)}</a></p>
-              <p style="color:var(--neutral-700);">专班 <span style="color:var(--neutral-800);font-weight:500;">${long.source}</span></p>
+              <p style="color:var(--neutral-700);">来源 <span style="color:var(--neutral-800);font-weight:500;">${long.source}</span></p>
             </div>
             <div class="grid grid-cols-2 gap-x-6 py-1.5" style="border-bottom:1px solid var(--neutral-200);">
               <p style="color:var(--neutral-700);">参与层级 <span style="color:var(--neutral-800);font-weight:500;">${long.level}</span></p>

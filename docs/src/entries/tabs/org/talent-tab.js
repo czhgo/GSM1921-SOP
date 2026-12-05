@@ -8,7 +8,7 @@ import { pageHref } from '../../../core/base/page-url.js?v=20261120a';
 //   · 不在本页平铺全量成员档案维护：成员档案写入仍以「成员名册」为唯一全量写位。
 //   · **「录入考察」＝卡头主 CTA**（2026-11-08 波次 C · IA-B11 / E03）：原在页底折叠区（2 点击 / 2 屏），
 //     现置于「成员发展」卡头右侧；一次点击展开页内考察块并按需挂载既有 `inspection-tab.js`。
-//     卡内「专班考察记录」折叠块保留（查已有考察 + 就地补录），不复制表单。
+//     卡内「考察记录（活动 / 专班）」折叠块保留（查已有考察 + 就地补录），不复制表单。
 //   · 读侧数据不动写（除页面跳转与考察录入外无其它保存/报送控件）。
 // 保留「人才库=只读画像、名册=档案维护」页内注释与引导文案。
 
@@ -381,8 +381,8 @@ function _consumePendingTarget(container, ctx) {
     }
     smoothScroll(host, { block: 'start' });
     _pendingHint(container, target.id
-      ? '未定位到具体条目（该成员可能已移出列表）；已展开「专班考察记录」。'
-      : '未定位到具体条目（本次跳转未带对象编号）；已展开「专班考察记录」。');
+      ? '未定位到具体条目（该成员可能已移出列表）；已展开「考察记录（活动 / 专班）」。'
+      : '未定位到具体条目（本次跳转未带对象编号）；已展开「考察记录（活动 / 专班）」。');
   });
 }
 
@@ -405,11 +405,12 @@ function _renderInspectionSlot(container, ctx) {
   const host = container.querySelector('#talent-insp-host');
   if (!host) return;
   // 2026-10-25 Task 3：原生 details——标题在 summary 外，展开态在 `open` 上（原 `_inspSlotOpen` 已删）。
-  // 2026-11-08 波次 C：主入口已提到「成员发展」卡头 CTA；本块标题改「专班考察记录」，
-  //   承担「查已有考察 + 就地补录」的档案面，不再与卡头 CTA 争夺同一入口措辞。
+  // 2026-11-08 波次 C：主入口已提到「成员发展」卡头 CTA；本块承担「查已有考察 + 就地补录」的档案面，
+  //   不再与卡头 CTA 争夺同一入口措辞。批次 699（L-13 #8）：标题改「考察记录（活动 / 专班）」——
+  //   组织台接收面覆盖纪检提交的活动类与专班类记录。
   host.innerHTML = `
     <div class="card rounded-xl card-standard disclosure-host">
-      <h3 class="disclosure__title" id="talent-insp-title">专班考察记录</h3>
+      <h3 class="disclosure__title" id="talent-insp-title">考察记录（活动 / 专班）</h3>
       <details class="disclosure" id="talent-insp">
         <summary class="disclosure__summary" id="talent-insp-toggle" aria-labelledby="talent-insp-title"></summary>
         <div id="talent-insp-body" class="disclosure__body"></div>

@@ -2,7 +2,7 @@
 title: "文件时间戳注册表"
 type: audit_report
 role: "[工程师]+[AI]"
-last_updated: "2026-12-04"
+last_updated: "2026-12-05"
 status: active
 dynamic_role:
   maintenance: "[工程师]+[AI]"
@@ -12,7 +12,7 @@ dynamic_role:
 # File Timestamp Registry
 
 > 全项目文件最后更新时间注册表
-> last_updated: "2026-12-04" | 类型: [工程师]+[AI] | 维护方式: 每次文件修改后同步更新
+> last_updated: "2026-12-05" | 类型: [工程师]+[AI] | 维护方式: 每次文件修改后同步更新
 >
 > **迁出去向说明（2026-09-17 立）**：本文件原有两条 ⚠ 登记（自身时间戳两处不一的更正经过 / 表刷新已漏做一次），其**更正与登记经过**已于 2026-09-17 **逐字迁出**至 `.ctx/logs/archive/2026-09-EXECUTION_LOG.md` 的「**附：稳定文档迁出的逐批沿革（2026-09-17 批次 58）**」节。**为什么迁**：本表职能＝「哪些文件在什么时候被谁动过、周期性任务何时到期」（见头下职能声明），「本次怎么改的」是沿革。**现在要查**：① 沿革去上述日志附节；② **补刷已做（2026-09-17 批次 59）**——自身时间戳三值统一为 2026-09-17、表行按「文件最后实质改动日」补刷、僵尸行已修准或标记；**未消残留**（工作树「已改未提交」而在库无改动日记载者）逐行清单见 `.ctx/logs/archive/2026-09-EXECUTION_LOG.md` 批次 59「二」节；③ 逐版沿革见同日志「附：SNAPSHOT 版本沿革」节。
 
@@ -52,11 +52,11 @@ dynamic_role:
 
 | 文件路径 | last_updated | 移入归档日 | 角色 | 备注 |
 | --------- | ------------- | -------- | ------ | ------ |
-| .ctx/TIMESTAMPS.md | 2026-12-04 | — | [工程师]+[AI] | 文件时间戳注册表；备注列只写**现状 / 边界 / 指针**（`R-89`）；纯代码行（`.js` / `.mjs`）不再逐条登记，改动日以 git 为准（批次 597）。 |
+| .ctx/TIMESTAMPS.md | 2026-12-05 | — | [工程师]+[AI] | 文件时间戳注册表；备注列只写**现状 / 边界 / 指针**（`R-89`）；纯代码行（`.js` / `.mjs`）不再逐条登记，改动日以 git 为准（批次 597）。 |
 | .ctx/SNAPSHOT.md | 2026-12-03 | — | [AI] | 系统现状基线（reference）：只答「系统现在长什么样」；schema v19 / 业务 50 表。 |
 | .ctx/ACTIVE_RULINGS.md | 2026-11-29 | — | [工程师]+[AI] | 现行有效裁定**索引**（reference）：只答「到哪找某条现行口径」；跨域摘要 + 18 领域索引，规则正文在 `content/01–05`。 |
-| .ctx/ENGINEERING_ASSESSMENT.md | 2026-12-04 | — | [工程师]+[AI] | 工程化评估与改造行动线（reference）：六维证据 / 残项 / 改进项与 §四 外部门台账；判例覆盖与测试读数以 `test-tier-registry.mjs` 与证据台账为准；六维 78/80/76/73/73/70（`D-918`＋`D-945`＋`D-947`~`D-949`） |
-| .ctx/REVIEW_QUEUE.md | 2026-11-29 | — | [工程师]+[AI] | 支书评议队列（reference）：只答「要评议什么 ＋ 评议怎么做」；批次 644 三条人工核 AI 核完闭环删行（余 `B-639-1`）。 |
+| .ctx/ENGINEERING_ASSESSMENT.md | 2026-12-05 | — | [工程师]+[AI] | 工程化评估与改造行动线（reference）：六维证据 / 残项 / 改进项与 §四 外部门台账；判例覆盖与测试读数以 `test-tier-registry.mjs` 与证据台账为准；六维 78/80/76/73/73/70（`D-918`＋`D-945`＋`D-947`~`D-949`） |
+| .ctx/REVIEW_QUEUE.md | 2026-12-05 | — | [工程师]+[AI] | 支书评议队列（reference）：只答「要评议什么 ＋ 评议怎么做」；批次 644 三条人工核 AI 核完闭环删行（余 `B-639-1`）。 |
 | .ctx/logs/archive/2026-10/AUDIT_ROUND1_WORKBENCH_STRUCTURE.md | 2026-10-19 | — | [工程师]+[AI] | Round 1 工作台结构审计报告（53 条 triage + 三路审查 + 共识/分歧/裁定 + 证据门）；修复 spec 落盘后可归档或删除。 |
 | .ctx/logs/archive/2026-10/AUDIT_ROUND2_MINIMUM_THREE_COSTS.md | 2026-10-19 | — | [工程师]+[AI] | 见日志批次 597 |
 | .ctx/logs/archive/2026-10/AUDIT_ROUND3_4_COMBINED.md | 2026-10-19 | — | [工程师]+[AI] | 见日志批次 597 |
@@ -65,7 +65,7 @@ dynamic_role:
 | .ctx/logs/archive/2026-10/snapshots/INDEX.md | 2026-07-11 | — | [工程师]+[AI] | 快照历史索引 |
 | .ctx/logs/archive/2026-10/snapshots/SNAPSHOT_v3_20260502.md | 2026-08-05 | — | [工程师]+[AI] | v3 快照 |
 | .ctx/logs/EXECUTION_LOG_INDEX.md | 2026-11-22 | — | [工程师]+[AI] | 日志索引：月份目录 ＋ 批次 529–568；569+ 见当月执行日志各节标题。 |
-| .ctx/logs/2026-11-EXECUTION_LOG.md | 2026-12-04 | — | [工程师]+[AI] | 11 月执行日志（当月活跃，批次 698 在最上）。 |
+| .ctx/logs/2026-11-EXECUTION_LOG.md | 2026-12-05 | — | [工程师]+[AI] | 11 月执行日志（当月活跃，批次 699 在最上）。 |
 | .ctx/logs/DECISION_LOG.md | 2026-12-04 | — | [工程师]+[AI] | 决策日志月度索引；概要只留条数与主题词（沿革见各月文件）。 |
 | .ctx/logs/archive/2026-02-EXECUTION_LOG.md | 2026-02-28 | 2026-07-31 | [工程师]+[AI] | 已归档 |
 | .ctx/logs/archive/2026-03-EXECUTION_LOG.md | 2026-03-02 | 2026-07-31 | [工程师]+[AI] | 已归档 |
@@ -82,7 +82,7 @@ dynamic_role:
 | .ctx/logs/archive/2026-09-EXECUTION_LOG.md | 2026-10-06 | 2026-10-06 | [工程师]+[AI] | 见日志批次 597 |
 | .ctx/logs/2026-10-EXECUTION_LOG.md | 2026-10-27 | — | [工程师]+[AI] | 见日志批次 597 |
 | .ctx/logs/2026-10-DECISION_LOG.md | 2026-10-22 | — | [工程师]+[AI] | 见日志批次 597 |
-| .ctx/logs/2026-11-DECISION_LOG.md | 2026-12-04 | — | [工程师]+[AI] | 11 月决策日志（当月活跃 · 决议权威源）；当前 `D-827`…`D-952`。 |
+| .ctx/logs/2026-11-DECISION_LOG.md | 2026-12-05 | — | [工程师]+[AI] | 11 月决策日志（当月活跃 · 决议权威源）；当前 `D-827`…`D-953`。 |
 | .ctx/logs/archive/2026-10/2026-10-AUDIT_R10_DATA_LIFECYCLE.md | 2026-10-23 | — | [工程师]+[AI] | 第十轮数据生命周期审查（75 条；R10 四批的依据）。 |
 | .ctx/logs/archive/2026-10/2026-10-AUDIT_UI_R11.md | 2026-10-23 | — | [工程师]+[AI] | 第十一轮前端脏乱繁审查（P0/P1/P2 与旧号 1…11）。 |
 | .ctx/logs/archive/2026-10/2026-10-R10_P3_CLOSURE.md | 2026-10-23 | — | [工程师]+[AI] | R10 P3 收口对账（R6 21 / R7 18 / 帮助注释 9）。 |
@@ -131,7 +131,7 @@ dynamic_role:
 | content/03_doc_system/ARCHITECTURE.md | 2026-12-03 | — | [工程师]+[AI] | 核心架构与单一事实源（2026-09-25 三份合一）；结构树与白名单对齐；批次 693 补 `server/data` / `security` 三行。 |
 | content/03_doc_system/STRUCTURE_TARGET.md | 2026-12-02 | — | [工程师]+[AI] | 结构目标 ADR（`D-942`）：设计原则 / 目标树 / 迁移批次与验收；批次 693 E8 与 routes 5,990 改准。 |
 | content/03_doc_system/DOC_MAP.md | 2026-12-03 | — | [工程师]+[AI] | 全局文档导航：五类载体索引 ＋ 目录作用表；批次 693 目录表补 `server/data` / `security`。 |
-| content/03_doc_system/NUMBERING_REGISTRY.md | 2026-12-03 | — | [工程师]+[AI] | 编号注册表（全仓唯一分配器）：SD 70 条清单 ＋ 分配流水；规则正文在 `OPERATIONS_GUIDE §9.6/§9.7`；机检 `numbering-audit`；D 下一号 953（批次 697 落 D-952） |
+| content/03_doc_system/NUMBERING_REGISTRY.md | 2026-12-05 | — | [工程师]+[AI] | 编号注册表（全仓唯一分配器）：SD 71 条清单 ＋ 分配流水；规则正文在 `OPERATIONS_GUIDE §9.6/§9.7`；机检 `numbering-audit`；D 下一号 954（批次 699 落 D-953）；SD 下一号 607（批次 699 立 SD-606） |
 | content/03_doc_system/SSOT_REGISTRY.md | 2026-11-29 | — | [工程师]+[AI] | SSOT 事实登记表：允许重复＝「有对账 ∧ 已登记」；5 条在册 ＋ 5 条不登记理由；机检 `ssot-audit`（S23）；批次 644 改准 §三 第 5 条措辞。 |
 | content/03_doc_system/TERMINOLOGY.md | 2026-11-24 | — | [工程师]+[AI] | 术语表（全仓唯一术语定义源）：20 条 × 9 字段；`OPERATIONS_GUIDE §19` 与 `sop/INDEX.md` 只留指针。 |
 | content/03_doc_system/SSOT_INDEX.md | 2026-09-15 | — | [工程师]+[AI] | 🗑️ **已删除**（**2026-09-25 批次 179（`P.16` 第三批）**：正文**整体并入** `content/03_doc_system/ |
@@ -146,12 +146,12 @@ dynamic_role:
 | content/04_web_design/design-system/DESIGN_SYSTEM.md | 2026-11-26 | — | [工程师]+[AI] | 父索引：§一 设计哲学 ＋ 编目（SD-101…SD-605 六段）；批次 637 增 SD-514 / SD-515 指针（详情页 / 会议详情）。 |
 | content/04_web_design/design-system/DS_01_COLOR_AND_THEME.md | 2026-11-26 | — | [工程师]+[AI] | 第一编 色彩与主题（§2 增「场域固定色」条：登录 / 党委 / 支部治理四台固定党建红）。 |
 | content/04_web_design/design-system/DS_02_TYPE_AND_SIZE.md | 2026-11-23 | — | [工程师]+[AI] | 第二编 排版与尺寸（增正文/说明边界与棘轮）；2026-11-23 批次 604 续守卫指针改归并件名（`GC-1`）。 |
-| content/04_web_design/design-system/DS_03_COMPONENTS.md | 2026-12-03 | — | [工程师]+[AI] | 第三编 组件；§4.12 载体门槛数值化（≤3 / 4–8 / >8 字段）＋ §4.27 M-8（字段声明式、`.modal-note`）；C5 括注准入（`copy-guard::C5b` 基线 0） |
+| content/04_web_design/design-system/DS_03_COMPONENTS.md | 2026-12-05 | — | [工程师]+[AI] | 第三编 组件；§4.12 载体门槛数值化（≤3 / 4–8 / >8 字段）＋ §4.27 M-8（字段声明式、`.modal-note`）；C5 括注准入（`copy-guard::C5b` 基线 0） |
 | content/04_web_design/design-system/DS_04_INTERACTION_AND_RESPONSIVE.md | 2026-12-03 | — | [工程师]+[AI] | 第四编 交互与响应式（P10 三档动效令牌）。 |
 | content/04_web_design/design-system/DS_05_MAP_AND_REFERENCE.md | 2026-11-26 | — | [工程师]+[AI] | 第五编 地图与速查。 |
 | content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md | 2026-11-26 | — | [工程师]+[AI] | 第六编 布局与密度：SD-509 页签密度 46；等尺寸指标卡改回等分等高（`D-925`）；SD-512 按钮组三层（`D-927`）；批次 637 增 SD-514 详情页下一步优先 / SD-515 会议详情议程主列。 |
 | content/04_web_design/design-system/README.md | 2026-11-26 | — | [工程师]+[AI] | 设计系统目录索引；文件清单含 DS_06，权威源指向 DESIGN_SYSTEM.md。 |
-| content/04_web_design/design-system/CASES.md | 2026-11-28 | — | [工程师]+[AI] | 设计＋数据域判例库：CASE-DESIGN-020…046、CASE-DATA-001；批次 629 增 046（按钮组三层）；批次 642 改准 014 守卫行（`todo-deriver-domain`） |
+| content/04_web_design/design-system/CASES.md | 2026-12-05 | — | [工程师]+[AI] | 设计＋数据域判例库：CASE-DESIGN-020…047、CASE-DATA-001；批次 699 增 047（手机档登录命中区，SD-606） |
 | content/04_web_design/design-system/COLOR_SYSTEM.md | 2026-09-24 | — | [工程师]+[AI] | 🗑️ **已删除**：正文**整体并入** `content/04_web_design/design-system/DESIGN_SYSTEM.md` 的  |
 | content/04_web_design/design-system/COMPONENT_SPEC.md | 2026-09-24 | — | [工程师]+[AI] | 🗑️ **已删除**（**2026-09-24 批次 172**：正文**整体并入** `content/04_web_design/design-syste |
 | content/04_web_design/module/ABOUT_PAGE_DESIGN.md | 2026-10-05 | — | [工程师]+[AI] | 🗑️ 已迁移 `archive/about/`（`D-950`） |
@@ -226,9 +226,9 @@ dynamic_role:
 | content/05_ai_coding/REVIEW_QUESTION_SET.md | 2026-11-26 | — | [工程师]+[AI] | 审查问题集：Q-01…Q-22（Q-22 为页签密度与信息经济的审查方法，执行工具指向 `TAB_AUDIT_PLAYBOOK.md`）；604 续 Q-01/12/13 守卫指针改归并件名（`GC-1`） |
 | content/05_ai_coding/QUESTION_HIT_MATRIX.md | 2026-11-03 | — | [工程师]+[AI] | 历史命中矩阵；Q-22 列新立，36 行历史记 `—`。 |
 | content/05_ai_coding/GUARD_INVENTORY.md | 2026-12-03 | — | [工程师]+[AI] | 守卫台账；历史总表停 66 件（已滞后），现行件数以 `test-tier-registry.mjs` 为准（去陈旧数字） |
-| content/03_doc_system/CASES_INDEX.md | 2026-11-28 | — | [工程师]+[AI] | 判例总索引（design 46 / data 1 / institution 5 / ai-coding 13，合计 65）；计数与域归属以本表为查询入口。 |
+| content/03_doc_system/CASES_INDEX.md | 2026-12-05 | — | [工程师]+[AI] | 判例总索引（design 47 / data 1 / institution 5 / ai-coding 13，合计 66）；计数与域归属以本表为查询入口。 |
 | .ctx/README.md | 2026-11-26 | — | [工程师]+[AI] | 三层分职与准入（provenance 按日分目录）；批次 642 补 evidence 分目录口径 |
-| .ctx/ACTIVE_CONTEXT.md | 2026-12-04 | — | [AI] | active 投影（≤300 行 / 30KB）：系统现状、现行裁定摘要、风险与下一步、文件地图、保鲜规则；latest_decision `D-952`；结构目标指针在 §1（`server/routes` ≤6k 已达成 5,990）；六维 78/80/76/73/73/70。 |
+| .ctx/ACTIVE_CONTEXT.md | 2026-12-05 | — | [AI] | active 投影（≤300 行 / 30KB）：系统现状、现行裁定摘要、风险与下一步、文件地图、保鲜规则；latest_decision `D-952`；结构目标指针在 §1（`server/routes` ≤6k 已达成 5,990）；六维 78/80/76/73/73/70。 |
 | server/README.md | 2026-11-29 | — | [工程师]+[AI] | 服务端说明；批次 642 四层测试读数按 registry 静态口径改准（32/263、81/915）；批次 656 语义端点实现指针改到 S3 切片模块 |
 | server/package.json | 2026-11-23 | — | [工程师]+[AI] | 2026-11-23 批次 606/607/609 增 `test:multi-branch` / `verify:smtp` / `acceptance` / `probe:scale` |
 | server/package-lock.json | 2026-08-30 | — | [工具] |  |

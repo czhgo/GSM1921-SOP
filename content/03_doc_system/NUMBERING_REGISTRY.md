@@ -2,7 +2,7 @@
 title: "编号注册表（全仓唯一分配器）"
 type: index
 role: "[工程师]+[AI]"
-last_updated: "2026-12-03"
+last_updated: "2026-12-05"
 status: active
 related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-system/DS_03_COMPONENTS.md, content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md, content/04_web_design/design-system/CASES.md, content/05_ai_coding/GUARD_INVENTORY.md]
 ---
@@ -21,7 +21,7 @@ related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-sy
 
 | 命名空间 | 形态 | 定义源（唯一） | 分配者 | 状态 | 下一号 |
 |---|---|---|---|---|---|
-| `SD-nnn` | 三位，六段（1xx 色彩 / 2xx 排版尺寸 / 3xx 组件 / 4xx 交互 / 5xx 布局 / 6xx 数据与公开边界） | §二 清单＋§三 实测位置；正文在 `DS_03` / `DS_06` / `contracts/*` / `module/*` | 本表 §二 | 活动；现行区间 `SD-101…SD-605` | `SD-606` |
+| `SD-nnn` | 三位，六段（1xx 色彩 / 2xx 排版尺寸 / 3xx 组件 / 4xx 交互 / 5xx 布局 / 6xx 数据与公开边界） | §二 清单＋§三 实测位置；正文在 `DS_03` / `DS_06` / `contracts/*` / `module/*` | 本表 §二 | 活动；现行区间 `SD-101…SD-606` | `SD-607` |
 | `CASE-<域>-nnn` | 域内三位（DESIGN / INST / DATA / AI） | `content/04_web_design/design-system/CASES.md`、`content/02_institution/CASES.md`、`content/05_ai_coding/CASES.md`；目录 `CASES_INDEX.md` | 本表 §五 | 活动；每域独立计数 | DESIGN-047 / INST-006 / DATA-002 / AI-014 |
 | `H<nn>[.n]` | 能力桶（十位一桶，桶内可带子号） | `CLAUDE.md` 甲部 | 本表 §五 | 活动；**空号是桶间留白，不得复用** | H20.7（H 主号下一桶 H110） |
 | `D-nnn` | 三位，跨月不断号 | `.ctx/logs/YYYY-MM-DECISION_LOG.md`（`## D-nnn` 为条目标题） | 本表 §五 | 活动；只增不改 | `D-951` |
@@ -107,6 +107,7 @@ related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-sy
 | SD-513 | 68 | 壳层两档：顶栏控件桌面 36 / 移动 44，命中区 ≥44×44 | — |
 | SD-514 | 69 | 活动 / 专班详情页下一步优先、人员一张表（正文见 DS_06 §二） | 摘要＋正文 |
 | SD-515 | 70 | 会议详情页议程主列、表决同卡（正文见 DS_06 §二） | 摘要＋正文 |
+| SD-606 | — | 登录页手机档（≤480）主操作与输入框命中高 ≥44；桌面 36 / 40 不变 | — |
 | SD-601 | 7 | 「成功」＝该动作自己的写已 resolve，失败不得报成成功 | — |
 | SD-602 | 34 | 状态单一派生：消息逐人状态 ＋ 活动 / 会议状态只由唯一派生函数现算 | 摘要＋正文 |
 | SD-603 | 48 | 缓存 / 写确认 / 演示窗口 / 测试残留四层边界 | — |
@@ -185,6 +186,7 @@ related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-sy
 | SD-511 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 · content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md#SD-511 建议输入无系统图标 | 2 |
 | SD-512 | content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md#SD-512 行动行排布 | 1 |
 | SD-513 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.7 密度与间距（批次 506 现行） | 1 |
+| SD-606 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.7 密度与间距（批次 506 现行） | 1 |
 | SD-514 | content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md#SD-514 详情页「下一步优先」（2026 | 1 |
 | SD-515 | content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md#SD-515 会议详情「议程主列」（2026 | 1 |
 | SD-601 | content/04_web_design/design-system/CASES.md#12.6 本轮设计学习（可检验规则） | 1 |
@@ -217,12 +219,12 @@ related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-sy
 
 | 家族 | 现行最大 | 下一号 | 说明 |
 |---|---|---|---|
-| `CASE-DESIGN` | 046 | 047 | `content/04_web_design/design-system/CASES.md`；新增判例同批登记 `CASES_INDEX.md` |
+| `CASE-DESIGN` | 047 | 048 | `content/04_web_design/design-system/CASES.md`；新增判例同批登记 `CASES_INDEX.md` |
 | `CASE-INST` | 005 | 006 | `content/02_institution/CASES.md` |
 | `CASE-DATA` | 001 | 002 | `design-system/CASES.md` 文末分区 |
 | `CASE-AI` | 013 | 014 | `content/05_ai_coding/CASES.md` |
 | `H` | 100 | 110 | 甲部十位一桶；桶内子号续写（H20 现行止于 H20.6，下一子号 H20.7） |
-| `D` | 952 | 953 | 本批落 `D-952` 后顺延；跨月不断号 |
+| `D` | 953 | 954 | 本批落 `D-953` 后顺延；跨月不断号 |
 | `B` | 批次内序号 | 随批次 | `H50.1`：闭环即删行，号不复用 |
 | `L` | 随上线项 | 随上线项 | 定义只在 `EA §四`；其他文件只引用 |
 
@@ -251,6 +253,8 @@ related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-sy
 | 639 | 2026-11-26 | SD-501…SD-515 | 迁移立号 | D-938 |
 | 639 | 2026-11-26 | SD-601…SD-605 | 迁移立号 | D-938 |
 | 640 | 2026-11-26 | 全部 70 条 | 建立基线 | D-939 |
+| 699 | 2026-12-05 | SD-606 | 立号 | D-953 |
+| 640 | 2026-12-05 | 全部 71 条 | 改义重基线 | D-953 |
 
 ---
 

@@ -3,9 +3,9 @@ title: "Active Context — 当前判断入口"
 type: active_context
 role: "[AI]"
 layer: active
-last_updated: "2026-12-04"
-last_verified: "2026-12-04"
-latest_decision: "D-952"
+last_updated: "2026-12-05"
+last_verified: "2026-12-05"
+latest_decision: "D-953"
 budget: "≤300 行 / ≤30KB"
 source: [CLAUDE.md, .ctx/SNAPSHOT.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/ACTIVE_RULINGS.md, .ctx/logs/2026-11-DECISION_LOG.md]
 status: active
@@ -64,17 +64,17 @@ status: active
 ### 上线残项（详见 `EA §四`）
 
 - `L-02`（**外部门**）Linux：CI `install-linux` 全链已绿（run `45573630775`）；批次 698 代码审查修 env 行内注释 / rsync 兜底 / 跨盘打包，本机 `verify-linux` **7/7**、模板 **24 项**；systemd / useradd / cron / nginx 待真机。
-- `M-01`（**外部门**）手机验收台已备；批次 698 增「手机档」判定，375/390 自动化对照无横滚；命中区 <44 登记 `P-12` 待裁；三任务真机点击待支书完成。
+- `M-01`（**外部门**）手机验收台已备；批次 698 增「手机档」判定，375/390 自动化对照无横滚；`P-12` 已裁并落地（`D-953` / `SD-606`）：≤480 登录主操作与输入框 44，页签实测 44；三任务真机点击待支书完成。
 - `CI`（**外部门**）daily / deploy-verify / install-linux 三 job 已绿（run `45573630775`）；nightly 安装步已加 3 次重试，`suite-shard` 4/4、本机片 1 实跑 **895s**（`.ctx/evidence/2026-12-04/nightly-shard1.md`；红项均归陈旧路径 / 行号 / 断言，已逐文件复验绿）；真实四片 run id 待 push 后取。
-- `L-13` 页签 IA：A 40 / B 6 / C 0；**14 个超 4 块页签**登记例外；F-2 已按 `D-932` 落地（卡头 CTA＋合卡）。
+- `L-13` 页签 IA：A 42 / B 4 / C 0（批次 699 收口 #6/#7/#8/#11）；#9 行内任命与守卫冲突登记 `P-13`；**超 4 块页签**均登记例外。
 - `L-14` / `L-15` 工作流新维度：先出方案；`L-17` 宽表阈值：单表 ≥ 1 万行触发；`L-18` 组件散件：随改动收敛。
 
 ### 下一批任务
 
 0. **Gate A 真机（批次 697）**：支书 / 组织委员 / 纪检三身份走查；已修「活动发布成功后假弹『已被他人更新』」（`D-951`，写链暂停防抖排程＋收口一次冲刷）；已验 发布 → 组织委员可见 → 考勤录入 19 条落库 → 材料与归档页「考勤 已收 19 条」。考察代录的例外承诺与写门不一致已由支书裁定（`D-952`：保留写门，弹窗文案指路「先在工作分工登记该同志」）；归档提交闸门已验（缺材料弹「仍要归档」）。**批次 698 已用一次性脚本走通闭环**：支书建活动 → 工作分工登记考察对象 → 纪检上传考察 → 支书确认 → 支书归档（5 步 2xx，考察 confirmed / 活动 archived / 任务全 completed / 归档记录在；`.ctx/evidence/2026-12-04/gate-a-loop.md`）。审查库留有 3 场「诊断测试活动」（`data.review.db`，gitignore）。
 1. **结构 S4 ✅ ＋ 业务 D2 ✅**：批次 665–672 完成 8/8 枚举目标（`constants` / `calendar-tab` / `taskforce-tab` / `todo` / `archive-tab` / `settings-entry` / `activity-entry` / `data-adapter`；后者 1736→364，拆 state / aux / sync / probe，门面再导出不变）；批次 673 把 D2 对账规则 5→11（六个单集合页签真机 DOM 取证，D 维全站 46 页签 pass 11 / skip 0 / P0-P2 0）；批次 674–685 按 **数值目标**续拆 20 个近阈值文件（E6 存量 30→**12**，含 2 冻结件 ⇒ 目标达成；逐文件读数见 `STRUCTURE_TARGET §四`）。**余项＝外部门（需支书本人或授权）**；`server/routes` ≤6k 与 P-10 已于批次 686–692 闭环（routes 5,990 · `D-946`）。
-2. **外部门 5 项（批次 698 已把代码可证部分做完）**：`L-02` 仅剩 systemd / useradd / cron / nginx 真机段；`M-01` 仅剩真机三任务（命中区口径待裁 `P-12`）；`/signoff` 仅剩真人勾选；SMTP 仅剩第三方实投（`--remote` 已备）；nightly 仅剩真实四片 run id（重试已加固）。
-3. **backlog（触发即做）**：`L-13`（余 8 条，F-2 已按 `D-932` 落地）、`L-14`·`L-15`（方案见 `WORKFLOW_BLOCK_CONTRACT §8.5`，形态已按 `D-933` 定稿）、`L-17`（`probe:scale` 未触发）、`L-18`（组件散件随改动收敛）。
+2. **外部门 5 项（批次 698 已把代码可证部分做完）**：`L-02` 仅剩 systemd / useradd / cron / nginx 真机段；`M-01` 仅剩真机三任务（`P-12` 已落地，命中区见 `D-953`）；`/signoff` 仅剩真人勾选；SMTP 仅剩第三方实投（`--remote` 已备）；nightly 仅剩真实四片 run id（重试已加固）。
+3. **backlog（触发即做）**：`L-13`（余 4 条：#1 首屏统计 / #2 超 4 块例外 / #9 任命入口待裁 `P-13` / #10 考察筛选条例外）、`L-14`·`L-15`（方案见 `WORKFLOW_BLOCK_CONTRACT §8.5`，形态已按 `D-933` 定稿）、`L-17`（`probe:scale` 未触发）、`L-18`（组件散件随改动收敛）。
 4. **已撤销**：`C-5`（`D-914`）——`text-xs` 是 DS_02 允许的「说明句」档，不设「全部上迁 13px」任务；新增由 `style-ratchet-guard::Q6` 的只减不增基线守住。
 5. **627–644 收口**：脏乱繁专项七批（`D-925`…`D-937`）、编号体系与 harness（`D-938` / `D-939`）、SSOT 复述准入（`D-939`）、判例 AI 核对与 guards 归零（`D-940`）、判例复核更正 ＋ 机检只定位 ＋ 预算校准 ＋ README 产品化（`D-941`）、结构三 lens 与目标树 ADR ＋ 人工核对话内呈现（`D-942`）、三条在册人工核 AI 核完并闭环（`D-943`，证据 `.ctx/evidence/2026-11-28/case-human-review-closure.md`）均已落；`REVIEW_QUEUE` 余 `B-639-1`（编号分配纪律，触发即核）。新增任何 SD / CASE / H / D 编号前先读 `NUMBERING_REGISTRY §一`「下一号」并同批写 §七 流水（`numbering-audit` 机检）。
 

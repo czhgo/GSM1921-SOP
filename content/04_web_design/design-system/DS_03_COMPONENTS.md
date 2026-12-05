@@ -2,14 +2,14 @@
 title: "设计系统 · 第三编 组件"
 type: design
 role: "[工程师]+[AI]"
-last_updated: "2026-12-03"
+last_updated: "2026-12-05"
 status: active
 related_files: [DESIGN_SYSTEM.md, DS_02_TYPE_AND_SIZE.md, DS_04_INTERACTION_AND_RESPONSIVE.md, DS_06_LAYOUT_AND_DENSITY.md, ../../../docs/src/styles.css, CASES.md]
 ---
 
 # 第三编 组件
 
-> **回答什么问题**：某类组件长什么样、有哪些强制结构；组件层执行口径（SD-101…SD-605 六段，编号总表见 §12.9；SD-509…511 见 [DS_06](DS_06_LAYOUT_AND_DENSITY.md)）落到哪一条；筛选条、数字组这类「同类只有一个语法」的结构长什么样。
+> **回答什么问题**：某类组件长什么样、有哪些强制结构；组件层执行口径（SD-101…SD-606 六段，编号总表见 §12.9；SD-509…511 见 [DS_06](DS_06_LAYOUT_AND_DENSITY.md)）落到哪一条；筛选条、数字组这类「同类只有一个语法」的结构长什么样。
 > **不回答什么**：颜色怎么选 → [DS_01_COLOR_AND_THEME.md](DS_01_COLOR_AND_THEME.md)；字号与页面宽度 → [DS_02_TYPE_AND_SIZE.md](DS_02_TYPE_AND_SIZE.md)；悬停 / 按下 / 聚焦与窄屏 → [DS_04_INTERACTION_AND_RESPONSIVE.md](DS_04_INTERACTION_AND_RESPONSIVE.md)；判例 → [CASES.md](CASES.md)。
 > **谁什么时候读**：[工程师]+[AI]；写组件、改组件交互态、加筛选条或数字卡、核对 SD 编号与守卫映射之前读本篇。
 
@@ -1343,6 +1343,7 @@ icon('bell', { className: 'w-4 h-4' })
 | 列表单行 / 双行 / 紧凑行 | 48 / 56 / 44px | 语义行型 |
 | 表格行 | 40px | 不再写无效的 `tr{min-height}` |
 | `summary` | ≥40px | 命中区 |
+| 登录页手机档（≤480） | 44px | 统一身份认证 / 账号密码登录 / 支部确认刷新 ＋ 两个输入框；桌面仍 36 / 40（SD-606） |
 
 - **壳层顶栏特例（`D-913`）**：`#app-header` 下六个可交互控件（汉堡 / 登录 / 我的档案 / 台主 CTA / 一键汇报 / 通知铃铛）共用一条两档梯——桌面 36、移动 44；命中区均 ≥44×44。不属控件梯的只有三类：`.role-label`（指示件）、`.party-emblem-wrapper`（图片）、`#branch-view-exit.btn-text`（金底状态条内联文字）。适用范围、复评触发与守卫白名单见 `CASES.md CASE-DESIGN-044`。
 
@@ -1350,6 +1351,8 @@ icon('bell', { className: 'w-4 h-4' })
 - 按钮宽度由内容 + 水平 10/8/8；不得用 `min-height` 撑高脱离文字行高。
 
 **SD-513 壳层两档（2026-11-22 批次 603 · `D-913`）**：顶栏六个可交互控件（`.hamburger-btn`、`.header-action-btn` 家族、`.btn-icon.header-icon-btn`）共用一条梯——桌面 36（动作钮 8+8+18+2；图标与汉堡 36×36），移动档（≤640）全部 44；命中区一律 ≥44×44（汉堡与铃铛由 `::after`，动作钮移动档由上下内边距）。侧栏页脚 `.sidebar-footer-action` 桌面 22.4px（4+4+14.4，12px×1.2）、移动档 44px/13px。判据：桌面与移动档各自可复现上表高度；顶栏任一可点元素命中区 ≥44×44。判例：`CASE-DESIGN-044`。守卫：`component-ratchet-guard`（`COMPONENT_STATE_EXEMPT` 白名单 ＋ T3 命中区探测）＋ `scripts/touch-target-audit.mjs`。
+
+**SD-606 登录页手机档（2026-12-05 批次 699 · `D-953`）**：宽度 ≤480 时，登录页四个可点目标命中高 ≥44——`#iaaa-login`、`#login-form button[type="submit"]`、`#branch-refresh` 与 `#login-form .input-flat`；桌面与 481–640 仍按按钮 36 / 输入 40 档，不改颜色 / 圆角 / 边框 / 间距。组长台页签不并入本档：`SD-113` 已定视觉 44 ＋ `.tab-btn::after` 命中 44×44，且「两档一致，不做只改移动端分叉」。移动端三任务仍按 ≤640 的 44 档（2026-11-15 T9）。判例：`CASE-DESIGN-047`。守卫：`component-ratchet-guard`（T3）＋ `scripts/touch-target-audit.mjs`。
 
 ### 12.8 交互三态（批次 506 立 · 507 补按压三源）
 

@@ -16,6 +16,8 @@ import { openFormModal } from '../../../components/ui/modal-form.js?v=20261120a'
 import * as SoftVoid from '../../../services/governance/soft-void.js?v=20261120a';
 import { openVoidModal } from '../../../components/ui/void-record.js?v=20261120a';
 import { NoticeStore } from '../../../services/governance/notice.js?v=20261120a';
+// 专班复盘待办闭环（批次 699 · L-13 #7）：提交时由组织台派生「待批注」待办，纪检处理完即关闭。
+import { TodoStore, TodoSourceType, TodoStatus } from '../../../services/governance/todo.js?v=20261120a';
 import { generateId } from '../../../core/base/id.js?v=20261120a';
 import { getPersonById } from '../../../services/member/person.js?v=20261120a';
 import { requireDiscCommissionerId } from './_shared.js?v=20261120a';
@@ -55,6 +57,17 @@ function _notifyReviewOrganizer(item, kind) {
 }
 
 // ── 批量确认状态（2026-09-06 纪检批量评议确认）───────────────
+// 专班复盘待办闭环：纪检批注 / 打回 / 确认后，关闭组织台提交时派生的「待批注」待办。
+// 只按专班父键（taskforceId）定位，不触碰活动复盘与其它待办。
+function _completeTaskforceReviewTodo(item) {
+  if (!item || item.sourceType !== 'taskforce' || !item.taskforceId) return;
+  try {
+    TodoStore.getBySource(TodoSourceType.TASKFORCE, item.taskforceId)
+      .filter((t) => (t.actionKey || t.actionType) === 'taskforce-review' && t.status !== TodoStatus.COMPLETED)
+      .forEach((t) => TodoStore.complete(t.id));
+  } catch (e) { console.warn('[disc-review] 关闭专班复盘待办失败：', e); }
+}
+
 // 模块级状态：内部重渲染（renderContent）后仍保留「批量模式开关 + 勾选集合」。
 let _batchModeOn = false;           // 批量模式是否开启
 const _batchCheckedIds = new Set(); // 已勾选的复盘记录 id（仅「已上传」可勾）
@@ -469,6 +482,7 @@ export function renderContent(ctx) {
               annotatedAt: new Date().toISOString(),
             });
             if (!updated) { showToast('error', '复盘记录不存在'); return; }
+            _completeTaskforceReviewTodo(item);
             showToast('success', '复盘已打回，要求重新提交');
             renderContent(ctx);
           });
@@ -484,6 +498,7 @@ export function renderContent(ctx) {
         confirmedAt: new Date().toISOString(),
       });
       if (!updated) { showToast('error', '复盘记录不存在'); return; }
+      _completeTaskforceReviewTodo(_reviewItemOf(id));
       showToast('success', '复盘总结已确认，录入后台，活动结束');
       renderContent(ctx);
       return;
@@ -522,6 +537,7 @@ export function renderContent(ctx) {
       });
       if (updated) ok++; else skip++;
     }
+    for (const id of _batchCheckedIds) _completeTaskforceReviewTodo(_reviewItemOf(id));
     _batchCheckedIds.clear();
     if (ok > 0) {
       showToast('success', skip > 0 ? `已确认 ${ok} 条（${skip} 条跳过）` : `已确认 ${ok} 条，复盘结束`);
