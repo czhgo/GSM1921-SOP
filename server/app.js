@@ -66,7 +66,7 @@ export function createApp({ dbPath = ':memory:' } = {}) {
   // （2026-09-03 工程标准修复：此前无 Cache-Control → Last-Modified 启发缓存致「改了代码看不到」）
   app.use(express.static(DOCS_DIR, {
     extensions: ['html'],
-    setHeaders: (res) => res.setHeader('Cache-Control', /[?&]v=/.test(res.req?.originalUrl || '') ? 'public, max-age=31536000, immutable' : 'no-cache, must-revalidate'),
+    setHeaders: (res) => res.setHeader('Cache-Control', isProductionEnv() ? (/[?&]v=/.test(res.req?.originalUrl || '') ? 'public, max-age=31536000, immutable' : 'no-cache, must-revalidate') : 'no-store'),
   }));
 
   // 统一 JSON 错误响应：multer 大小超限 → 413，其余 → 500（避免默认 HTML 错误页破坏 API 契约）

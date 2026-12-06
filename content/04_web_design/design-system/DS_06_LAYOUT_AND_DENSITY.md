@@ -2,7 +2,7 @@
 title: "设计系统 · 第六编 布局与密度"
 type: design
 role: "[工程师]+[AI]"
-last_updated: "2026-11-26"
+last_updated: "2026-12-06"
 status: active
 related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONENTS.md, DS_04_INTERACTION_AND_RESPONSIVE.md, DS_05_MAP_AND_REFERENCE.md, DESIGN_SYSTEM.md, ../PRODUCT_IA.md, ../../../docs/src/styles.css, ../../05_ai_coding/TAB_AUDIT_PLAYBOOK.md]
 ---
@@ -50,10 +50,10 @@ related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONEN
 | 项 | 内容 |
 |---|---|
 | 对象 | `.lf-bar` 及其全部使用页 |
-| 判据 | `.lf-bar` 不得为 `flex-direction: column`；第 1 行放「范围 / 时间 ＋ 搜索」，第 2 行放「分面 ＋ 清除」；清除不得 `flex-basis: 100%` 独占一行；视图切换（月 / 周 / 日 / 列表等）归页头，不进筛选条 |
+| 判据 | `.lf-bar` 不得为 `flex-direction: column`；第 1 行放「范围 / 时间 ＋ 搜索」，搜索 `flex:1 1` 吃掉该行余量且不得 `max-width:320px` 封顶；第 2 行放「分面 ＋ 清除」，分面（`.cs-select` / `.lf-select`）`flex:1 1 0` 等分剩余宽度、清除固定 `auto`；清除不得 `flex-basis: 100%` 独占一行；视图切换（月 / 周 / 日 / 列表等）归页头，不进筛选条 |
 | 守卫 | `filter-row::S14`（结构：非 column、行内承载、清除不整行，含反例）＋ `filter-row::S15`（四页真机 1440 读数 ≤2 行 / ≤96px，读 `.ctx/evidence/2026-11-01/batch525-filter.json`） |
 
-> **口径**：两行是上限，不是必须凑满两行；一页只有一个筛选条，多个筛选条先合并再谈行数。390 下允许控件换行，但整条仍以两行结构组织，不得每控件一行。
+> **口径**：两行是上限，不是必须凑满两行；一页只有一个筛选条，多个筛选条先合并再谈行数。390 下允许控件换行，但整条仍以两行结构组织，不得每控件一行。**填满原则**（2026-12-06 批次 706 · `D-958`）：第 1 行搜索吃掉余量，第 2 行分面等分，右端不得留超过一个 gap 的空白。
 
 > **按钮组三层算法（2026-11-25 批次 629 · `D-927`）**：① **页头**（`.page-frame__actions`）：组与组之间允许换行，组内不换行；② **卡头**（`.card-head__actions`）：≥641 组内不换行（`nowrap`），≤640 跟随 `.card-head__aside` 整组掉行后才允许组内折行；③ **表单底部**（`.form-actions`）：按钮恒同组（`nowrap` ＋ 子项 `flex:0 0 auto`），宽度不足由外层字段行换行，按钮组自身不拆。判例：`CASE-DESIGN-046`。
 
@@ -66,6 +66,16 @@ related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONEN
 | 守卫 | `field-shell-guard::R4`（原生 `list` / `<datalist>` 清零，含反例与 `data-*-list` 负例）＋ `field-shell-guard::R5`（`suggestInput` 产物 ARIA 齐备、无 `list` 属性，含无 ARIA 反例） |
 
 > **口径**：原生 `<datalist>` 与 `list` 属性会引入浏览器自己的建议箭头，且样式不可控；改用 `components/ui/form-field.js::suggestInput`。自建下拉只承载建议，不改变输入框的焦点、边框与字号口径（见 DS_03 §12.1 / DS_04 §5.8）。
+
+### SD-607 全局布局基线
+
+| 项 | 内容 |
+|---|---|
+| 对象 | 页面内容容器、等尺寸指标卡、筛选条、文字动作、下位角色条 |
+| 判据 | ① 页面内容容器只允许 **72rem（常规）/ 80rem（仪表盘组）** 两档，不得第三套 `max-width`；② 等尺寸指标卡四等分、等高，≤1024 两列，禁止按内容收窄；③ 筛选条按 SD-510 填满（搜索吃余量、分面等分）；④ `.btn-text` 命中区桌面 ≥32、≤640 ≥44；⑤ 下位角色条与指标带同栅格，不另起胶囊 |
+| 守卫 | `style-ratchet` C1 / C0 / W6、`filter-row` S14 / S15、`style-ratchet` D4b、`work-overview-layers` W11 |
+
+> **口径**：全局布局只允许一套基线；页面级特例须登记理由（`DS_03 §4.21` 冻结清单优先）。本条收口“同一页东一块西一块”的散落规则；细项仍在 SD-510 / SD-513 / D-925。
 
 ### SD-512 行动行排布
 

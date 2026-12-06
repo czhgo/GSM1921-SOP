@@ -1,7 +1,7 @@
 # AGENTS — docs/src
 
 ## 读什么（最多 3 条）
-1. `content/04_web_design/design-system/DESIGN_SYSTEM.md` §12.11–§12.14（状态语言 / 字段外壳 / 动效令 / 活动类别色）。
+1. `content/04_web_design/design-system/DESIGN_SYSTEM.md` §12.11–§12.14（状态语言 / 字段外壳 / 动效令 / 活动类别色）；改视觉前先看 `content/05_ai_coding/UI_REVIEW_CHECKLIST.md` 顶部「评审前 30 秒」。
 2. `content/04_web_design/design-system/CASES.md`（同一改动面的判例与边界）。
 3. `server/test/style-baseline.mjs`（hex / 小字 / 死类等存量基线，改前先看已有例外）。
 

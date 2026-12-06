@@ -1329,6 +1329,15 @@ await (async () => {
     assert.doesNotMatch(body, /(?:^|[;\s])height:\s*44px/, '命中区不得把视觉高度改成 44px');
   });
   
+  test('D4b 文字动作 .btn-text 命中区：桌面 ≥32 / 移动 ≥44，不用 padding:0', () => {
+    const body = ruleBody(STYLES, '.btn-text');
+    assert.ok(body, '缺少 .btn-text 规则');
+    assert.match(body, /min-height:\s*32px/, '.btn-text 桌面命中高应 ≥32px');
+    assert.doesNotMatch(body, /(?:^|[;\s])padding:\s*0\s*;/, '.btn-text 不得 padding:0（只有字宽可点）');
+    assert.match(STYLES, /@media \(max-width: 640px\) \{\s*\.btn-text \{ min-height: 44px; \}/,
+      '移动端 .btn-text 命中高应 ≥44px');
+  });
+
   test('D5 间距：--space-* 恰五档；组件内离档值（2/6/10/14/20）只降不升', () => {
     const space = {};
     for (const m of STYLES.matchAll(/--space-([\w-]+):\s*(\d+)px/g)) space[`--space-${m[1]}`] = Number(m[2]);

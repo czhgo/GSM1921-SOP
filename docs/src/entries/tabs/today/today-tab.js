@@ -231,6 +231,7 @@ function _todoEntry(it, today) {
     bar,
     inner: `<span class="text-body-sm flex-1 min-w-0 truncate ${titleCls}">${esc(it.title || '未命名待办')}</span>
        ${_domainChip(it.domain, it.domainLabel)}
+       ${it.sourceMonth ? `<span class="text-xs text-gray-500 flex-shrink-0">来自 ${esc(it.sourceMonth)}活动</span>` : ''}
        ${dueLabel}
        <span class="text-xs tabular-nums flex-shrink-0 ${metaCls}">${esc(it.deadline || '')}</span>`,
     attrs: `data-go="action" data-action-key="${esc(it.actionKey || '')}" data-source-id="${esc(it.sourceId || '')}" data-group-key="${esc(it.groupKey || '')}" data-todo-id="${esc(it.id || '')}" title="${esc(it.title || '')}"`,

@@ -16,14 +16,22 @@ import { renderCardHeader } from '../../shell/page-frame.js?v=20261120a';
 import { readonlyMeta } from '../../../core/domain/view-capability.js?v=20261120a';
 import { buildActivityRows } from './work-overview-role-info.js?v=20261120a';
 
-/** 结论带下方的「下位角色」条：组织 / 宣传 / 纪检 / 党小组，点锚点跳到待办分组 */
+/** 结论带下方的「下位角色」条：组织 / 宣传 / 纪检 / 党小组，四等分小卡，点锚点跳到待办分组。
+ *  2026-12-06 批次 706：旧胶囊（在办/逾期塞在小圆角条里）改为与指标带同栅格的小卡。 */
 export function renderSubordinateStrip(groups = []) {
   if (!groups.length) return '';
-  const chips = groups.map((group) => `<a class="inline-flex items-center gap-1 rounded-full border border-[var(--neutral-200)] px-2 py-1 text-xs text-[var(--neutral-700)] hover:border-[var(--app-accent-soft-border)] hover:text-[var(--app-accent-soft-text)]" href="${esc(docAnchorHref(`#wo-sub-${group.role}`))}">
-      <span class="font-medium">${esc(group.label)}</span>
-      <span aria-hidden="true">›</span>
-    </a>`).join('');
-  return `<div class="mt-3 flex flex-wrap items-center gap-2" data-wo-layer="subordinate-strip" aria-label="下位角色待办概览">${chips}</div>`;
+  const cards = groups.map((group) => {
+    const overdue = group.overdueCount
+      ? ` <span class="text-[var(--status-warning-text)]">逾期 ${group.overdueCount}</span>` : '';
+    return `<a class="card card--interactive stat-card min-w-0" href="${esc(docAnchorHref(`#wo-sub-${group.role}`))}" aria-label="查看${esc(group.label)}待办，在办 ${group.openCount}${group.overdueCount ? `，逾期 ${group.overdueCount}` : ''}">
+      <div class="stat-card__body">
+        <p class="stat-card__label">${esc(group.label)}</p>
+        <p class="stat-card__value tabular-nums">在办 ${group.openCount}${overdue}</p>
+      </div>
+      <span class="metric-band__jump" aria-hidden="true">›</span>
+    </a>`;
+  }).join('');
+  return `<div class="subordinate-strip stat-grid mt-3" data-wo-layer="subordinate-strip" aria-label="下位角色待办概览">${cards}</div>`;
 }
 
 function _subordinateRows(group) {

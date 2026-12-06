@@ -237,6 +237,8 @@ related_files: [DESIGN_SYSTEM.md, DS_03_COMPONENTS.md, ../../../docs/src/styles.
 
 折叠位置需同时移过侧栏自身高度和固定页头高度，否则移动端会有一截导航露在页头上方。
 
+> **文字动作命中区（2026-12-06 批次 706 · `D-958`）**：`.btn-text` 等纯文字动作桌面命中高 ≥32px、≤640 移动 ≥44px；用 padding 外扩＋负 margin 抵消，视觉字位不动；不得再 `padding:0` 只有字宽可点。守卫：`style-ratchet-guard::D4b`。
+
 > **2026-09-28 死码清理批**：本示例原含 `.header-subtitle` / `.status-pill` / `.tl-spine` / `.tl-dot`（及其响应式段）——均为**零引用死码**，已随本条从 `styles.css`（含 `@media` 段）删除，故本示例同步删去。
 
 ---

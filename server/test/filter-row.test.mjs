@@ -425,6 +425,12 @@ function analyzeLfBarLayout(css) {
   if (!/flex-wrap:\s*wrap\b/.test(bar)) bad.push('.lf-bar 缺少 flex-wrap: wrap（筛选条须可折行）');
   if (/flex-direction:\s*column\b/.test(bar)) bad.push('.lf-bar 不得 flex-direction: column（会把每段挤成独立一行）');
   if (!/display:\s*contents\b/.test(row)) bad.push('.lf-bar__row 须 display: contents（段内控件直接参与外层折行）');
+  // 批次 706 · D-958：搜索吃余量、分面等分，不得再留大块空白
+  const kw = cssRuleBody(css, '.lf-kw');
+  if (!/flex:\s*1\s+1\s+/.test(kw)) bad.push('.lf-kw 须 flex: 1 1 …（搜索框吃掉第 1 行余量）');
+  if (/max-width:\s*320px/.test(kw)) bad.push('.lf-kw 不得 max-width: 320px（第 1 行会留大块空白）');
+  const facet = cssRuleBody(css, '.lf-bar__row[data-seg="facet"] > .cs-select');
+  if (!/flex:\s*1\s+1\s+0/.test(facet)) bad.push('.lf-bar__row[data-seg="facet"] > .cs-select 须 flex: 1 1 0（分面等分剩余宽度）');
   const noComment = String(css).replace(/\/\*[\s\S]*?\*\//g, '');
   const re = /([^{}]+)\{([^{}]*)\}/g;
   let m;
@@ -447,6 +453,11 @@ test('S14 筛选条两行布局：可折行、段内控件同排、reset 不独�
   const columnCss = '.lf-bar { display: flex; flex-direction: column; flex-wrap: wrap; }\n.lf-bar__row { display: contents; }';
   assert.ok(analyzeLfBarLayout(columnCss).some((s) => s.includes('column')),
     '反例（.lf-bar 仍为 column）未被判红');
+  // 反例③：搜索框仍 320 封顶 / 分面不收窄
+  const narrowCss = '.lf-bar { display: flex; flex-wrap: wrap; }\n.lf-bar__row { display: contents; }\n'
+    + '.lf-kw { flex: 1 1 240px; max-width: 320px; }\n.lf-bar__row[data-seg="facet"] > .lf-select { flex: 0 0 auto; }';
+  assert.ok(analyzeLfBarLayout(narrowCss).some((s) => s.includes('320px')),
+    '反例（搜索框仍 320px 封顶）未被判红');
   // 反例②：reset 被钉成整行
   const resetCss = '.lf-bar { display: flex; flex-wrap: wrap; }\n.lf-bar__row { display: contents; }\n.lf-bar__row[data-seg="reset"] { flex-basis: 100%; }';
   assert.ok(analyzeLfBarLayout(resetCss).some((s) => s.includes('reset')),

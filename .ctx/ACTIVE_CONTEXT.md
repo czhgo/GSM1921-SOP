@@ -5,7 +5,7 @@ role: "[AI]"
 layer: active
 last_updated: "2026-12-06"
 last_verified: "2026-12-06"
-latest_decision: "D-957"
+latest_decision: "D-958"
 budget: "≤300 行 / ≤30KB"
 source: [CLAUDE.md, .ctx/SNAPSHOT.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/ACTIVE_RULINGS.md, .ctx/logs/2026-11-DECISION_LOG.md]
 status: active
@@ -26,7 +26,7 @@ status: active
 - **权限**：写入口矩阵 **163 条**（156 enforced / 5 self-service / 2 public / **0 known-risk**）；守卫断言运行期写路由 ≡ 矩阵。source：`server/security/write-policy-matrix.mjs`。
 - **六维（`D-918` 重评＋`D-945` 校准＋`D-947`~`D-949` 续提分）**：业务 **78** / 安全 **80** / 体验 **76** / 测试 **73** / 架构 **73** / 部署 **70**；只作诊断，不单独阻断合并（`D-894`）。
 - **审计**：46 页签 **P0 0 / P1 0 / P2 0 / exception 34**（**2026-12-06 批次 704 全站复跑 `--all`**；输出在系统临时目录，历史落盘读数 source：`.ctx/evidence/2026-12-03/tab-audit/summary.md`）；**无 P0/P1/P2 缺陷**；余项＝真人签收（外部门）＋ **9 个超 4 块页签**（均登记理由，`TAB_BLOCK_BASELINE`）。D2 处置 46/46（**11 条规则 pass ＋ 35 条 `countSkip`**；2026-11-30 D 维全站复跑 150.6s，P0/P1/P2 0；source：`.ctx/evidence/2026-11-30/tab-audit/summary.md`）、C2 pass 37 / destructive 例外。
-- **测试（四层）**：daily **32 文件 / 267 断言**；guards **80 文件 / 915 断言**（预算上限；静态 `test()` 调用点口径，与 `test-tier-guard::T4` 同源）；`npm run probe:stage` 6 步断点探针。source：`server/test-tier-registry.mjs`。**guards 当前 0 红**（2026-12-02 批次 694 前全量复跑 247.9s）。**按需调用**：`test:smoke`（≤31s）＋ `test:changed --since`（域映射）＋ `test:coverage`（daily 套件 line **64.78%** / branch **69.11%** / funcs 44.40%，source：`.ctx/evidence/2026-12-03/coverage.txt`）。
+- **测试（四层）**：daily **32 文件 / 267 断言**；guards **80 文件 / 916 断言**（预算上限；静态 `test()` 调用点口径，与 `test-tier-guard::T4` 同源）；`npm run probe:stage` 6 步断点探针。source：`server/test-tier-registry.mjs`。**guards 当前 0 红**（2026-12-02 批次 694 前全量复跑 247.9s）。**按需调用**：`test:smoke`（≤31s）＋ `test:changed --since`（域映射）＋ `test:coverage`（daily 套件 line **64.78%** / branch **69.11%** / funcs 44.40%，source：`.ctx/evidence/2026-12-03/coverage.txt`）。
 - **换轨**：`preflight-cutover --strict` exit 0；契约 50 表；生产只走个人密码（`D-882`）。source：`deploy/CUTOVER_RUNBOOK.md`。
 - **分支 / CI**：当前在 `main`（已合并 `release/2026-11-launch` 88 条）；远端 main = `f3c94848b`；619–636 已推送（含脏乱繁专项七批 ＋ 五次收口）；CI run `45573630775`（daily / deploy-verify / install-linux 三 job success）@ `f3c94848b`；`P-7` 已按 `D-924` 恢复深链展开；**637 起不主动 push**（`D-935`）。
 - **结构**：S1a/S1b ✅（批次 645/646，`data/` 与 `governance` 分组）· S2 ✅（648，纯判定下沉）· 结构守卫 E6/E7（649，≤800 行 / 依赖方向只减不增）· S3 ✅（653–664，`semantic-routes` 1619→40、`resources/index.js` 2021→263、gates 归组）· **S4 ✅ 枚举 8/8**（665–672：`constants` / `calendar-tab` / `taskforce-tab` / `todo` / `archive-tab` / `settings-entry` / `activity-entry` / `data-adapter`），批次 674–685 按数值目标续拆 20 个近阈值文件（E6 存量 30→**12**，docs/src 9 ＋ server 3，含冻结件 2 ⇒ **数值目标「≤12」达成**；逐文件读数与切分清单见 `content/03_doc_system/STRUCTURE_TARGET.md` §四 执行进度）。**routes ≤6k ✅**（批次 687–692：`server/routes` 11,525→**5,990**；store/branch-scope → `data/`，gates/deputy → `security/`，写口处理器与其余判定 → `services/`；E8 断言固化 5,990）。判据与目标树见同文件（`D-942`）；lens 证据：`.ctx/evidence/2026-11-26/structure-lens-a.md`、`.ctx/evidence/2026-11-26/structure-lens-b.md`、`.ctx/evidence/2026-11-26/structure-lens-c.md`。
@@ -76,7 +76,7 @@ status: active
 2. **外部门 5 项（批次 698 已把代码可证部分做完）**：`L-02` 仅剩 systemd / useradd / cron / nginx 真机段；`M-01` 仅剩真机三任务（`P-12` 已落地，命中区见 `D-953`）；`/signoff` 仅剩真人勾选；SMTP 仅剩第三方实投（`--remote` 已备）；nightly 仅剩真实四片 run id（重试已加固）。
 3. **backlog（触发即做）**：**UI 一致性审查（批次 703）**：总表 `.ctx/evidence/2026-12-05/ui-consistency/summary.md`，分 lens `.ctx/evidence/2026-12-05/ui-consistency/lens-a.md` / `.ctx/evidence/2026-12-05/ui-consistency/lens-b.md` / `.ctx/evidence/2026-12-05/ui-consistency/lens-c.md` / `.ctx/evidence/2026-12-05/ui-consistency/lens-d.md` / `.ctx/evidence/2026-12-05/ui-consistency/lens-e.md`；批次 704 已按裁定落 9 条（1/2/3/4/7/10/11/12/13，`D-956`）；余 4 条视觉收口（5/6/8/9）在 `704 续`，见 `REVIEW_QUEUE B-703-5/6/8/9`。`L-13`（余 1 条：#10 考察筛选条例外；#1 / #2 已由批次 701 支书版式闭环，`D-955`）、`L-14`·`L-15`（方案见 `WORKFLOW_BLOCK_CONTRACT §8.5`，形态已按 `D-933` 定稿）、`L-17`（`probe:scale` 未触发）、`L-18`（组件散件随改动收敛）。**工作概况六台版式已全部落地**（批次 701 支书 / 副支书；批次 702 组织 / 宣传 / 纪检 / 组长 / 成员；口径 `D-955`，规格见 `.trae/documents/批次701-工作概况分角色改造与代码审查修复.md §三 C`）。
 4. **测试数据收尾（批次 703）**：review 库 56 行测试残留已清；新规则＝写库 harness 标题用 `[HARNESS]`、经 `scripts/harness-run.mjs` 执行、批次收尾 / precommit 跑 `cleanup --test-residue --verify`；规则落 `CLAUDE H25` 与 `TEST_AND_VERIFICATION`。
-5. **UI 一致性审查（批次 703 / 704）**：703 修明确违规 + 补守卫；704 落六台信息盘点、「待办 / 动态」双卡、主从双栏登记、规则文本与演示日历 A9（`D-956`）；704 续完成字号归一（12/13px→命名档）与纯计数 neutral-800，Q6 改为禁止任意 12/13px（`D-957`）。仅余 `B-703-9` 大面积浅底待专项（支书 2026-12-06：浅底得当是好的，警惕大面积铺色）。
+5. **UI 一致性（703 / 704 / 706）**：703 修违规 + 补守卫；704 待办/动态、双栏、A9、字号归一；706 修 review 缓存根因、今日页、筛选条、文字命中区、SD-607（`D-956`/`D-957`/`D-958`）。余 `B-703-9` 大面积浅底待专项。
 5. **已撤销**：`C-5`（`D-914`）——`text-xs` 是 DS_02 允许的「说明句」档，不设「全部上迁 13px」任务；新增由 `style-ratchet-guard::Q6` 的只减不增基线守住。
 6. **627–644 收口**：脏乱繁专项七批（`D-925`…`D-937`）、编号体系与 harness（`D-938` / `D-939`）、SSOT 复述准入（`D-939`）、判例 AI 核对与 guards 归零（`D-940`）、判例复核更正 ＋ 机检只定位 ＋ 预算校准 ＋ README 产品化（`D-941`）、结构三 lens 与目标树 ADR ＋ 人工核对话内呈现（`D-942`）、三条在册人工核 AI 核完并闭环（`D-943`，证据 `.ctx/evidence/2026-11-28/case-human-review-closure.md`）均已落；`REVIEW_QUEUE` 余 `B-639-1`（编号分配纪律，触发即核）。新增任何 SD / CASE / H / D 编号前先读 `NUMBERING_REGISTRY §一`「下一号」并同批写 §七 流水（`numbering-audit` 机检）。
 

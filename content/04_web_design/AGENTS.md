@@ -1,7 +1,7 @@
 # AGENTS — content/04_web_design
 
 ## 读什么（最多 3 条）
-1. `content/04_web_design/README.md`（六子目录分职与权威源速查）。
+1. `content/04_web_design/README.md`（六子目录分职与权威源速查）；改视觉前先读 `content/05_ai_coding/UI_REVIEW_CHECKLIST.md` 顶部「评审前 30 秒」与对应 DS 编。
 2. `design-system/DESIGN_SYSTEM.md`（父索引：哲学 ＋ 编目；条文在 `DS_01`…`DS_06`，§12 组件层执行口径在 `DS_03`）。
 3. `design-system/CASES.md`（判例：为什么这样定、边界在哪）。
 

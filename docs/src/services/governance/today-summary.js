@@ -22,7 +22,7 @@ import { DEFAULT_BRANCH_ID } from '../../core/domain/constants.js?v=20261120a';
 import { POLICY_DEFAULTS } from '../../core/domain/policy-defaults.js?v=20261120a';
 import { mockDB } from '../../core/domain/domain.js?v=20261120a';
 import { getMeetingRosterIds, getEffectiveMembers, RESIDENCE_KEY } from '../member/roster.js?v=20261120a';
-import { TodoStore, TodoActionType, inferDomain, WORK_DOMAIN_LABELS } from './todo.js?v=20261120a';
+import { TodoStore, TodoSourceType, TodoActionType, inferDomain, WORK_DOMAIN_LABELS } from './todo.js?v=20261120a';
 // 待批活动的可见性单一源（2026-09-22 批次 151 · 支书裁定「只支委层可见」）：「今天」的今日会议/我的分工
 // 同样按查看者角色收窄——待批活动不进非支委层的今日摘要（与各台列表同一判据）。
 import { filterActivitiesForViewer } from '../core/visibility.js?v=20261120a';
@@ -43,6 +43,8 @@ import { getRuntimeMode } from '../../data/data-adapter.js?v=20261120a';
 export const PARTY_GROUP_MEETING_TYPE = '党小组会';
 /** 近期安排窗口（天，不含今天）——2026-09-30 批次 299 支书裁「未来 7 天」；单一源，勿在调用点写 7 */
 export const UPCOMING_WINDOW_DAYS = 7;
+/** 今天页逾期条目保留上限（天）：超过即移出今天，仍在待办页可见（批次 706 · D-958）。 */
+export const TODAY_STALE_DAYS = 30;
 export function rosterMeetingTypes() {
   const att = POLICY_DEFAULTS.attendance || {};
   const excluded = new Set(att.noAttendanceTypes || []);
@@ -64,6 +66,29 @@ function _localDateKey(now) {
   const d = now instanceof Date ? now : new Date(now);
   const pad = (n) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+/**
+ * 今天页过期口径（批次 706 · D-958）：逾期超过 TODAY_STALE_DAYS 天，或来源活动已归档 / 取消。
+ * 这类条目仍在待办页 / 归档页可见，只是不再占用今天页。
+ * @param {object} t 待办
+ * @param {string} dateKey 今天
+ * @param {Map<string,object>} activityById 活动索引
+ */
+function _isStaleTodo(t, dateKey, activityById) {
+  const deadline = t && t.deadline ? String(t.deadline) : '';
+  if (deadline && deadline < _addDays(dateKey, -TODAY_STALE_DAYS)) return true;
+  if (t && t.sourceType === TodoSourceType.ACTIVITY && t.sourceId) {
+    const act = activityById.get(t.sourceId);
+    if (act && (act.archived === true || act.status === 'archived' || act.status === 'cancelled')) return true;
+  }
+  return false;
+}
+
+/** 活动日期 → 「9 月」；非法返回 '' */
+function _monthLabelOf(dateKey) {
+  const m = /^\d{4}-(\d{2})-\d{2}$/.exec(String(dateKey || ''));
+  return m ? `${Number(m[1])} 月` : '';
 }
 
 // ════════════════════════════════════════════════════════════════
@@ -162,6 +187,7 @@ function _defaultNow() {
 export function buildTodaySummary({ personId, role, now = null } = {}) {
   const effectiveNow = now || _defaultNow();
   const dateKey = _localDateKey(effectiveNow);
+  const activityById = new Map((mockDB.activities || []).map((a) => [a.id, a]));
   // P1：getEffectiveMembers 会话缓存读（键=member token + 覆盖/预览 raw 源；见 _cachedEffectiveMembers）
   const person = _cachedEffectiveMembers().find(p => p.id === personId) || null;
   const branchId = person && person.branchId ? person.branchId : DEFAULT_BRANCH_ID;
@@ -225,6 +251,7 @@ export function buildTodaySummary({ personId, role, now = null } = {}) {
   for (const g of groups) {
     for (const t of g.items || []) {
       if (!t || !t.deadline) continue;
+      if (_isStaleTodo(t, dateKey, activityById)) continue;
       const item = {
         id: t.id,
         title: t.title || '',
@@ -265,7 +292,10 @@ export function buildTodaySummary({ personId, role, now = null } = {}) {
       const at = ACTION_ORDER.includes(g.actionType) ? g.actionType : TodoActionType.TRACK;
       for (const t of g.items || []) {
         if (!t) continue;
+        if (_isStaleTodo(t, dateKey, activityById)) continue;
         const d = inferDomain(t);
+        const sourceAct = t.sourceType === TodoSourceType.ACTIVITY && t.sourceId
+          ? activityById.get(t.sourceId) : null;
         buckets.get(at).push({
           id: t.id,
           title: t.title || '',
@@ -278,6 +308,9 @@ export function buildTodaySummary({ personId, role, now = null } = {}) {
           // 批次 541：行点击的定位键＝聚合组键（待办页行键 `role:actionKey`）；
           //   待办本体 id 不是行键，只作壳内反查兜底。
           groupKey: g.groupKey || '',
+          // 批次 706：活动派生待办标「来自 X 月活动」，不再把活动名当标题主体
+          sourceMonth: sourceAct && sourceAct.date ? _monthLabelOf(sourceAct.date) : '',
+          sourceActivityTitle: sourceAct ? (sourceAct.title || '') : '',
         });
       }
     }

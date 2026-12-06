@@ -2,7 +2,7 @@
 title: "CLAUDE — 项目宪法与路由"
 type: governance
 role: "[工程师]+[AI]"
-last_updated: "2026-12-04"
+last_updated: "2026-12-06"
 status: active
 ---
 
@@ -221,6 +221,7 @@ status: active
 - **何时读**：任务涉及 UI / 布局 / 交互改动时。
 - **去哪读**：先读 `content/05_ai_coding/UI_REVIEW_CHECKLIST.md` 对应任务组，再读 `content/04_web_design/design-system/DS_03_COMPONENTS.md` / `DS_06_LAYOUT_AND_DENSITY.md` 对应条文（设计哲学与外包入口见 `content/04_web_design/design-system/DESIGN_SYSTEM.md §0`）。
 - **答不出怎么办**：先补证据（真机 / 读数 / 现有判据），证据补齐前不动笔；不得凭手感加色块 / 加边框。
+- **先确认资源新鲜**：review 档 `?v=` 资源必须 `no-store`，评审前硬刷新；否则看到的是旧 JS/CSS，结论不可信（`D-958`）。
 
 ### H40.3 常驻界面约束（批次 524 收口）
 

@@ -21,10 +21,10 @@ related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-sy
 
 | 命名空间 | 形态 | 定义源（唯一） | 分配者 | 状态 | 下一号 |
 |---|---|---|---|---|---|
-| `SD-nnn` | 三位，六段（1xx 色彩 / 2xx 排版尺寸 / 3xx 组件 / 4xx 交互 / 5xx 布局 / 6xx 数据与公开边界） | §二 清单＋§三 实测位置；正文在 `DS_03` / `DS_06` / `contracts/*` / `module/*` | 本表 §二 | 活动；现行区间 `SD-101…SD-606` | `SD-607` |
+| `SD-nnn` | 三位，六段（1xx 色彩 / 2xx 排版尺寸 / 3xx 组件 / 4xx 交互 / 5xx 布局 / 6xx 数据与公开边界） | §二 清单＋§三 实测位置；正文在 `DS_03` / `DS_06` / `contracts/*` / `module/*` | 本表 §二 | 活动；现行区间 `SD-101…SD-607` | `SD-608` |
 | `CASE-<域>-nnn` | 域内三位（DESIGN / INST / DATA / AI） | `content/04_web_design/design-system/CASES.md`、`content/02_institution/CASES.md`、`content/05_ai_coding/CASES.md`；目录 `CASES_INDEX.md` | 本表 §五 | 活动；每域独立计数 | DESIGN-047 / INST-006 / DATA-002 / AI-014 |
 | `H<nn>[.n]` | 能力桶（十位一桶，桶内可带子号） | `CLAUDE.md` 甲部 | 本表 §五 | 活动；**空号是桶间留白，不得复用** | H20.7（H 主号下一桶 H110） |
-| `D-nnn` | 三位，跨月不断号 | `.ctx/logs/YYYY-MM-DECISION_LOG.md`（`## D-nnn` 为条目标题） | 本表 §五 | 活动；只增不改 | `D-958` |
+| `D-nnn` | 三位，跨月不断号 | `.ctx/logs/YYYY-MM-DECISION_LOG.md`（`## D-nnn` 为条目标题） | 本表 §五 | 活动；只增不改 | `D-959` |
 | `B-<批次>-n` | 批次号-序号（同批内从 1 计） | `.ctx/REVIEW_QUEUE.md` | 台账自管 | 活动；**闭环即删行，号不复用** | 随批次 |
 | `L-nn` | 上线项，两位 | `.ctx/ENGINEERING_ASSESSMENT.md §四` | 台账自管 | 固定集合，只增不改 | 随上线项 |
 | `M-n` / `AP-IA-nn` / `SR-n` / `OP-n` | 节内编号 | 所属文档小节 | 所属文档 | 局部或已退役 | — |
@@ -108,6 +108,7 @@ related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-sy
 | SD-514 | 69 | 活动 / 专班详情页下一步优先、人员一张表（正文见 DS_06 §二） | 摘要＋正文 |
 | SD-515 | 70 | 会议详情页议程主列、表决同卡（正文见 DS_06 §二） | 摘要＋正文 |
 | SD-606 | — | 登录页手机档（≤480）主操作与输入框命中高 ≥44；桌面 36 / 40 不变 | — |
+| SD-607 | — | 全局布局基线：容器 72/80rem、指标卡四等分、筛选条填满、文字动作 32/44、下位角色条同栅格（正文见 DS_06 §二） | 摘要＋正文 |
 | SD-601 | 7 | 「成功」＝该动作自己的写已 resolve，失败不得报成成功 | — |
 | SD-602 | 34 | 状态单一派生：消息逐人状态 ＋ 活动 / 会议状态只由唯一派生函数现算 | 摘要＋正文 |
 | SD-603 | 48 | 缓存 / 写确认 / 演示窗口 / 测试残留四层边界 | — |
@@ -134,10 +135,10 @@ related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-sy
 | SD-109 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） | 1 |
 | SD-110 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） | 1 |
 | SD-111 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） | 1 |
-| SD-112 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-113 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.3 页签分组 · content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 2 |
-| SD-114 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-115 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
+| SD-112 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-113 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.3 页签分组 · content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 2 |
+| SD-114 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-115 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
 | SD-201 | content/04_web_design/design-system/CASES.md#12.6 本轮设计学习（可检验规则） | 1 |
 | SD-202 | content/04_web_design/design-system/CASES.md#12.6 本轮设计学习（可检验规则） | 1 |
 | SD-203 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） | 1 |
@@ -150,16 +151,16 @@ related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-sy
 | SD-305 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） | 1 |
 | SD-306 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） | 1 |
 | SD-307 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） | 1 |
-| SD-308 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-309 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-310 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-311 | content/04_web_design/design-system/DS_03_COMPONENTS.md#4.27.1 危险动作盘点（2026-10- | 1 |
-| SD-312 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-313 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-314 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-315 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-316 | content/04_web_design/design-system/DS_03_COMPONENTS.md#必填语义与字段级可访问名（2026-11-2 | 1 |
-| SD-317 | content/04_web_design/design-system/DS_03_COMPONENTS.md#必填语义与字段级可访问名（2026-11-2 | 1 |
+| SD-308 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-309 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-310 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-311 | content/04_web_design/design-system/DS_03_COMPONENTS.md#4.27.1 危险动作盘点（2026-10-28 立 · 美学专项 Task 6 | 1 |
+| SD-312 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-313 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-314 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-315 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-316 | content/04_web_design/design-system/DS_03_COMPONENTS.md#必填语义与字段级可访问名（2026-11-21 批次 591 立 · SD-31 | 1 |
+| SD-317 | content/04_web_design/design-system/DS_03_COMPONENTS.md#必填语义与字段级可访问名（2026-11-21 批次 591 立 · SD-31 | 1 |
 | SD-401 | content/04_web_design/design-system/CASES.md#12.6 本轮设计学习（可检验规则） | 1 |
 | SD-402 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） | 1 |
 | SD-403 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） | 1 |
@@ -167,33 +168,34 @@ related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-sy
 | SD-405 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） | 1 |
 | SD-406 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） | 1 |
 | SD-407 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） | 1 |
-| SD-408 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） · content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 2 |
-| SD-409 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-410 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-411 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-412 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-413 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
+| SD-408 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） · content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 2 |
+| SD-409 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-410 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-411 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-412 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-413 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
 | SD-501 | content/04_web_design/design-system/CASES.md#12.6 本轮设计学习（可检验规则） | 1 |
-| SD-502 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） · content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 2 |
-| SD-503 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） · content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 2 |
-| SD-504 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-505 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-506 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-507 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-508 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-509 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 · content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md#SD-509 页签密度 | 2 |
-| SD-510 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 · content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md#SD-510 筛选条两行 | 2 |
-| SD-511 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 · content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md#SD-511 建议输入无系统图标 | 2 |
+| SD-502 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） · content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 2 |
+| SD-503 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） · content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 2 |
+| SD-504 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-505 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-506 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-507 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-508 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-509 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 · content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md#SD-509 页签密度 | 2 |
+| SD-510 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 · content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md#SD-510 筛选条两行 | 2 |
+| SD-511 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 · content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md#SD-511 建议输入无系统图标 | 2 |
 | SD-512 | content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md#SD-512 行动行排布 | 1 |
 | SD-513 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.7 密度与间距（批次 506 现行） | 1 |
-| SD-606 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.7 密度与间距（批次 506 现行） | 1 |
-| SD-514 | content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md#SD-514 详情页「下一步优先」（2026 | 1 |
-| SD-515 | content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md#SD-515 会议详情「议程主列」（2026 | 1 |
+| SD-514 | content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md#SD-514 详情页「下一步优先」（2026-11-25 · D-935） | 1 |
+| SD-515 | content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md#SD-515 会议详情「议程主列」（2026-11-25 · D-935） | 1 |
 | SD-601 | content/04_web_design/design-system/CASES.md#12.6 本轮设计学习（可检验规则） | 1 |
-| SD-602 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） · content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 2 |
-| SD-603 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
-| SD-604 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 · content/04_web_design/module/PUBLIC_ENTRANCE.md#学院党委公共门厅——未登录入口与公开内容（已 | 2 |
-| SD-605 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分 | 1 |
+| SD-602 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.9 主题与语义色（批次 506） · content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 2 |
+| SD-603 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-604 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 · content/04_web_design/module/PUBLIC_ENTRANCE.md#学院党委公共门厅——未登录入口与公开内容（已裁定） | 2 |
+| SD-605 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 | 1 |
+| SD-606 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.7 密度与间距（批次 506 现行） | 1 |
+| SD-607 | content/04_web_design/design-system/DS_03_COMPONENTS.md#12.15 消息承载、逐人状态、卡内构成、分组胶囊、IA 收敛与视觉层级（批次 · content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md#SD-607 全局布局基线 | 2 |
 <!-- END GENERATED -->
 
 ---
@@ -224,7 +226,7 @@ related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-sy
 | `CASE-DATA` | 001 | 002 | `design-system/CASES.md` 文末分区 |
 | `CASE-AI` | 013 | 014 | `content/05_ai_coding/CASES.md` |
 | `H` | 100 | 110 | 甲部十位一桶；桶内子号续写（H20 现行止于 H20.6，下一子号 H20.7） |
-| `D` | 957 | 958 | 本批落 `D-957` 后顺延；跨月不断号 |
+| `D` | 958 | 959 | 本批落 `D-958` 后顺延；跨月不断号 |
 | `B` | 批次内序号 | 随批次 | `H50.1`：闭环即删行，号不复用 |
 | `L` | 随上线项 | 随上线项 | 定义只在 `EA §四`；其他文件只引用 |
 
@@ -255,6 +257,8 @@ related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-sy
 | 640 | 2026-11-26 | 全部 70 条 | 建立基线 | D-939 |
 | 699 | 2026-12-05 | SD-606 | 立号 | D-953 |
 | 640 | 2026-12-05 | 全部 71 条 | 改义重基线 | D-953 |
+| 706 | 2026-12-06 | SD-607 | 立号 | D-958 |
+| 640 | 2026-12-06 | 全部 72 条 | 改义重基线 | D-958 |
 
 ---
 

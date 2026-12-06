@@ -237,6 +237,10 @@ test('W11 新拆件骨架：支书待办/动态 + 五台动态卡，卡头与锚
     assert.ok(SECRETARY.includes(token), `work-overview-secretary.js 缺「${token}」`);
   }
   assert.match(SECRETARY, /docAnchorHref\(/, '下位条 #wo-sub-* 须经 docAnchorHref');
+  assert.match(SECRETARY, /subordinate-strip stat-grid/, '下位角色条须与指标带同栅格（四等分小卡）');
+  assert.match(SECRETARY, /在办 \$\{group\.openCount\}/, '下位小卡须显示在办计数');
+  assert.match(SECRETARY, /逾期 \$\{group\.overdueCount\}/, '下位小卡须显示逾期计数');
+  assert.doesNotMatch(SECRETARY, /rounded-full border border-\[var\(--neutral-200\)\]/, '不得回退旧胶囊形态');
   assert.match(SECRETARY, /readonlyMeta\('insight'/, '只读文案须由 readonlyMeta 派生');
   assert.match(SECRETARY, /renderCardHeader\(/, '卡头须走 renderCardHeader');
   assert.doesNotMatch(SECRETARY, /<h3\b/, '不得再手写卡头 H3');

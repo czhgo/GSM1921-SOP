@@ -1664,7 +1664,11 @@ button:disabled { cursor: not-allowed; }
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding: 0;
+  /* 批次 706 · D-958：文字动作也要可点得动——桌面 32 / 移动 44 命中高；
+     padding 外扩＋负 margin 抵消，字位不移动。 */
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  margin-inline: calc(-1 * var(--space-2));
   background: transparent;
   border: 0;
   color: var(--color-link);
@@ -1679,6 +1683,9 @@ button:disabled { cursor: not-allowed; }
   .btn-text:hover { background: var(--app-accent-tint); }
 }
 .btn-text:focus-visible { outline: 2px solid var(--app-accent); outline-offset: 1px; box-shadow: none; }
+@media (max-width: 640px) {
+  .btn-text { min-height: 44px; }
+}
 
 .btn-danger {
   background: color-mix(in srgb, var(--status-error) 10%, var(--neutral-0));
@@ -2001,13 +2008,12 @@ a.text-accent {
 /* 同段对齐：段内从行首左边缘起排，不因段位不同而缩进 */
 .lf-bar__row > :first-child { margin-left: 0; }
 .lf-bar__row > * { min-width: 0; }
-/* 关键词输入（批次 524 · #9 搜索框收窄；批次 525 占剩余宽）：
-   `flex: 1 1 240px` 让搜索框吃掉余量，`max-width: 320px` 防止独占一行时拉满整卡
-   （支书实报「搜索框太长」）。 */
+/* 关键词输入（批次 525 占剩余宽；批次 706 支书改判「搜索框应更长」）：
+   第 1 行搜索吃掉整行余量，不再 320px 封顶；分面行各下拉等分剩余宽度（见 data-seg=facet）。 */
 .lf-kw {
-  flex: 1 1 240px;
-  min-width: 160px;
-  max-width: 320px;
+  flex: 1 1 280px;
+  min-width: 200px;
+  max-width: none;
 }
 /* 建议输入（批次 525 · #4）：外层承担布局宽度，建议列表绝对定位不占位。 */
 .suggest {
@@ -2052,11 +2058,20 @@ a.text-accent {
     background: var(--surface-hover);
   }
 }
-/* 分面下拉：内容宽自适应，避免各表另写 min-w-* 散值 */
+/* 分面下拉：第 1 行（范围 / 时间）按内容宽；第 2 行（facet）等分剩余宽度，不留大块空白 */
 .lf-select {
   flex: 0 0 auto;
   width: auto;
   min-width: 104px;
+}
+.lf-bar__row[data-seg="facet"] > .cs-select,
+.lf-bar__row[data-seg="facet"] > .lf-select {
+  flex: 1 1 0;
+  min-width: 120px;
+}
+.lf-bar__row[data-seg="reset"] > * {
+  flex: 0 0 auto;
+  margin-left: auto;
 }
 /* 范围段的时间区间（起日 至 止日）：作为一个整体控件参与折行 */
 .lf-range {
@@ -6536,6 +6551,17 @@ button.metric-band__item--filter.is-active {
   .metric-band--cards--content {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+/* 下位角色条（2026-12-06 批次 706 · D-958）：与指标带同栅格的四等分小卡；
+   数值压到 13px，避免和上方结论带抢重心。 */
+.subordinate-strip .stat-card {
+  min-height: 44px;
+  padding: var(--space-3);
+}
+.subordinate-strip .stat-card__value {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  font-weight: 600;
 }
 .metric-band--cards {
   padding: 0;

@@ -40,7 +40,7 @@ dynamic_role:
 | README.md | 2026-12-05 | — | [用户]+[AI] | 产品 README（是什么 / 给谁用 / 试用 / 部署 / 附录）；批次 700 真机台账改 136 校验点 / 104 可自动化 / 60 条真机闭环 |
 | README-members.md | 2026-10-16 | — | [用户]+[AI] | 支部成员版说明；匿名反馈为登录后的支部内闭环，处置权不含揭名权（`D-824`）。 |
 | README-server.md | 2026-12-02 | — | [用户]+[AI] | 后端对接说明书；括注符号（`D-922`）＋ 测试读数指针（批次 642）＋ 数据/安全路径改到 `server/data` / `security/gates`（批次 687–688） |
-| CLAUDE.md | 2026-12-04 | — | [工程师]+[AI] | 宪法＋路由：`H10.4` 判例转规范须给判据（`D-930`）· `H25` 机检只定位（`D-941`）· `H20.3-7` 人工核三列呈现（`D-942`）；`H20.5` / `H40.4` / `H30` 见 `D-923`；丙部 P-10/P-11 已归档（D-946/D-952），P-12 待裁 |
+| CLAUDE.md | 2026-12-06 | — | [工程师]+[AI] | 宪法＋路由：`H10.4` 判例转规范须给判据（`D-930`）· `H25` 机检只定位（`D-941`）· `H20.3-7` 人工核三列呈现（`D-942`）；`H20.5` / `H40.4` / `H30` 见 `D-923`；丙部 P-10/P-11 已归档（D-946/D-952），P-12 待裁 |
 | CHECKLIST.md | — | — | — | 🗑️ 已删除（迁移至 content/05_ai_coding/DATA_CONSISTENCY_CHECKLIST.md） |
 | LICENSE | 2026-05-18 | — | [用户] |  |
 | .gitignore | 2026-09-10 | — | [工具] |  |
@@ -82,7 +82,7 @@ dynamic_role:
 | .ctx/logs/archive/2026-09-EXECUTION_LOG.md | 2026-10-06 | 2026-10-06 | [工程师]+[AI] | 见日志批次 597 |
 | .ctx/logs/2026-10-EXECUTION_LOG.md | 2026-10-27 | — | [工程师]+[AI] | 见日志批次 597 |
 | .ctx/logs/2026-10-DECISION_LOG.md | 2026-10-22 | — | [工程师]+[AI] | 见日志批次 597 |
-| .ctx/logs/2026-11-DECISION_LOG.md | 2026-12-06 | — | [工程师]+[AI] | 11 月决策日志（当月活跃 · 决议权威源）；当前 `D-827`…`D-957`。 |
+| .ctx/logs/2026-11-DECISION_LOG.md | 2026-12-06 | — | [工程师]+[AI] | 11 月决策日志（当月活跃 · 决议权威源）；当前 `D-827`…`D-958`。 |
 | .ctx/logs/archive/2026-10/2026-10-AUDIT_R10_DATA_LIFECYCLE.md | 2026-10-23 | — | [工程师]+[AI] | 第十轮数据生命周期审查（75 条；R10 四批的依据）。 |
 | .ctx/logs/archive/2026-10/2026-10-AUDIT_UI_R11.md | 2026-10-23 | — | [工程师]+[AI] | 第十一轮前端脏乱繁审查（P0/P1/P2 与旧号 1…11）。 |
 | .ctx/logs/archive/2026-10/2026-10-R10_P3_CLOSURE.md | 2026-10-23 | — | [工程师]+[AI] | R10 P3 收口对账（R6 21 / R7 18 / 帮助注释 9）。 |
@@ -149,7 +149,7 @@ dynamic_role:
 | content/04_web_design/design-system/DS_03_COMPONENTS.md | 2026-12-06 | — | [工程师]+[AI] | 第三编 组件；批次 704 标题 600 与文本修正。 |
 | content/04_web_design/design-system/DS_04_INTERACTION_AND_RESPONSIVE.md | 2026-12-06 | — | [工程师]+[AI] | 第四编 交互与响应式；批次 704 增工作台主从双栏。 |
 | content/04_web_design/design-system/DS_05_MAP_AND_REFERENCE.md | 2026-11-26 | — | [工程师]+[AI] | 第五编 地图与速查。 |
-| content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md | 2026-11-26 | — | [工程师]+[AI] | 第六编 布局与密度：SD-509 页签密度 46；等尺寸指标卡改回等分等高（`D-925`）；SD-512 按钮组三层（`D-927`）；批次 637 增 SD-514 详情页下一步优先 / SD-515 会议详情议程主列。 |
+| content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md | 2026-12-06 | — | [工程师]+[AI] | 第六编 布局与密度：SD-509 页签密度 46；等尺寸指标卡改回等分等高（`D-925`）；SD-512 按钮组三层（`D-927`）；批次 637 增 SD-514 详情页下一步优先 / SD-515 会议详情议程主列。 |
 | content/04_web_design/design-system/README.md | 2026-11-26 | — | [工程师]+[AI] | 设计系统目录索引；文件清单含 DS_06，权威源指向 DESIGN_SYSTEM.md。 |
 | content/04_web_design/design-system/CASES.md | 2026-12-05 | — | [工程师]+[AI] | 设计＋数据域判例库：CASE-DESIGN-020…047、CASE-DATA-001；批次 699 增 047（手机档登录命中区，SD-606） |
 | content/04_web_design/design-system/COLOR_SYSTEM.md | 2026-09-24 | — | [工程师]+[AI] | 🗑️ **已删除**：正文**整体并入** `content/04_web_design/design-system/DESIGN_SYSTEM.md` 的  |
@@ -194,13 +194,13 @@ dynamic_role:
 | content/05_ai_coding/AGENTS.md | 2026-11-01 | — | [工程师]+[AI] | 05 目录协作说明：Q 范围 Q-01…Q-22、分层裁决与验证命令。 |
 | content/05_ai_coding/PARALLEL_SKILL_AUDIT.md | 2026-11-26 | — | [工程师]+[AI] | 多代理独立审查操作手册（H21 详版）：问题集 Q-01…Q-22 → 分 lens → 汇总 → 裁定；§11 IA 审查；§14 SKILL 路由（批次 610 按当前能力重写）。 |
 | content/05_ai_coding/CASES.md | 2026-11-28 | — | [工程师]+[AI] | AI 协作判例库（13 条；守卫行按批次复核更正，最新见 `D-942`） |
-| content/05_ai_coding/CONTEXT_MANAGEMENT.md | 2026-12-03 | — | [工程师]+[AI] | 上下文三层与防失忆；批次 694 增「批次合并与同类项清单（`D-947`）」节。 |
+| content/05_ai_coding/CONTEXT_MANAGEMENT.md | 2026-12-06 | — | [工程师]+[AI] | 上下文三层与防失忆；批次 694 增「批次合并与同类项清单（`D-947`）」节。 |
 | content/05_ai_coding/DOCUMENT_GOVERNANCE.md | 2026-11-19 | — | [工程师]+[AI] | **（2026-09-26 批次 205 补行**：本表原无其行，本批补行；日期＝frontmatter `last_updated` 实读值（与表行同值 ⇒  |
 | content/05_ai_coding/FILE_OPERATION_RULES.md | 2026-11-03 | — | [工程师]+[AI] | （**批次 205 补行**：本表原无其行，本批补行；日期＝其 frontmatter `last_updated` 实读值，与表行同值 ⇒ `S13` 绿。* |
 | content/05_ai_coding/REVIEW_AND_EXPRESSION.md | 2026-11-22 | — | [工程师]+[AI] | （**批次 205 补行**：本表原无其行，本批补行；日期＝其 frontmatter `last_updated` 实读值，与表行同值 ⇒ `S13` 绿。* |
-| content/05_ai_coding/TEST_AND_VERIFICATION.md | 2026-12-05 | — | [工程师]+[AI] | 测试三层（daily/precommit/weekly）；2026-11-03 增两条判例；2026-11-19 增 sample-diff 四条判例；批次 642 增「判例什么时候不该转机检」 |
+| content/05_ai_coding/TEST_AND_VERIFICATION.md | 2026-12-06 | — | [工程师]+[AI] | 测试三层（daily/precommit/weekly）；2026-11-03 增两条判例；2026-11-19 增 sample-diff 四条判例；批次 642 增「判例什么时候不该转机检」 |
 | content/05_ai_coding/TAB_AUDIT_PLAYBOOK.md | 2026-11-26 | — | [工程师]+[AI] | 页签审计手册（2026-11-02 建）：五维检查表、P0–P2、例外口径、怎么跑、怎么加检查与页签、报告字段；判据回链 DS_06 §五与 `audit/se |
-| content/05_ai_coding/UI_REVIEW_CHECKLIST.md | 2026-11-26 | — | [工程师]+[AI] | 温层 UI 审查清单：8 组任务；2026-11-23 批次 604 增 ⑨ 外部准则对照附录、604 续把五条落成 `TC-1…TC-5` 机检（`D-914`） |
+| content/05_ai_coding/UI_REVIEW_CHECKLIST.md | 2026-12-06 | — | [工程师]+[AI] | 温层 UI 审查清单：8 组任务；2026-11-23 批次 604 增 ⑨ 外部准则对照附录、604 续把五条落成 `TC-1…TC-5` 机检（`D-914`） |
 | content/05_ai_coding/AUDIT_CANON.md | 2026-11-19 | — | [工程师]+[AI] | 审计口径唯一表（2026-11-02 建）：四口径裁定（F2 控件行数 / F4 H2 恰 1 / F7 `hasPager()` / C1 `requireA |
 
 ## content/insights/ (经验沉淀)
@@ -228,7 +228,7 @@ dynamic_role:
 | content/05_ai_coding/GUARD_INVENTORY.md | 2026-12-05 | — | [工程师]+[AI] | 守卫台账；历史总表停 66 件（已滞后），现行件数以 `test-tier-registry.mjs` 为准（去陈旧数字） |
 | content/03_doc_system/CASES_INDEX.md | 2026-12-06 | — | [工程师]+[AI] | 判例总索引（design 47 / data 1 / institution 5 / ai-coding 13，合计 66）；计数与域归属以本表为查询入口。 |
 | .ctx/README.md | 2026-11-26 | — | [工程师]+[AI] | 三层分职与准入（provenance 按日分目录）；批次 642 补 evidence 分目录口径 |
-| .ctx/ACTIVE_CONTEXT.md | 2026-12-06 | — | [AI] | active 投影（≤300 行 / 30KB）：系统现状、现行裁定摘要、风险与下一步、文件地图、保鲜规则；latest_decision `D-957`；结构目标指针在 §1（`server/routes` ≤6k 已达成 5,990）；六维 78/80/76/73/73/70。 |
+| .ctx/ACTIVE_CONTEXT.md | 2026-12-06 | — | [AI] | active 投影（≤300 行 / 30KB）：系统现状、现行裁定摘要、风险与下一步、文件地图、保鲜规则；latest_decision `D-958`；结构目标指针在 §1（`server/routes` ≤6k 已达成 5,990）；六维 78/80/76/73/73/70。 |
 | server/README.md | 2026-11-29 | — | [工程师]+[AI] | 服务端说明；批次 642 四层测试读数按 registry 静态口径改准（32/263、81/915）；批次 656 语义端点实现指针改到 S3 切片模块 |
 | server/package.json | 2026-11-23 | — | [工程师]+[AI] | 2026-11-23 批次 606/607/609 增 `test:multi-branch` / `verify:smtp` / `acceptance` / `probe:scale` |
 | server/package-lock.json | 2026-08-30 | — | [工具] |  |
@@ -331,7 +331,7 @@ dynamic_role:
 
 | 文件路径 | last_updated | 移入归档日 | 角色 | 备注 |
 | --------- | ------------- | -------- | ------ | ------ |
-| docs/src/styles.css | 2026-11-25 | — | [工程师]+[AI] | 全站样式单一源；批次 604 补 `touch-action` / 抽屉 `overscroll-behavior`（`D-914`）；批次 638 增 `.modal-note` / `.detail-signup-cta` |
+| docs/src/styles.css | 2026-12-06 | — | [工程师]+[AI] | 全站样式单一源；批次 604 补 `touch-action` / 抽屉 `overscroll-behavior`（`D-914`）；批次 638 增 `.modal-note` / `.detail-signup-cta` |
 | docs/src/about.css | 2026-09-28 | — | [工程师]+[AI] | 🗑️ 已迁移 `archive/about/`（`D-950`） |
 
 ### docs/scripts/
@@ -457,7 +457,7 @@ dynamic_role:
 | 文件路径 | last_updated | 移入归档日 | 角色 | 备注 |
 | --------- | ------------- | -------- | ------ | ------ |
 | server/server.js | 2026-09-02 | — | [工程师]+[AI] | 启动入口（node server.js，默认端口 3000） |
-| server/app.js | 2026-11-29 | — | [工程师]+[AI] | createApp 工厂 + JSON 错误中间件。**批次 |
+| server/app.js | 2026-12-06 | — | [工程师]+[AI] | createApp 工厂 + JSON 错误中间件；批次 706 review 档静态资源 no-store。**批次 |
 | server/db.js | 2026-10-23 | — | [工程师]+[AI] | 当前 schema v12：v12 删 `issue_rev |
 | server/seed.js | 2026-10-23 | — | [工程师]+[AI] | **（2026-09-28 批次 234 去冗余：删去本文件 |
 | server/routes/auth.js | 2026-11-29 | — | [工程师]+[AI] | 登录/token/me；登录固化 `sessions.bra |
@@ -467,7 +467,7 @@ dynamic_role:
 | server/security/deputy-policy.js | 2026-12-02 | — | [工程师]+[AI] | 副支书操作权服务端入口（`requireSecretaryA |
 | server/routes/resources/workgroup-routes.js | 2026-11-29 | — | [工程师]+[AI] | 工作组语义 API；成员与权限全量替换在单事务内校验、写入并 |
 | server/security/gates/signup-write-guard.js | 2026-12-02 | — | [工程师]+[AI] | 报名创建/状态转换/快照统一校验；主题党日线下选择、普通参与；S3 批次 660 迁入 `resources/gates/` |
-| server/test/module-load.test.mjs | 2026-12-02 | — | [工程师]+[AI] | E1–E8 结构守卫（E8：`server/routes` ≤6,000，基线 5,990） |
+| server/test/module-load.test.mjs | 2026-12-06 | — | [工程师]+[AI] | E1–E9 结构守卫（E8 routes ≤6,000；E9 no-store；E4 十页签）。 |
 | server/routes/uploads.js | 2026-11-19 | — | [工程师]+[AI] | 附件上传（jpg/png/pdf/docx/xlsx，≤10 |
 | server/services/reporting.js | 2026-10-14 | — | [工程师]+[AI] | 报表活动人数：分配成员与已通过、未作废报名按 `person |
 | server/services/logger.js | 2026-11-15 | — | [工程师]+[AI] | 结构化请求日志（请求 id / 路由 / 状态 / 耗时 / |
@@ -511,7 +511,7 @@ dynamic_role:
 | docs/src/components/governance/panels/signup-panel.js | 2026-10-17 | — | [工程师]+[AI] | 活动/专班共用报名面板；主题党日组织者/深度参与者需明确线下 |
 | docs/src/components/governance/views/work-overview.js | 2026-12-06 | — | [工程师]+[AI] | 六台工作概况唯一渲染源；批次 704 待办/动态与去重。 |
 | docs/src/components/governance/views/work-overview-config.js | 2026-12-06 | — | [工程师]+[AI] | 批次 704 纯计数 neutral-800。 |
-| docs/src/components/governance/views/work-overview-secretary.js | 2026-12-06 | — | [工程师]+[AI] | 支书概况；批次 704 待办/动态。 |
+| docs/src/components/governance/views/work-overview-secretary.js | 2026-12-06 | — | [工程师]+[AI] | 支书概况；批次 704/706 待办/动态与下位小卡。 |
 | docs/src/components/governance/views/work-overview-role-info.js | 2026-12-06 | — | [工程师]+[AI] | 五台动态卡；批次 704。 |
 | docs/src/entries/tabs/org/taskforce-tab-review.js | 2026-12-05 | — | [工程师]+[AI] | 批次 701 |
 | docs/src/components/feedback/issue-detail.js | 2026-09-28 | — | [工程师]+[AI] | **（2026-09-28 批次 225：存量色彩清理——` |

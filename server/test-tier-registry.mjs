@@ -147,8 +147,9 @@ export const GUARDS_FILE_BUDGET = 80;
  *    ＋ `doc-lifecycle-guard` 源件 5 `guard-citation-guard` 2 条（文档引用的守卫文件必须存在 ＋ 反例自证）
  *    ⇒ 实测 **906**；按 906 登记（余量 0）。
  *  2026-11-24 批次 612：`id-uniqueness` 增 1 条反例（DOM id 白名单不得吞掉实体 id），实测 **907**；按 907 登记（余量 0）。
- *  2026-11-26 批次 642：按 `countTestCases`（静态 `test()` 调用点）实测校准为 **915**；预算口径与 T4 判据同源。 */
-export const GUARDS_TEST_BUDGET = 915;
+ *  2026-11-26 批次 642：按 `countTestCases`（静态 `test()` 调用点）实测校准为 **915**；预算口径与 T4 判据同源。
+ *  2026-12-06 批次 706：`style-ratchet-guard` 增 `D4b`（文字动作命中区 32/44），+1 → **916**。 */
+export const GUARDS_TEST_BUDGET = 916;
 
 const group = (tier, reason, list) => list.map((file) => ({ file, tier, reason }));
 

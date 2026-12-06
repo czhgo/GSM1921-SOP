@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-957`，共 131 条**；下一条自 **`D-958`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-958`，共 132 条**；下一条自 **`D-959`**。
 
 ## 本月目录（2026-11）
 
@@ -151,6 +151,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 工作概况六台各用独立版式（共享原子）；支书/副支书任务流纳入下位委员与组长只读待办；#2 由 7 块降 5 块，支书先行 | `D-955` | 2026-12-05 | 已落（批次 701，其余五台 702–704） |
 | 工作台信息盘点先行；主卡统一「待办 / 动态」；主从双栏仅六台概况；演示档日历按演示今天派生 | `D-956` | 2026-12-06 | 已落（批次 704） |
 | Q6 改为禁止任意 12/13px 字号（必须落命名档）；浅底保留待专项 | `D-957` | 2026-12-06 | 已落（批次 704 续） |
+| 视觉评审先修缓存根因（review no-store）；今日页过期口径、筛选条填满、文字动作命中区、SD-607 全局布局基线 | `D-958` | 2026-12-06 | 已落（批次 706） |
 
 ## D-955 2026-12-05 — 工作概况分角色：六台独立版式、支书纳入下位待办、支书先行落地
 
@@ -1232,7 +1233,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-957`**（共 **131** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-958`**（共 **132** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 
@@ -1384,4 +1385,18 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **未选**：直接上调 Q6 基线（等于放宽棘轮）；把浅底全部改中性（支书认为可能更丑且未确认替代更好）。
 > **读数**：`style-ratchet + color + component` **300/300**；`work-overview-layers + copy-screen + ui-first-screen` **32/32**；`module-load E1/E6`；`text-[12px]/[13px]` 实测 **0**。
 > **落点**：`docs/src/**` 24 件（批量归一）；`server/test/{style-ratchet-guard,color-ratchet-guard,work-overview-layers}.test.mjs`；`content/04_web_design/design-system/DS_02_TYPE_AND_SIZE.md`；`.ctx/{REVIEW_QUEUE,ACTIVE_CONTEXT,logs}`。
+
+## D-958 2026-12-06 — 视觉评审先修缓存根因；今日页过期口径、筛选条填满、文字动作命中区、SD-607 全局布局基线（批次 706）
+
+> **评议 → 裁定 → 落点**：支书在前端视觉评审中报 6 类不一致；取证确认首因是 `?v=20261120a` 资源被 immutable 缓存，704 改 JS/CSS 后评审仍看旧代码。
+> - **缓存**：review 档 `?v=` 资源改 `no-store`，生产保持 immutable；`module-load E9` 守响应头，`E4` 扩到支书台 10 页签冒烟（无错误卡 / 无 console error）。
+> - **今日页**：只留今天到期＋未处理逾期；活动结束后不再以活动名常驻，派生待办标「来自 X 月活动」；>30 天或来源活动已归档 / 取消移出今天（仍在待办可见）。谁决定＝系统按状态 / 截止日，支书通过活动管理结束 / 归档；不新增手工置顶字段。
+> - **筛选条**：SD-510 改「搜索吃第 1 行余量、第 2 行分面等分、清除 auto」；`.lf-kw` 去 320 封顶，facet `.lf-select` `flex:1 1 0`；`filter-row S14` 增静态断言与反例。
+> - **文字动作**：`.btn-text` 桌面 ≥32 / 移动 ≥44 命中高，padding 外扩＋负 margin 保持字位；`style-ratchet D4b` 守。
+> - **下位角色条**：旧胶囊改为与指标带同栅格的四等分小卡（角色 / 在办 / 逾期），`work-overview-layers W11` 守结构。
+> - **全局布局**：新增 `SD-607`（容器 72/80rem、指标卡四等分、筛选条填满、文字动作 32/44、下位角色条同栅格），正文 DS_06，DS_03 只登记编号与守卫。
+> - **指标卡宽度**：1103 视口实测 4 卡各 **245px**（>220），当前四等分足够；不改容器。若复测 <220 再走 80rem。
+> **未选**：直接 bump `?v=`（会污染发布戳）；把筛选条改单行（支书接受两排，只要填满）；手工置顶 / 隐藏（需后端字段，另批）；把指标卡改回按内容收窄（`D-898` 已作废）。
+> **读数**：`module-load E4`（10 页签）＋ `E9`；`today-summary` 9/9；`filter-row` 18/18；`style-ratchet + test-tier` 110/110；`work-overview-layers` 11/11；1103 视口 4 卡 245px。
+> **落点**：`server/app.js`；`docs/src/{styles.css,services/governance/today-summary.js,entries/tabs/today/today-tab.js,components/governance/views/work-overview-secretary.js}`；`server/test/{module-load,today-summary,filter-row,style-ratchet-guard,work-overview-layers}.test.mjs`；`content/04_web_design/design-system/{DS_03,DS_04,DS_06}.md`；`content/05_ai_coding/{CONTEXT_MANAGEMENT,UI_REVIEW_CHECKLIST,TEST_AND_VERIFICATION}.md`；`CLAUDE.md`；`NUMBERING_REGISTRY.md`；`.ctx/{ACTIVE_CONTEXT,TIMESTAMPS,logs}`。
 

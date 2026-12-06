@@ -1,7 +1,7 @@
 # AGENTS — content/05_ai_coding
 
 ## 读什么（最多 3 条）
-1. `content/05_ai_coding/README.md`（文件分职与 `read_strategy`）。
+1. `content/05_ai_coding/README.md`（文件分职与 `read_strategy`）；改视觉前先看 `UI_REVIEW_CHECKLIST.md` 顶部「评审前 30 秒」。
 2. `REVIEW_QUESTION_SET.md`（审查前置：Q-01…Q-22 逐条回答）。
 3. `PARALLEL_SKILL_AUDIT.md` §0（问题集 → 分 lens → 汇总的顺序）。
 

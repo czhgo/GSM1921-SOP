@@ -2,7 +2,7 @@
 title: "测试验证纪律"
 type: governance
 role: "[工程师]+[AI]"
-last_updated: "2026-12-05"
+last_updated: "2026-12-06"
 status: active
 related_files: [CLAUDE.md, DATA_CONSISTENCY_CHECKLIST.md, content/03_doc_system/OPERATIONS_GUIDE.md, docs/scripts/bump-version.mjs]
 ---
@@ -416,4 +416,16 @@ UI-2 通知点击响应修复时，首次基于"函数名直观判断"将 click 
 **判例（批次 703）**：review 库 3 场「诊断测试活动 12-03」及派生共 56 行；补 `诊断测试活动` 前缀与 10 类派生表后一次清空，`--verify` 归零。
 
 **生效条件**：任何写业务数据的测试 / harness；批次收尾与 precommit。
+
+## 判例：缓存陈旧导致新旧模块混用（2026-12-06 批次 706 · `D-958`）
+
+**现象**：704 改了 JS/CSS，但 `?v=20261120a` 未变；服务对带 `?v=` 资源发 `immutable` 一年。支书评审时看到旧「下位角色胶囊」，部分页签报「数据无法载入」——新 `calendar.js` 引用了旧 `data-adapter-state.js` 没有的 `displayTodayDate` 导出。
+
+**根因**：缓存不是代码缺陷，但会让评审结论失真；旧模块与新模块混用还会造成运行时错误。
+
+**判据**：review 档 `?v=` 资源响应头是否 `no-store`；页面选中元素结构是否等于当前源码；模块 import 的导出名是否在加载版本存在。机检：`module-load::E9`（响应头）＋ `E4` 十页签冒烟（逐页签无错误卡 / 无 console error）。
+
+**修复**：review 档 no-store、生产保持 immutable；评审前硬刷新；`UI_REVIEW_CHECKLIST` 顶部加「评审前 30 秒」。
+
+**边界**：不改 `?v=`；发布时仍按 `release:stamp` 统一换戳。
 

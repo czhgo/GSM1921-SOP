@@ -92,6 +92,9 @@ function pushTodo(partial) {
     deadline: partial.deadline || null,
     actionKey: partial.actionKey || null,
     actionType: partial.actionType || null,
+    // 批次 706：今天页过期口径按来源活动判定，测试需能注入 sourceType/sourceId
+    sourceType: partial.sourceType || null,
+    sourceId: partial.sourceId || null,
   }];
 }
 
@@ -153,6 +156,27 @@ test('③ 到期/逾期：deadline=昨日未完成 → overdue（含 id/title/de
   for (const id of ['todo-od1', 'todo-future1', 'todo-done1', 'todo-nodead1']) {
     assert.ok(!s.dueToday.some(t => t.id === id), `dueToday 不含 ${id}`);
   }
+});
+
+// 批次 706 · D-958：今天页只留今天到期＋未处理逾期；>30 天或来源活动已归档移出；10 天内活动结束保留并标“来自 X 月活动”。
+test('③b 今天页过期口径：>30 天 / 来源活动归档 移出；10 天内保留并标来源月份', () => {
+  beginMockCase();
+  // 换角色（disc）避开 ③ 对 prop 角色留下的 TodoStore 聚合缓存（本文件既有教训：⑦ 同因换 org）
+  const role = 'disc-commissioner';
+  pushActivity({ id: 'act-archived', date: '2026-09-01', type: '支委会', title: '已归档活动', archived: true });
+  pushTodo({ id: 'todo-stale', title: '7 月旧事', role, deadline: '2026-07-01', actionKey: 'submit-news', actionType: 'submit', sourceType: 'activity', sourceId: 'act-31' });
+  pushTodo({ id: 'todo-archived', title: '归档活动的遗留待办', role, deadline: '2026-09-07', actionKey: 'final-review', actionType: 'review', sourceType: 'activity', sourceId: 'act-archived' });
+  pushTodo({ id: 'todo-recent', title: '补 9 月支部党员大会考察记录', role, deadline: '2026-09-07', actionKey: 'inspection-review', actionType: 'review', sourceType: 'activity', sourceId: 'act-31' });
+
+  // 换到 9-12：避开 ③ 对同角色同一天留下的 TodoStore 聚合缓存
+  const s = TS.buildTodaySummary({ personId: '2400012354', role, now: new Date(2026, 8, 12, 9, 0, 0) });
+  const flat = (s.byAction || []).flatMap((g) => g.items || []);
+  assert.ok(!s.overdue.some((t) => t.id === 'todo-stale'), '>30 天逾期不得进今天页 overdue');
+  assert.ok(!flat.some((t) => t.id === 'todo-stale'), '>30 天逾期不得进今天页 byAction');
+  assert.ok(!flat.some((t) => t.id === 'todo-archived'), '来源活动已归档不得进今天页');
+  const recent = flat.find((t) => t.id === 'todo-recent');
+  assert.ok(recent, '10 天内逾期仍应进今天页');
+  assert.equal(recent.sourceMonth, '9 月', '活动派生待办须标“来自 9 月活动”');
 });
 
 test('④ 分工：当日活动 assignments 含我 → myDuties 含 {activityId, activityTitle, role}（跨活动汇总）', () => {

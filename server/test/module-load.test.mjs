@@ -14,6 +14,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApp } from '../app.js';
+import { isProductionEnv } from '../env.js';
 import { seedDatabase } from '../seed.js';
 import { MOCK_ACCOUNTS } from '../../docs/src/data/mock/accounts.js?v=20261120a';
 import { parseFiles } from './lib/esm-parse.mjs';
@@ -215,12 +216,12 @@ test('E4 真机装配：登录后工作台页与 5 个独立页在真实浏览�
       assert.equal(res.status, 200, `${personId} 真登录须成功（服务端已 seed 演示账号）`);
       const body = await res.json();
       assert.ok(body.token, `${personId} 登录须返回 token`);
-      return body.token;
+      return body;
     };
 
     // ② 抽 3 页（三类角色各一，防「只有某台装了」这类漏网）
     for (const s of SAMPLES) {
-      const token = await login(s.personId);
+      const { token } = await login(s.personId);
       const page = await browser.newPage();
       await page.route('**://cdn.tailwindcss.com/**', (r) => r.abort()); // 离线：与 E1 同口径
       // 首屏 4xx 归零（批次 523）：带 token 后业务端点不该有任何 4xx——
@@ -263,6 +264,59 @@ test('E4 真机装配：登录后工作台页与 5 个独立页在真实浏览�
         + '不得为变绿而过滤条目，先查清 URL + 状态码 + 触发条件。');
       await page.close();
     }
+
+    // ④ 支书台 10 页签冒烟（批次 706 · D-958）：缓存修复后逐页签确认不再“数据无法载入”。
+    //    只在本测试内追加，不新增 test() 调用点（守 guards 预算）。
+    const TAB_LABELS = ['今天', '待办', '全局概况', '活动管理', '支委会', '党小组', '通知发布', '上报党委', '支部分工', '意见反馈'];
+    const tabErrors = [];
+    const tabSession = await login('2300010001');
+    const tp = await browser.newPage();
+    await tp.route('**://cdn.tailwindcss.com/**', (r) => r.abort());
+    tp.on('pageerror', (e) => tabErrors.push(String(e?.message || e)));
+    tp.on('console', (msg) => {
+      if (msg.type() !== 'error') return;
+      const t = msg.text();
+      if (/cdn\.tailwindcss\.com|Failed to load resource/.test(t)) return;
+      tabErrors.push(t);
+    });
+    await tp.addInitScript(({ token, user }) => {
+      try {
+        sessionStorage.setItem('gsm1921-api-token', token);
+        localStorage.setItem('gsm1921-login-user', JSON.stringify(user));
+      } catch (_) { /* 隐私模式 */ }
+    }, { token: tabSession.token, user: tabSession.user });
+    await tp.goto(`${BASE}/workspace/secretary.html?tab=today`, { waitUntil: 'domcontentloaded' });
+    // 页签栏可能在首屏数据回填后才挂载；只要求 attached，不要求立刻 visible。
+    let tabsReady = true;
+    try {
+      await tp.waitForSelector('button[role="tab"]', { state: 'attached', timeout: 30000 });
+    } catch (_) {
+      tabsReady = false;
+      const diag = await tp.evaluate(() => ({
+        url: location.href,
+        body: (document.body?.innerText || '').slice(0, 600),
+      }));
+      console.log('[E4] 支书台页签未挂载：', JSON.stringify(diag));
+    }
+    assert.ok(tabsReady, '支书台 10 页签冒烟前置失败：页签栏未挂载（见上一条诊断）');
+    for (const label of TAB_LABELS) {
+      await tp.getByRole('tab', { name: label, exact: true }).click();
+      await tp.waitForFunction(() => {
+        const p = document.querySelector('[role="tabpanel"]');
+        return Boolean(p && p.innerText.trim().length > 0);
+      }, null, { timeout: 8000 }).catch(() => {});
+      await tp.waitForTimeout(500);
+      const state = await tp.evaluate(() => {
+        const text = (document.querySelector('[role="tabpanel"]')?.innerText || '').trim();
+        return { text, failure: /这个页签暂时没加载出来|数据无法载入|工作概况加载失败/.test(text) };
+      });
+      assert.ok(state.text.length > 0, `支书台「${label}」页签内容为空`);
+      assert.equal(state.failure, false,
+        `支书台「${label}」页签出现加载失败卡：${state.text.slice(0, 160)}`);
+    }
+    assert.deepEqual([...new Set(tabErrors)], [],
+      `支书台 10 页签出现 console / page error：\n  ${[...new Set(tabErrors)].join('\n  ')}`);
+    await tp.close();
 
     // ③ 非空转（承重反证）：标记是运行时写的，不是 HTML 静态属性
     const docsDir = fileURLToPath(new URL('../../docs/', import.meta.url));
@@ -535,4 +589,24 @@ test('E8 routes 行数预算：server/routes 全部源文件行数和 ≤6000，
     total > ROUTES_LINE_BASELINE
       ? `server/routes 新增 ${total - ROUTES_LINE_BASELINE} 行（基线只减不增）`
       : `server/routes 已降到 ${total} 行：请同批下调 ROUTES_LINE_BASELINE（只减不增）`);
+});
+
+// ── E9 review 档资源新鲜度（批次 706 · D-958）──────────────────────────────
+// 病灶：`?v=` 资源一刀切 immutable，版本戳日常不 bump ⇒ review 看到旧 JS/CSS，
+//   新旧模块混用报 “does not provide an export”，页签打不开、旧结构复现。
+// 判据：review / 开发档对 `?v=` 资源也必须 no-store；生产档保持 immutable。
+test('E9 review 档静态资源头：?v= 也必须 no-store；生产档保持 immutable', async () => {
+  const ccOf = async (path) => {
+    const r = await fetch(`${BASE}/${path}`);
+    return String(r.headers.get('cache-control') || '');
+  };
+  const cc = await ccOf('src/styles.css?v=20261120a');
+  if (isProductionEnv()) assert.match(cc, /immutable/, '生产档 ?v= 资源应保持 immutable');
+  else assert.match(cc, /no-store/, 'review 档 ?v= 资源必须 no-store（防新旧模块混用）');
+  assert.match(await ccOf('src/components/governance/views/work-overview-secretary.js?v=20261120a'),
+    isProductionEnv() ? /immutable/ : /no-store/, 'JS 模块与 CSS 同口径');
+  // 反例自证：源码必须按运行档分流，且生产分支仍保留 immutable
+  const appSrc = readFileSync(join(STRUCT_ROOT, 'server/app.js'), 'utf8');
+  assert.match(appSrc, /isProductionEnv\(\)\s*\?/, 'app.js 静态资源头必须按运行档分流');
+  assert.match(appSrc, /max-age=31536000,\s*immutable/, '生产档 ?v= 必须保留 immutable');
 });
