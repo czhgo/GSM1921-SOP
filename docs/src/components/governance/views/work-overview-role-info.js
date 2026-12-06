@@ -1,8 +1,9 @@
 // role: [工程师]+[AI]
 // ════════════════════════════════════════════════════════════════
-//  work-overview-role-info.js — 组织 / 宣传 / 纪检 / 组长 / 成员五台的「信息流」
-//  2026-12-05 批次 702：按支书「每台独立版式」口径，五台各用一组信息流速览；
-//  与 task 卡共用同一 grid 容器，块数与既有基线一致（不新增顶层 stack-section）。
+//  work-overview-role-info.js — 组织 / 宣传 / 纪检 / 组长 / 成员五台的「动态」
+//  2026-12-05 批次 702：按支书「每台独立版式」口径，五台各用一组动态速览；
+//  2026-12-06 批次 704：主卡统一叫「动态」，只放知情事实（活动/专班/成员事项/待确认记录），
+//    不再重复结论带与条线表的聚合计数；下位/角色差异只保留在卡内分段标题。
 // ════════════════════════════════════════════════════════════════
 
 import { listRowHtml, listGroupHtml } from '../../ui/list-row.js?v=20261120a';
@@ -11,28 +12,25 @@ import { badgeHtml } from '../../ui/badges.js?v=20261120a';
 import { escHtml as esc } from '../../../core/base/utils.js?v=20261120a';
 import { objectDetailHref } from '../../../core/domain/object-route.js?v=20261120a';
 import { getPersonName } from '../../../services/member/person.js?v=20261120a';
-import { WORK_DOMAIN } from '../../../services/governance/todo.js?v=20261120a';
+import { WORK_DOMAIN, TodoStatus } from '../../../services/governance/todo.js?v=20261120a';
+import { ROLE_LABELS } from '../../../core/domain/constants.js?v=20261120a';
 import { renderCardHeader } from '../../shell/page-frame.js?v=20261120a';
 import { readonlyMeta } from '../../../core/domain/view-capability.js?v=20261120a';
-
-const INFO_TITLE = {
-  'org-commissioner': '运行摘要',
-  'prop-commissioner': '项目与归档',
-  'disc-commissioner': '异常与进度',
-  leader: '本组动态',
-  visitor: '我的动态',
-};
 
 function _domainOf(group) {
   return group?.domain || (group?.items || [])[0]?.domain || WORK_DOMAIN.NONE;
 }
 
-function _countRow(label, value, tone = 'neutral') {
-  return listRowHtml({
+function _domainItemRows(ctx, domain, limit = 3) {
+  const groups = (ctx.todoGroups || []).filter((group) => _domainOf(group) === domain);
+  const items = groups
+    .flatMap((group) => (group.items || []).map((item) => ({ ...item, flow: group.flow || item.flow || '' })))
+    .filter((item) => item.status !== TodoStatus.COMPLETED);
+  return items.slice(0, limit).map((item) => listRowHtml({
     rowType: 'display',
-    title: label,
-    trailing: badgeHtml(String(value), tone, { extraClass: 'tabular-nums' }),
-  });
+    title: item.title || '待办事项',
+    meta: [item.deadline ? `截止 ${item.deadline}` : '', item.flow || ''].filter(Boolean).join(' · '),
+  }));
 }
 
 function _section(title, rows, emptyText) {
@@ -42,7 +40,7 @@ function _section(title, rows, emptyText) {
   </div>`;
 }
 
-/** 活动行单一实现（秘书版与五台信息流共用）；limit 由调用方给，时间窗在调用方筛。 */
+/** 活动行单一实现（支书「动态」与五台动态共用）；limit 由调用方给，时间窗在调用方筛。 */
 export function buildActivityRows(activities = [], limit = 3) {
   return activities.slice(0, limit).map((activity) => {
     const href = objectDetailHref('activity', activity.id, { entry: 'workspace-aggregate' });
@@ -80,43 +78,87 @@ function _memberRows(memberRows = [], limit = 3) {
   }));
 }
 
+function _inspectionRows(records = [], limit = 3) {
+  return records.slice(0, limit).map((record) => {
+    const who = getPersonName(record.personId) || record.personId || '成员';
+    const content = String(record.content || '考察记录').slice(0, 24);
+    return listRowHtml({
+      rowType: 'display',
+      title: `${who} · ${content}`,
+      meta: `${record.sourceType === 'activity' ? '活动' : '专班'}考察`,
+      trailing: record.status === 'pending' ? badgeHtml('待确认', 'info') : '',
+    });
+  });
+}
+
+function _absenceRows(ctx, limit = 3) {
+  return (ctx.attendance || [])
+    .filter((record) => record.status === 'absent')
+    .slice(0, limit)
+    .map((record) => listRowHtml({
+      rowType: 'display',
+      title: `${getPersonName(record.personId) || record.personId || '成员'} · 缺勤`,
+      meta: record.date || record.activityId || '考勤记录',
+    }));
+}
+
+function _makeupRows(ctx, limit = 3) {
+  return (ctx.makeups || [])
+    .filter((task) => task.status === 'pending')
+    .slice(0, limit)
+    .map((task) => listRowHtml({
+      rowType: 'display',
+      title: `${getPersonName(task.personId) || task.personId || '成员'} · 补课`,
+      meta: task.deadline ? `截止 ${task.deadline}` : '待完成',
+    }));
+}
+
+function _reviewRows(ctx, limit = 3) {
+  return (ctx.reviews || [])
+    .filter((record) => record.reviewStatus !== 'confirmed')
+    .slice(0, limit)
+    .map((record) => listRowHtml({
+      rowType: 'display',
+      title: record.activity || record.sourceName || record.name || '复盘记录',
+      meta: record.reviewStatus === 'uploaded' ? '待批注' : '待确认',
+    }));
+}
+
+function _propTaskRows(ctx, limit = 3) {
+  return (ctx.propTasks || [])
+    .filter((task) => task.status === 'pending' || task.status === 'in_progress')
+    .slice(0, limit)
+    .map((task) => listRowHtml({
+      rowType: 'display',
+      title: task.title || task.name || '宣传任务',
+      meta: `${task.status === 'pending' ? '待接收' : '进行中'}${task.deadline ? ` · 截止 ${task.deadline}` : ''}`,
+    }));
+}
+
 function _orgInfo(ctx) {
   const recruiting = (ctx.taskforces || []).filter((tf) => tf.status === 'recruiting').length;
-  const memberPending = (ctx.todoGroups || [])
-    .filter((group) => _domainOf(group) === WORK_DOMAIN.MEMBER_DEV)
-    .reduce((sum, group) => sum + (group.count || (group.items || []).length || 0), 0);
   return [
     _section(`专班运行（招募中 ${recruiting}）`, _taskforceRows(ctx.taskforces), '暂无在办专班'),
     _section('活动日历', _activityRows(ctx.activities), '近期暂无活动'),
-    _section('成员流动', [_countRow('待处理成员事项', memberPending, memberPending ? 'info' : 'neutral')], '暂无成员流动事项'),
+    _section('成员流动', _domainItemRows(ctx, WORK_DOMAIN.MEMBER_DEV), '暂无成员流动事项'),
   ].join('');
 }
 
 function _propInfo(ctx) {
   return [
-    _section('宣传任务', [
-      _countRow('待接收', ctx.propTasksPending, ctx.propTasksPending ? 'info' : 'neutral'),
-      _countRow('进行中', ctx.propTasksInProgress),
-    ], '暂无宣传任务'),
-    _section('档案归档', [_countRow('待归档', ctx.pendingArchive, ctx.pendingArchive ? 'info' : 'neutral')], '暂无待归档'),
+    _section('宣传任务', _propTaskRows(ctx), '暂无宣传任务'),
     _section('活动动态', _activityRows(ctx.activities), '近期暂无活动'),
+    _section('归档待办', _domainItemRows(ctx, WORK_DOMAIN.ARCHIVE), '暂无待归档'),
   ].join('');
 }
 
 function _discInfo(ctx) {
+  const pendingInspections = (ctx.inspections || []).filter((record) => record.status === 'pending');
+  const overdueInspections = ctx.overdueInspectionRecords || [];
   return [
-    _section('考勤异常', [
-      _countRow('缺勤', ctx.absentCount, ctx.absentCount ? 'warning' : 'neutral'),
-      _countRow('补课待完成', ctx.makeupPending, ctx.makeupPending ? 'info' : 'neutral'),
-    ], '暂无考勤异常'),
-    _section('考察', [
-      _countRow('待确认', ctx.inspectionPending, ctx.inspectionPending ? 'info' : 'neutral'),
-      _countRow('超期', ctx.overdueInspections, ctx.overdueInspections ? 'warning' : 'neutral'),
-    ], '暂无考察'),
-    _section('复盘', [
-      _countRow('待批注', ctx.reviewUploaded, ctx.reviewUploaded ? 'info' : 'neutral'),
-      _countRow('待确认', ctx.reviewPending),
-    ], '暂无复盘'),
+    _section('考勤异常', [..._absenceRows(ctx), ..._makeupRows(ctx)].slice(0, 3), '暂无考勤异常'),
+    _section('考察', [..._inspectionRows(overdueInspections), ..._inspectionRows(pendingInspections)].slice(0, 3), '暂无考察'),
+    _section('复盘', _reviewRows(ctx), '暂无复盘'),
   ].join('');
 }
 
@@ -124,21 +166,16 @@ function _leaderInfo(ctx) {
   return [
     _section('本组活动', _activityRows(ctx.activities), '近期暂无本组活动'),
     _section('组员进展', _memberRows(ctx.memberRows), '暂无组员进展'),
-    _section('考勤概况', [
-      _countRow('在册记录', ctx.attendance.length),
-      _countRow('缺勤', ctx.absentCount, ctx.absentCount ? 'warning' : 'neutral'),
-    ], '暂无考勤记录'),
+    _section('考勤异常', _absenceRows(ctx), '暂无考勤异常'),
   ].join('');
 }
 
 function _visitorInfo(ctx) {
+  const pendingInspections = (ctx.inspections || []).filter((record) => record.status === 'pending');
   return [
     _section('我的活动', _activityRows(ctx.activities), '近期暂无活动'),
     _section('我的专班', _taskforceRows(ctx.taskforces), '暂无在办专班'),
-    _section('我的考察', [
-      _countRow('待确认', ctx.inspectionPending, ctx.inspectionPending ? 'info' : 'neutral'),
-      _countRow('超期', ctx.overdueInspections, ctx.overdueInspections ? 'warning' : 'neutral'),
-    ], '暂无考察'),
+    _section('我的考察', _inspectionRows([...(ctx.overdueInspectionRecords || []), ...pendingInspections]).slice(0, 3), '暂无考察'),
   ].join('');
 }
 
@@ -150,18 +187,22 @@ const BUILDERS = {
   visitor: _visitorInfo,
 };
 
-/** 角色信息流卡。角色未登记时返回空串，不猜内容。 */
+/** 角色动态卡。角色未登记时返回空串，不猜内容。 */
 export function renderRoleInfo({ role, ctx }) {
   const build = BUILDERS[role];
   if (!build) return '';
   const readOnly = readonlyMeta('insight', { role });
   return `<section class="card rounded-xl card-standard" aria-labelledby="wo-info-title" data-wo-layer="info">
-    ${renderCardHeader({ title: INFO_TITLE[role] || '信息流', titleId: 'wo-info-title', meta: `${esc(readOnly)}速览` })}
+    ${renderCardHeader({
+      title: '动态',
+      titleId: 'wo-info-title',
+      meta: `${ROLE_LABELS[role] || ''} · ${esc(readOnly)}`,
+    })}
     ${build(ctx)}
   </section>`;
 }
 
-/** 任务流 / 信息流共用一个 stack-section（块数与既有基线一致）；infoFirst 决定左右顺序。 */
+/** 待办 / 动态共用一个 stack-section（块数与既有基线一致）；infoFirst 决定左右顺序。 */
 export function renderTaskInfoGrid({ taskCardHtml, infoCardHtml, infoFirst = false, role }) {
   const cards = infoFirst ? `${infoCardHtml}${taskCardHtml}` : `${taskCardHtml}${infoCardHtml}`;
   return `<div class="stack-section" data-wo-layer="task-info" data-wo-role="${esc(role)}">

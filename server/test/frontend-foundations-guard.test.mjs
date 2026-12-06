@@ -23,6 +23,7 @@ import {
   canWriteResource, readonlyMeta, RESOURCE_WRITE_ROLES,
 } from '../../docs/src/core/domain/view-capability.js?v=20261120a';
 import { ROLE_KEYS } from '../../docs/src/core/domain/constants.js?v=20261120a';
+import { DEMO_WINDOW } from '../../docs/src/data/mock/demo-window.js?v=20261120a';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
@@ -315,6 +316,9 @@ test('F10 日历默认月份由 now 派生：now=2026-10 / 2026-11 两个取值�
   };
   assert.equal(run(new Date(2026, 9, 15)), '2026-10', 'now=2026-10 时默认月应为 2026-10');
   assert.equal(run(new Date(2026, 10, 15)), '2026-11', 'now=2026-11 时默认月应为 2026-11');
+  // 批次 704 · A9：不传 now（生产调用点）时按运行时形态取「今天」——演示态取演示窗口末日所在月，
+  //   否则 12 月实际运行时默认月会落到窗口外（首页日历没有 is-today 停点）。
+  assert.equal(run(undefined), DEMO_WINDOW.to.slice(0, 7), '演示态默认月应落在演示窗口末日所在月');
 
   // 不得写死年月：初始月链路（URL 读取 ＋ 默认月推导）剥注释后不得出现 20YY-MM 字面量
   // （CRLF 先归一——否则 `/\/\/.*$/` 会因行尾 `\r` 失配，注释里的日期会被误当代码）

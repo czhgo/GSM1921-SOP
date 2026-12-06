@@ -2,13 +2,22 @@
 title: "2026年11月执行日志"
 type: execution_log
 role: "[工程师]+[AI]"
-last_updated: "2026-12-05"
+last_updated: "2026-12-06"
 status: active
 ---
 
 # 2026年11月执行日志
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
+
+## 批次 704（2026-12-06）· 工作台信息盘点、「待办 / 动态」双卡、主从双栏登记、演示日历 A9 转绿
+
+- **为什么**：批次 703 留下 12 条 UI 待裁（`B-703-1…12`）＋ 1 条演示档日历红（`B-703-13`）。支书要求先把六台「需要哪些信息」落盘，再按信息规划形态，能复用的元素必须复用；主卡不用“任务流 / 信息流”这类表述；双栏保留但先查既有论述；视觉全站统一、四处特例冻结。
+- **做法**：`PRODUCT_IA` 新增六台信息盘点表（每日 / 每周 / 低频例外 / 现状缺口）；用户可见「任务流 / 信息流」统一改「待办 / 动态」；待办只留可执行项、活动归动态＋页内日历；五台动态卡改事实列表（最多 3 行）、卡头走 `renderCardHeader`、只读由 `readonlyMeta` 派生；支书下位分组标「共 N 条 · 逾期 M（显示前 3）」；双栏口径写入 `DS_04 §6.2` / `DS_02 G-4`，并新增 `style-ratchet-guard::C0b` 白名单（仅六台概况）；修 `SD-502` / `SD-314` 文本、`CASES_INDEX` 计数、卡内标题 600、冻结特例清单。
+- **演示日历**：`data-adapter-state` 增 `displayTodayDate()`（mock 取 `demoTodayDate()`，api 取系统日期）；`calendar.js` 默认月与四个视图的「今天」同源，`populateMonthSelector` 不传 `now` 时按展示口径。`calendar.js` 保持 **1189 行**（E6 只减不增基线内），以 `displayTodayDate` 直接替换调用点、不新增本地 helper。
+- **读数**：`work-overview-layers` 34/34；`a11y-tree` 9/9（A9 `todayStop=true`，A10 六台 section 0 无名 / 0 嵌套）；`audit-tabs --all` 46 页签 **P0 0 / P1 0 / P2 0** · exception 34（205.8s，输出在系统临时目录，未落 `.ctx/evidence`）；`frontend-foundations` 12/12（F10 增「演示态默认月＝窗口末日所在月」断言）；`module-load` E1/E3/E6；`date-canon` 4/4；`doc-lifecycle` / `doc-consistency` 全绿；`test:daily` **32 文件 / 270 断言全绿**（132.0s）。
+- **拿不准**：① 五台动态卡的条目上限沿用 3 条，避免首屏重复；② 「待确认」用 info、「逾期 / 缺勤」用 warning 只在现有徽章位生效，未扩到全站状态语；③ 双栏只在 ≥1024 生效，≤1023 由现有 grid 折为单列，未新增移动端专属版式。
+- **边界**：全站字号 / 纯计数 / 非卡浅底 / 标题四件属 `704 续`（`B-703-5/6/8/9` 仍在 `REVIEW_QUEUE`），本批只落工作台信息与版式层；状态调色板文字与 `.5` 间距不在本轮扩面；SVG 图标只登记后续探索；不 bump `?v=`；不 push（`D-935`）。
 
 ## 批次 703（2026-12-05）· 全站 UI 一致性审查 ＋ 测试数据收尾机制
 

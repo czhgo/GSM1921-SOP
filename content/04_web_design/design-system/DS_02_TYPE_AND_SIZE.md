@@ -2,7 +2,7 @@
 title: "设计系统 · 第二编 排版与尺寸"
 type: design
 role: "[工程师]+[AI]"
-last_updated: 2026-11-23
+last_updated: 2026-12-06
 status: active
 related_files: [DESIGN_SYSTEM.md, DS_03_COMPONENTS.md, ../../../docs/src/styles.css, ../../../server/test/style-ratchet-guard.test.mjs, ../../../server/test/style-ratchet-guard.test.mjs]
 ---
@@ -89,8 +89,8 @@ related_files: [DESIGN_SYSTEM.md, DS_03_COMPONENTS.md, ../../../docs/src/styles.
 |---|---|---|---|---|
 | 页面主标题 / 区块标题 | 24 / 20 | `text-2xl` / `text-xl` | 1.4 | 800 / 700 |
 | 页面级主卡标题（`card … p-5`） | 16 | `text-base` | 1.5（24px） | 600 |
-| **工作台内嵌面板标题**（`card … p-4`） | **14** | `text-sm` | 1.25rem（20px） | 700 |
-| 卡片内小分组标题 | 12 | `text-xs font-bold` | 1rem（16px） | 700 |
+| **工作台内嵌面板标题**（`card … p-4`） | **14** | `text-sm` | 1.25rem（20px） | 600 |
+| 卡片内小分组标题 | 12 | `text-xs font-semibold` | 1rem（16px） | 600 |
 | **卡片导语 / 说明段（`<p>`）** | **12** | `text-xs` | 1rem（16px） | 400 |
 | 附注 / meta 行 / 徽标文字 / 空态 / 提示条 | 12 | `text-xs` | 1rem（16px） | 400 |
 | 列表项标题 / 人名 / 行首 | 14 | `text-sm` | 1.25rem（20px） | 500 |
@@ -281,7 +281,7 @@ li + li { margin-top: 0.25em; }
 | G-1 | 页面容器宽度 ∈ {28, 48, 64, 72, 80}rem；像素定值须能整除为这五档之一 | `container-width-guard::C1/C2` |
 | G-2 | 骨架类只允许 `layout-shell--content` / `layout-shell--wide` / `page-frame--content` / `page-frame--wide`，分别落 72 / 80 / 72 / 80rem | `container-width-guard::C1` |
 | G-3 | 卡片列数只由 `.card-grid`（`repeat(auto-fill, minmax(18rem, 1fr))`，gap `--space-4`）决定 | `container-width-guard::C0` |
-| G-4 | 页面不得自写第二套列数（`grid-cols-N` 一类） | 同 G-3 |
+| G-4 | 页面不得自写第二套列数（`grid-cols-N` 一类）；**唯一例外**＝已登记的「工作台主从双栏」（`DS_04 §6.2`，仅六台概况 `2fr + minmax(18rem,1fr)`，守卫白名单） | 同 G-3 ＋ `style-ratchet-guard::C0` 双栏白名单 |
 | G-5 | 窄屏一律 `width: 100%`，仍受语义上限约束；页面主体不横向溢出 | §6.2 / §6.3 |
 
 **反例**

@@ -1519,6 +1519,30 @@ await (async () => {
     assert.match(STYLES, /\.page-frame--wide\s*\{\s*max-width:\s*80rem/, '党委台 / 支部只读的 80rem 宽表档须在位');
   });
   
+  test('C0b 工作台主从双栏只允许六台概况（DS_04 §6.2 登记例外）', () => {
+    const ALLOW = new Set([
+      'docs/src/components/governance/views/work-overview-secretary.js',
+      'docs/src/components/governance/views/work-overview-role-info.js',
+    ]);
+    const hit = /lg:grid-cols-\[minmax\(0,2fr\)_minmax\(18rem,1fr\)\]/;
+    const bad = [];
+    const walk = (dir) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const abs = join(dir, entry.name);
+        if (entry.isDirectory()) { walk(abs); continue; }
+        if (!/\.(js|mjs)$/.test(entry.name)) continue;
+        if (!readFileSync(abs, 'utf8').match(hit)) continue;
+        const relPath = abs.replace(ROOT + '\\', '').replace(ROOT + '/', '').replace(/\\/g, '/');
+        if (!ALLOW.has(relPath)) bad.push(relPath);
+      }
+    };
+    walk(join(DOCS, 'src'));
+    assert.deepEqual(bad, [], `工作台主从双栏溢出白名单：\n  ${bad.join('\n  ')}`);
+    // 反例自证：白名单内文件必须真实命中，否则判据恒真。
+    assert.ok(readFileSync(join(ROOT, 'docs/src/components/governance/views/work-overview-secretary.js'), 'utf8').match(hit),
+      '反例：支书概况未命中主从双栏，白名单失效');
+  });
+
   test('C1/C2 页面容器宽度只允许五档（About 冻结件豁免）', () => {
     const files = pageFiles().filter((f) => rel(f) !== ABOUT_EXEMPT);
     const bad = [];

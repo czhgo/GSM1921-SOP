@@ -38,8 +38,8 @@ test('W1 三层骨架：结论带 / 工作分工表 / 待我处理标记齐备',
   // 2026-10-25 Task 4（同屏纵向一致）：分区头改走单一源 renderCardHeader（其 H3 由 G10 核对），
   //   断言从「字面 <h3>工作分工</h3>」改为「调用 renderCardHeader 且标题正确」——覆盖面等价。
   assert.match(OVERVIEW, /renderCardHeader\(\{ title: '工作分工' \}\)/, '第二层须有「工作分工」表标题（renderCardHeader 的 H3）');
-  // 2026-10-20 判例④：标题走 ACTIONS_TITLE 常量（值仍为「待我处理」），避免结论带再写一遍同词。
-  assert.match(OVERVIEW, /const ACTIONS_TITLE = '待我处理'/, '第三层标题常量须为「待我处理」');
+  // 批次 704：主卡命名「待办」（应用化表达），活动归「动态」。
+  assert.match(OVERVIEW, /const ACTIONS_TITLE = '待办'/, '第三层标题常量须为「待办」');
   assert.match(OVERVIEW, /renderCardHeader\(\{ title: ACTIONS_TITLE \}\)/, '第三层须渲染 ACTIONS_TITLE 标题');
 });
 
@@ -65,7 +65,7 @@ test('W4 六个角色键与四数齐备（四数同为数字卡）', () => {
     const key = /^[a-z]/.test(role) && role.includes('-') ? `'${role}'` : role;
     assert.ok(ALL.includes(`${key}: {`), `ROLE_OVERVIEW_CONFIG 缺角色键 ${role}`);
   }
-  for (const label of ['在办', '逾期', '待我处理', '待答复']) {
+  for (const label of ['在办', '逾期', '待办', '待答复']) {
     assert.ok(ALL.includes(`'${label}'`), `四数缺「${label}」`);
   }
   // 2026-11-03 批次 530（B-520-3）：上限数字收口到 constants.js::DASHBOARD_LIMITS，
@@ -232,8 +232,8 @@ test('W10 功能色：缺口 / 超期 / 缺勤取 status 文字档，纯计数 n
   assert.match(OVERVIEW, /class="btn-accent-soft btn-sm flex-shrink-0"/, '待我处理主行动须保留主题色 soft 三件套');
 });
 
-test('W11 新拆件骨架：支书任务流/信息流 + 五台信息流卡，卡头与锚点走单一源', () => {
-  for (const token of ['任务流', '信息流', '下位', 'data-wo-layer="actions"']) {
+test('W11 新拆件骨架：支书待办/动态 + 五台动态卡，卡头与锚点走单一源', () => {
+  for (const token of ['待办', '动态', '下位', 'data-wo-layer="actions"']) {
     assert.ok(SECRETARY.includes(token), `work-overview-secretary.js 缺「${token}」`);
   }
   assert.match(SECRETARY, /docAnchorHref\(/, '下位条 #wo-sub-* 须经 docAnchorHref');
@@ -242,11 +242,11 @@ test('W11 新拆件骨架：支书任务流/信息流 + 五台信息流卡，卡
   assert.doesNotMatch(SECRETARY, /<h3\b/, '不得再手写卡头 H3');
   assert.match(SECRETARY, /buildActivityRows/, '活动行须复用单一实现');
 
-  for (const title of ['运行摘要', '项目与归档', '异常与进度', '本组动态', '我的动态']) {
-    assert.ok(ROLE_INFO.includes(title), `work-overview-role-info.js 缺角色信息流「${title}」`);
+  for (const title of ['专班运行', '宣传任务', '考勤异常', '本组活动', '我的活动']) {
+    assert.ok(ROLE_INFO.includes(title), `work-overview-role-info.js 缺角色动态分段「${title}」`);
   }
-  assert.match(ROLE_INFO, /data-wo-layer="info"/, '信息流卡须带 data-wo-layer="info"');
-  assert.match(ROLE_INFO, /renderCardHeader\(/, '信息流卡头须走 renderCardHeader');
+  assert.match(ROLE_INFO, /data-wo-layer="info"/, '动态卡须带 data-wo-layer="info"');
+  assert.match(ROLE_INFO, /renderCardHeader\(/, '动态卡头须走 renderCardHeader');
   assert.doesNotMatch(ROLE_INFO, /<h3\b/, '不得再手写卡头 H3');
   assert.match(ROLE_INFO, /readonlyMeta\('insight'/, '只读速览须由 readonlyMeta 派生');
   assert.match(ROLE_INFO, /export function buildActivityRows/, '活动行须有单一实现');

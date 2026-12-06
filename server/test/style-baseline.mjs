@@ -898,7 +898,7 @@ export const TAB_BLOCK_BASELINE = {
   'secretary.todo': { blocks: 4, reason: '' },
   'secretary.overview': {
     blocks: 5,
-    reason: '批次 701 支书版式：页头 / 结论带 / 任务流＋信息流 / 条线表 / 我已处理；周期归档并入任务流、知情查看并入信息流',
+    reason: '批次 701/704 支书版式：页头 / 结论带 / 待办＋动态 / 条线表 / 我已处理；周期归档并入待办、知情查看并入动态',
   },
   'secretary.calendar': { blocks: 3, reason: '' },
   'secretary.committee-meeting': { blocks: 3, reason: '' },
@@ -920,7 +920,7 @@ export const TAB_BLOCK_BASELINE = {
   },
   'org.overview': {
     blocks: 6,
-    reason: '批次 702：页头 + 结论带 + 任务流/信息流（信息优先在左）+ 工作分工表 + 我已处理 + 页内「活动日历」折叠卡',
+    reason: '批次 702/704：页头 + 结论带 + 待办/动态（动态优先在左）+ 工作分工表 + 我已处理 + 页内「活动日历」折叠卡',
   },
   'org.roster': { blocks: 3, reason: '' },
   'org.talent': { blocks: 4, reason: '' },
@@ -937,7 +937,7 @@ export const TAB_BLOCK_BASELINE = {
   },
   'prop.overview': {
     blocks: 6,
-    reason: '批次 702：页头 + 结论带 + 任务流/信息流 + 工作分工表 + 我已处理 + 页内「活动日历」折叠卡',
+    reason: '批次 702/704：页头 + 结论带 + 待办/动态 + 工作分工表 + 我已处理 + 页内「活动日历」折叠卡',
   },
   'prop.kanban': {
     blocks: 5,
@@ -956,7 +956,7 @@ export const TAB_BLOCK_BASELINE = {
   },
   'disc.overview': {
     blocks: 6,
-    reason: '批次 702：页头 + 结论带 + 任务流/信息流 + 工作分工表 + 我已处理 + 页内「活动日历」折叠卡',
+    reason: '批次 702/704：页头 + 结论带 + 待办/动态 + 工作分工表 + 我已处理 + 页内「活动日历」折叠卡',
   },
   // 2026-11-08 波次 C（IA-E05）：撤「确认与录入 / 数据查看」二级切换，矩阵与总表合为「考勤数据」一卡
   //   （共用一条筛选条 ⇒ 同页不再有第二条 .lf-bar）⇒ 段落结构＝页头 + 分段条 + 待确认 + 申诉 + 会议录入 + 考勤数据。
@@ -977,7 +977,7 @@ export const TAB_BLOCK_BASELINE = {
   },
   'leader.overview': {
     blocks: 7,
-    reason: '批次 702：页头 + 结论带 + 任务流/信息流（信息优先在左）+ 工作分工表 + 我已处理 + 支部提案卡 + 页内「活动日历」折叠卡',
+    reason: '批次 702/704：页头 + 结论带 + 待办/动态（动态优先在左）+ 工作分工表 + 我已处理 + 支部提案卡 + 页内「活动日历」折叠卡',
   },
   'leader.write': { blocks: 3, reason: '' },
   'leader.attendance': { blocks: 2, reason: '' },
@@ -994,7 +994,7 @@ export const TAB_BLOCK_BASELINE = {
   },
   'visitor.overview': {
     blocks: 5,
-    reason: '批次 702：页头 + 结论带 + 任务流/信息流 + 工作分工表 + 我已处理；无页内附加卡',
+    reason: '批次 702/704：页头 + 结论带 + 待办/动态 + 工作分工表 + 我已处理；无页内附加卡',
   },
   'visitor.activities': { blocks: 3, reason: '' },
   'visitor.projects': { blocks: 3, reason: '' },

@@ -138,8 +138,8 @@ test('U8 页标题层级：四页重点各一个 H2，卡头 H3，首页抬头�
   assert.match(overview, /renderCardHeader\(\{ title: '工作分工' \}\)/, '工作分工须为 H3（renderCardHeader）');
   // 2026-10-20：分区标题改由单一常量 ACTIONS_TITLE 输出（结论带第二枚指标已改称「待办」），
   //   层级仍是 H3；断言钉住「常量值 + H3 载体」，避免改文案时漏掉语义。
-  assert.match(overview, /const ACTIONS_TITLE = '待我处理';/, '待我处理标题文案应单一源');
-  assert.match(overview, /renderCardHeader\(\{ title: ACTIONS_TITLE \}\)/, '待我处理须为 H3（renderCardHeader）');
+  assert.match(overview, /const ACTIONS_TITLE = '待办';/, '待办标题文案应单一源');
+  assert.match(overview, /renderCardHeader\(\{ title: ACTIONS_TITLE \}\)/, '待办须为 H3（renderCardHeader）');
   assert.doesNotMatch(overview, /<h4[^>]*section-head__title/, '分区标题不得再用 H4');
 
   const todo = read(TODO_SHELL);

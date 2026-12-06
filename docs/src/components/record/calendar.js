@@ -14,6 +14,7 @@ import { tokenOf } from '../../core/base/version-token.js?v=20261120a'; // P2 �
 import { filterTasksByManagementRole, activityLifecycleBadgeHtml } from './inspector.js?v=20261120a';
 // 活动「已完成 / 已取消」闭环判据单一源（R7-16）：替代手写 ['completed','cancelled']
 import { isActivityClosed } from '../../core/domain/domain.js?v=20261120a';
+import { displayTodayDate } from '../../data/data-adapter-state.js?v=20261120a'; // 批次 704 · A9：展示口径「今天」
 
 import { emptyStateHtml } from '../ui/empty-state.js?v=20261120a';
 // 月视图格子条数上限（批次 530 · B-520-3）：条数单一源＝core/domain/constants.js::DASHBOARD_LIMITS
@@ -43,8 +44,7 @@ const _accDot = (c) => `--acc-dot-dark:${c.textDark};`;
 const VIEW_LABELS = { month: '月', week: '周', day: '日', list: '列表' };
 
 // 响应式：窗口宽度变化时重新渲染日历
-// 注意：首页使用紧凑渲染器（renderCalendarForDashboard），resize 时必须复用，
-//       否则会被 8rem 高格子覆盖（支书 2026-08-01 发现，浏览器实测复现）。
+// 注意：首页使用紧凑渲染器（renderCalendarForDashboard），resize 时必须复用，否则会被 8rem 高格子覆盖（支书 2026-08-01 发现）。
 // P1（2026-09-07）：typeof 守卫使本模块可在 node 直导（等价测试 import 纯分组 helper）
 let _resizeTimer = null;
 if (typeof window !== 'undefined') {
@@ -55,7 +55,7 @@ window.addEventListener('resize', () => {
     if (!appState) return;
     const view = appState.calendarView || 'month';
     if (view !== 'month') return;
-    const month = appState.displayMonth || _currentYearMonth();
+    const month = appState.displayMonth || _currentYearMonth(displayTodayDate());
     if (document.getElementById('activity-calendar-view')) {
       renderCalendarForDashboard(appState, month);
     } else {
@@ -201,7 +201,7 @@ export function renderCalendarByActivities(state, targetMonth) {
   const view = calendarView || 'month';
 
   const activeActivities = activities.filter(a => !a.archived);
-  const month = targetMonth || _currentYearMonth();
+  const month = targetMonth || _currentYearMonth(displayTodayDate());
 
   if (activeActivities.length === 0) {
     grid.classList.add('hidden');
@@ -262,7 +262,7 @@ function _renderViewSwitcher(currentView) {
     btn.addEventListener('click', () => {
       setState({ calendarView: btn.dataset.view });
       const appState = getAppState();
-      renderCalendarByActivities(appState, appState.displayMonth || _currentYearMonth());
+      renderCalendarByActivities(appState, appState.displayMonth || _currentYearMonth(displayTodayDate()));
     });
   });
 }
@@ -272,7 +272,7 @@ function _renderViewSwitcher(currentView) {
 // ════════════════════════════════════════════════════════════════
 function _renderMonthView(grid, activeActivities, tasks, month, state) {
   const { viewType, managementRole } = state || {};
-  const now = new Date();
+  const now = displayTodayDate();
   const [y, m] = month.split('-').map(Number);
   const todayKey = _fmtDate(now);
   const MN = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
@@ -379,7 +379,7 @@ function _renderCompactCellContent(dateKey, dayActs, ct, viaTasks, state) {
 // ════════════════════════════════════════════════════════════════
 function _renderWeekView(grid, activeActivities, tasks, month, state) {
   const { viewType, managementRole, selectedDate } = state || {};
-  const now = new Date();
+  const now = displayTodayDate();
   const todayKey = _fmtDate(now);
   const DN = ['周一','周二','周三','周四','周五','周六','周日'];
 
@@ -459,7 +459,7 @@ function _renderWeekView(grid, activeActivities, tasks, month, state) {
 // ════════════════════════════════════════════════════════════════
 function _renderDayView(grid, activeActivities, tasks, month, state) {
   const { selectedDate } = state || {};
-  const now = new Date();
+  const now = displayTodayDate();
   const todayKey = _fmtDate(now);
   const targetDate = selectedDate || todayKey;
   const d = new Date(targetDate);
@@ -898,9 +898,9 @@ function _getWeekNumber(date) {
 //   容器标记失配会留下「切走再切回、控件失效」的残留病。）
 // 默认月＝**当前自然月**（`_currentYearMonth(now)`；now 仅测试注入，生产调用点不传）。
 // 2026-10-28：原实现虽已由 `new Date()` 派生，但无注入口 ⇒ 无法在纯 node 里证明「默认月随 now 变」。
-export function populateMonthSelector(activities, targetMonth, now = new Date()) {
+export function populateMonthSelector(activities, targetMonth, now = null) {
   const sel = document.getElementById('month-selector');
-  const currentMonth = _currentYearMonth(now);
+  const currentMonth = _currentYearMonth(now || displayTodayDate());
   const appState = getAppState();
   if (!sel) return appState.displayMonth || currentMonth;
 
@@ -1093,7 +1093,7 @@ function _hideHoverPopover() {
 }
 
 function _renderMonthViewCompact(grid, activeActivities, month, state, mode) {
-  const now = new Date();
+  const now = displayTodayDate();
   const [y, m] = month.split('-').map(Number);
   const todayKey = _fmtDate(now);
   const MN = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
@@ -1160,7 +1160,7 @@ export function renderCalendarForDashboard(state, targetMonth) {
   const { activities: rawActivities } = state || {};
   const activities = rawActivities || [];
   const activeActivities = activities.filter(a => !a.archived);
-  const month = targetMonth || _currentYearMonth();
+  const month = targetMonth || _currentYearMonth(displayTodayDate());
 
   if (activeActivities.length === 0) {
     grid.classList.add('hidden');

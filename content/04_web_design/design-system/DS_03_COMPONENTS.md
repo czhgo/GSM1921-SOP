@@ -2,7 +2,7 @@
 title: "设计系统 · 第三编 组件"
 type: design
 role: "[工程师]+[AI]"
-last_updated: "2026-12-05"
+last_updated: "2026-12-06"
 status: active
 related_files: [DESIGN_SYSTEM.md, DS_02_TYPE_AND_SIZE.md, DS_04_INTERACTION_AND_RESPONSIVE.md, DS_06_LAYOUT_AND_DENSITY.md, ../../../docs/src/styles.css, CASES.md]
 ---
@@ -303,7 +303,7 @@ related_files: [DESIGN_SYSTEM.md, DS_02_TYPE_AND_SIZE.md, DS_04_INTERACTION_AND_
 - **品牌字段按活动模板条件显示**：三会一课无品牌语义，品牌区（label + chips）不渲染；主题党日保留（实现：calendar-tab renderFormStep 按 `tpl.category === 'theme-day'` 条件渲染）。
 - **参与人/名单集体选项**：PersonPicker（multi）启用 `stageBatch` 时，面板头部显示「按阶段批量」chips（正式党员/预备党员/发展对象/积极分子），点击批量勾选/取消当前可见范围该阶段全部人员；chip 激活态表示该阶段已全选。三会一课参与人含「积极分子」快捷项（不强制参加、鼓励列席）。
 - **唯一选项 hover 即选**：模板选择 Step1 中仅一个子选项的类别（如主题党日），按钮移入即选中（`data-hover-select`），降低点击时间；多选项类别保持点击选择。
-- **工作台内嵌面板统一用 `card rounded-xl p-4`**（圆角 `--radius-md` 12px / 内边距紧凑档 16px——**局部例外**：内嵌于工作台 tab 内的从属面板，密度高于页面级主卡）：标题 `font-title-cn text-sm font-bold` + 计数 badge + 描述行 + `divide-y` 列表（对齐 handoff-inbox/report-inbox）；禁止自创 `bg-gray-50/50 border rounded-lg` 非标卡片变体。
+- **工作台内嵌面板统一用 `card rounded-xl p-4`**（圆角 `--radius-md` 12px / 内边距紧凑档 16px——**局部例外**：内嵌于工作台 tab 内的从属面板，密度高于页面级主卡）：标题 `font-title-cn text-sm font-semibold` + 计数 badge + 描述行 + `divide-y` 列表（对齐 handoff-inbox/report-inbox）；禁止自创 `bg-gray-50/50 border rounded-lg` 非标卡片变体。
 
 ### 4.4 侧边栏（Sidebar）
 
@@ -450,7 +450,7 @@ related_files: [DESIGN_SYSTEM.md, DS_02_TYPE_AND_SIZE.md, DS_04_INTERACTION_AND_
 | 属性 | 值 |
 |------|-----|
 | 容器 | `card rounded-xl p-5`（圆角 `--radius-md` 12px / 内边距标准档 20px） |
-| 标题 | `font-title-cn text-sm font-bold` |
+| 标题 | `font-title-cn text-sm font-semibold` |
 | 布局 | `grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2` |
 | 色块尺寸 | `12px × 12px, border-radius: 3px` |
 | 标签字号 | `0.75rem`，颜色 `--neutral-600` |
@@ -1017,6 +1017,8 @@ icon('bell', { className: 'w-4 h-4' })
 
 **日历日期格特例（2026-11-21 批次 588）**：月历 31 格按行等宽（每格 3 字），属网格语义必需，**不计入低密度卡**；密度审计与「按内容收窄」判据一律豁免该网格。
 
+**冻结特例（2026-12-06 批次 704，支书裁定）**：以下四处不得以「统一」为名顺手覆盖——① 侧栏页脚保持桌面 22.4 / 移动 44 的低频紧凑档（`D-913`）；② 首页 `#dashboard-stats` 计数块保持等分四列＋等高、24/600/行高 1.25、禁 `max-content` 收窄；③ 工作台日历保持 3/5＋2/5 双栏（`D-762/763`）；④ 侧栏 `.module-tab.active` 保留唯一浅灰选中态（SD-109）。改动须支书书面裁定。
+
 **数字卡不另立厚度档（2026-11-01 批次 523 立）**：数字卡（`.stat-card`）＝**两行**（数值 ＋ 标签），
 无记录时数值位显示「—」，**不得加第三行注记**（如「本月无记录」）；卡内边距只由调用点 `p-4`（16px）给出，
 组件自身不再叠加上下内边距，**卡高 ≤80px**（桌面与 390 同值；手机上两行卡合计 176px ＝ 2×80 ＋ 16 间距）。
@@ -1524,7 +1526,7 @@ icon('bell', { className: 'w-4 h-4' })
 |---|---|---|---|---|
 | SD-408 | 公告 / 系统通知 / 私信的列表、详情与所有入口 | 列表面唯一＝`messages.html`；全貌面唯一＝`notice.html?id=`；公告外的消息必带 `targetType+targetId`（公告可 `kind='announcement'`）；`targetModule` 页面级兜底、`direct` 直跳、`resolveNoticeUrl` 计数为 0 | `notice-deeplink-guard` / `notice-audience` / `notice-message` | CASE-DESIGN-012 |
 | SD-602 | 消息逐人状态；活动 / 会议状态；mock 种子字段 | 已读只写 `reads[]`；用户归档只写 `archivedBy[]`（可恢复）；系统归档写 `archived`（不可恢复）；回执独立；全局 `read` / `archived` 不得替代逐人状态；**进入详情即写入本人 `reads[]`（进入即已读）**；**回执区不因已读隐藏**；**导航前不预写已读**；活动 / 会议状态由唯一派生函数现算，第二套状态机与种子派生字段计数为 0 | `notice-audience`（N13–N16）/ `notice-message`（N5）/ `state-enum-guard` / `mock-api-parity-structure` | CASE-DESIGN-013 / 014 / 016 |
-| SD-502 | 工作台 tab 内卡片与卡头 | 一 tab 恰 1 个 H2；卡头 H3 带范围且不复述页签名；说明文字在主体之后；同口径指标一屏只出现 1 次；标题左、计数 / 动作右 | `workbench-audit-coverage` / `workbench-revision-contract` | CASE-DESIGN-015 |
+| SD-502 | 工作台 tab 内卡片与卡头 | 一 tab 恰 1 个 H2；卡头 H3 带范围且不复述页签名；说明文字在主体之后；同口径指标一屏只出现 1 次；标题左、计数 / 动作右 | `workbench-audit-coverage` / `workbench-revision-contract` | —（判据由 `workbench-audit-coverage` 承担） |
 | SD-503 | 页签分组名（含首组） | 组名可见且为非按钮胶囊：主题 10% 淡底 ＋ soft-text（视觉构成见 SD-113）、禁止 strong 实底、无 hover、`role="presentation"`、不进 tab 序列；≤1280px 只缩小内边距（字号保持 12px），不得隐藏文字或分隔（可见性细则见 SD-506，视觉构成细则见 SD-113） | `doc-consistency::S3`（分组名）＋ `ui-contrast-guard::K3` ＋ `ui-control-system-guard::V2` ＋人工检查点（键盘序列不含组名） | CASE-DESIGN-020 / 025 / 026 |
 | SD-504 | 「协作与知情 · 知情查看」及各台 `views` | 一级分段只放「活动工作组 / 专班工作组」两枚同级按钮；「其他党小组」独立成区（二级入口，不与工作组同排）；各台 `views` 必含 `workgroup`，组长台另含 `group`；`{workgroup,taskforce,group}` 同排判红 | `docs-governance-guard`（H-T1 / H-T2）＋ `workbench-audit-coverage` | CASE-DESIGN-017 |
 | SD-308 | 折叠、菜单、浮窗三类交互 | 阅读型折叠＝原生 `details/summary`；菜单＝`MenuButton`（`button` + `aria-expanded` + `aria-controls`）；浮窗＝`Modal`；折叠状态可由 `open` 属性静态回读、菜单状态可由 `aria-expanded` 静态回读；同一文件同类折叠只用一种原语 | `ui-control-system-guard`（交互元素 / 状态回读 / 单一原语）＋人工检查点（键盘可达） | CASE-DESIGN-018 |
@@ -1544,7 +1546,7 @@ icon('bell', { className: 'w-4 h-4' })
 | SD-114 | 功能红 / 金与主题 / 状态色的消费者 | `--color-functional-red` / `--color-functional-gold`（亮 / 暗各一）与 `--status-error` / `--status-warning` / 主题 accent **逐值不同**；三会一课＝功能红、主题党日＝功能金（经 `--color-category-*` 引用）；只用于徽章 / 圆点 / 图例 / 提示条等小面积，不作大面积背景或正文；文字对底 ≥4.5:1；功能色不承担状态（进行中 / 完成 / 打回仍走 `--status-*`）。**只细化** SD-112 的功能色层与 SD-111 的类别 tone，不改主题色盘 | `theme-palette-guard::T10` ＋ `activity-tone-guard` ＋ `ui-contrast-guard::K6` | CASE-DESIGN-024（类别层） |
 | SD-312 | 卡头副题（`renderCardHeader` 的 `meta` 与手写卡头副题 span） | 副题只写「范围 + 约束」（如「本支部 · 只读」「在册 N · 待办 N」）；操作指令计数为 0——`点击…查看` / `点上方` / `点右上角` / `下一步：` 不得出现在副题；第二行是信息位，不承担「怎么点」的说明 | `copy-guard::S1/S2`（本轮范围：`docs/src/components/record/{activity-view,workgroup-view,taskforce-view,inspector}.js` ＋ `docs/src/entries/tabs/**`；实测 25 条副题）＋人工检查点（1440 / 390 副题可读） | CASE-DESIGN-029 |
 | SD-313 | `section` / `div` / `article` / `aside` 语义标签 | `section`＝页面级独立区块：开标签必须带可访问名称（`aria-label`，或 `aria-labelledby` 指向**存在**的 id）；同页 `section` 内不得再出现 `section`；不得作纯样式容器（仅为了内边距 / 背景而写 `<section>` 判红）。`div`＝布局 / 分组的默认载体，不承载地标语义。`article`＝可独立成篇的记录（活动 / 人物 / 通知，现有 7 处）。`aside`＝次要信息（帮助、说明）。**现状说明**：全站 `<section>` 59 处 / 23 文件、`<article>` 7 处（2026-11-01 实测）；本轮只收「无名 / 嵌套」两条硬判据，不改既有分区切分 | `a11y-tree.test.mjs`（A10：现有页面清单真机遍历 ＋ 合成 DOM 反例）＋人工检查点（读屏 `region` 与视觉分区一致） | —（本批无独立判例） |
-| SD-314 | 输入控件（`input-flat` / 搜索框 / 关键词自动补全） | 唯一出口＝`components/ui/forms.js`（其下 `form-field.js` 提供布局中立 `textInput` / `selectInput`）：新代码**不得**直接写裸 `<input class="input-flat">` / `<select class="input-flat">` / `<textarea class="input-flat">`；行内筛选等无 label 场景用 `textInput` / `selectInput`（不带外壳、布局类由调用方追加），表单场景用 `textField` / `selectField` / `dateField`；存量裸输入按 `server/test/style-baseline.mjs::RAW_INPUT_BASELINE` **逐文件只减不增**（现行全站 192 处 / 57 文件；未登记文件出现即红）；搜索框 `.lf-kw` 独占一行时 **≤320px**（`--lf-kw-max` 可逐处覆盖），≤640px 满宽；关键词自动补全只用原生 `<datalist>`（`list-filter.js` 的 `keyword.suggestions`，数组或 `(rows) => string[]`，去重截断 50 条），**不引第三方库**（补全承载方式由 SD-511 取代） | `field-shell-guard::R1–R3` ＋人工检查点（390 / 1440 搜索框宽度、`datalist` 键盘可选用） | —（本批无独立判例） |
+| SD-314 | 输入控件（`input-flat` / 搜索框 / 关键词自动补全） | 唯一出口＝`components/ui/forms.js`（其下 `form-field.js` 提供布局中立 `textInput` / `selectInput`）：新代码**不得**直接写裸 `<input class="input-flat">` / `<select class="input-flat">` / `<textarea class="input-flat">`；行内筛选等无 label 场景用 `textInput` / `selectInput`（不带外壳、布局类由调用方追加），表单场景用 `textField` / `selectField` / `dateField`；存量裸输入按 `server/test/style-baseline.mjs::RAW_INPUT_BASELINE` **逐文件只减不增**（现行全站 192 处 / 57 文件；未登记文件出现即红）；搜索框 `.lf-kw` 独占一行时 **≤320px**（`--lf-kw-max` 可逐处覆盖），≤640px 满宽；关键词自动补全的承载方式见 SD-511（自建下拉，`docs/src/**` 的 `list="` 与 `<datalist` 计数为 0） | `field-shell-guard::R1–R3` ＋人工检查点（390 / 1440 搜索框宽度、`datalist` 键盘可选用） | —（本批无独立判例） |
 | SD-509 | 全部注册页签（7 台 × 46 页签） | 单页顶层区块 ≤4（页头不计）；同类同源必须合并进同一块；空态与列表二选一；块数 >4 必须在 `TAB_BLOCK_BASELINE` 写非空 `reason` | `ui-first-screen-order::F6–F9`（`style-baseline.mjs::TAB_BLOCK_BASELINE`，上限 `TAB_BLOCK_LIMIT = 4`） | 正文见 [DS_06 §二](DS_06_LAYOUT_AND_DENSITY.md) |
 | SD-510 | `.lf-bar` 及全部筛选条 | `.lf-bar` 不得 `flex-direction: column`；第 1 行「范围 / 时间 ＋ 搜索」，第 2 行「分面 ＋ 清除」；清除不得 `flex-basis: 100%` 独占一行；视图切换归页头 | `filter-row::S14`（结构，含反例）＋ `filter-row::S15`（四页真机 ≤2 行 / ≤96px） | 正文见 [DS_06 §二](DS_06_LAYOUT_AND_DENSITY.md) |
 | SD-511 | 搜索框与关键词自动补全（`suggestInput`） | 建议由自建下拉承载，输入框内无原生三角 / picker；`docs/src/**` 的 `list="` 与 `<datalist` 计数为 0；建议输入带 `role="combobox"` ＋ `aria-expanded` / `aria-controls` / `aria-activedescendant`，候选为 `listbox` | `field-shell-guard::R4`（原生 `list` / `<datalist>` 清零，含反例）＋ `field-shell-guard::R5`（ARIA 齐备、无 `list` 属性，含反例） | 正文见 [DS_06 §二](DS_06_LAYOUT_AND_DENSITY.md) |

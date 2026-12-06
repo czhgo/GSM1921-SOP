@@ -2,7 +2,7 @@
 title: "2026年11月决策日志"
 type: decision_log
 role: "[工程师]+[AI]"
-last_updated: "2026-12-05"
+last_updated: "2026-12-06"
 status: active
 related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-DECISION_LOG.md, content/04_web_design/design-system/DS_01_COLOR_AND_THEME.md, content/04_web_design/design-system/DS_03_COMPONENTS.md, content/04_web_design/design-system/DS_04_INTERACTION_AND_RESPONSIVE.md]
 ---
@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-955`，共 129 条**；下一条自 **`D-956`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-956`，共 130 条**；下一条自 **`D-957`**。
 
 ## 本月目录（2026-11）
 
@@ -149,6 +149,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | P-12 移动端登录主操作 ≤480 抬 44（页签已 44 不动）；L-13 #7/#8 收口；#9 行内任命与守卫冲突登记 `P-13` | `D-953` | 2026-12-05 | 已落（批次 699） |
 | 党委支部目录做操作台：运行中支部可行内任命支书；改名 / 状态 / 名册导入仍在支部设置页 | `D-954` | 2026-12-05 | 已落（批次 700） |
 | 工作概况六台各用独立版式（共享原子）；支书/副支书任务流纳入下位委员与组长只读待办；#2 由 7 块降 5 块，支书先行 | `D-955` | 2026-12-05 | 已落（批次 701，其余五台 702–704） |
+| 工作台信息盘点先行；主卡统一「待办 / 动态」；主从双栏仅六台概况；演示档日历按演示今天派生 | `D-956` | 2026-12-06 | 已落（批次 704；视觉收口 704 续） |
 
 ## D-955 2026-12-05 — 工作概况分角色：六台独立版式、支书纳入下位待办、支书先行落地
 
@@ -1230,7 +1231,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-955`**（共 **129** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-956`**（共 **130** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 
@@ -1358,4 +1359,18 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > - **未选**：① 热区 ＋ 三项统计与列表状态合卡（改首屏信息密度与审计 D2 计数，另批）；② 维持现状（支书已定改）。
 > - **影响**：`report-up-tab.js`；`form-loop-registry` 同批同步行号；IA 台账 F-2 由 B 改 A。
 > - **落点**：`.ctx/evidence/2026-11-08/tab-review-ledger.md §四 #11` 与计数行；`EA §四` `L-13`；`CLAUDE.md` 丙部删 `P-5`。
+
+## D-956 2026-12-06 — 工作台概况信息盘点、「待办 / 动态」双卡、主从双栏登记与全站视觉统一（批次 704）
+
+> **评议 → 裁定 → 落点**：支书就 UI 一致性审查 `B-703-1…12` 逐条提问后裁定（grill-me 后写计划执行）。
+> - **信息先行**：六台「每日必须 / 每周必须 / 低频例外 / 现状缺口」先落 `PRODUCT_IA §工作台信息盘点`；版式按盘点实现，复用既有原子（结论带 / 条线表 / 列表行 / 徽章 / 空态 / 日历卡）。
+> - **命名**：用户可见「任务流 / 信息流」统一改 **「待办 / 动态」**；五台动态卡头＝标题「动态」＋`角色 · 只读`（只读由 `readonlyMeta` 派生），卡内保留角色化小标题；`data-wo-layer` 内部契约值不变。
+> - **去重**：待办只放可执行项，活动归动态＋页内日历；动态只放知情事实行，不重复结论带 / 条线表的聚合计数。
+> - **双栏**：仅六台工作概况可用 `minmax(0,2fr) + minmax(18rem,1fr)`，≥1024 生效、≤1023 并入主列；组织 / 组长动态在左，其余待办在左；白名单守卫 `style-ratchet-guard::C0b`。
+> - **规则文本**：SD-502 判例指针改为由 `workbench-audit-coverage` 承担；SD-314 删除与 SD-511 冲突的现行句；`CASES_INDEX` 计数 46→47 / 65→66；卡内标题 700→600；冻结特例写入 DS_03 §4.21（侧栏页脚 / 首页计数块 / 日历双栏 / 侧栏浅灰选中态）。
+> - **下位督办**：保留前 3 条并标「共 N」；「待 X」用 info，逾期 / 缺勤用 warning。
+> - **演示日历**：mock 档默认月与「今天」格按 `displayTodayDate()`（演示窗口末日 11-30）派生，API 档系统日期（`P-9` / `D-934` 同口径）；A9 转绿。
+> **未选**：退回旧「任务流 / 信息流」骨架（与信息盘点不符）；把主从双栏开放到任意列表页；下位只做聚合计数不给条目；保持演示档 12 月空停点。
+> **读数**：`work-overview-layers` 34/34；`a11y-tree` 9/9（A9 `todayStop=true` / A10 六台 section 0 无名 0 嵌套）；`audit-tabs --all` 46 页签 **P0 0 / P1 0 / P2 0** · exception 34（205.8s，输出落系统临时目录）；`frontend-foundations` 12/12（F10 增演示档默认月断言）；`module-load` E1/E3/E6；`date-canon` 4/4；`doc-lifecycle` / `doc-consistency` 全绿；`test:daily` **32 文件 / 270 断言全绿**（132.0s）。
+> **落点**：`content/04_web_design/PRODUCT_IA.md`；`content/04_web_design/design-system/{DS_02,DS_03,DS_04}.md`；`content/03_doc_system/CASES_INDEX.md`；`docs/src/components/governance/views/{work-overview,work-overview-secretary,work-overview-role-info}.js`；`docs/src/components/record/calendar.js`；`docs/src/data/data-adapter-state.js`；`server/test/{work-overview-layers,ui-phase2-urgent,style-ratchet-guard,style-baseline,frontend-foundations-guard,date-canon-guard}.mjs`；`.ctx/{ACTIVE_CONTEXT,TIMESTAMPS,REVIEW_QUEUE}.md`。
 

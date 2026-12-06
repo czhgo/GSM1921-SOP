@@ -70,8 +70,8 @@ let _metricRole = null;
 // 批次 530（B-520-3）：内联动作条数改取展示上限单一源（DASHBOARD_LIMITS）。
 const _MAX_INLINE = DASHBOARD_LIMITS.overviewInlineActions;
 const _DONE_LIMIT = 5;
-/** 「待我处理」分区标题（结论带上的第二枚指标改称「待办」，避免同一屏出现两遍「待我处理」）。 */
-const ACTIONS_TITLE = '待我处理';
+/** 主卡「待办」：只放可执行项；活动等知情事实归「动态」。 */
+const ACTIONS_TITLE = '待办';
 const LINE_COLUMNS = [
   { label: '工作分工', className: 'wo-line-name' },
   { label: '负责人' },
@@ -242,7 +242,7 @@ async function _renderOverviewContent(container, { role, personId, accent = '#B9
     ? `已过截止 ${totals.pastDeadline}（进行中待办，未计入逾期）`
     : '';
 
-  // 2026-12-05 批次 702：其余五台的任务流卡与信息流卡共用一个 grid（块数仍为基线值）。
+  // 2026-12-06 批次 704：其余五台的待办卡与动态卡共用一个 grid（块数仍为基线值）。
   const taskCardHtml = `<section id="wo-actions" class="card rounded-xl card-standard" data-wo-layer="actions" aria-label="待我处理">
         ${renderCardHeader({ title: ACTIONS_TITLE })}
         ${myActionsHtml}
@@ -345,7 +345,7 @@ async function _buildContext(role, personId, today, config) {
     //   （同一函数亦供 overview-tab 的「周期归档待审核」卡；本处只取待审计数/明细，不另立判据）。
     //   角色门沿用本分支（支书/副支书共用 secretary 工作台）。
     ctx.periodicArchivesPending = secretary.listPeriodicArchivesPendingReview();
-    // P-13 续（批次 701）：支书/副支书任务流包含「下位」委员与党小组组长的未完成待办。
+    // P-13 续（批次 701/704）：支书/副支书「待办」包含「下位」委员与党小组组长的未完成待办。
     //   只读督办，不复制对方写动作；条线表仍只用 ctx.todoGroups（本角色），避免计数重复放大。
     ctx.subordinateGroups = [
       ['org-commissioner', '组织'],
@@ -432,6 +432,7 @@ async function _buildContext(role, personId, today, config) {
   // 宣传任务：与「宣传任务」页同源（mockDB 空表时用同一内容单一源种子）
   const propTasks = (mockDB.propTasks && mockDB.propTasks.length ? mockDB.propTasks : PROP_TASKS_SEED)
     .filter((task) => !task.voided);
+  ctx.propTasks = propTasks;
   ctx.propTasksPending = propTasks.filter((task) => task.status === 'pending').length;
   ctx.propTasksInProgress = propTasks.filter((task) => task.status === 'in_progress').length;
   ctx.propTasksOpen = ctx.propTasksPending + ctx.propTasksInProgress;
@@ -645,21 +646,6 @@ function _buildActionItems(ctx, config) {
       attrs: 'data-wo-go-dispatch',
       target: { kind: 'report', id: report.id || '' },
       lineKey: config.lineOf?.({ kind: 'report' }),
-    });
-  });
-
-  (ctx.activities || []).forEach((activity) => {
-    if (todoObjectKeys.has(`activity:${activity.id}`)) return;
-    const overdue = !!activity.date && activity.date < ctx.today;
-    items.push({
-      kind: 'activity',
-      title: activity.title || '未命名活动',
-      reason: _gap(overdue ? `逾期 ${_daysOverdue(activity.date, ctx.today)} 天` : '', '活动', activity.date ? `截止 ${activity.date}` : '无截止'),
-      overdue,
-      deadline: activity.date || '',
-      actionLabel: '看详情',
-      attrs: `data-wo-jump="activity" data-act-id="${esc(activity.id)}"`,
-      lineKey: config.lineOf?.({ kind: 'activity' }),
     });
   });
 

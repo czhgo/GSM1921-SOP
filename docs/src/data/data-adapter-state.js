@@ -4,6 +4,7 @@
 //   本文件**不引业务服务、不碰 DOM 渲染**；`data-adapter.js` 原样再导出这些符号，调用方路径不变。
 
 import { isLegacyPersonId, mapPersonId } from './seed/legacy-person-ids.js?v=20261120a';
+import { demoTodayDate } from './mock/demo-window.js?v=20261120a';
 
 // ── 切换配置 ──────────────────────────────────────────────────
 
@@ -43,6 +44,15 @@ export function setDataSource(source, options = {}) {
 /** 获取当前数据源 */
 export function getDataSource() {
   return DATA_SOURCE;
+}
+
+/**
+ * 展示口径的「今天」：演示态（mock）取演示窗口末日，API 形态取系统日期。
+ * 批次 704 · A9：日历默认月与「今天」格必须同源；与 `services/governance/today-summary.js` 的
+ * `_defaultNow` 同口径（P-9 · `D-934`），只影响展示派生，不参与种子 / 业务判定。
+ */
+export function displayTodayDate() {
+  return getDataSource() === 'api' ? new Date() : demoTodayDate();
 }
 
 /** 获取 API 基础地址 */
