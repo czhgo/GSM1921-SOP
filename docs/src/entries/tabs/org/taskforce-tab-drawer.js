@@ -140,7 +140,7 @@ export function _openTfDetail(tfId, ctx, triggerEl = null) {
     <div class="flex items-start justify-between gap-3 mb-2">
       <div class="min-w-0">
         ${renderCardHeader({ title: tf.name || '专班详情', titleId: 'tf-detail-title' })}
-        <p class="mt-1 text-[13px] leading-5 text-gray-500">${esc(tf.task)}</p>
+        <p class="mt-1 text-body-sm leading-5 text-gray-500">${esc(tf.task)}</p>
       </div>
       <button type="button" id="tf-detail-close" class="btn-outline px-3 py-1.5 text-xs flex-shrink-0" aria-label="关闭专班详情">关闭</button>
     </div>
@@ -150,7 +150,7 @@ export function _openTfDetail(tfId, ctx, triggerEl = null) {
       <span>发起: ${getPersonName(tf.initiator)}</span>
       ${fullHref ? `<a href="./${fullHref}" class="link text-xs" title="打开专班完整详情页">打开完整页 →</a>` : ''}
     </div>
-    <div class="text-[13px] leading-5 text-gray-500">工作组成员：${_tfAssignsOf(tf).map(m => getPersonName(m.personId)).join('、') || '暂无'}</div>
+    <div class="text-body-sm leading-5 text-gray-500">工作组成员：${_tfAssignsOf(tf).map(m => getPersonName(m.personId)).join('、') || '暂无'}</div>
     ${legacyRows.length ? `<details class="mt-2 rounded-lg border border-amber-200 bg-amber-50/60 px-3 py-2">
       <summary class="cursor-pointer text-xs font-medium text-[var(--status-warning-text)]">历史普通参与记录待核（${legacyRows.length}）</summary>
       <p class="mt-1 text-xs text-[var(--status-warning-text)]">专班不设普通参与成员；旧记录保留查看，不计入成员与名额。</p>
@@ -164,7 +164,7 @@ export function _openTfDetail(tfId, ctx, triggerEl = null) {
       id: 'tf-section-contrib',
       label: '贡献核验',
       when: tf.status === 'active',
-      intro: '<p class="mb-2 text-[13px] leading-5 text-gray-500">历史分工只读保留；成员填报的贡献逐条核（同意入档 / 退回补料），代录为兜底入口。</p>',
+      intro: '<p class="mb-2 text-body-sm leading-5 text-gray-500">历史分工只读保留；成员填报的贡献逐条核（同意入档 / 退回补料），代录为兜底入口。</p>',
       blocks: ['tf-sec-work', 'tf-sec-verify', 'tf-sec-contrib'],
     })}
     ${foldSection({ id: 'tf-section-records', label: '报名与记录', blocks: ['tf-sec-signup'] })}

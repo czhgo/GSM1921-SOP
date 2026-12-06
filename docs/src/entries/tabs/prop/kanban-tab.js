@@ -137,7 +137,7 @@ function _renderKanbanItem(item) {
         ${typeTag}
       </div>
       <div class="text-xs text-gray-500 mt-0.5">${item.date || ''} ${subInfo}</div>
-      ${isTf && item.task ? `<div class="text-[12px] text-gray-500 mt-0.5 line-clamp-1">${item.task}</div>` : ''}
+      ${isTf && item.task ? `<div class="text-xs text-gray-500 mt-0.5 line-clamp-1">${item.task}</div>` : ''}
       ${completeHint}
     </div>`;
 }

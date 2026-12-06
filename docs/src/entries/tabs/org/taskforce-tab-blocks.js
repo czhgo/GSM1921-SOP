@@ -263,7 +263,7 @@ export function _tfRenderWorkBlock(panel, tf) {
         </div>`
       : '';
     html += `
-      <p class="mb-2 text-[13px] leading-5 text-gray-500">历史分工记录：旧版成员贡献字段中的历史记录，与「任务与过程」中的工作产出分别保存、不自动迁移；待核条目在「贡献核验」下方逐条处理。</p>
+      <p class="mb-2 text-body-sm leading-5 text-gray-500">历史分工记录：旧版成员贡献字段中的历史记录，与「任务与过程」中的工作产出分别保存、不自动迁移；待核条目在「贡献核验」下方逐条处理。</p>
       <div class="rounded-lg px-3 py-1" id="tf-work-host"></div>`;
   }
   mount.innerHTML = html;
@@ -282,7 +282,7 @@ export function _tfRenderWorkBlock(panel, tf) {
         const contribCount = (m.contributions || []).length;
         const contribList = (m.contributions || []).length > 0
           ? `<ul class="mt-1 space-y-0.5">${m.contributions.map(c =>
-              `<li class="text-[12px] text-gray-500 pl-2">${_tfContribTextOf(c)}<span class="text-xs text-gray-500">${_tfContribMetaOf(c)}</span><span class="ml-1 align-middle">${_tfContribStatusOf(c)}</span></li>`
+              `<li class="text-xs text-gray-500 pl-2">${_tfContribTextOf(c)}<span class="text-xs text-gray-500">${_tfContribMetaOf(c)}</span><span class="ml-1 align-middle">${_tfContribStatusOf(c)}</span></li>`
             ).join('')}</ul>`
           : emptyStateHtml({ text: '暂无贡献记录', variant: 'inline', className: 'pl-2' });
         return `

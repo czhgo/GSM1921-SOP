@@ -451,7 +451,7 @@ function _bindNotificationBell(header) {
             <p style="color:var(--neutral-700);margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" class="text-body-sm">${n.title || n.content}</p>
             <button class="btn-outline notif-mark-read text-xs px-1.5 py-0.5" data-notice-id="${n.id}" style="color:var(--app-accent-soft-text);flex-shrink:0;">已读</button>
           </div>
-          <p style="color:var(--neutral-500);margin:0;" class="text-[12px]">${n.publishDate || n.date || ''}</p>
+          <p style="color:var(--neutral-500);margin:0;" class="text-xs">${n.publishDate || n.date || ''}</p>
         </div>
       `).join('')}
         </div>

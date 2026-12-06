@@ -138,12 +138,12 @@ export function renderContent(ctx) {
           <div class="text-xs font-medium ${rateCls}">${rateText}</div>
         </div>
         <div class="visitor-att-actions flex flex-wrap items-center gap-2 px-3 pb-3">
-          <button type="button" class="btn-neutral visitor-att-detail-btn text-[13px] px-2.5 py-1" data-act-id="${act.id}" aria-expanded="false" aria-controls="visitor-att-detail-${act.id}" style="cursor:pointer;">查看个人明细</button>
-          ${myMakeup ? `<button type="button" class="btn-accent-soft visitor-att-makeup-btn text-[13px] px-2.5 py-1" data-act-id="${act.id}" style="cursor:pointer;">${myMakeup.proofContent ? '修改补课说明' : '去补课 · 提交补课说明'}</button>` : ''}
-          ${(!myRecord || myRecord.status === AttendanceStatus.ABSENT) ? `<button type="button" class="btn-accent-soft visitor-att-appeal-btn text-[13px] px-2.5 py-1" data-act-id="${act.id}" style="cursor:pointer;">我参加了但没记上</button>` : ''}
+          <button type="button" class="btn-neutral visitor-att-detail-btn text-body-sm px-2.5 py-1" data-act-id="${act.id}" aria-expanded="false" aria-controls="visitor-att-detail-${act.id}" style="cursor:pointer;">查看个人明细</button>
+          ${myMakeup ? `<button type="button" class="btn-accent-soft visitor-att-makeup-btn text-body-sm px-2.5 py-1" data-act-id="${act.id}" style="cursor:pointer;">${myMakeup.proofContent ? '修改补课说明' : '去补课 · 提交补课说明'}</button>` : ''}
+          ${(!myRecord || myRecord.status === AttendanceStatus.ABSENT) ? `<button type="button" class="btn-accent-soft visitor-att-appeal-btn text-body-sm px-2.5 py-1" data-act-id="${act.id}" style="cursor:pointer;">我参加了但没记上</button>` : ''}
         </div>
         <div id="visitor-att-detail-${act.id}" class="visitor-att-detail px-3 pb-3 pt-1 border-t border-gray-50" data-att-detail="${act.id}" hidden>
-          <div class="text-[12px] text-gray-600 space-y-0.5">
+          <div class="text-xs text-gray-600 space-y-0.5">
             <div>我的出勤：${myRecord ? `<span class="font-medium text-gray-800">${ATTENDANCE_STATUS_LABELS[myRecord.status] || myRecord.status}</span>${myRecord.status === AttendanceStatus.ABSENT || myRecord.status === AttendanceStatus.LEAVE ? `（${myOverdue ? '已超期' : '待补'}）` : ''}` : '<span class="text-gray-500">无你的出勤记录</span>'}</div>
             ${myRecord && myRecord.absenceReason ? `<div>未到标因：${absenceReasonLabel(myRecord.absenceReason)}</div>` : ''}
             ${myMakeup ? `<div>补课截止：${myMakeup.deadline || '—'}${myMakeup.status === 'pending' && myMakeup.deadline && myMakeup.deadline < todayLocal() ? '（已逾期，请尽快提交）' : ''}${myMakeup.isMandatory ? '（必修：自学+心得）' : '（选修：自学）'}</div>` : ''}

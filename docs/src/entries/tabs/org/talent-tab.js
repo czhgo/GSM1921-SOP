@@ -230,7 +230,7 @@ export function renderContent(ctx) {
                 </div>` : ''}
               ${inlineTips.map((tip) => `<div class="mt-1.5 text-xs leading-5 px-2 py-1 rounded-lg border ${tip.cls}">${tip.label ? `<span class="font-medium">${esc(tip.label)}</span>：` : ''}${esc(tip.text)}</div>`).join('')}
             </div>
-            ${jumpTips.map((tip) => `<button type="button" class="btn-outline talent-person-jump mt-1.5 text-[13px] px-2 py-1 rounded-lg w-full text-left ${tip.cls} hover:bg-surface-hover transition-colors" data-person-id="${p.id}" style="cursor:pointer;">${esc(tip.text)} · 去个人总表 →</button>`).join('')}
+            ${jumpTips.map((tip) => `<button type="button" class="btn-outline talent-person-jump mt-1.5 text-body-sm px-2 py-1 rounded-lg w-full text-left ${tip.cls} hover:bg-surface-hover transition-colors" data-person-id="${p.id}" style="cursor:pointer;">${esc(tip.text)} · 去个人总表 →</button>`).join('')}
           </div>`;
   };
 

@@ -275,7 +275,7 @@ function renderFormStep() {
   html += `<div class="mb-4 px-3 py-2 rounded-lg" style="background:${tpl.bg};border:1px solid ${tpl.border};">`;
   html += `<p class="text-xs font-medium" style="color:${tpl.color};">已选模板：${tpl.categoryLabel}${sub ? ' · ' + sub.label : ''}</p>`;
   if (scenarioTitle) {
-    html += `<p class="text-[12px] text-gray-500 mt-0.5">场景：${scenarioTitle}（写入后自动生成后续待办）</p>`;
+    html += `<p class="text-xs text-gray-500 mt-0.5">场景：${scenarioTitle}（写入后自动生成后续待办）</p>`;
   }
   // SOP-B-18 乙档（2026-09-21 批次 137）：本组活动一律先报备——随表单出现、**不设门槛**（未报备仍可写入）。
   html += `</div><div class="mb-3 px-3 py-2 rounded-lg border border-amber-200 bg-amber-50/60 text-xs text-gray-700 leading-5"><b class="text-gray-800">本组活动一律先报备</b>——把活动方案发到支委扩大群（有意见在群里交流），<b>报备通过后方才写入活动</b>。</div>`;

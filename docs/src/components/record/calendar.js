@@ -315,7 +315,7 @@ function _renderMonthView(grid, activeActivities, tasks, month, state) {
     if (isT) cls += ' is-today';
 
     let cellHtml = `<div class="${cls}" data-date="${k}" tabindex="0" role="gridcell">`;
-    cellHtml += `<div class=" ${isMobile ? 'text-xs' : 'text-[12px]'} font-semibold mb-1 ${isT ? 'text-red-700' : 'text-gray-600'}">${day}</div>`;
+    cellHtml += `<div class=" ${isMobile ? 'text-xs' : 'text-xs'} font-semibold mb-1 ${isT ? 'text-red-700' : 'text-gray-600'}">${day}</div>`;
     if (isMobile) {
       cellHtml += _renderMobileDots(dayActs, ct, hasActivity, viaTasks, state);
     } else {
@@ -329,7 +329,7 @@ function _renderMonthView(grid, activeActivities, tasks, month, state) {
   html += `<div class=" text-sm font-bold text-gray-700 mb-3 pb-2 border-b border-gray-100">${y}年 ${MN[m - 1]}</div>`;
   html += `<div class="${isMobile ? 'cal-mobile-grid' : ''}" role="grid" aria-label="${y}年${m}月活动日历" style="display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:auto;gap:2px;">`;
   html += `<div role="row" style="display:contents;">`;
-  DN.forEach(d => { html += `<div role="columnheader" class=" text-[12px] text-gray-500 text-center pb-1.5 font-semibold">${d}</div>`; });
+  DN.forEach(d => { html += `<div role="columnheader" class=" text-xs text-gray-500 text-center pb-1.5 font-semibold">${d}</div>`; });
   html += `</div>`;
   for (let i = 0; i < dayCells.length; i += 7) {
     html += `<div role="row" style="display:contents;">${dayCells.slice(i, i + 7).join('')}</div>`;
@@ -411,7 +411,7 @@ function _renderWeekView(grid, activeActivities, tasks, month, state) {
 
   html += `<div role="grid" aria-label="周视图活动日历" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;">`;
   html += `<div role="row" style="display:contents;">`;
-  DN.forEach(d => { html += `<div role="columnheader" class=" text-[12px] text-gray-500 text-center pb-1 font-semibold">${d}</div>`; });
+  DN.forEach(d => { html += `<div role="columnheader" class=" text-xs text-gray-500 text-center pb-1 font-semibold">${d}</div>`; });
   html += `</div><div role="row" style="display:contents;">`;
 
   for (let i = 0; i < 7; i++) {
@@ -429,7 +429,7 @@ function _renderWeekView(grid, activeActivities, tasks, month, state) {
     if (k === selectedDate) cls += ' selected';
 
     html += `<div class="${cls}" data-date="${k}" tabindex="0" role="gridcell" style="min-height:8rem;">`;
-    html += `<div class=" text-[12px] font-semibold mb-1 ${isT ? 'text-red-700' : 'text-gray-600'}">${d.getDate()}</div>`;
+    html += `<div class=" text-xs font-semibold mb-1 ${isT ? 'text-red-700' : 'text-gray-600'}">${d.getDate()}</div>`;
     html += _renderCellContent(k, dayActs, ct, hasActivity, viaTasks, state, 8);
     html += '</div>';
   }
@@ -1122,7 +1122,7 @@ function _renderMonthViewCompact(grid, activeActivities, month, state, mode) {
     if (isT) cls += ' is-today';
 
     let cellHtml = `<div class="${cls} cal-cell-compact" data-date="${k}" tabindex="0" role="gridcell">`;
-    cellHtml += `<div class=" text-[12px] font-semibold mb-1 ${isT ? 'text-red-700' : 'text-gray-600'}">${day}</div>`;
+    cellHtml += `<div class=" text-xs font-semibold mb-1 ${isT ? 'text-red-700' : 'text-gray-600'}">${day}</div>`;
     dayActs.slice(0, MAX_DAY_ACTIVITIES).forEach(act => {
       const color = getActivityColor(act);
       const shortLabel = ACTIVITY_TYPE_SHORT[act.scenarioId] || ACTIVITY_TYPE_SHORT[act.type] || (act.type ? act.type.slice(0, 2) : '活动');
@@ -1139,7 +1139,7 @@ function _renderMonthViewCompact(grid, activeActivities, month, state, mode) {
   html += `<div class=" text-sm font-bold text-gray-700 mb-3 pb-2 border-b border-gray-100">${y}年 ${MN[m - 1]}</div>`;
   html += `<div role="grid" aria-label="${y}年${m}月活动日历" style="display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:auto;gap:2px;">`;
   html += `<div role="row" style="display:contents;">`;
-  DN.forEach(d => { html += `<div role="columnheader" class=" text-[12px] text-gray-500 text-center pb-1.5 font-semibold">${d}</div>`; });
+  DN.forEach(d => { html += `<div role="columnheader" class=" text-xs text-gray-500 text-center pb-1.5 font-semibold">${d}</div>`; });
   html += `</div>`;
   for (let i = 0; i < dayCells.length; i += 7) {
     html += `<div role="row" style="display:contents;">${dayCells.slice(i, i + 7).join('')}</div>`;

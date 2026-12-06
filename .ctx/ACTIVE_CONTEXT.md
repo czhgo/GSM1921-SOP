@@ -5,7 +5,7 @@ role: "[AI]"
 layer: active
 last_updated: "2026-12-06"
 last_verified: "2026-12-06"
-latest_decision: "D-956"
+latest_decision: "D-957"
 budget: "≤300 行 / ≤30KB"
 source: [CLAUDE.md, .ctx/SNAPSHOT.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/ACTIVE_RULINGS.md, .ctx/logs/2026-11-DECISION_LOG.md]
 status: active
@@ -76,7 +76,7 @@ status: active
 2. **外部门 5 项（批次 698 已把代码可证部分做完）**：`L-02` 仅剩 systemd / useradd / cron / nginx 真机段；`M-01` 仅剩真机三任务（`P-12` 已落地，命中区见 `D-953`）；`/signoff` 仅剩真人勾选；SMTP 仅剩第三方实投（`--remote` 已备）；nightly 仅剩真实四片 run id（重试已加固）。
 3. **backlog（触发即做）**：**UI 一致性审查（批次 703）**：总表 `.ctx/evidence/2026-12-05/ui-consistency/summary.md`，分 lens `.ctx/evidence/2026-12-05/ui-consistency/lens-a.md` / `.ctx/evidence/2026-12-05/ui-consistency/lens-b.md` / `.ctx/evidence/2026-12-05/ui-consistency/lens-c.md` / `.ctx/evidence/2026-12-05/ui-consistency/lens-d.md` / `.ctx/evidence/2026-12-05/ui-consistency/lens-e.md`；批次 704 已按裁定落 9 条（1/2/3/4/7/10/11/12/13，`D-956`）；余 4 条视觉收口（5/6/8/9）在 `704 续`，见 `REVIEW_QUEUE B-703-5/6/8/9`。`L-13`（余 1 条：#10 考察筛选条例外；#1 / #2 已由批次 701 支书版式闭环，`D-955`）、`L-14`·`L-15`（方案见 `WORKFLOW_BLOCK_CONTRACT §8.5`，形态已按 `D-933` 定稿）、`L-17`（`probe:scale` 未触发）、`L-18`（组件散件随改动收敛）。**工作概况六台版式已全部落地**（批次 701 支书 / 副支书；批次 702 组织 / 宣传 / 纪检 / 组长 / 成员；口径 `D-955`，规格见 `.trae/documents/批次701-工作概况分角色改造与代码审查修复.md §三 C`）。
 4. **测试数据收尾（批次 703）**：review 库 56 行测试残留已清；新规则＝写库 harness 标题用 `[HARNESS]`、经 `scripts/harness-run.mjs` 执行、批次收尾 / precommit 跑 `cleanup --test-residue --verify`；规则落 `CLAUDE H25` 与 `TEST_AND_VERIFICATION`。
-5. **UI 一致性审查（批次 703 / 704）**：703 修明确违规 + 补守卫；704 落六台信息盘点、「待办 / 动态」双卡、主从双栏登记、规则文本与演示日历 A9（`D-956`）。余 4 条全站视觉收口（字号 / 纯计数 / 非卡浅底 / 标题）在 `704 续`，见 `REVIEW_QUEUE B-703-5/6/8/9`。
+5. **UI 一致性审查（批次 703 / 704）**：703 修明确违规 + 补守卫；704 落六台信息盘点、「待办 / 动态」双卡、主从双栏登记、规则文本与演示日历 A9（`D-956`）；704 续完成字号归一（12/13px→命名档）与纯计数 neutral-800，Q6 改为禁止任意 12/13px（`D-957`）。仅余 `B-703-9` 大面积浅底待专项（支书 2026-12-06：浅底得当是好的，警惕大面积铺色）。
 5. **已撤销**：`C-5`（`D-914`）——`text-xs` 是 DS_02 允许的「说明句」档，不设「全部上迁 13px」任务；新增由 `style-ratchet-guard::Q6` 的只减不增基线守住。
 6. **627–644 收口**：脏乱繁专项七批（`D-925`…`D-937`）、编号体系与 harness（`D-938` / `D-939`）、SSOT 复述准入（`D-939`）、判例 AI 核对与 guards 归零（`D-940`）、判例复核更正 ＋ 机检只定位 ＋ 预算校准 ＋ README 产品化（`D-941`）、结构三 lens 与目标树 ADR ＋ 人工核对话内呈现（`D-942`）、三条在册人工核 AI 核完并闭环（`D-943`，证据 `.ctx/evidence/2026-11-28/case-human-review-closure.md`）均已落；`REVIEW_QUEUE` 余 `B-639-1`（编号分配纪律，触发即核）。新增任何 SD / CASE / H / D 编号前先读 `NUMBERING_REGISTRY §一`「下一号」并同批写 §七 流水（`numbering-audit` 机检）。
 

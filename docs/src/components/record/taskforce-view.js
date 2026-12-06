@@ -341,7 +341,7 @@ async function _renderTfDetail(container, tf, highlightId) {
               const meta = (c && typeof c === 'object' && (c.by || c.at))
                 ? `<span class="text-xs text-gray-500"> · ${[c.by ? esc(getPersonName(c.by)) : '', c.at ? esc(String(c.at).slice(0, 16).replace('T', ' ')) : ''].filter(Boolean).join(' ')}</span>`
                 : '';
-              return `<li class="text-[12px] text-gray-500 pl-2">${esc(desc)}${meta}${_contribTagOf(c)}</li>`;
+              return `<li class="text-xs text-gray-500 pl-2">${esc(desc)}${meta}${_contribTagOf(c)}</li>`;
             }).join('')}</ul>`
           : emptyStateHtml({ text: '暂无贡献记录', variant: 'inline', className: 'pl-2' });
         return `

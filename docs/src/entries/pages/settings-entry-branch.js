@@ -221,7 +221,7 @@ export function _cfgHistoryRowHtml(h) {
           <span class="text-xs font-medium text-gray-700">${esc(who)}</span>
           <span class="text-xs text-gray-500">${esc(when)}</span>
         </div>
-        <div class="text-[12px] text-gray-600 mt-1 break-all">${brief}</div>
+        <div class="text-xs text-gray-600 mt-1 break-all">${brief}</div>
         ${whyHtml}
       </div>
       ${rollbackable ? `<button type="button" class="btn-accent text-xs px-3 py-1.5 shrink-0" data-gov="rollback" data-at="${esc(h.at)}" title="将该项恢复到本次变更前的值并记录变更">回滚此更改</button>` : ''}

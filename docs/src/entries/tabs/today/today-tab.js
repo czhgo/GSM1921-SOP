@@ -27,7 +27,7 @@
 //     未读通知跳转与顶栏铃铛同一落点 `notice.html?id=`；待处理汇报＝顶栏「一键汇报」角标同一集合。
 // 字号：一律沿用 DESIGN_SYSTEM §3.2.2 档位表 + 今天/待办视觉基线（只取 12/13/14/16 四档）——
 //   卡片/页面标题 16px · 段标题 h4 14px/600 · 计数 13px/500 · 行标题 13px · 胶囊与 meta 12px。
-//   **正文区禁止 10/11px**（真源＝`.text-xs` 12px / `.text-sm` 14px / `text-[13px]` 13px）。
+//   **正文区禁止 10/11px**（真源＝`.text-xs` 12px / `.text-sm` 14px / `text-body-sm` 13px）。
 // 主题色 = 各工作台 accent 的样式变量（--app-accent 等，不新造体系，同 overview/统计卡用法）。
 // 注入防护：标题/内容/截止等用户可控数据一律经 escHtml 后入 innerHTML。
 // ════════════════════════════════════════════════════════════════
@@ -171,7 +171,7 @@ function _segHead(title, n = null, allKind = '') {
 
 /** 段头数字（仅 n>0 显示）：13px/500——**下级计数不得大于组标题**（层级：标题 14 > 计数 13） */
 function _count(n) {
-  return n > 0 ? `<span class="text-[13px] font-medium ml-2 tabular-nums" style="color:var(--neutral-800);">${n}</span>` : '';
+  return n > 0 ? `<span class="text-body-sm font-medium ml-2 tabular-nums" style="color:var(--neutral-800);">${n}</span>` : '';
 }
 
 /** 清单行（行式载体）：行首 6px 状态圆点（`bar`＝圆点色）。
@@ -229,7 +229,7 @@ function _todoEntry(it, today) {
   return {
     key: it.deadline || '9999-12-31',
     bar,
-    inner: `<span class="text-[13px] flex-1 min-w-0 truncate ${titleCls}">${esc(it.title || '未命名待办')}</span>
+    inner: `<span class="text-body-sm flex-1 min-w-0 truncate ${titleCls}">${esc(it.title || '未命名待办')}</span>
        ${_domainChip(it.domain, it.domainLabel)}
        ${dueLabel}
        <span class="text-xs tabular-nums flex-shrink-0 ${metaCls}">${esc(it.deadline || '')}</span>`,
@@ -247,7 +247,7 @@ function _dutyEntry(d) {
   return {
     key: '9999-12-31',
     bar: 'var(--neutral-400)',
-    inner: `<span class="text-[13px] text-gray-800 flex-1 min-w-0 truncate">${esc(d.activityTitle || '未命名活动')}</span>
+    inner: `<span class="text-body-sm text-gray-800 flex-1 min-w-0 truncate">${esc(d.activityTitle || '未命名活动')}</span>
        ${_chip(d.role)}
        ${_chevron()}`,
     attrs: `data-go="activity" data-act-id="${esc(d.activityId)}" title="${esc(d.activityTitle || '')}"`,
@@ -259,7 +259,7 @@ function _voteEntry(a) {
   return {
     key: '9999-12-31',
     bar: 'var(--neutral-400)',
-    inner: `<span class="text-[13px] text-gray-800 flex-1 min-w-0 truncate">${esc(a.title || '未命名活动')}</span>
+    inner: `<span class="text-body-sm text-gray-800 flex-1 min-w-0 truncate">${esc(a.title || '未命名活动')}</span>
        ${_chevron()}`,
     attrs: `data-go="activity" data-act-id="${esc(a.id)}" title="${esc(a.title || '')}"`,
   };
@@ -270,7 +270,7 @@ function _noticeEntry(n) {
   return {
     key: '9999-12-31',
     bar: 'var(--neutral-400)',
-    inner: `<span class="text-[13px] text-gray-800 flex-1 min-w-0 truncate">${esc(n.title || n.content || '未命名通知')}</span>
+    inner: `<span class="text-body-sm text-gray-800 flex-1 min-w-0 truncate">${esc(n.title || n.content || '未命名通知')}</span>
        <span class="text-xs tabular-nums text-gray-500 flex-shrink-0">${esc(n.publishDate || '')}</span>`,
     attrs: `data-go="notice" data-notice-id="${esc(n.id)}" title="${esc(n.title || '')}"`,
   };
@@ -281,7 +281,7 @@ function _reportEntry(i) {
   return {
     key: '9999-12-31',
     bar: 'var(--neutral-400)',
-    inner: `<span class="text-[13px] text-gray-800 flex-1 min-w-0 truncate">${esc(i.title || i.body || '待处理汇报')}</span>
+    inner: `<span class="text-body-sm text-gray-800 flex-1 min-w-0 truncate">${esc(i.title || i.body || '待处理汇报')}</span>
        ${_chevron()}`,
     attrs: `data-go="todo" data-report-id="${esc(i.id)}" title="${esc(i.title || '')}"`,
   };
@@ -468,7 +468,7 @@ function runTodayAction(btn, role) {
 function _meetingRow(m) {
   return _row(ACCENT,
     `<span class="text-xs tabular-nums text-gray-500 w-11 flex-shrink-0">${esc(m.start || '—')}</span>
-     <span class="text-[13px] text-gray-800 font-medium flex-1 min-w-0 truncate">${esc(m.title || '未命名会议')}</span>
+     <span class="text-body-sm text-gray-800 font-medium flex-1 min-w-0 truncate">${esc(m.title || '未命名会议')}</span>
      ${_typeChip(m.type)}
      <span class="text-xs text-gray-500 flex-shrink-0">›</span>`,
     `data-go="activity" data-act-id="${esc(m.activityId)}" title="${esc(m.title || '')}"`);
@@ -491,7 +491,7 @@ function _upcomingRows(s) {
   const items = Array.isArray(s.upcoming) ? s.upcoming : [];
   return items.map(u => _row('var(--neutral-400)',
     `<span class="text-xs tabular-nums text-gray-500 w-11 flex-shrink-0">${esc(_shortDate(u.date))}</span>
-     <span class="text-[13px] text-gray-800 flex-1 min-w-0 truncate">${esc(u.title || '未命名活动')}</span>
+     <span class="text-body-sm text-gray-800 flex-1 min-w-0 truncate">${esc(u.title || '未命名活动')}</span>
      ${_typeChip(u.type)}`,
     `data-go="activity" data-act-id="${esc(u.activityId)}" title="${esc(u.title || '')}"`));
 }

@@ -420,7 +420,7 @@ function _renderTaskCard(r, statusLabel, statusClass) {
         </div>
         <span class="tint-pill inline-flex items-center gap-0.5 flex-shrink-0" data-tone="${_personnelRoleTone(r.role)}">${_personnelRoleLabel(r.role)}</span>
       </div>
-      <div class="flex items-center gap-3 text-[12px] text-gray-500">
+      <div class="flex items-center gap-3 text-xs text-gray-500">
         <span>${r.project} →</span>
         ${r.date ? `<span>${r.date}</span>` : ''}
         ${modeChip}
@@ -457,7 +457,7 @@ function _renderProjectCard(project, currentUserId) {
         </div>
         <span class="text-xs px-1.5 py-0.5 rounded-full flex-shrink-0 ${project.statusColor}">${project.status}</span>
       </div>
-      <div class="flex items-center gap-3 text-[12px] text-gray-500 mb-2">
+      <div class="flex items-center gap-3 text-xs text-gray-500 mb-2">
         ${project.group ? `<span class="flex items-center gap-0.5">${project.group}</span>` : ''}
         ${project.date ? `<span class="flex items-center gap-0.5">${project.date}</span>` : ''}
         <span class="ml-auto text-xs text-accent whitespace-nowrap">${project.type === '专班' ? '查看详情' : '打开详情'} →</span>

@@ -385,7 +385,7 @@ function _headHtml(S, branch, org, isStaff) {
         </div>
         <div class="flex items-center gap-2 shrink-0">
           ${isStaff && S.navigationMode === 'guided' ? `<button type="button" data-wz-act="toggle-create" class="btn-accent px-2.5 py-1.5">新建支部…</button>` : ''}
-          ${S.embed ? `<a href="./wizard.html?branch=${esc(S.branchId)}" class="text-[13px] text-accent shrink-0" title="在独立页面打开引导式配置">${S.navigationMode === 'sections' ? '切换到引导模式 ↗' : '独立页直达 ↗'}</a>` : ''}
+          ${S.embed ? `<a href="./wizard.html?branch=${esc(S.branchId)}" class="text-body-sm text-accent shrink-0" title="在独立页面打开引导式配置">${S.navigationMode === 'sections' ? '切换到引导模式 ↗' : '独立页直达 ↗'}</a>` : ''}
         </div>
       </div>
       ${picker}

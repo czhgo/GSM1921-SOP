@@ -154,8 +154,8 @@ export function openRecruitForm(ctx) {
         <div class="modal-fieldset__body">
       <div class="mb-3">
         <div class="modal-form-grid">
-          <div><div class="text-[12px] text-gray-500 mb-1">组织者</div><div id="rf-organizers-picker"></div></div>
-          <div><div class="text-[12px] text-gray-500 mb-1">深度参与者</div><div id="rf-deep-picker"></div></div>
+          <div><div class="text-xs text-gray-500 mb-1">组织者</div><div id="rf-organizers-picker"></div></div>
+          <div><div class="text-xs text-gray-500 mb-1">深度参与者</div><div id="rf-deep-picker"></div></div>
         </div>
         ${renderWorkgroupPermissionEditor('taskforce-create', 'taskforce')}
       </div>

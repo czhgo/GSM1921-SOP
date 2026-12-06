@@ -166,8 +166,8 @@ async function _renderOverviewContent(container, { role, personId, accent = '#B9
       ? ' stat-card__value--warning'
       : '';
     // 0 值不借警示色：逾期为 0 时图标与数值同回中性（数值同色，且不制造状态语义）。
-    // 批次 540 波次 5：纯计数统一 `--neutral-600`（原 neutral-500 偏浅，与「无状态」的计数语义不一致）。
-    const color = metric.warning && value === 0 ? 'var(--neutral-600)' : metric.color;
+    // 批次 704：纯计数统一 `--neutral-800`（与指标文字同档，避免小字过浅）。
+    const color = metric.warning && value === 0 ? 'var(--neutral-800)' : metric.color;
     const active = _metricFilter === metric.key;
     const body = `<span class="stat-icon-tint" style="--tint:${color};" aria-hidden="true">${icon(metric.icon, { strokeWidth: 1.8, className: 'w-5 h-5' })}</span>
       <div class="stat-card__body">
@@ -189,11 +189,11 @@ async function _renderOverviewContent(container, { role, personId, accent = '#B9
     const overdue = row.overdue > 0
       ? badgeHtml(String(row.overdue), 'warning', { extraClass: 'tabular-nums' })
       : '<span class="wo-zero">0</span>';
-    // 批次 540 波次 5：在办是纯计数 ⇒ `--neutral-600`（不借状态色、不借主题色）。
+    // 批次 704：在办是纯计数 ⇒ `--neutral-800`（不借状态色、不借主题色）。
     return `<tr data-wo-line="${esc(row.line.key)}">
       <td class="wo-line-name" data-label="工作分工">${esc(row.line.label)}</td>
       <td data-label="负责人">${esc(row.owner)}</td>
-      <td class="is-numeric" data-label="在办"><span style="color:var(--neutral-600)">${row.active}</span></td>
+      <td class="is-numeric" data-label="在办"><span style="color:var(--neutral-800)">${row.active}</span></td>
       <td class="is-numeric" data-label="逾期">${overdue}</td>
       <td class="wo-line-gap" data-label="待处理">${_pendingCellHtml(row)}</td>
     </tr>`;

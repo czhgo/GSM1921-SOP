@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-956`，共 130 条**；下一条自 **`D-957`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-957`，共 131 条**；下一条自 **`D-958`**。
 
 ## 本月目录（2026-11）
 
@@ -149,7 +149,8 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | P-12 移动端登录主操作 ≤480 抬 44（页签已 44 不动）；L-13 #7/#8 收口；#9 行内任命与守卫冲突登记 `P-13` | `D-953` | 2026-12-05 | 已落（批次 699） |
 | 党委支部目录做操作台：运行中支部可行内任命支书；改名 / 状态 / 名册导入仍在支部设置页 | `D-954` | 2026-12-05 | 已落（批次 700） |
 | 工作概况六台各用独立版式（共享原子）；支书/副支书任务流纳入下位委员与组长只读待办；#2 由 7 块降 5 块，支书先行 | `D-955` | 2026-12-05 | 已落（批次 701，其余五台 702–704） |
-| 工作台信息盘点先行；主卡统一「待办 / 动态」；主从双栏仅六台概况；演示档日历按演示今天派生 | `D-956` | 2026-12-06 | 已落（批次 704；视觉收口 704 续） |
+| 工作台信息盘点先行；主卡统一「待办 / 动态」；主从双栏仅六台概况；演示档日历按演示今天派生 | `D-956` | 2026-12-06 | 已落（批次 704） |
+| Q6 改为禁止任意 12/13px 字号（必须落命名档）；浅底保留待专项 | `D-957` | 2026-12-06 | 已落（批次 704 续） |
 
 ## D-955 2026-12-05 — 工作概况分角色：六台独立版式、支书纳入下位待办、支书先行落地
 
@@ -1231,7 +1232,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-956`**（共 **130** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-957`**（共 **131** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 
@@ -1373,4 +1374,14 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **未选**：退回旧「任务流 / 信息流」骨架（与信息盘点不符）；把主从双栏开放到任意列表页；下位只做聚合计数不给条目；保持演示档 12 月空停点。
 > **读数**：`work-overview-layers` 34/34；`a11y-tree` 9/9（A9 `todayStop=true` / A10 六台 section 0 无名 0 嵌套）；`audit-tabs --all` 46 页签 **P0 0 / P1 0 / P2 0** · exception 34（205.8s，输出落系统临时目录）；`frontend-foundations` 12/12（F10 增演示档默认月断言）；`module-load` E1/E3/E6；`date-canon` 4/4；`doc-lifecycle` / `doc-consistency` 全绿；`test:daily` **32 文件 / 270 断言全绿**（132.0s）。
 > **落点**：`content/04_web_design/PRODUCT_IA.md`；`content/04_web_design/design-system/{DS_02,DS_03,DS_04}.md`；`content/03_doc_system/CASES_INDEX.md`；`docs/src/components/governance/views/{work-overview,work-overview-secretary,work-overview-role-info}.js`；`docs/src/components/record/calendar.js`；`docs/src/data/data-adapter-state.js`；`server/test/{work-overview-layers,ui-phase2-urgent,style-ratchet-guard,style-baseline,frontend-foundations-guard,date-canon-guard}.mjs`；`.ctx/{ACTIVE_CONTEXT,TIMESTAMPS,REVIEW_QUEUE}.md`。
+
+## D-957 2026-12-06 — Q6 字号守卫改口径：禁止任意 12/13px 绕过命名档；浅底保留（批次 704 续）
+
+> **评议 → 裁定 → 落点**：支书 2026-12-06 就 704 续字号与浅底两项追问后裁定。
+> - **字号**：12px 与 13px 的差异是「行高是否随档」——`text-[Npx]` 只设字号、行高继承 1.5；`text-xs` / `text-body-sm` 携 16px / 1.5 行高。全站 40 处 `text-[12px]` 改 `text-xs`、26 处 `text-[13px]` 改 `text-body-sm`；`text-[11px]` 保留给 Overline 标签，`<p>` 上不得用。
+> - **Q6 改口径**：原 Q6 统计 `text-xs` 字面量，支书裁定「计数不是正确代理」（12px→xs 视觉不变却会涨计数）。改为**禁止 `text-[12px]` / `text-[13px]` 任意值**（必须落命名档），判据从「存量只减」改为「出现即红」；`TEXT_XS_BASELINE` 不再消费。
+> - **浅底**：支书认为浅底若设计得当是好的，警惕的是大面积铺色；本批**不改** `bg-amber-50` / `bg-blue-50`，保留 `B-703-9` 待专项（需大面积色块截图再裁）。
+> **未选**：直接上调 Q6 基线（等于放宽棘轮）；把浅底全部改中性（支书认为可能更丑且未确认替代更好）。
+> **读数**：`style-ratchet + color + component` **300/300**；`work-overview-layers + copy-screen + ui-first-screen` **32/32**；`module-load E1/E6`；`text-[12px]/[13px]` 实测 **0**。
+> **落点**：`docs/src/**` 24 件（批量归一）；`server/test/{style-ratchet-guard,color-ratchet-guard,work-overview-layers}.test.mjs`；`content/04_web_design/design-system/DS_02_TYPE_AND_SIZE.md`；`.ctx/{REVIEW_QUEUE,ACTIVE_CONTEXT,logs}`。
 

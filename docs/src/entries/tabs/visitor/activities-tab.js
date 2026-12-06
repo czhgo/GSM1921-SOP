@@ -186,13 +186,13 @@ export function renderContent(ctx) {
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
       <span class="text-xs text-gray-500">${sorted.length} 条活动</span>
       <div class="flex gap-1" role="tablist" aria-label="活动视图">
-        <button id="visitor-view-tab-list" class="btn-tab visitor-view-btn px-3 py-1.5 text-[13px] font-medium" data-vview="list" role="tab" aria-controls="visitor-act-view" aria-selected="false" tabindex="-1">
+        <button id="visitor-view-tab-list" class="btn-tab visitor-view-btn px-3 py-1.5 text-body-sm font-medium" data-vview="list" role="tab" aria-controls="visitor-act-view" aria-selected="false" tabindex="-1">
           ${icon('list', { className: 'w-3.5 h-3.5' })} 列表
         </button>
-        <button id="visitor-view-tab-calendar" class="btn-tab visitor-view-btn px-3 py-1.5 text-[13px] font-medium" data-vview="calendar" role="tab" aria-controls="visitor-act-view" aria-selected="false" tabindex="-1">
+        <button id="visitor-view-tab-calendar" class="btn-tab visitor-view-btn px-3 py-1.5 text-body-sm font-medium" data-vview="calendar" role="tab" aria-controls="visitor-act-view" aria-selected="false" tabindex="-1">
           ${icon('calendar', { className: 'w-3.5 h-3.5' })} 日历
         </button>
-        <button id="visitor-view-tab-query" class="btn-tab visitor-view-btn px-3 py-1.5 text-[13px] font-medium" data-vview="query" role="tab" aria-controls="visitor-act-view" aria-selected="false" tabindex="-1">
+        <button id="visitor-view-tab-query" class="btn-tab visitor-view-btn px-3 py-1.5 text-body-sm font-medium" data-vview="query" role="tab" aria-controls="visitor-act-view" aria-selected="false" tabindex="-1">
           ${icon('search', { className: 'w-3.5 h-3.5' })} 查询
         </button>
       </div>

@@ -212,16 +212,16 @@ test('W9 跳转统一：动作只经 goToWorkspaceTab，条线声明目标项，
   assert.match(OVERVIEW, /target: \{ kind: 'report', id: report\.id \|\| '' \}/, '汇报行须带汇报目标');
 });
 
-test('W10 功能色：缺口 / 超期 / 缺勤取 status 文字档，纯计数 neutral-600，条线表无主题色文字', () => {
-  // 纯计数：METRIC_TONE.normal 取 --neutral-600（不是状态色）
-  assert.match(ALL, /normal: 'var\(--neutral-600\)'/, '纯计数须取 --neutral-600');
+test('W10 功能色：缺口 / 超期 / 缺勤取 status 文字档，纯计数 neutral-800，条线表无主题色文字', () => {
+  // 纯计数：METRIC_TONE.normal 取 --neutral-800（不是状态色）
+  assert.match(ALL, /normal: 'var\(--neutral-800\)'/, '纯计数须取 --neutral-800');
   assert.match(ALL, /key: 'active', label: '在办'[^\n]*color: METRIC_TONE\.normal/, '在办指标须取纯计数色');
   // 缺口文字：超期 / 逾期 / 缺勤 / 滞留取 warning，其余取 info，且只取 -text 档
   assert.match(OVERVIEW, /function _gapTextHtml\(gap\)/, '缺口文字须有统一取色函数');
   assert.match(OVERVIEW, /\/超期\|逾期\|缺勤\|滞留\//, '超期 / 逾期 / 缺勤 / 滞留须单列 warning 档');
   assert.match(OVERVIEW, /color:var\(--status-\$\{tone\}-text\)/, '缺口文字只取 --status-*-text（填充档不承担文字）');
-  // 条线表：在办计数 neutral-600；表格里不再有 text-accent 文字（主题色只留给「待我处理」主行动）
-  assert.match(OVERVIEW, /data-label="在办"><span style="color:var\(--neutral-600\)">/, '在办计数须取 --neutral-600');
+  // 条线表：在办计数 neutral-800；表格里不再有 text-accent 文字（主题色只留给「待我处理」主行动）
+  assert.match(OVERVIEW, /data-label="在办"><span style="color:var\(--neutral-800\)">/, '在办计数须取 --neutral-800');
   const lineBlock = /const tableRows = lineRows\.map\(\(row\) => \{[\s\S]*?\}\)\.join\(''\);/.exec(OVERVIEW);
   assert.ok(lineBlock, '未找到条线表渲染块');
   assert.doesNotMatch(lineBlock[0], /text-accent/, '条线表行内不得再用主题色文字（5 行内 ≥3 处即判红）');

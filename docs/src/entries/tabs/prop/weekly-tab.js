@@ -105,7 +105,7 @@ export function renderContent(ctx, host = null) {
         </div>
         <!-- T-209 改进项②：新建周次内联表单（周次标签 + 日期范围） -->
         <div id="weekly-add-form" class="hidden mb-3 p-3 rounded-lg tint-section tint-section--outlined" data-tone="info">
-          <div class="text-[12px] font-bold text-gray-600 mb-2">新建归档期次</div>
+          <div class="text-xs font-bold text-gray-600 mb-2">新建归档期次</div>
           <div class="flex flex-col gap-2 mb-2">
             <input id="weekly-add-week" type="text" value="${weekDefaults.week}" placeholder="期次名称" class="input-flat w-full" />
             <input id="weekly-add-range" type="text" value="${weekDefaults.range}" placeholder="日期范围" class="input-flat w-full" />

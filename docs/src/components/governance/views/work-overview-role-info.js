@@ -35,7 +35,7 @@ function _domainItemRows(ctx, domain, limit = 3) {
 
 function _section(title, rows, emptyText) {
   return `<div class="mt-3 first:mt-0">
-    <div class="text-[12px] font-medium text-[var(--neutral-700)] mb-1">${esc(title)}</div>
+    <div class="text-xs font-medium text-[var(--neutral-700)] mb-1">${esc(title)}</div>
     ${rows.length ? listGroupHtml(rows) : emptyStateHtml({ text: emptyText, variant: 'inline' })}
   </div>`;
 }

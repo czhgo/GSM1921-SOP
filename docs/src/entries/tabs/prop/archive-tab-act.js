@@ -147,7 +147,7 @@ export function _showArchiveAdvancePopover(record, _triggerBtn, ctx) {
     });
     bodyHtml += `</div>`;
     bodyHtml += `<div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 mb-4">`;
-    bodyHtml += `<p class="text-[12px] text-[var(--status-warning-text)]">提示：未全部勾选也可推进状态，但请确保后续补齐。</p>`;
+    bodyHtml += `<p class="text-xs text-[var(--status-warning-text)]">提示：未全部勾选也可推进状态，但请确保后续补齐。</p>`;
     bodyHtml += `</div>`;
   } else {
     bodyHtml += `<p class="text-xs text-gray-600 mb-3">确认将以下条目归档？归档后将从待处理列表移除。</p>`;
@@ -157,7 +157,7 @@ export function _showArchiveAdvancePopover(record, _triggerBtn, ctx) {
     bodyHtml += `<div class="flex items-center justify-between text-xs"><span class="text-gray-500">归档日期</span><span class="text-gray-800">${escHtml(record.archiveDate || '—')}</span></div>`;
     bodyHtml += `</div>`;
     bodyHtml += `<div class="rounded-lg bg-blue-50 border border-blue-200 px-3 py-2 mb-4">`;
-    bodyHtml += `<p class="text-[12px] text-blue-700">材料标准：${escHtml(categoryStandard.standard)}</p>`;
+    bodyHtml += `<p class="text-xs text-blue-700">材料标准：${escHtml(categoryStandard.standard)}</p>`;
     bodyHtml += `</div>`;
   }
 

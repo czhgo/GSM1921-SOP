@@ -100,7 +100,7 @@ function _mountInsightCard(host, ctx = {}) {
     const meta = readonlyMeta('insight', AuthStore.getCurrentUser());
     host.innerHTML = `<div class="flex items-center justify-between gap-2 mb-1">
       <h4 class="text-sm font-semibold text-[var(--neutral-800)]">活动工作组与专班工作组</h4>
-      <span class="text-[12px] text-[var(--neutral-500)]">${esc(meta)}</span>
+      <span class="text-xs text-[var(--neutral-500)]">${esc(meta)}</span>
     </div>
     <div id="secretary-insight-body"></div>`;
   }
@@ -153,7 +153,7 @@ function _periodicReviewSectionHtml(reports) {
   return `<div class="mt-4" data-wo-layer="periodic-review" aria-label="周期归档待审核">
     <div class="flex items-center justify-between gap-2 mb-1">
       <h4 class="text-sm font-semibold text-[var(--neutral-800)]">周期归档待审核</h4>
-      <span class="text-[12px] text-[var(--neutral-500)]">共 ${(reports || []).length} 条</span>
+      <span class="text-xs text-[var(--neutral-500)]">共 ${(reports || []).length} 条</span>
     </div>
     ${rows.length
       ? listGroupHtml(rows)

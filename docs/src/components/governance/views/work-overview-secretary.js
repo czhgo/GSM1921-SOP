@@ -19,7 +19,7 @@ import { buildActivityRows } from './work-overview-role-info.js?v=20261120a';
 /** 结论带下方的「下位角色」条：组织 / 宣传 / 纪检 / 党小组，点锚点跳到待办分组 */
 export function renderSubordinateStrip(groups = []) {
   if (!groups.length) return '';
-  const chips = groups.map((group) => `<a class="inline-flex items-center gap-1 rounded-full border border-[var(--neutral-200)] px-2 py-1 text-[12px] text-[var(--neutral-700)] hover:border-[var(--app-accent-soft-border)] hover:text-[var(--app-accent-soft-text)]" href="${esc(docAnchorHref(`#wo-sub-${group.role}`))}">
+  const chips = groups.map((group) => `<a class="inline-flex items-center gap-1 rounded-full border border-[var(--neutral-200)] px-2 py-1 text-xs text-[var(--neutral-700)] hover:border-[var(--app-accent-soft-border)] hover:text-[var(--app-accent-soft-text)]" href="${esc(docAnchorHref(`#wo-sub-${group.role}`))}">
       <span class="font-medium">${esc(group.label)}</span>
       <span aria-hidden="true">›</span>
     </a>`).join('');
@@ -52,7 +52,7 @@ function _subordinateRows(group) {
 function _subordinateGroupsHtml(groups = []) {
   if (!groups.length) return '';
   const readOnly = readonlyMeta('insight', { role: 'secretary' });
-  const intro = `<p class="text-[12px] text-[var(--neutral-500)] mt-4 mb-1">下位待办${esc(readOnly)}督办：不代替该角色处理；有对象来源的条目可点开详情，最多显示 3 条。</p>`;
+  const intro = `<p class="text-xs text-[var(--neutral-500)] mt-4 mb-1">下位待办${esc(readOnly)}督办：不代替该角色处理；有对象来源的条目可点开详情，最多显示 3 条。</p>`;
   return intro + groups.map((group) => {
     const rows = _subordinateRows(group);
     const body = rows.length
@@ -61,7 +61,7 @@ function _subordinateGroupsHtml(groups = []) {
     return `<div class="mt-4" id="wo-sub-${esc(group.role)}" data-wo-sub-role="${esc(group.role)}">
       <div class="flex items-center justify-between gap-2 mb-1">
         <h4 class="text-sm font-semibold text-[var(--neutral-800)]">${esc(group.label)}</h4>
-        <span class="text-[12px] text-[var(--neutral-500)]">共 ${group.openCount} 条${group.overdueCount ? ` · 逾期 ${group.overdueCount}` : ''}（显示前 3）</span>
+        <span class="text-xs text-[var(--neutral-500)]">共 ${group.openCount} 条${group.overdueCount ? ` · 逾期 ${group.overdueCount}` : ''}（显示前 3）</span>
       </div>
       ${body}
     </div>`;
@@ -113,12 +113,12 @@ function _infoFlowHtml(ctx, personId, extraSections) {
     .join('');
   // 知情查看是低频只读面：默认折叠，避免首屏被工作组逐行文案淹没（copy-screen C4）。
   const infoExtrasWrapped = infoExtras
-    ? `<details class="mt-3"><summary class="text-[12px] font-medium text-[var(--neutral-700)] cursor-pointer">知情查看（活动 / 专班工作组）</summary><div class="mt-2">${infoExtras}</div></details>`
+    ? `<details class="mt-3"><summary class="text-xs font-medium text-[var(--neutral-700)] cursor-pointer">知情查看（活动 / 专班工作组）</summary><div class="mt-2">${infoExtras}</div></details>`
     : '';
 
   return `<section class="card rounded-xl card-standard" aria-labelledby="wo-info-title" data-wo-layer="info">
     ${renderCardHeader({ title: '动态', titleId: 'wo-info-title', meta: '近 7 天' })}
-    <div class="text-[12px] text-[var(--neutral-500)] mb-1">活动 / 会议</div>
+    <div class="text-xs text-[var(--neutral-500)] mb-1">活动 / 会议</div>
     ${activityHtml}
     <div class="mt-3">${listGroupHtml([noticeRow])}</div>
     ${infoExtrasWrapped}
@@ -138,7 +138,7 @@ export function renderSecretaryTaskInfo({ myActionsHtml, subordinateGroups = [],
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
       <section id="wo-actions" class="card rounded-xl card-standard" data-wo-layer="actions" aria-labelledby="wo-task-title">
         ${renderCardHeader({ title: '待办', titleId: 'wo-task-title', meta: '我的 + 下位' })}
-        <div class="text-[12px] text-[var(--neutral-500)] mb-1">我的待办</div>
+        <div class="text-xs text-[var(--neutral-500)] mb-1">我的待办</div>
         ${myActionsHtml}
         ${taskExtras}
         ${_subordinateGroupsHtml(subordinateGroups)}

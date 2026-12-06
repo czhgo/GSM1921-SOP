@@ -216,7 +216,7 @@ export function deputyPolicyCardHtml(branch) {
   ];
   const opts = modes.map(([v, label]) => ({ value: v, label }));
   const checks = DEPUTY_ACTIONS.map((action) => `
-    <label class="flex items-center gap-2 text-[13px] text-gray-600">
+    <label class="flex items-center gap-2 text-body-sm text-gray-600">
       <input type="checkbox" data-deputy-allow="${action}" ${p.allow[action] ? 'checked' : ''} ${p.mode === 'custom' ? '' : 'disabled'}>
       <span>${DEPUTY_ACTION_LABELS[action]}</span>
     </label>`).join('');
@@ -226,13 +226,13 @@ export function deputyPolicyCardHtml(branch) {
         ${renderCardHeader({ title: `副支书操作权` })}
         ${badgeHtml(`${esc(roleLabel)} · 本支部可调`, 'neutral')}
       </div>
-      <p class="text-[13px] text-gray-500 mb-4">主责仍在支书：任务、提醒、统计与逾期归属不随本项变化；本项只决定副支书能否代操作下列四类动作。</p>
+      <p class="text-body-sm text-gray-500 mb-4">主责仍在支书：任务、提醒、统计与逾期归属不随本项变化；本项只决定副支书能否代操作下列四类动作。</p>
       <dl class="kv-list">
         <div class="kv-row">
           <dt>代操作档位</dt>
           <dd>
             ${selectInput({ id: 'pol-deputy-mode', options: opts, value: p.mode, ariaLabel: '副支书代操作档位', className: 'w-64' })}
-            <div class="text-[13px] text-gray-500 mt-1">制度默认：同权 · 当前${hasOverride ? '已按本支部调整值生效' : '为制度默认（同权）'}。</div>
+            <div class="text-body-sm text-gray-500 mt-1">制度默认：同权 · 当前${hasOverride ? '已按本支部调整值生效' : '为制度默认（同权）'}。</div>
           </dd>
         </div>
         <div class="kv-row">
@@ -241,8 +241,8 @@ export function deputyPolicyCardHtml(branch) {
         </div>
       </dl>
       <div class="pt-3 border-t border-gray-100 flex items-center gap-2">
-        <button type="button" class="btn-accent text-[13px] px-3 py-1.5" data-deputy-save>保存</button>
-        <button type="button" class="btn-accent-soft text-[13px] px-3 py-1.5 disabled:opacity-45" data-deputy-reset ${hasOverride ? '' : 'disabled'}>恢复默认</button>
+        <button type="button" class="btn-accent text-body-sm px-3 py-1.5" data-deputy-save>保存</button>
+        <button type="button" class="btn-accent-soft text-body-sm px-3 py-1.5 disabled:opacity-45" data-deputy-reset ${hasOverride ? '' : 'disabled'}>恢复默认</button>
       </div>
       <p class="status-line" data-pol-status aria-live="polite"></p>
     </div>`;

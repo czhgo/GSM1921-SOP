@@ -18,7 +18,7 @@ function _roleLabel(role) {
 const METRIC_TONE = {
   pending: 'var(--status-info-text)',
   overdue: 'var(--status-warning-text)',
-  normal: 'var(--neutral-600)',
+  normal: 'var(--neutral-800)',
 };
 
 function _mergeStats(...parts) {

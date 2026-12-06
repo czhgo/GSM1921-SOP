@@ -116,6 +116,8 @@ related_files: [DESIGN_SYSTEM.md, DS_03_COMPONENTS.md, ../../../docs/src/styles.
    `.text-body-sm`→1.5）；**禁止用不携行高的任意值类承担正文**——`text-[11px]` / `text-[13px]` 这类
    只改 font-size、**行高仍继承**，实测继承值为 **1.5**（见下条）⇒ 11px 段落行高 **16.5px**，
    **反而比 12px 段落的 16px 更高**，视觉上就是「小字行距更宽」。
+   **`text-[12px]` / `text-[13px]` 必须改用命名档 `text-xs` / `text-body-sm`**（守卫 `style-ratchet-guard::Q6`）；
+   `text-[11px]` 只用于 Overline 标签（无命名档），不得用于 `<p>` 正文。
 2. **基准行高的实测订正**：实测 `body` 计算行高 = **1.5**，**不是** `styles.css` 写的 `--leading-relaxed`(1.6)——
    Tailwind preflight 的 `body{line-height:inherit}` 与 `html{line-height:1.5}` 在生产（CDN 在场）压过了
    `styles.css` 的 body 声明。⇒ 上表「行高」一律给**计算后实值**；任何按 1.6 推算的档位都与生产不符。

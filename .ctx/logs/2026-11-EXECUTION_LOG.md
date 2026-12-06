@@ -17,7 +17,9 @@ status: active
 - **演示日历**：`data-adapter-state` 增 `displayTodayDate()`（mock 取 `demoTodayDate()`，api 取系统日期）；`calendar.js` 默认月与四个视图的「今天」同源，`populateMonthSelector` 不传 `now` 时按展示口径。`calendar.js` 保持 **1189 行**（E6 只减不增基线内），以 `displayTodayDate` 直接替换调用点、不新增本地 helper。
 - **读数**：`work-overview-layers` 34/34；`a11y-tree` 9/9（A9 `todayStop=true`，A10 六台 section 0 无名 / 0 嵌套）；`audit-tabs --all` 46 页签 **P0 0 / P1 0 / P2 0** · exception 34（205.8s，输出在系统临时目录，未落 `.ctx/evidence`）；`frontend-foundations` 12/12（F10 增「演示态默认月＝窗口末日所在月」断言）；`module-load` E1/E3/E6；`date-canon` 4/4；`doc-lifecycle` / `doc-consistency` 全绿；`test:daily` **32 文件 / 270 断言全绿**（132.0s）。
 - **拿不准**：① 五台动态卡的条目上限沿用 3 条，避免首屏重复；② 「待确认」用 info、「逾期 / 缺勤」用 warning 只在现有徽章位生效，未扩到全站状态语；③ 双栏只在 ≥1024 生效，≤1023 由现有 grid 折为单列，未新增移动端专属版式。
-- **边界**：全站字号 / 纯计数 / 非卡浅底 / 标题四件属 `704 续`（`B-703-5/6/8/9` 仍在 `REVIEW_QUEUE`），本批只落工作台信息与版式层；状态调色板文字与 `.5` 间距不在本轮扩面；SVG 图标只登记后续探索；不 bump `?v=`；不 push（`D-935`）。
+- **704 续（字号与守卫）**：40 处 `text-[12px]`→`text-xs`、26 处 `text-[13px]`→`text-body-sm`；Q6 由「text-xs 计数只减」改为「禁止任意 12/13px 绕过命名档」，`TEXT_XS_BASELINE` 不再消费（`D-957`）；纯计数 `neutral-600`→`neutral-800`，同步 C6 / W10。`text-[11px]` 保留 Overline 标签；浅底按支书口径不改，`B-703-9` 留专项。
+- **读数（续）**：`style-ratchet + color + component` **300/300**；`work-overview-layers + copy-screen + ui-first-screen` **32/32**；`module-load E1/E6`；`text-[12px]/[13px]` 实测 **0**；`audit-tabs --all` 46 页签 **P0 0 / P1 0 / P2 0** · exception 34（190.4s，输出在系统临时目录）；`test:daily` **270 全绿**（100.0s）。
+- **边界**：全站字号与纯计数已收口；非卡浅底 `B-703-9` 待专项（支书 2026-12-06：浅底得当是好的，警惕大面积铺色）；标题 600 在 704 主体已落；状态调色板文字与 `.5` 间距不在本轮扩面；SVG 图标只登记后续探索；不 bump `?v=`；不 push（`D-935`）。
 
 ## 批次 703（2026-12-05）· 全站 UI 一致性审查 ＋ 测试数据收尾机制
 

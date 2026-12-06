@@ -354,21 +354,21 @@ export function renderContent(ctx) {
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
-              <div class="text-[12px] text-gray-500 mb-1">组织者</div>
+              <div class="text-xs text-gray-500 mb-1">组织者</div>
               <div id="detail-org-picker"></div>
             </div>
             <div>
-              <div class="text-[12px] text-gray-500 mb-1">深度参与者</div>
+              <div class="text-xs text-gray-500 mb-1">深度参与者</div>
               <div id="detail-deep-picker"></div>
             </div>
           </div>
           ${renderWorkgroupPermissionEditor('activity-detail')}
-          <p class="text-[12px] text-gray-500 mt-2">提示：修改将同步到活动，被赋权人将收到通知。</p>
+          <p class="text-xs text-gray-500 mt-2">提示：修改将同步到活动，被赋权人将收到通知。</p>
         </div>
         <div class="mt-3 pt-3 border-t border-gray-100">
           <h6 class="font-title-cn text-xs font-bold text-gray-600 mb-1">子记录</h6>
           ${visBlocks.length === 0
-            ? '<p class="text-[12px] text-gray-500 pl-2">本支部已停用全部活动产出块——如需启用请联系党委在「支部配置」开启</p>'
+            ? '<p class="text-xs text-gray-500 pl-2">本支部已停用全部活动产出块——如需启用请联系党委在「支部配置」开启</p>'
             : '<div id="act-subs-host"></div>'}
         </div>
       `;
@@ -805,7 +805,7 @@ function _renderDecisionTreePanel({ accent, accentRgba, accentBorder, _dtBtnStyl
         <label class="text-xs text-gray-500 mb-1.5 block font-medium">活动角色（创建即赋权，组织者默认组长本人）</label>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div>
-            <div class="text-[12px] text-gray-500 mb-1">组织者（默认组长本人，可改）</div>
+            <div class="text-xs text-gray-500 mb-1">组织者（默认组长本人，可改）</div>
             <div id="dt-org-picker"></div>
             <!-- 2026-10-21 批次 499：组织者一般本组；他组同志须留说明（软提示，不阻断） -->
             <p id="dt-org-cross-hint" class="text-xs text-[var(--status-warning-text)] mt-1 hidden">组织者一般由本党小组承担；已选他组同志，请填写说明。</p>
@@ -814,7 +814,7 @@ function _renderDecisionTreePanel({ accent, accentRgba, accentBorder, _dtBtnStyl
             </div>
           </div>
           <div>
-            <div class="text-[12px] text-gray-500 mb-1">深度参与者 <span class="text-gray-500"></span></div>
+            <div class="text-xs text-gray-500 mb-1">深度参与者 <span class="text-gray-500"></span></div>
             <div id="dt-deep-picker"></div>
             <!-- 2026-10-21 批次 499：跨党小组深参须由组织委员协调，提交时自动标记跨组招募 -->
             <p id="dt-deep-cross-hint" class="text-xs text-[var(--status-warning-text)] mt-1 hidden"></p>

@@ -105,13 +105,13 @@ export function _tfRenderReviewBlock(panel, tf, ctx, refresh = () => {}) {
           ${badgeHtml(statusMeta.label, statusMeta.tone)}
         </div>
         <p class="text-body-sm text-gray-600">${esc(tfReviewRecord.reviewContent || '（已提交，待纪检委员批注）')}</p>
-        ${tfReviewRecord.issues?.length ? `<p class="text-[12px] text-[var(--status-warning-text)] mt-1">问题：${esc(tfReviewRecord.issues.join('；'))}</p>` : ''}
+        ${tfReviewRecord.issues?.length ? `<p class="text-xs text-[var(--status-warning-text)] mt-1">问题：${esc(tfReviewRecord.issues.join('；'))}</p>` : ''}
         ${annotation ? `<div class="mt-2 p-2 rounded-lg bg-amber-50 border border-amber-100">
-          <div class="text-[12px] text-[var(--status-warning-text)] font-bold mb-1">纪检委员批注${tfReviewRecord.annotatedBy ? ` · ${esc(getPersonName(tfReviewRecord.annotatedBy))}` : ''}</div>
-          <div class="text-[12px] text-[var(--status-warning-text)]">${esc(annotation)}</div>
+          <div class="text-xs text-[var(--status-warning-text)] font-bold mb-1">纪检委员批注${tfReviewRecord.annotatedBy ? ` · ${esc(getPersonName(tfReviewRecord.annotatedBy))}` : ''}</div>
+          <div class="text-xs text-[var(--status-warning-text)]">${esc(annotation)}</div>
         </div>` : ''}
         ${rejected ? `
-        <div class="mt-2 text-[12px] text-[var(--status-error-text)]">纪检委员已打回，请修改后重新提交。</div>
+        <div class="mt-2 text-xs text-[var(--status-error-text)]">纪检委员已打回，请修改后重新提交。</div>
         ${textareaField({ id: 'tf-review-content', label: '复盘内容', value: tfReviewRecord.reviewContent || '', placeholder: '专班任务完成情况、工作成果与不足', rows: 3, compact: true })}
         <div class="flex items-center gap-2 mt-2">
           ${textInput({ id: 'tf-review-issues', ariaLabel: '待改进问题', placeholder: '待改进问题（选填，多条用；分隔）', className: 'flex-1', value: (tfReviewRecord.issues || []).join('；') })}

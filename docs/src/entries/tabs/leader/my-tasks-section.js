@@ -80,7 +80,7 @@ function _rowHtml(r) {
           <span class="text-xs px-1.5 py-0.5 rounded-full flex-shrink-0 ${STATUS_CLASS[r.status] || 'bg-gray-100 text-gray-600'}">${STATUS_LABEL[r.status] || r.status}</span>
           <span class="text-sm font-medium text-gray-800 truncate">${esc(r.name)}</span>
         </div>
-        <div class="mt-1 flex items-center gap-2 text-[12px] text-gray-500 min-w-0">
+        <div class="mt-1 flex items-center gap-2 text-xs text-gray-500 min-w-0">
           <span class="truncate">${esc(r.project)}</span>
           ${r.date ? `<span class="flex-shrink-0">${esc(r.date)}</span>` : ''}
           <span class="flex-shrink-0">${esc(ROLE_LABELS[r.role] || r.role)}</span>
