@@ -3,7 +3,7 @@ title: "Agent Execution Ledger — Index & Redirect"
 type: log_index
 owner: "Org OS Agent 集群"
 role: "[工程师]+[AI]"
-last_updated: "2026-11-22"
+last_updated: "2026-12-07"
 status: active
 ---
 
@@ -121,5 +121,7 @@ status: active
 
 | 归档文件 | 归档范围 | 归档日期 | 母本文件 |
 |---------|---------|---------|---------|
-| `.ctx/logs/archive/2026-05-early-EXECUTION_LOG.md` | 2026年05月早期条目 | 2026-05-03 | `.ctx/logs/archive/2026-05-EXECUTION_LOG.md` |
-| `.ctx/logs/archive/2026-07-early-entries.md` | T22-T70（2026-07-01 ~ 2026-07-08） | 2026-07-12 | `.ctx/logs/archive/2026-07-EXECUTION_LOG.md` |
+| `.ctx/logs/archive/2026-05-EXECUTION_LOG.md` | 含原 `2026-05-early-EXECUTION_LOG.md`（批次 708 并入） | 2026-05-03 | 本文件 |
+| `.ctx/logs/archive/2026-07-EXECUTION_LOG.md` | 含原 `2026-07-early-entries.md` / `2026-07-mid-entries.md`（批次 708 并入） | 2026-07-12 | 本文件 |
+| `.ctx/logs/archive/2026-09-EXECUTION_LOG.md` | 含原 `2026-09-08-smoke-result.md` / `2026-09-09-P12-overview-audit.md`（批次 708 并入） | 2026-09-30 | 本文件 |
+| `.ctx/logs/archive/2026-10-AUDITS_MISC.md` | 2026-10 其余审计合集（批次 708 归档压缩） | 2026-10-31 | 本文件 |

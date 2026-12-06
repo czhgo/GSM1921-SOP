@@ -10,7 +10,7 @@
 - 判例（场景 → 结论 → 边界 → SD 编号）→ `design-system/CASES.md`。
 - 数据模型 / 数据流 → `data/DATA_MODEL.md`。
 - 部署与对外对接 → `deploy/DEPLOYMENT_GUIDE.md`。
-- 页面 / 模块设计 → `module/*`（含 `module/PUBLIC_ENTRANCE.md`）；演进愿景 → `evolution/ARCHITECTURE_EVOLUTION.md`；已落地论证 → `evolution/archive/*`（档案，不承担现行权威）。
+- 页面 / 模块设计 → `module/*`（含 `module/PUBLIC_ENTRANCE.md`）；演进愿景 → `evolution/ARCHITECTURE_EVOLUTION.md`；已落地论证 → `archive/design/*`（档案，不承担现行权威）。
 - 实现必须遵守的结构 / 版本 / 兼容 / 验收 → 只进 `contracts/*`，frontmatter 必备 `type: contract` / `status` / `version` / `owner` / `acceptance`。
 
 ## 禁什么（3 条硬禁）

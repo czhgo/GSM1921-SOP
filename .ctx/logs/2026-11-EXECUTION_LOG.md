@@ -2,13 +2,21 @@
 title: "2026年11月执行日志"
 type: execution_log
 role: "[工程师]+[AI]"
-last_updated: "2026-12-06"
+last_updated: "2026-12-07"
 status: active
 ---
 
 # 2026年11月执行日志
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
+
+## 批次 708（2026-12-07）· 目录简并与归档压缩
+
+- **为什么**：支书指出文件夹过多，要求判断哪些可简并 / 不必存在；经 grill 确认：大改目录结构、非日志归档统一到 `archive/`、计划移 `archive/plans`、压历史日志、保依赖清重复。
+- **做法**：`archive/` 收 `about/` / `plans/` / `design/`（原 `evolution/archive`）；`.ctx/logs/archive` 原地保留（324 处引用、历史不可改写）；合并 5 个碎片日志、拍平 2026-10 的 41 个 spec 目录、17 份审计并入 `2026-10-AUDITS_MISC.md`；删 3 个零引用文件与 5 个空目录；`dist` 只留 zip，`server/backups` 留 7 份。
+- **拿不准 / 边界**：`.ctx/logs/archive` 不搬到 `archive/logs`，只在 `archive/README.md` 与 `CLAUDE H26.3` 写明例外；历史日志正文不改，旧路径按历史事实保留，只改 active 文档 / 守卫 / 索引；`content/insights`、`server/migrations`、`.browsers`、`node_modules` 不动。
+- **读数**：`.ctx/logs/archive` 170 → **64 文件**；`2026-10/specs` 41 目录 → **0 目录 / 41 文件**；根目录可见目录 12 → 8；`dist` 仅剩 zip 47.1MB；`server/backups` 15 → 7；`test:daily` **270 全绿**（121.0s）；`test:guards` **81 文件全绿**（175.1s，顺带修 3 处陈旧断言：P5 改用组件出口判 H3、E7 只核主 `.stat-card`、I3 去掉断言文案里的运行库字面量）。
+- **落点**：`archive/{README.md,plans/,design/}`；`.ctx/logs/archive/**`；`.ctx/{ACTIVE_CONTEXT,ENGINEERING_ASSESSMENT,REVIEW_QUEUE,TIMESTAMPS,logs}`；`CLAUDE.md H26.3`；`.ctx/{AGENTS,README}.md`；`content/03_doc_system/{DOC_MAP,OPERATIONS_GUIDE,NUMBERING_REGISTRY}.md`；`content/05_ai_coding/{FILE_OPERATION_RULES,REVIEW_QUESTION_SET,PARALLEL_SKILL_AUDIT}.md`；`server/test/{doc-lifecycle-guard,doc-consistency,component-ratchet-guard,ui-redundancy-guard}.test.mjs`；`.gitignore`。
 
 ## 批次 707（2026-12-06）· 根目录便携版 `启动.exe`、数据同级隔离、保留期与升级回滚
 

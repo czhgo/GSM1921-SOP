@@ -2,7 +2,7 @@
 title: ".ctx 上下文仓库：三层分职与准入规则"
 type: index
 role: "[工程师]+[AI]"
-last_updated: "2026-11-26"
+last_updated: "2026-12-07"
 status: active
 ---
 
@@ -39,6 +39,7 @@ status: active
 | 待评议 / 待裁 | `.ctx/REVIEW_QUEUE.md`（reference） |
 | 被引用的读数 / 真机结论 | `.ctx/evidence/YYYY-MM-DD/`（provenance；截图与原始日志不留库） |
 | 执行 / 决策 / 审计原文 | `.ctx/logs/`（provenance） |
+| 已落地的设计 / 计划 / 关于页归档 | 顶层 `archive/`（非日志；只读） |
 
 **禁止**：把规则正文写进 `.ctx` 顶层；把一次性证据写进 `ACTIVE_CONTEXT`；把已闭环待办留在 `REVIEW_QUEUE`；把历史论证塞进 `SNAPSHOT`。
 

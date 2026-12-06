@@ -2,7 +2,7 @@
 title: "2026年11月决策日志"
 type: decision_log
 role: "[工程师]+[AI]"
-last_updated: "2026-12-06"
+last_updated: "2026-12-07"
 status: active
 related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-DECISION_LOG.md, content/04_web_design/design-system/DS_01_COLOR_AND_THEME.md, content/04_web_design/design-system/DS_03_COMPONENTS.md, content/04_web_design/design-system/DS_04_INTERACTION_AND_RESPONSIVE.md]
 ---
@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-959`，共 133 条**；下一条自 **`D-960`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-960`，共 134 条**；下一条自 **`D-961`**。
 
 ## 本月目录（2026-11）
 
@@ -153,6 +153,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | Q6 改为禁止任意 12/13px 字号（必须落命名档）；浅底保留待专项 | `D-957` | 2026-12-06 | 已落（批次 704 续） |
 | 视觉评审先修缓存根因（review no-store）；今日页过期口径、筛选条填满、文字动作命中区、SD-607 全局布局基线 | `D-958` | 2026-12-06 | 已落（批次 706） |
 | 便携版：根目录 `启动.exe`（SEA）＋ 版本目录 / `current`；数据 `data/prod|review` 隔离；保留期与升级回滚 | `D-959` | 2026-12-06 | 已落（批次 707） |
+| 目录简并：`archive/` 收非日志归档；`.ctx/logs/archive` 不搬；历史日志合并碎片 / 拍平 specs | `D-960` | 2026-12-07 | 已落（批次 708） |
 
 ## D-955 2026-12-05 — 工作概况分角色：六台独立版式、支书纳入下位待办、支书先行落地
 
@@ -1234,7 +1235,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-959`**（共 **133** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-960`**（共 **134** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 
@@ -1416,4 +1417,16 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **未选**：Electron / 应用商店安装包（支书明确产品是网页应用）；把应用整体塞进单个 exe（无法增量升级、每次全量重打包）；数据写系统用户目录（支书要求与 exe 同级，便于整体拷走）；自动删除业务数据（有误删风险）；生产继续允许共享口令（与 `D-882` 冲突）。
 > **读数**：构建 `启动.exe` **88.1MB**，`--version` 自检通过（isSea / Node 24.16.0 / abi 137）；`smoke-portable` **7/7**（review 起停、review 重置、prod 起服务 / 库 / secret / 首启登录 200）；升级 v1→v2 成功切成新版本；缺版本目录与坏版本两类失败均自动回滚指针与库；`portable-layout-guard` 5/5；`test:daily` **270 全绿**（126.9s）。
 > **落点**：`deploy/portable/launcher.cjs`；`deploy/{build-portable,maintain,update-portable,smoke-portable}.mjs`；`server/seed-baseline.js`（`BASELINE_PASSWORD` 写个人口令散列）；`server/server.js`（绑 `127.0.0.1`、退出 WAL checkpoint）；`server/test/{portable-layout-guard.test.mjs,test-tier-registry.mjs}`；`content/04_web_design/deploy/DEPLOYMENT_GUIDE.md §2.4`；`README.md`；`deploy/README.md`；`.ctx/{ACTIVE_CONTEXT,REVIEW_QUEUE,TIMESTAMPS,logs}`。
+
+## D-960 2026-12-07 — 目录简并与归档边界：`archive/` 收非日志归档，`.ctx/logs/archive` 只做 provenance（批次 708）
+
+> **评议 → 裁定 → 落点**：支书 2026-12-07 指出文件夹过多，要求判断哪些可简并 / 不必存在；经两轮 grill 明确：大改目录结构、归档统一到 `archive/`、计划移到 `archive/plans`、压历史日志、保依赖清重复，并授权继续全局探查。
+> - **`archive/` 的范围**：只收**非日志归档**——`about/`（关于页实现）、`plans/`（已完成批次计划）、`design/`（原 `content/04_web_design/evolution/archive/`）。规范正文仍回 `content/03–05`。
+> - **`.ctx/logs/archive` 不搬**：它是 provenance（历史原文），被 67 个文件、324 处引用，且 `H26.1` 要求历史正文不改写；搬移只会制造死链。`archive/README.md` 与 `CLAUDE H26` 明写这是唯一例外。
+> - **历史日志压缩**：只合并碎片、拍平 2026-10 specs（41 目录 × 3 文件 → 41 单文件），原文保留；有守卫依赖的 7 个 2026-10 审计文件保持独立。
+> - **计划清理**：`.trae/documents` 的 26 份已完成计划移入 `archive/plans` 并入库；当前批次计划仍留 `.trae/documents`。
+> - **零引用清理**：删除 `server/.ctx-evidence-tmp-ws.png`、`server/scripts/sync-form-loop-lines.mjs`、`server/scripts/run-tests.ps1`、5 个空目录；本机临时目录与 `dist` 解压目录删除，`server/backups` 只留 7 份。
+> **未选**：把 `.ctx/logs/archive` 搬到 `archive/logs`（324 处引用 / 历史不可改写）；合并 `content/insights` 或 `server/migrations`（引用多、收益低）；把 `server/scripts` 再分子目录（59 个脚本路径全改）；用 `git filter-repo` 改写历史。
+> **读数**：`.ctx/logs/archive` 170 → **64 文件**；`2026-10/specs` 41 目录 → **0 目录 / 41 文件**；根目录可见目录 12 → 8；`dist` 只留 zip（47.1MB）；`server/backups` 15 → 7；`test:daily` 270 全绿；`test:guards` 81 文件全绿（175.1s）。
+> **落点**：`archive/{README.md,plans/,design/}`；`.ctx/logs/archive/**`；`.ctx/{ACTIVE_CONTEXT,ENGINEERING_ASSESSMENT,REVIEW_QUEUE,TIMESTAMPS,logs}`；`CLAUDE.md H26`；`.ctx/{AGENTS.md,README.md}`；`content/03_doc_system/{DOC_MAP,OPERATIONS_GUIDE,NUMBERING_REGISTRY}.md`；`content/05_ai_coding/{FILE_OPERATION_RULES,REVIEW_QUESTION_SET,PARALLEL_SKILL_AUDIT}.md`；`server/test/{doc-lifecycle-guard,doc-consistency,component-ratchet-guard,ui-redundancy-guard}.test.mjs`；`.gitignore`。
 

@@ -771,7 +771,7 @@ await (async () => {
   //   失败根因都是「控件外观没有走单一源（族 / 尺寸 / 边框 / 颜色）」；拆开只会让同一次改动在两处各红一次。
   //
   // 来源：`历史 spec（已删）` 的旧号 1/2/3/4/6/9/10
-  //   与 `.ctx/logs/archive/2026-10/2026-10-AUDIT_UI_R11.md` 第五节「旧号 1…11 可断言化」。
+  //   与 `.ctx/logs/archive/2026-10-AUDITS_MISC.md` 第五节「旧号 1…11 可断言化」。
   // 判据（全部静态、纯 node，不起服务、不开浏览器）：
   //   SD-301 文本 / 日期 / 下拉 / 多行控件必须挂 `.input-flat` / `.input-flat-sm`；
   //        同串不得再出现 `text-sm`、`rounded`/`rounded-lg`、独立 `border`（白名单逐条写理由）。
@@ -2678,7 +2678,7 @@ await (async () => {
 await (async () => {
   // server/test/ui-custom-select.test.mjs — 自定义下拉键盘可达守卫（2026-10-21 · R5A-03）
   //
-  // 来源：`.ctx/logs/archive/2026-10/AUDIT_R5_A_WEB_GUIDELINES.md` R5A-03。
+  // 来源：`.ctx/logs/archive/2026-10-AUDITS_MISC.md` R5A-03。
   // 判据（静态源码）：
   //   K1 触发器：稳定 id + aria-labelledby（字段标签 + 当前值）+ aria-haspopup=listbox
   //      + aria-expanded + role=combobox + aria-controls；
@@ -2749,7 +2749,7 @@ await (async () => {
   // role: [工程师]+[AI]
   // ui-select-appearance-guard.test.mjs — 下拉外观三档与状态一致性守卫（2026-10-20 界面细化批）
   //
-  // 来源：`.ctx/logs/archive/2026-10/UI_REDUNDANCY_AUDIT.md` A-10 / B-21 / C-05 / C-06 / C-08。
+  // 来源：`.ctx/logs/archive/2026-10-AUDITS_MISC.md` A-10 / B-21 / C-05 / C-06 / C-08。
   // 判据：
   //   S1 大字号：styles.css 在 `html.font-size-large` 下必须覆盖菜单四项字号
   //      （.cs-option / .cs-group-label / .cs-search-input / .cs-empty）；
@@ -2842,7 +2842,7 @@ await (async () => {
 await (async () => {
   // server/test/ui-focus-ring.test.mjs — 焦点可见性守卫（2026-10-21 · R5A-04/05）
   //
-  // 来源：`.ctx/logs/archive/2026-10/AUDIT_R5_A_WEB_GUIDELINES.md` R5A-04/05。
+  // 来源：`.ctx/logs/archive/2026-10-AUDITS_MISC.md` R5A-04/05。
   // 2026-10-29 P1（焦点只有一个信号）后本文件的判据：
   //   F1 唯一来源：--focus-ring / --focus-halo 两个旧变量已删除，焦点颜色只用 --app-accent；
   //   F2 全局按钮 / 链接 / summary / role 控件 / 行 / .focus-ring 只声明一条 outline
@@ -3288,7 +3288,7 @@ await (async () => {
     // role: [工程师]+[AI]
     // ui-modal-form-guard.test.mjs — 浮窗表单统一体例守卫（2026-10-20 · R3-01/02/09/10）
     //
-    // 背景（`.ctx/logs/archive/2026-10/UI_AUDIT_R3.md` 判例②）：
+    // 背景（`.ctx/logs/archive/2026-10-AUDITS_MISC.md` 判例②）：
     //   浮窗的问题不在字段多少，而在「动作位置 / 关闭语义 / 移动端」三处——
     //   · R3-01 成员档案标题拼 HTML，被 escHtml 后逐字显示；
     //   · R3-02 取消写入不 reset，`pendingAuth` 残留到下一次写入；

@@ -2,7 +2,7 @@
 title: "运行与协作规范"
 type: governance
 role: "[工程师]+[AI]"
-last_updated: "2026-11-28"
+last_updated: "2026-12-07"
 version: "4.2"
 status: active
 merged_from:
@@ -577,7 +577,7 @@ Guides 文件不使用数字编号，使用**语义化文件名**（大写+下�
 ```markdown
 ## TXX-TYY 早期/中段条目摘要
 
-> 详细内容见 `archive/YYYY-MM-early-entries.md`（模板：实际归档文件位于 `.ctx/logs/archive/`，如 `2026-07-mid-entries.md`）
+> 详细内容见 `archive/YYYY-MM-early-entries.md`（模板：实际归档文件位于 `.ctx/logs/archive/`；2026-05 起的早期碎片已并入当月 `YYYY-MM-EXECUTION_LOG.md`）
 
 | T编号 | 日期 | 标题 | 关键变更文件 | 沉淀 |
 |-------|------|------|-------------|------|
@@ -1735,7 +1735,7 @@ AI 对支书原话的展开，目标是**吃透支书精神后用自己的语言
 - **POLICY_OVERRIDABLE**：域参数覆盖**白名单**（`policy-defaults.js` 导出数组，每项 = path/type/钳制范围/domain 域节）——**只定义于 policy-defaults**，config-clean 为其唯一净化消费方；白名单 = 可经 UI 覆盖的域参数全集，白名单外一律不可经 UI 写
 - **换壳工作单**：换组织向导步骤④生成下载的 Markdown——「已完成配置摘要 + 待手动替换仓库文件清单 + 验证点」；向导①②③ 在线可改已即时写入 config，仓库文件内容（mock 数据 / constants / 权限矩阵 / 术语 / 制度 SOP / 配色固定令牌 / policy-defaults 未登记项）一律出工作单**人工替换、不经设置页**（[org-wizard-report.js](../../docs/src/services/branch/org-wizard-report.js)）
 
-> **2026-09-14 补录**（成员流动与党小组相关黑话，随 [SYSTEM_ROLE_PERMISSION.md §9i](../02_institution/SYSTEM_ROLE_PERMISSION.md) 党小组管理/成员流动登记写权与 [BRANCH_WORK_MAP.md](../04_web_design/evolution/archive/BRANCH_WORK_MAP.md) 党小组一等实体落地注记同期定案）：
+> **2026-09-14 补录**（成员流动与党小组相关黑话，随 [SYSTEM_ROLE_PERMISSION.md §9i](../02_institution/SYSTEM_ROLE_PERMISSION.md) 党小组管理/成员流动登记写权与 [BRANCH_WORK_MAP.md](../../archive/design/BRANCH_WORK_MAP.md) 党小组一等实体落地注记同期定案）：
 
 - **未分组**：成员档案 `partyGroup` 为空字符串的状态。语义是**不属任何党小组**（非"第五个组"）：党小组会应到名单不含、支部大会应到照计、表决名单照计；名册与相关页面显示为「未分组」并提供归组入口。禁写「无党小组」「非党小组」等他名。
 - **成员流动台账**：成员流入/流出的记账表。

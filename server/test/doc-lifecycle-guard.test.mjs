@@ -463,7 +463,7 @@ await (async () => {
       if (c.length !== 7 || !/^\d{4}-\d{2}-\d{2}/.test(c[2]) || c[1] === '文件路径') continue;
       rows.push({ path: c[1], date: c[2].slice(0, 10), note: c[5] });
     }
-    const targets = rows.filter((r) => r.path.startsWith('content/') && !r.path.includes('*'));
+    const targets = rows.filter((r) => (r.path.startsWith('content/') || r.path.startsWith('archive/design/')) && !r.path.includes('*'));
     assert.ok(targets.length >= 30,
       `只解析到 ${targets.length} 条 content/** 登记行（基线 30）：判据或表结构被写坏，F1 会变成恒真`);
   
@@ -1941,4 +1941,49 @@ await (async () => {
     assert.deepEqual(missingCitations(okEntries), [], 'GC-2 反例误伤：合规归并件名被判红');
   });
 
+})();
+
+// ═══ 源件 6：archive-layout-guard（批次 708 · D-960）═══
+await (async () => {
+  const { test } = await import('node:test');
+  const assert = (await import('node:assert/strict')).default;
+  const { readdirSync, existsSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const ROOT = join(import.meta.dirname, '..', '..');
+  const ARCHIVE = join(ROOT, 'archive');
+  const LOG_ARCHIVE = join(ROOT, '.ctx', 'logs', 'archive');
+  const SPECS = join(LOG_ARCHIVE, '2026-10', 'specs');
+  const STALE = [
+    'docs/superpowers',
+    'server/.ctx-evidence-tmp-ws.png',
+    'server/scripts/sync-form-loop-lines.mjs',
+    'server/scripts/run-tests.ps1',
+  ];
+  const staleIn = (list, exists) => list.filter(exists);
+
+  test('A1 archive/ 顶层只允许 README / about / plans / design', () => {
+    const allowed = new Set(['README.md', 'about', 'plans', 'design']);
+    const extra = readdirSync(ARCHIVE).filter((n) => !allowed.has(n));
+    assert.deepEqual(extra, [], `archive/ 顶层出现未登记项：${extra.join(' / ')}`);
+  });
+
+  test('A2 历史日志不再有 early/mid 碎片，specs 不再有子目录', () => {
+    const fragments = readdirSync(LOG_ARCHIVE).filter((n) => /-(early|mid)-/.test(n));
+    assert.deepEqual(fragments, [], `历史日志仍有碎片：${fragments.join(' / ')}`);
+    const dirs = readdirSync(SPECS, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+    assert.deepEqual(dirs, [], `2026-10/specs 仍有子目录：${dirs.join(' / ')}`);
+  });
+
+  test('A3 零引用路径不得回潮', () => {
+    const hits = staleIn(STALE, (rel) => existsSync(join(ROOT, rel)));
+    assert.deepEqual(hits, [], `已删除的零引用路径回潮：${hits.join(' / ')}`);
+  });
+
+  test('A4 反例自证：混入未登记项 / 碎片 / 零引用路径必须判红', () => {
+    const allowed = new Set(['README.md', 'about', 'plans', 'design']);
+    assert.deepEqual(['README.md', 'probe'].filter((n) => !allowed.has(n)), ['probe'], 'A1 反例失效');
+    assert.deepEqual(['2026-05-early-EXECUTION_LOG.md', '2026-09-EXECUTION_LOG.md'].filter((n) => /-(early|mid)-/.test(n)),
+      ['2026-05-early-EXECUTION_LOG.md'], 'A2 反例失效');
+    assert.deepEqual(staleIn(['a', 'b'], (x) => x === 'a'), ['a'], 'A3 反例失效');
+  });
 })();

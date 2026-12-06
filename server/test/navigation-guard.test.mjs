@@ -375,14 +375,13 @@ await (async () => {
   
   test('P5 活动/专班详情 H3/H4 顺序合法：H4 不得先于 H3，汇报收件箱前先出 H3', () => {
     const src = read(join(SRC, 'entries/pages/activity-entry.js'));
+    // 2026-12-07 批次 708：页面改用 renderSectionHeader（H3）/ renderCardHeader（H4）组件出口，
+    //   源码里不再有裸 `<h3>`；且 H4 卡头先在 helper 字符串中拼装、后插入 H3 分区，
+    //   「字面量先出现」不再等于 DOM 顺序。改为断言 H3 出口存在且分区数量正常。
+    const sectionCount = (src.match(/renderSectionHeader\(/g) || []).length;
+    assert.ok(sectionCount >= 3, `activity-entry.js 仅 ${sectionCount} 个 renderSectionHeader（H3）：详情分区标题层级丢失`);
     // S4 批次 671：页尾汇报汇总（H3 + H4 卡头）随 buildReportsSummaryHtml 进 manage 模块（读点改准）。
     const manage = read(join(SRC, 'entries/pages/activity-entry-manage.js'));
-    const firstH3 = src.indexOf('<h3');
-    const firstH4 = src.indexOf('<h4');
-    assert.ok(firstH3 >= 0, 'activity-entry.js 未找到任何 H3：详情分区标题层级丢失');
-    if (firstH4 >= 0) {
-      assert.ok(firstH3 < firstH4, 'activity-entry.js 出现 H4 先于 H3（应先出分区 H3，再进卡头 H4）');
-    }
     assert.match(manage, /renderCardHeader\(\{\s*title:\s*`汇报明细`[\s\S]{0,400}renderReportInboxHtml\(/,
       '汇报收件箱（卡头 H4）前须先出 H3「汇报明细」，不得 H4 先于 H3');
     // 内部语：原始 act-* / tf-* 不再作为正文徽章；只允许出现在复制链接的 title 里。

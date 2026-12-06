@@ -2,7 +2,7 @@
 title: "设计演进入口（04/evolution/）"
 type: index
 role: "[工程师]+[AI]"
-last_updated: 2026-11-11
+last_updated: 2026-12-07
 status: active
 ---
 
@@ -62,9 +62,9 @@ status: active
 | `content/04_web_design/evolution/WORKFLOW_BLOCK_CONTRACT.md` | `content/04_web_design/contracts/WORKFLOW_BLOCK_CONTRACT.md` |
 | `content/04_web_design/evolution/PARTY_COMMITTEE_DESIGN.md` | `content/04_web_design/contracts/PARTY_COMMITTEE_DESIGN.md` |
 | `content/04_web_design/evolution/PUBLIC_ENTRANCE.md` | `content/04_web_design/module/PUBLIC_ENTRANCE.md` |
-| `content/04_web_design/evolution/BRANCH_WORK_MAP.md` | `content/04_web_design/evolution/archive/BRANCH_WORK_MAP.md` |
-| `content/04_web_design/evolution/ROLE_PERMISSION_DESIGN.md` | `content/04_web_design/evolution/archive/ROLE_PERMISSION_DESIGN.md` |
-| `content/04_web_design/evolution/DESIGN_METHODOLOGY.md` | `content/04_web_design/evolution/archive/DESIGN_METHODOLOGY.md` |
+| `content/04_web_design/evolution/BRANCH_WORK_MAP.md` | `archive/design/BRANCH_WORK_MAP.md` |
+| `content/04_web_design/evolution/ROLE_PERMISSION_DESIGN.md` | `archive/design/ROLE_PERMISSION_DESIGN.md` |
+| `content/04_web_design/evolution/DESIGN_METHODOLOGY.md` | `archive/design/DESIGN_METHODOLOGY.md` |
 
 > 历史日志与证据（`.ctx/logs/**`、`.ctx/evidence/**`）里的旧路径按「历史不可变」保留，不改写。
 

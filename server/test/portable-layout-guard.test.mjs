@@ -34,7 +34,7 @@ test('G1 便携版数据隔离：prod / review 各写各的目录，不碰仓库
   assert.match(src, /path\.join\(ROOT, 'data', mode\)/, '数据根必须是 <exe同级>/data/<mode>');
   // 旧库只允许作为 --migrate-legacy 的复制来源，不得作为运行时写入口
   assert.match(src, /--migrate-legacy/, '旧库迁移必须显式开关');
-  assert.doesNotMatch(src, /DB_PATH\s*=\s*path\.join\(ROOT, 'server'/, '不得把仓库 server/data.db 当运行时库');
+  assert.doesNotMatch(src, /DB_PATH\s*=\s*path\.join\(ROOT, 'server'/, '不得把仓库内运行库当便携版运行时库');
 });
 
 test('G2 保留期默认值与配置键对齐（日志 14 天 / 备份 7 份 / 版本 2 个 / review 7 天）', () => {

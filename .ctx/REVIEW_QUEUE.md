@@ -2,7 +2,7 @@
 title: "支书评议队列"
 type: audit_report
 role: "[工程师]+[AI]"
-last_updated: "2026-12-06"
+last_updated: "2026-12-07"
 status: active
 layer: reference
 related_files: [CLAUDE.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/logs/]
@@ -83,6 +83,10 @@ related_files: [CLAUDE.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/logs/]
 | B-707-6 | 构建机 `.browsers`（约 568MB）与旧 `dist/` 清理 | 下一次构建机磁盘清理日；测试浏览器与历史发布包不属于产品包，不影响用户端 | `deploy/build-portable.mjs` 排除规则 |
 | B-707-7 | 业务软删除 / 归档记录的物理清理 | 支书确定业务保留期后；当前产品明确不自动物理删业务数据，只清日志 / 备份 / 缓存 / 旧版本 / 测试库 | `D-959`；`DEPLOYMENT_GUIDE §2.4` |
 | B-707-8 | 旧库迁移到 `data/prod` 前的演示数据核验 | 首次把既有 `server/data.db` 迁入便携版时（`--migrate-legacy`）；先核库内是否有演示种子，有则按空库起步 | `deploy/portable/launcher.cjs::copyLegacy` |
+| B-708-1 | `server/scripts` 再分子目录（test / ops / data / audit） | 下次批量改脚本路径或 `package.json` 命令时；当前 59 个脚本平铺，收益低于改动面 | `D-960` |
+| B-708-2 | `README-server.md`（214KB）拆分与去重 | 下次文档瘦身专项；当前内容量大、引用多，不在目录简并批内动 | `D-960` |
+| B-708-3 | `content/insights` 是否并入 `05_ai_coding` | `DOC_MAP` 改版或 insights 新增第三篇时；当前它是明确的跨类经验入口，引用 20+ | `D-960` |
+| B-708-4 | `.ctx/evidence` 按月合并 | evidence 文件超过 100 个或单月超过 10 个时；当前 36 个 / 0.4MB，且守卫要求逐个点名 | `D-960` |
 
 > **2026-11-22 `D-912` 复核**：`B-541-2/4/6/7` 触发条件均未到，保持登记、不提前开工。`B-541-10` **作废**：复查 `server/package.json` 全部为 `node scripts/*.mjs` 调用，无 PowerShell / Windows 专有语法；表达式索引已并入 `B-541-6`。
 >

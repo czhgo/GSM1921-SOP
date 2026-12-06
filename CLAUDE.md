@@ -166,7 +166,7 @@ status: active
 
 **H26.2 一文件一问答。** 每个台账只答一个问题；完成即删，沿革归 git。`ACTIVE_RULINGS` 只做索引，不存规则正文。
 
-**H26.3 `.ctx` 准入。** 顶层白名单 **10 项**：`logs/`、`evidence/`、`TIMESTAMPS.md`、`SNAPSHOT.md`、`REVIEW_QUEUE.md`、`ACTIVE_RULINGS.md`、`ENGINEERING_ASSESSMENT.md`、`ACTIVE_CONTEXT.md`、`README.md`、`AGENTS.md`。新增文件未命中即先沉淀到 content，再归档。
+**H26.3 `.ctx` 准入。** 顶层白名单 **10 项**：`logs/`、`evidence/`、`TIMESTAMPS.md`、`SNAPSHOT.md`、`REVIEW_QUEUE.md`、`ACTIVE_RULINGS.md`、`ENGINEERING_ASSESSMENT.md`、`ACTIVE_CONTEXT.md`、`README.md`、`AGENTS.md`。新增文件未命中即先沉淀到 content，再归档。非日志归档（设计档案 / 已完成计划 / 关于页）进顶层 `archive/`；历史日志仍在 `.ctx/logs/archive/`，正文不改写。
 
 > 历史锚点（守卫 `docs-governance::G12` 依赖）：批次 521 将设计系统分编为父索引 ＋ 五编；该句只作历史事实保留，不构成现行规则。
 

@@ -2,7 +2,7 @@
 title: "契约类文档目录（04/contracts/）"
 type: index
 role: "[工程师]+[AI]"
-last_updated: 2026-11-18
+last_updated: 2026-12-07
 status: active
 ---
 
@@ -60,9 +60,9 @@ status: active
 | `content/04_web_design/evolution/WORKFLOW_BLOCK_CONTRACT.md` | `content/04_web_design/contracts/WORKFLOW_BLOCK_CONTRACT.md` |
 | `content/04_web_design/evolution/PARTY_COMMITTEE_DESIGN.md` | `content/04_web_design/contracts/PARTY_COMMITTEE_DESIGN.md` |
 | `content/04_web_design/evolution/PUBLIC_ENTRANCE.md` | `content/04_web_design/module/PUBLIC_ENTRANCE.md`（页面入口设计，非契约） |
-| `content/04_web_design/evolution/BRANCH_WORK_MAP.md` | `content/04_web_design/evolution/archive/BRANCH_WORK_MAP.md` |
-| `content/04_web_design/evolution/ROLE_PERMISSION_DESIGN.md` | `content/04_web_design/evolution/archive/ROLE_PERMISSION_DESIGN.md` |
-| `content/04_web_design/evolution/DESIGN_METHODOLOGY.md` | `content/04_web_design/evolution/archive/DESIGN_METHODOLOGY.md` |
+| `content/04_web_design/evolution/BRANCH_WORK_MAP.md` | `archive/design/BRANCH_WORK_MAP.md` |
+| `content/04_web_design/evolution/ROLE_PERMISSION_DESIGN.md` | `archive/design/ROLE_PERMISSION_DESIGN.md` |
+| `content/04_web_design/evolution/DESIGN_METHODOLOGY.md` | `archive/design/DESIGN_METHODOLOGY.md` |
 
 > 历史日志与证据（`.ctx/logs/**`、`.ctx/evidence/**`）里的旧路径按「历史不可变」保留，不改写。
 
@@ -70,11 +70,11 @@ status: active
 
 - **本目录即契约权威**：各份契约在各自主题上承担规范效力，优先于任何复述它们的索引或论证档案。
 - **从属关系**：契约服从上位规范——角色与权限矩阵以 `SYSTEM_ROLE_PERMISSION.md` 为准，视觉与组件以 `DESIGN_SYSTEM.md` 为准；冲突时以上位规范为准并回改契约。
-- **派生档案**：契约落地后的「为什么、选了什么方向」留在 `../evolution/archive/` 与各域 `CASES.md`，本目录不重复。
+- **派生档案**：契约落地后的「为什么、选了什么方向」留在 `../../../archive/design/` 与各域 `CASES.md`，本目录不重复。
 
 ## 知识流向
 
-制度与裁定（`02_institution` / `.ctx` 决策日志）→ 在本目录形成「必须遵守什么」的契约 → 由 `docs/src/**` 与 `server/**` 实现 → 守卫与验收清单回证契约 → 契约全部落地后标 `landed`，论证部分转 `evolution/archive/`。
+制度与裁定（`02_institution` / `.ctx` 决策日志）→ 在本目录形成「必须遵守什么」的契约 → 由 `docs/src/**` 与 `server/**` 实现 → 守卫与验收清单回证契约 → 契约全部落地后标 `landed`，论证部分转 `../../../archive/design/`。
 
 ## 是否保留原始材料
 

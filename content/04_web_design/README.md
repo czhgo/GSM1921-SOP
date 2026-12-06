@@ -2,7 +2,7 @@
 title: "网站设计层索引——网站系统的设计想法"
 type: index
 role: "[工程师]+[AI]"
-last_updated: "2026-12-03"
+last_updated: "2026-12-07"
 status: active
 ---
 
@@ -43,7 +43,7 @@ status: active
 ## 权威源与派生
 
 - **权威源**：视觉与组件 = [DESIGN_SYSTEM.md](design-system/DESIGN_SYSTEM.md)；数据与字段 = [DATA_MODEL.md](data/DATA_MODEL.md)；部署与对接 = [DEPLOYMENT_GUIDE.md](deploy/DEPLOYMENT_GUIDE.md)；SOP 与系统联动 = [SOP_WEBSITE_GUIDE.md](module/SOP_WEBSITE_GUIDE.md)；实现必须遵守的结构 / 版本 / 验收 = [contracts/README.md](contracts/README.md)。
-- **派生/档案**：本 README 与各子目录 README 是索引；[PRODUCT_IA.md](PRODUCT_IA.md) 是**派生索引**（页签功能地图，由代码注册表派生，不承担规范、禁止手改）；已落地（landed）的模块与演进文档移入 `evolution/archive/`，只保留「为什么」，规范正文回各唯一权威源；判例见各域 `CASES.md`。
+- **派生/档案**：本 README 与各子目录 README 是索引；[PRODUCT_IA.md](PRODUCT_IA.md) 是**派生索引**（页签功能地图，由代码注册表派生，不承担规范、禁止手改）；已落地（landed）的模块与演进文档移入 `../../archive/design/`，只保留「为什么」，规范正文回各唯一权威源；判例见各域 `CASES.md`。
 - **逐文件口径**：见下节「权威源速查」，本节不重复其内容。
 
 ---
@@ -57,7 +57,7 @@ status: active
 | [`deploy/`](deploy/) | 部署与集成（路径/认证/外部对接） | [DEPLOYMENT_GUIDE.md](deploy/DEPLOYMENT_GUIDE.md)（《部署与对外对接》一份承全部：部署路径 + 对接 + 认证门控 + 微信协同 + 北大对接） · [SERVER_DEPLOY_MANUAL.md](deploy/SERVER_DEPLOY_MANUAL.md)（服务端操作手册） |
 | [`module/`](module/) | 页面/模块设计（UI 与 SOP 联动） | [SOP_WEBSITE_GUIDE.md](module/SOP_WEBSITE_GUIDE.md) · [MODULE_UI_DESIGN.md](module/MODULE_UI_DESIGN.md) · [AGENDA_AND_REFERENCE_DESIGN.md](module/AGENDA_AND_REFERENCE_DESIGN.md)（草案）· [PUBLIC_ENTRANCE.md](module/PUBLIC_ENTRANCE.md)（公共门厅，已裁定） |
 | [`contracts/`](contracts/) | 契约类载体：实现必须遵守的结构 / 版本 / 兼容 / 验收 | [WORKFLOW_BLOCK_CONTRACT.md](contracts/WORKFLOW_BLOCK_CONTRACT.md)（L3 块封装契约） · [PARTY_COMMITTEE_DESIGN.md](contracts/PARTY_COMMITTEE_DESIGN.md)（党委两级治理契约） · [README.md](contracts/README.md)（契约定义、状态词、变更规则、守卫映射） |
-| [`evolution/`](evolution/) | 演进：活跃愿景 ＋ `archive/` 已落地档案（工程化评估已迁 `.ctx/ENGINEERING_ASSESSMENT.md`） | [ARCHITECTURE_EVOLUTION.md](evolution/ARCHITECTURE_EVOLUTION.md)（活跃愿景） · `archive/` → [BRANCH_WORK_MAP.md](evolution/archive/BRANCH_WORK_MAP.md) · [ROLE_PERMISSION_DESIGN.md](evolution/archive/ROLE_PERMISSION_DESIGN.md) · [DESIGN_METHODOLOGY.md](evolution/archive/DESIGN_METHODOLOGY.md) |
+| [`evolution/`](evolution/) | 演进：活跃愿景 ＋ `archive/` 已落地档案（工程化评估已迁 `.ctx/ENGINEERING_ASSESSMENT.md`） | [ARCHITECTURE_EVOLUTION.md](evolution/ARCHITECTURE_EVOLUTION.md)（活跃愿景） · `archive/` → [BRANCH_WORK_MAP.md](../../archive/design/BRANCH_WORK_MAP.md) · [ROLE_PERMISSION_DESIGN.md](../../archive/design/ROLE_PERMISSION_DESIGN.md) · [DESIGN_METHODOLOGY.md](../../archive/design/DESIGN_METHODOLOGY.md) |
 
 ---
 
@@ -120,9 +120,9 @@ status: active
 | 文件 | 一句话说明 | 权威源 |
 |------|-----------|--------|
 | [ARCHITECTURE_EVOLUTION.md](evolution/ARCHITECTURE_EVOLUTION.md) | 架构演进（活跃愿景：组件化历史结论、§八 工作流块拖拽编排远期愿景、§九 性能与交付形态、§十 多支部同实例 Phase 1–4） | **活跃愿景**——演进方向与阶段设计；现行工程方向判断依据 = `.ctx/ENGINEERING_ASSESSMENT.md` |
-| [archive/DESIGN_METHODOLOGY.md](evolution/archive/DESIGN_METHODOLOGY.md) | 设计理念与方法论承接（设计论证与方法档案：系统/工作台/前端实现方法论与判例、打卡化底线、叙述性人读方法论） | 论证档案——论证/反论/判例/生效条件在此；规范权威源 = [DESIGN_SYSTEM.md](design-system/DESIGN_SYSTEM.md) / DATA_MODEL / SOP_WEBSITE_GUIDE |
-| [archive/BRANCH_WORK_MAP.md](evolution/archive/BRANCH_WORK_MAP.md) | L4 支部工作地图设计稿 v2.1（平铺模块清单 + 按人双视图，支书 2026-09-03 放行编码） | **已落地档案**——权威 = 代码 `work-map-tab.js` + `workforce-panel.js` + [DS_03_COMPONENTS.md](design-system/DS_03_COMPONENTS.md) §四 |
-| [archive/ROLE_PERMISSION_DESIGN.md](evolution/archive/ROLE_PERMISSION_DESIGN.md) | 权限功能合一收敛设计（角色权限四处分散声明 → 单一事实源 ROLE_KEYS + 派生） | **已落地 2026-09-03**（S1~S10 已验收达成，设计论证档案）；权威源 = [SYSTEM_ROLE_PERMISSION.md](../02_institution/SYSTEM_ROLE_PERMISSION.md) §9a0/§9b/§9c + 代码 `ROLE_KEYS` |
+| [archive/DESIGN_METHODOLOGY.md](../../archive/design/DESIGN_METHODOLOGY.md) | 设计理念与方法论承接（设计论证与方法档案：系统/工作台/前端实现方法论与判例、打卡化底线、叙述性人读方法论） | 论证档案——论证/反论/判例/生效条件在此；规范权威源 = [DESIGN_SYSTEM.md](design-system/DESIGN_SYSTEM.md) / DATA_MODEL / SOP_WEBSITE_GUIDE |
+| [archive/BRANCH_WORK_MAP.md](../../archive/design/BRANCH_WORK_MAP.md) | L4 支部工作地图设计稿 v2.1（平铺模块清单 + 按人双视图，支书 2026-09-03 放行编码） | **已落地档案**——权威 = 代码 `work-map-tab.js` + `workforce-panel.js` + [DS_03_COMPONENTS.md](design-system/DS_03_COMPONENTS.md) §四 |
+| [archive/ROLE_PERMISSION_DESIGN.md](../../archive/design/ROLE_PERMISSION_DESIGN.md) | 权限功能合一收敛设计（角色权限四处分散声明 → 单一事实源 ROLE_KEYS + 派生） | **已落地 2026-09-03**（S1~S10 已验收达成，设计论证档案）；权威源 = [SYSTEM_ROLE_PERMISSION.md](../02_institution/SYSTEM_ROLE_PERMISSION.md) §9a0/§9b/§9c + 代码 `ROLE_KEYS` |
 
 > **注（2026-09-08/09）**：工程化评估（原「模块化 / 插件化 / 开源化评估」，2026-09-09 更名「工程化评估与改造行动线」）随评估职能迁入 `.ctx/`（审计底座），见 `.ctx/ENGINEERING_ASSESSMENT.md`——本表不再单列该文件行。
 

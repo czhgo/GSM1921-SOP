@@ -2,7 +2,7 @@
 title: "设计系统 · 第五编 地图与速查"
 type: design
 role: "[工程师]+[AI]"
-last_updated: "2026-11-26"
+last_updated: "2026-12-07"
 status: active
 related_files: [DESIGN_SYSTEM.md, DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONENTS.md, DS_04_INTERACTION_AND_RESPONSIVE.md, CASES.md]
 ---
@@ -46,7 +46,7 @@ related_files: [DESIGN_SYSTEM.md, DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.
 | 查 CSS 变量名 | → `docs/src/styles.css:root` |
 | 查实施进度 | → CLAUDE.md §九 DESIGN-OPT-4 |
 | 提交设计反馈 | → docs/feedback.html（在线反馈入口） |
-| 查设计/工程方法论论证 | → [DESIGN_METHODOLOGY.md](../evolution/archive/DESIGN_METHODOLOGY.md)（论证档案） |
+| 查设计/工程方法论论证 | → [DESIGN_METHODOLOGY.md](../../../archive/design/DESIGN_METHODOLOGY.md)（论证档案） |
 
 ---
 
@@ -160,7 +160,7 @@ related_files: [DESIGN_SYSTEM.md, DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.
 
 ### 10.7 承载面唯一性（2026-10-20 立 · 全站对象口径）
 
-> **判例**：`.ctx/logs/archive/2026-10/UI_AUDIT_R3.md` 判例③④、§六 重复入口——同一批活动在组织台「活动日历」与专班页「活动工作组」各渲染一遍；成员档案与组织台各有一份思想汇报入口。
+> **判例**：`.ctx/logs/archive/2026-10-AUDITS_MISC.md` 判例③④、§六 重复入口——同一批活动在组织台「活动日历」与专班页「活动工作组」各渲染一遍；成员档案与组织台各有一份思想汇报入口。
 > **一句话**：同一对象只允许**一个主承载面**；其它入口只给**链接 + 一行摘要**，不复制正文、字段清单或第二个写口。
 
 | 对象 | 主承载面 | 次级入口允许的形态 | 禁止 |
@@ -191,7 +191,7 @@ related_files: [DESIGN_SYSTEM.md, DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.
 
 | 本文不重复展开的 | 权威源 |
 |---|---|
-| 设计论证与判例（为什么不是另一种做法、什么条件下失效、生效条件） | [DESIGN_METHODOLOGY.md](../evolution/archive/DESIGN_METHODOLOGY.md) |
+| 设计论证与判例（为什么不是另一种做法、什么条件下失效、生效条件） | [DESIGN_METHODOLOGY.md](../../../archive/design/DESIGN_METHODOLOGY.md) |
 | 数据结构与数据流（实体字段表、枚举、表结构） | [DATA_MODEL.md](../data/DATA_MODEL.md) |
 | 系统角色权限矩阵（角色键级权威） | [SYSTEM_ROLE_PERMISSION.md](../../02_institution/SYSTEM_ROLE_PERMISSION.md) |
 | 支委职责与赋权框架 | [COMMISSIONER_DUTY_FRAMEWORK.md](../../02_institution/COMMISSIONER_DUTY_FRAMEWORK.md) |

@@ -168,10 +168,13 @@ test('E7 首页统计卡：图标在左＋数值/标签在右、栅格等高（�
   assert.match(statsSource, /value: [\s\S]{0,80}?:\s*'—'/, '无记录须由数值位的「—」表达（不另加文字）');
   assert.doesNotMatch(statsSource, /本月无记录/, '不得再渲染「本月无记录」第三行');
   // 组件不自带尺寸：竖排与 min-height 一并退场；等高由栅格 stretch 保证。
-  assert.match(cssSource, /\.stat-card\s*\{[^}]*align-items:\s*center/, '统计卡须横排（图标在左）');
-  assert.doesNotMatch(cssSource, /\.stat-card\s*\{[^}]*flex-direction:\s*column/, '统计卡不得再竖排三段');
-  assert.doesNotMatch(cssSource, /\.stat-card\s*\{[^}]*min-height/, '统计卡不得写死 min-height');
-  assert.doesNotMatch(cssSource, /\.stat-card\s*\{[^}]*padding-block/,
+  // 2026-12-07 批次 708：仅核主 `.stat-card` 规则；`.subordinate-strip .stat-card` 为下位角色条触控档（min-height 44），不属首页统计卡。
+  const mainStatCardStart = cssSource.indexOf('.stat-card {');
+  const mainStatCard = mainStatCardStart < 0 ? '' : cssSource.slice(mainStatCardStart, cssSource.indexOf('}', mainStatCardStart) + 1);
+  assert.match(mainStatCard, /\.stat-card\s*\{[^}]*align-items:\s*center/, '统计卡须横排（图标在左）');
+  assert.doesNotMatch(mainStatCard, /\.stat-card\s*\{[^}]*flex-direction:\s*column/, '统计卡不得再竖排三段');
+  assert.doesNotMatch(mainStatCard, /\.stat-card\s*\{[^}]*min-height/, '统计卡不得写死 min-height');
+  assert.doesNotMatch(mainStatCard, /\.stat-card\s*\{[^}]*padding-block/,
     '.stat-card 不得再写 padding-block（与调用点 p-4 叠加会把卡撑高）');
   assert.match(cssSource, /\.stat-grid,\s*\.metric-band--cards\s*\{[^}]*align-items:\s*stretch/,
     'styles.css 须提供 .stat-grid（align-items: stretch）');

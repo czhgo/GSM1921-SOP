@@ -11,6 +11,7 @@
 - 执行过程 → `logs/YYYY-MM-EXECUTION_LOG.md`；决议 → `logs/YYYY-MM-DECISION_LOG.md`。
 - 现行基线 → `SNAPSHOT.md`；规则索引 → `ACTIVE_RULINGS.md`；评议 → `REVIEW_QUEUE.md`；工程评分 → `ENGINEERING_ASSESSMENT.md`；文件时间 → `TIMESTAMPS.md`。
 - 历史月份 → `logs/archive/YYYY-MM/`（只读，不改写）。
+- 非日志归档（设计档案 / 已完成计划 / 关于页）→ 顶层 `archive/`；历史日志仍留 `logs/archive/`。
 - 规则 / 判例 / 方法正文 → `content/01–05`，不写进 `.ctx` 顶层。
 
 ## 禁什么（3 条硬禁）

@@ -2,7 +2,7 @@
 title: "全局文档导航映射"
 type: governance
 role: "[工程师]+[AI]"
-last_updated: "2026-12-03"
+last_updated: "2026-12-07"
 version: "2.7"
 status: active
 related_files: [OPERATIONS_GUIDE.md, CLAUDE.md, ARCHITECTURE.md, .ctx/REVIEW_QUEUE.md, .ctx/ENGINEERING_ASSESSMENT.md, content/insights/README.md]
@@ -129,7 +129,7 @@ related_files: [OPERATIONS_GUIDE.md, CLAUDE.md, ARCHITECTURE.md, .ctx/REVIEW_QUE
 | `content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md` | [工程师]+[AI] | 第六编 布局与密度（§一 设计原则 / §二 SD-509 页签密度 · SD-510 筛选条两行 · SD-511 建议输入无系统图标 / §三 判定流程 / §四 边界 / §五 审计映射） | `server/test/style-baseline.mjs::TAB_BLOCK_BASELINE`、`filter-row::S14–S15`、`field-shell-guard::R4–R5`、`server/scripts/audit-tabs.mjs` |
 | `content/04_web_design/module/AGENDA_AND_REFERENCE_DESIGN.md` | [工程师]+[AI] | 会议议程与资料查询联动设计（会前草案关联/会后少重复录入/单一数据源） | —（草案·待实施 2026-08-31） |
 | `content/04_web_design/module/MODULE_UI_DESIGN.md`（已落地 2026-09-03） | [工程师]+[AI] | 模块界面设计（合并原 PAFFAIRS_UI/CALENDAR：「党建」Tab 分组+日历功能，已落地、设计论证档案） | docs/src/components/record/calendar.js |
-| `content/04_web_design/evolution/archive/ROLE_PERMISSION_DESIGN.md`（已落地 2026-09-03） | [工程师]+[AI] | 权限功能合一收敛设计（角色权限四处分散声明 → 单一事实源 ROLE_KEYS + 派生；S1~S10 已验收达成、设计论证档案） | 权威源 SYSTEM_ROLE_PERMISSION.md §9a0/§9b/§9c + 代码 ROLE_KEYS |
+| `archive/design/ROLE_PERMISSION_DESIGN.md`（已落地 2026-09-03） | [工程师]+[AI] | 权限功能合一收敛设计（角色权限四处分散声明 → 单一事实源 ROLE_KEYS + 派生；S1~S10 已验收达成、设计论证档案） | 权威源 SYSTEM_ROLE_PERMISSION.md §9a0/§9b/§9c + 代码 ROLE_KEYS |
 | `content/04_web_design/module/SOP_WEBSITE_GUIDE.md` | [工程师]+[AI] | SOP 系统优化与同步指南 | CLAUDE.md H30.2 |
 | `content/04_web_design/deploy/DEPLOYMENT_GUIDE.md` | [工程师]+[AI] | 部署与对外对接（系统形态速览 + 四条落地路径与决策矩阵 + 学校/党校对接总叙事与决策矩阵 + 认证与登录门控 + 微信协同与小程序 + 北大党校与智慧党建对接） | DATA_MODEL.md、SYSTEM_ROLE_PERMISSION.md、DESIGN_SYSTEM.md、ARCHITECTURE.md |
 | `content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md` | [工程师]+[AI] | 架构演进（2026-09-03 精简：组件化落地评估历史结论 + §八 拖拽编排远期愿景 + §九 性能与交付形态 + §十 多支部同实例与党委内容域〔Phase 1–4，开关保持关闭〕；评估承接见 .ctx/ENGINEERING_ASSESSMENT.md「工程化评估与改造行动线」） | .ctx/ENGINEERING_ASSESSMENT.md、DATA_MODEL.md、SOP_WEBSITE_GUIDE.md |
@@ -140,8 +140,8 @@ related_files: [OPERATIONS_GUIDE.md, CLAUDE.md, ARCHITECTURE.md, .ctx/REVIEW_QUE
 | `content/04_web_design/contracts/PARTY_COMMITTEE_DESIGN.md` | [工程师]+[AI] | 契约类：院系党委后台设计定案（支部多实例两级治理：P1 支部实例+台账 / P2 支书任命 / P3 支部上报+下发；§5.2 院级内容作者与下发链路 / §5.3 公开与审计；支书逐段批准） | docs/src/capabilities/party-committee-workspace.js |
 | `content/04_web_design/contracts/README.md` | [工程师]+[AI] | 契约类载体入口：契约定义、状态词（active / approved-by-secretary / landed）、变更规则、守卫映射 | `contract-doc-guard`、各契约文件 |
 | `content/04_web_design/module/PUBLIC_ENTRANCE.md`（approved-by-secretary） | [工程师]+[AI] | 学院党委公共门厅：未登录入口显示范围、登录后读面、公开权限与审计边界（V-11 裁 D-858） | docs/index.html、docs/src/entries/pages/main-entry.js、SYSTEM_ROLE_PERMISSION.md §9a.1 |
-| `content/04_web_design/evolution/archive/BRANCH_WORK_MAP.md`（已落地 2026-09-04） | [工程师]+[AI] | L4 支部工作地图设计稿 v2.1（平铺模块清单 + 按人双视图，已落地、设计论证档案；支书 2026-09-03 放行编码） | docs/src/entries/tabs/secretary/work-map-tab.js + workforce-panel.js（server/test/work-map.test.mjs） |
-| `content/04_web_design/evolution/archive/DESIGN_METHODOLOGY.md` | [工程师]+[AI] | 设计理念与方法论承接（设计论证与方法档案：系统/工作台/前端实现方法论与判例、打卡化底线、叙述性人读方法论；2026-09-04 承接自 insights [4] 标签小节，出处注记保留） | DESIGN_SYSTEM.md（论证档案去向）；规范权威源 = DESIGN_SYSTEM / DATA_MODEL / SOP_WEBSITE_GUIDE |
+| `archive/design/BRANCH_WORK_MAP.md`（已落地 2026-09-04） | [工程师]+[AI] | L4 支部工作地图设计稿 v2.1（平铺模块清单 + 按人双视图，已落地、设计论证档案；支书 2026-09-03 放行编码） | docs/src/entries/tabs/secretary/work-map-tab.js + workforce-panel.js（server/test/work-map.test.mjs） |
+| `archive/design/DESIGN_METHODOLOGY.md` | [工程师]+[AI] | 设计理念与方法论承接（设计论证与方法档案：系统/工作台/前端实现方法论与判例、打卡化底线、叙述性人读方法论；2026-09-04 承接自 insights [4] 标签小节，出处注记保留） | DESIGN_SYSTEM.md（论证档案去向）；规范权威源 = DESIGN_SYSTEM / DATA_MODEL / SOP_WEBSITE_GUIDE |
 | `content/04_web_design/README.md` | [工程师]+[AI] | 网站设计层目录索引 | — |
 | `content/04_web_design/PRODUCT_IA.md` | [工程师]+[AI] | **派生索引**：逐台逐页签的组 / 渲染入口 / 一句话职责 / 主对象 / 主操作 / 新落点（当前 46）；不承担规范、禁止手改 | `docs/src/capabilities/*`、`docs/src/core/domain/function-catalog.js` |
 | `content/04_web_design/AGENTS.md` | [工程师]+[AI] | 04 目录协作说明：进入本目录前读什么、改什么、禁什么、怎么验 | — |
@@ -296,7 +296,10 @@ insights 单文件膨胀后（10+ 章 / 1000+ 行），按**知识类型**拆分
 | `content/03_doc_system/` | 文档治理、运行规范、导航与判例总索引 | 有 | 无 | `OPERATIONS_GUIDE.md`（§32 分职与编号）/ `ARCHITECTURE.md` / 本文件 / `CASES_INDEX.md` | 否 |
 | `content/03_doc_system/工作模板/` | 经验沉淀辅助提示词模板 | 无 | 无 | 模板本身（不是规范） | 否 |
 | `content/04_web_design/contracts/` | 实现须遵守的结构 / 版本 / 兼容 / 验收契约 | 有 | 无 | `contracts/README.md` ＋ 各契约文件 | 否 |
-| `content/04_web_design/evolution/archive/` | 已落地的设计档案（只读） | 无 | 无 | 归档原文 | 是（只存不改） |
+| `archive/` | 非日志归档根：设计档案 / 已完成计划 / 关于页实现 | 有（`archive/README.md`） | 无 | 归档原文；规范回 `content/03–05` | 是（只存不改） |
+| `archive/design/` | 已落地的设计档案（只读） | 无 | 无 | 归档原文 | 是（只存不改） |
+| `archive/plans/` | 已完成批次计划（原 `.trae/documents/`） | 无 | 无 | 归档原文 | 是（只存不改） |
+| `archive/about/` | 已隔离的“关于”页设计稿与实现（`D-950`） | 无 | 无 | 归档原文 | 是（只存不改） |
 | `content/04_web_design/` | 网站设计、数据模型、部署与设计演进；含派生索引 `PRODUCT_IA.md`（页签功能地图，不承担规范） | 有 | **有** | `design-system/DESIGN_SYSTEM.md` / `data/DATA_MODEL.md` / `deploy/DEPLOYMENT_GUIDE.md` | 否 |
 | `content/04_web_design/design-system/` | 设计系统正文与 design 域判例 | 有 | 无 | `DESIGN_SYSTEM.md`；判例 `CASES.md` | 否 |
 | `content/04_web_design/data/` | 数据模型与数据流 | 有 | 无 | `DATA_MODEL.md` | 否 |
@@ -319,7 +322,7 @@ insights 单文件膨胀后（10+ 章 / 1000+ 行），按**知识类型**拆分
 | `.ctx/logs/` | 执行日志、决策日志与归档审计 | 无 | 无 | `EXECUTION_LOG_INDEX.md` / `DECISION_LOG.md` | 是 |
 | `.ctx/logs/archive/` | 已闭环的一次性审计与轮次报告 | 无 | 无 | 归档原文 | 是（只存不改） |
 | `.ctx/evidence/` | 真机截图与量测读数 | 无 | 无 | 对应执行日志条目 | 是 |
-| `.trae/specs/` | 临时 spec / 任务清单（**用后即删**）；已完成专项整批归档在 `.ctx/logs/archive/2026-10/specs/`（索引同目录 `SPECS_INDEX.md`） | 无 | 无 | 任务本身；结论回流 content / `.ctx` | 否（不长期保留） |
+| `.trae/specs/` | 临时 spec / 任务清单（**用后即删**）；已完成专项归档在 `.ctx/logs/archive/2026-10/specs/*.md` | 无 | 无 | 任务本身；结论回流 content / `.ctx` | 否（不长期保留） |
 
 ---
 

@@ -2,7 +2,7 @@
 title: "设计系统 · 第三编 组件"
 type: design
 role: "[工程师]+[AI]"
-last_updated: "2026-12-06"
+last_updated: "2026-12-07"
 status: active
 related_files: [DESIGN_SYSTEM.md, DS_02_TYPE_AND_SIZE.md, DS_04_INTERACTION_AND_RESPONSIVE.md, DS_06_LAYOUT_AND_DENSITY.md, ../../../docs/src/styles.css, CASES.md]
 ---
@@ -516,11 +516,11 @@ related_files: [DESIGN_SYSTEM.md, DS_02_TYPE_AND_SIZE.md, DS_04_INTERACTION_AND_
 
 | # | 数据格式 / 形态 | 该用的视图 | 判据（什么信号决定用它） | 本仓实例（`文件:行`） | 反例（用错的实例） | 落位（新增 / 并入既有） |
 |---|---|---|---|---|---|---|
-| 1 | 多行同字段 | 表格（`.data-table` ＋ 统一检索引擎分页） | 首列是同一维度、行数 > 1；行数 > `SEARCH_FILTER_MIN_ROWS`(8) 才挂检索条 | `docs/src/components/ui/list-filter.js`；`docs/src/entries/tabs/disc/makeup-tab.js` | 小表强加检索条（已修，`content/04_web_design/evolution/archive/BRANCH_WORK_MAP.md:87`）；成员名册已改引擎**列表模式**（网格行，不是 `.data-table`） | **新增**（视图＝§4.10 既有；判据 / 反例新增） |
+| 1 | 多行同字段 | 表格（`.data-table` ＋ 统一检索引擎分页） | 首列是同一维度、行数 > 1；行数 > `SEARCH_FILTER_MIN_ROWS`(8) 才挂检索条 | `docs/src/components/ui/list-filter.js`；`docs/src/entries/tabs/disc/makeup-tab.js` | 小表强加检索条（已修，`archive/design/BRANCH_WORK_MAP.md:87`）；成员名册已改引擎**列表模式**（网格行，不是 `.data-table`） | **新增**（视图＝§4.10 既有；判据 / 反例新增） |
 | 2 | 单实体档案 | 卡片（`.card`，一份＝一卡） | 一条记录、字段多、需并读 | `docs/src/entries/tabs/party-committee/monitor-tab.js`；`docs/src/entries/tabs/org/talent-tab.js` | 「全量成员档案平铺」（已收敛为观察卡，`docs/src/entries/tabs/org/talent-tab.js` 头注即反例记录） | **新增**（视图＝§4.2 卡片既有；判据 / 反例新增） |
 | 3 | 跨期 / 交叉对比 | 矩阵（`docs/src/components/ui/relation-matrix.js` 转置双视图，默认宽表） | 二元关系（人×项目 / 人×期次） | 本 §4.10「转置双视图」（单一源 `relation-matrix.js`）；`docs/src/entries/tabs/disc/attendance-tab.js`、`docs/src/entries/tabs/org/taskforce-tab.js` | long form 当主视图（2026-09-14 裁定降为「明细 / 导出」下钻，本 §4.10「默认视图＝宽表」条）；思想汇报已收窄为例外清单（2026-10-20 判例②） | **并入既有**（本 §4.10「转置双视图」；只补判据） |
 | 4 | 流状事件 | 时间轴 / 日志（行＝时间＋动作＋人） | 有先后、需留痕、只增不改 | `docs/src/entries/tabs/secretary/group-progress-tab.js`（组级变更留痕）；`docs/src/components/feedback/issue-detail.js`（评论 timeline） | — | **新增**（视图＝§4.10 表外既有实现；判据 / 实例新增） |
-| 5 | 分类归属 | 看板 / 分列（只渲染有内容的分桶） | 每行必落且仅落一桶 | `docs/src/entries/tabs/org/taskforce-tab.js`（三桶）；`docs/src/entries/tabs/prop/kanban-tab.js` | 空桶恒渲染撑 `min-h-[120px]`（已修，`content/04_web_design/evolution/archive/BRANCH_WORK_MAP.md:61`） | **新增**（视图＝§4.10「看板视图」行；判据 / 反例新增） |
+| 5 | 分类归属 | 看板 / 分列（只渲染有内容的分桶） | 每行必落且仅落一桶 | `docs/src/entries/tabs/org/taskforce-tab.js`（三桶）；`docs/src/entries/tabs/prop/kanban-tab.js` | 空桶恒渲染撑 `min-h-[120px]`（已修，`archive/design/BRANCH_WORK_MAP.md:61`） | **新增**（视图＝§4.10「看板视图」行；判据 / 反例新增） |
 | 6 | 进度与占比 | 进度条 / 迷你条 | 面向「未完成」的推进度 | 本 §4.10「执行层仪表盘」KPI 进度条 | 「已完成 N/总数」无差异存量统计（违 §一 原则11） | **并入既有**（本 §4.10 执行层仪表盘；只补判据） |
 | 7 | 少量关键数 | KPI 条（页首内联一行） | ≤ 约 5 个摘要数、进入即见 | `docs/src/entries/tabs/secretary/report-up-tab.js`（统计条）；`docs/src/entries/tabs/party-committee/governance-overview-tab.js` | `docs/src/entries/tabs/secretary/committee-meeting-tab.js`「支委会场次 N」＝累计存量数（原则11 违例候选） | **并入既有**（本 §4.10 执行层仪表盘 KPI 顶栏；只补判据） |
 | 8 | 两两关系 | 关系图 / 矩阵 | 关系是主体、非时序 | 单一源同第 3 行 `docs/src/components/ui/relation-matrix.js` | 各域自造矩阵（已收，守卫 `server/test/relation-matrix.test.mjs`） | **并入既有**（同第 3 行单一源；只补判据） |
@@ -712,7 +712,7 @@ icon('bell', { className: 'w-4 h-4' })
 
 ### 4.16 组件设计原则
 
-> 与本节 4.1~4.15 既有组件规范互补——既有条目规定组件"长什么样"（规格表），本节记录组件"为什么这样设计"（布局/交互论证与判例）。论证与判例档案见 [DESIGN_METHODOLOGY.md](../evolution/archive/DESIGN_METHODOLOGY.md)。
+> 与本节 4.1~4.15 既有组件规范互补——既有条目规定组件"长什么样"（规格表），本节记录组件"为什么这样设计"（布局/交互论证与判例）。论证与判例档案见 [DESIGN_METHODOLOGY.md](../../../archive/design/DESIGN_METHODOLOGY.md)。
 
 **主页布局：2+1 排布**：上方两列（通知+招募）+ 下方全宽（日历），信息层级清晰。三等分布局不适合信息层级不同的内容——通知和招募是快速浏览型，日历是深度交互型，不应争夺同样的视觉空间。
 
@@ -736,7 +736,7 @@ icon('bell', { className: 'w-4 h-4' })
 
 **生效条件**：导航项可按"角色 × 功能域"两轴正交切分的多角色系统（组织内部管理系统、多岗位后台）。单角色站点、或导航项无法正交切分时，卡片/列表形态仍适用。
 
-> **关联**：最小三成本（[DESIGN_METHODOLOGY.md](../evolution/archive/DESIGN_METHODOLOGY.md) §1.3.1）、H40.1 概念命名守则（扁平化）、外部准则原文（语义 `<a>` / focus-visible；WebFetch：`vercel-labs/web-interface-guidelines`）
+> **关联**：最小三成本（[DESIGN_METHODOLOGY.md](../../../archive/design/DESIGN_METHODOLOGY.md) §1.3.1）、H40.1 概念命名守则（扁平化）、外部准则原文（语义 `<a>` / focus-visible；WebFetch：`vercel-labs/web-interface-guidelines`）
 
 ### 4.18 界面文案（Copy）规范（2026-09-24 立 · 阈值全部来自实测）
 
@@ -801,7 +801,7 @@ icon('bell', { className: 'w-4 h-4' })
 > 同理，**「新界面比老界面字多」不作规则**：按 tab 新旧分组取证时结论随切分阈值摆动（见执行日志），不是一个稳定命题。
 
 > **关联**：§3.3.1 标题语义层级（复述的源头常常是标题层）、§4.16 组件设计原则、
-> [DESIGN_METHODOLOGY.md](../evolution/archive/DESIGN_METHODOLOGY.md)（判据论证）、`docs/help.html`（长文的正规去处）
+> [DESIGN_METHODOLOGY.md](../../../archive/design/DESIGN_METHODOLOGY.md)（判据论证）、`docs/help.html`（长文的正规去处）
 
 ---
 
@@ -841,7 +841,7 @@ icon('bell', { className: 'w-4 h-4' })
    边缘只按 §4.2「边线语义」保留 1px 结构边；状态 / 身份 / 品牌 / 引述改用底色、圆点、徽章或全框。
 
 > **关联**：§4.2 卡片（本表的权威行）· §4.3 输入框单档 · §4.10 数据展示与分页控件 · §5.3 禁止动效 ·
-> 研判见 [DESIGN_METHODOLOGY.md](../evolution/archive/DESIGN_METHODOLOGY.md)
+> 研判见 [DESIGN_METHODOLOGY.md](../../../archive/design/DESIGN_METHODOLOGY.md)
 
 ---
 
@@ -1120,7 +1120,7 @@ icon('bell', { className: 'w-4 h-4' })
 
 ### 4.27 浮窗体例（2026-10-20 立 · 浮窗专项判例沉淀）
 
-> **判例**：`.ctx/logs/archive/2026-10/UI_AUDIT_R3.md` 判例② 与 §三 浮窗清单（34 项）。
+> **判例**：`.ctx/logs/archive/2026-10-AUDITS_MISC.md` 判例② 与 §三 浮窗清单（34 项）。
 > **适用**：`openModal` / `openFormModal` 及 `docs/src/components/ui/modal.js` 承载的全部浮窗；页面内联面板不适用。
 
 | # | 体例 | 硬规则 | Boolean 判据（为真＝违规） |
@@ -1199,7 +1199,7 @@ icon('bell', { className: 'w-4 h-4' })
 
 ### 4.28 筛选形态选择（2026-10-20 立 · 阈值来自名册判例）
 
-> **判例**：`.ctx/logs/archive/2026-10/UI_AUDIT_R3.md` 判例⑥——名册 4 组 chip 约 20 个按钮，390px 占 6–7 行，首屏看不到第一名成员。
+> **判例**：`.ctx/logs/archive/2026-10-AUDITS_MISC.md` 判例⑥——名册 4 组 chip 约 20 个按钮，390px 占 6–7 行，首屏看不到第一名成员。
 
 | 形态 | 何时用 | 何时不用 |
 |---|---|---|

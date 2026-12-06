@@ -2,7 +2,7 @@
 title: "测试验证纪律"
 type: governance
 role: "[工程师]+[AI]"
-last_updated: "2026-12-06"
+last_updated: "2026-12-07"
 status: active
 related_files: [CLAUDE.md, DATA_CONSISTENCY_CHECKLIST.md, content/03_doc_system/OPERATIONS_GUIDE.md, docs/scripts/bump-version.mjs]
 ---
@@ -265,7 +265,7 @@ UI-2 通知点击响应修复时，首次基于"函数名直观判断"将 click 
 
 ## 承载形态守卫（2026-10-20 立）
 
-> **判例**：`.ctx/logs/archive/2026-10/UI_AUDIT_R3.md`（浮窗体例 / 筛选形态 / 承载面）。**规则源**：`DESIGN_SYSTEM.md` §4.27 / §4.28 / §10.7。
+> **判例**：`.ctx/logs/archive/2026-10-AUDITS_MISC.md`（浮窗体例 / 筛选形态 / 承载面）。**规则源**：`DESIGN_SYSTEM.md` §4.27 / §4.28 / §10.7。
 
 **三类守卫应存在（缺一类即视为该域未收口）**
 

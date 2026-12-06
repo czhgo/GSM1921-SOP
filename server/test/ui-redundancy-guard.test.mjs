@@ -1,7 +1,7 @@
 // role: [工程师]+[AI]
 // ui-redundancy-guard.test.mjs — 固定冗余句回归守卫（2026-10-20 界面细化 × 冗余注释清理批）
 //
-// 来源：`.ctx/logs/archive/2026-10/UI_REDUNDANCY_AUDIT.md` 39 条中的 P1 文案组；
+// 来源：`.ctx/logs/archive/2026-10-AUDITS_MISC.md` 39 条中的 P1 文案组；
 //   支书裁定：页头职责副标题全删、内部统计/系统机制词不进界面。
 // 判据：`docs/**`（含 `docs/src/**`）的 HTML / JS / CSS 源码不得再出现下列固定冗余句：
 //   · 组织生活与工作台账（A-01 首页 hero 副标题）

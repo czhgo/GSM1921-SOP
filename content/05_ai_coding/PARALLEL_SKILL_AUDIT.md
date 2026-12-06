@@ -2,9 +2,9 @@
 title: "多代理独立审查操作手册"
 type: methodology
 role: "[工程师]+[AI]"
-last_updated: "2026-11-26"
+last_updated: "2026-12-07"
 status: active
-related_files: [CLAUDE.md, .ctx/logs/archive/2026-10/specs/generalize-parallel-skill-audit/spec.md, .ctx/logs/archive/2026-10/specs/refine-ui-three-lenses/spec.md, .trae/specs/_TEMPLATE/tasks.md]
+related_files: [CLAUDE.md, .ctx/logs/archive/2026-10/specs/generalize-parallel-skill-audit.md#spec, .ctx/logs/archive/2026-10/specs/refine-ui-three-lenses.md#spec, .trae/specs/_TEMPLATE/tasks.md]
 ---
 
 # 多代理独立审查操作手册
@@ -84,7 +84,7 @@ related_files: [CLAUDE.md, .ctx/logs/archive/2026-10/specs/generalize-parallel-s
 - 默认三路，每路一个 skill；skill 必须与审查主题匹配。
 - 同一轮内**禁止重复 skill**；同一 skill 给两个代理会失去独立性。
 - 未确认可用的 skill 只留在 skill 矩阵的「待确认」列，不得写死进提示词。
-- skill 矩阵见 `.ctx/logs/archive/2026-10/specs/generalize-parallel-skill-audit/spec.md` 附录 A。
+- skill 矩阵见 `.ctx/logs/archive/2026-10/specs/generalize-parallel-skill-audit.md#spec` 附录 A。
 
 ### 2.3 并行独立审查
 
@@ -378,7 +378,7 @@ related_files: [CLAUDE.md, .ctx/logs/archive/2026-10/specs/generalize-parallel-s
 | C5 | 选人是假模态 | 焦点可落到遮罩后；body 未锁滚动 | 键盘与移动端操作混乱 |
 | C6 | 行内动作等权 | 「设/改」「改名」「解散」同权重并排 | 危险动作易误触 |
 
-> 共识判据：三项发现由两个及以上 lens 独立指向同一元素，且证据可复核；不是主代理的主观合并。详细证据与验收见 `.ctx/logs/archive/2026-10/specs/harden-mobile-and-primary-actions/`。
+> 共识判据：三项发现由两个及以上 lens 独立指向同一元素，且证据可复核；不是主代理的主观合并。详细证据与验收见 `.ctx/logs/archive/2026-10/specs/harden-mobile-and-primary-actions.md`。
 
 ### 8.3 五项分歧
 
@@ -401,7 +401,7 @@ related_files: [CLAUDE.md, .ctx/logs/archive/2026-10/specs/generalize-parallel-s
 
 ### 8.5 落点与复盘
 
-- **落点**：`.ctx/logs/archive/2026-10/specs/harden-mobile-and-primary-actions/`（`spec.md` / `tasks.md` / `checklist.md`）。
+- **落点**：`.ctx/logs/archive/2026-10/specs/harden-mobile-and-primary-actions.md`（`spec.md` / `tasks.md` / `checklist.md`）。
 - **未选方案**：已裁定项中的冻结列、全部收起、深灰混色、「更多」菜单均记为「已考虑但未采用」，不静默丢弃；D4 活动风采未裁定，留在 Phase 2 选题池。
 - **复盘要点**：
   - AI 容易把分歧折中成「兼顾两方」，人类要的是**明确取舍 + 代价**。
@@ -426,7 +426,7 @@ related_files: [CLAUDE.md, .ctx/logs/archive/2026-10/specs/generalize-parallel-s
 - **逐轮启动，不得四轮同时开。** 每轮单独定题、单独裁定、单独落 spec。
 - 上一轮的裁定未落 spec、未验证完成，不启动下一轮；避免上下文与范围互相污染。
 - 每轮开始前重新产出 skill 矩阵；未确认的 skill 不得写死。
-- skill 矩阵与候选能力边界见 `.ctx/logs/archive/2026-10/specs/generalize-parallel-skill-audit/spec.md` 附录 A。
+- skill 矩阵与候选能力边界见 `.ctx/logs/archive/2026-10/specs/generalize-parallel-skill-audit.md#spec` 附录 A。
 
 ### 9.3 轮次之间的交接
 
@@ -513,7 +513,7 @@ related_files: [CLAUDE.md, .ctx/logs/archive/2026-10/specs/generalize-parallel-s
 
 ## 12. 全局性审查的五问（2026-10-20 立 · 第三轮专项沉淀）
 
-> **判例**：`.ctx/logs/archive/2026-10/UI_AUDIT_R3.md`（浮窗 / 筛选 / 名实）、`.ctx/logs/archive/2026-10/FULLSTACK_AUDIT_R3.md`（数据真值 / 权限 / 迁移）。
+> **判例**：`.ctx/logs/archive/2026-10-AUDITS_MISC.md`（浮窗 / 筛选 / 名实）、`.ctx/logs/archive/2026-10-AUDITS_MISC.md`（数据真值 / 权限 / 迁移）。
 > **用途**：单页审查回答「这页好不好」；五问回答「这个对象在全站是否只有一个说法」。**先跑五问，再进入 §11 三问与视觉评分**；任一问为真，暂停逐页修复，按 §12.2 发起专项。
 
 ### 12.1 五问与 Boolean 条件
@@ -546,8 +546,8 @@ related_files: [CLAUDE.md, .ctx/logs/archive/2026-10/specs/generalize-parallel-s
 
 | 日期 | 报告（判例原文） | 已沉淀去向 |
 |---|---|---|
-| 2026-10-20 | `.ctx/logs/archive/2026-10/UI_AUDIT_R3.md` | `DESIGN_SYSTEM.md` §4.27 浮窗体例 / §4.28 筛选形态选择 / §10.7 承载面唯一性；本文 §12 |
-| 2026-10-20 | `.ctx/logs/archive/2026-10/FULLSTACK_AUDIT_R3.md` | 本文 §12 G-2 / G-5；`TEST_AND_VERIFICATION.md`「承载形态守卫」 |
+| 2026-10-20 | `.ctx/logs/archive/2026-10-AUDITS_MISC.md` | `DESIGN_SYSTEM.md` §4.27 浮窗体例 / §4.28 筛选形态选择 / §10.7 承载面唯一性；本文 §12 |
+| 2026-10-20 | `.ctx/logs/archive/2026-10-AUDITS_MISC.md` | 本文 §12 G-2 / G-5；`TEST_AND_VERIFICATION.md`「承载形态守卫」 |
 | 2026-10-21 | 批次 498 支书裁定（汇报受众 / 可选父键 / 党委入口） | `DATA_MODEL.md` §2.16 受众口径；本文 §11.3 AP-IA-06…08 |
 | 2026-10-21 | 批次 499 支书补充口径（跨组活动落实党小组 / 跨组深参协调） | `SECRETARY_DIRECTIVES.md` P-018；`DATA_MODEL.md` §2.1/§2.3；本文 §11.3 AP-IA-09…10 |
 | 2026-10-21 | 批次 500 十项专项收口（汇报汇总 / 待办归属 / mock 真值 / 生命周期 / 测试分层 / 第五轮审查） | `SECRETARY_DIRECTIVES.md` P-019；`DATA_MODEL.md` §2.16；本文 §11.3 AP-IA-11…15；`.ctx/logs/archive/2026-10/AUDIT_R5_*.md` |
@@ -558,7 +558,7 @@ related_files: [CLAUDE.md, .ctx/logs/archive/2026-10/specs/generalize-parallel-s
 
 ## 13. 三阶段 UI 专项（2026-10-27 立 · 批次 514 沉淀）
 
-> **判例**：`.ctx/logs/archive/2026-10/specs/refine-ui-three-lenses/`（spec / tasks / checklist 三件套）；过程记录 `.ctx/logs/2026-10-EXECUTION_LOG.md` 批次 514。
+> **判例**：`.ctx/logs/archive/2026-10/specs/refine-ui-three-lenses.md`（单文件三节）；过程记录 `.ctx/logs/2026-10-EXECUTION_LOG.md` 批次 514。
 > **用途**：一轮要改很多页、且同时存在「能用 / 不乱 / 好看」三套合理判断时，把整改拆成**三阶段串行**，阶段内部再并行多代理独立审查；阶段之间用门禁隔断，避免三件事一起改、错了不知道错在哪。
 > **与 §11 / §12 的分工**：`PARALLEL_SKILL_AUDIT.md` §11 三问判「该不该存在」，§12 五问判「全站是否只有一个说法」；本节判「同一批页面在可用性、结构密度、视觉与等待三个层面分别怎么落地」，管的是**改动顺序与门禁**，不替代前两节的对象级审查。
 > **模板**：`.trae/specs/_TEMPLATE/tasks.md`（阶段 / Task / 验证三段式，复制后改占位）。
@@ -633,7 +633,7 @@ related_files: [CLAUDE.md, .ctx/logs/archive/2026-10/specs/generalize-parallel-s
 
 | 日期 | 报告（判例原文） | 已沉淀去向 |
 |---|---|---|
-| 2026-10-27 | `.ctx/logs/archive/2026-10/specs/refine-ui-three-lenses/` 三件套 | 本文 §13；`DESIGN_SYSTEM.md` 旧号 49…52；`CASES.md` CASE-DESIGN-026/027 |
+| 2026-10-27 | `.ctx/logs/archive/2026-10/specs/refine-ui-three-lenses.md` 单文件三节 | 本文 §13；`DESIGN_SYSTEM.md` 旧号 49…52；`CASES.md` CASE-DESIGN-026/027 |
 | 2026-10-27 | 批次 514 交接的硬裁定 R1–R10 与 8 项待办（交接文件已在批次 515 按纪律删除） | 硬裁定并入本文 §13.4 / §13.5；未执行项转入 `CLAUDE.md` 乙部 `B-515-5` |
 | 2026-10-27 | `.trae/specs/_TEMPLATE/tasks.md`（三阶段模板） | 本文 §13.2 / §13.3 |
 

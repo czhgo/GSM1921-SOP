@@ -150,8 +150,10 @@ export const GUARDS_FILE_BUDGET = 81; // 批次 707：新增 portable-layout-gua
  *  2026-11-26 批次 642：按 `countTestCases`（静态 `test()` 调用点）实测校准为 **915**；预算口径与 T4 判据同源。
  *  2026-12-06 批次 706：`style-ratchet-guard` 增 `D4b`（文字动作命中区 32/44），+1 → **916**。
  *  2026-12-06 批次 707：新增 `portable-layout-guard` 5 条（数据隔离 / 保留期 / 升级回滚 / 构建黑名单 / 反例自证），
- *    静态实然 **917**；按 917 登记（余量 0）。 */
-export const GUARDS_TEST_BUDGET = 917;
+ *    静态实然 **917**；按 917 登记（余量 0）。
+ *  2026-12-07 批次 708：`doc-lifecycle-guard` 增归档结构 A1–A4 4 条（archive 白名单 / 日志碎片与 specs / 零引用回潮 / 反例），
+ *    静态实然 **921**；按 921 登记（余量 0）。 */
+export const GUARDS_TEST_BUDGET = 921;
 
 const group = (tier, reason, list) => list.map((file) => ({ file, tier, reason }));
 

@@ -484,7 +484,6 @@ const TIMESTAMPS = join(ROOT, '.ctx', 'TIMESTAMPS.md');
 /** 白名单：**有 frontmatter 但无 `last_updated` 字段**的历史归档件（不静默放过；新增须逐条给理由，上限 2） */
 const TIMESTAMPS_SKIP_WHITELIST = [
   '.ctx/logs/archive/2026-10/snapshots/SNAPSHOT_v3_20260502.md', // 快照件用 date / archived_at 表达时点，无 last_updated 字段
-  '.ctx/logs/archive/2026-05-early-EXECUTION_LOG.md', // 归档件用 archived_date 表达时点，无 last_updated 字段
 ];
 /** **无 frontmatter 的 markdown 登记行**：不能靠扩展名混过（`.md` 与「代码 / 样式」不同），须逐条登记理由（上限 12） */
 const TIMESTAMPS_NO_FM_MD_OK = [
@@ -676,7 +675,7 @@ test('S14 可数事实对账：文档里的「枚举 / 计数」必须等于代�
     if (got !== real) problems.push(`【${fact}】${where} 写 ${got}，实然 ${real}${hint ? `（${hint}）` : ''}`);
   };
   // 支部分工模块数**第 4 读**的锚点＝母本 `BRANCH_WORK_MAP.md`（2026-10-01 批次 314 改锚，理由见下方 `eq`）
-  const bwm = read(join(ROOT, 'content', '04_web_design', 'evolution', 'archive', 'BRANCH_WORK_MAP.md'));
+  const bwm = read(join(ROOT, 'archive', 'design', 'BRANCH_WORK_MAP.md'));
   const rs = read(README_SERVER);
   const help = read(HELP);
   const snap = read(SNAPSHOT);

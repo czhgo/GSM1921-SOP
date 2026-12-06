@@ -5,6 +5,7 @@ node_modules/
 .trae/
 .vscode/
 .superpowers/
+.screenshots/
 *.swp
 *.swo
 

@@ -2,7 +2,7 @@
 title: "文件操作纪律"
 type: governance
 role: "[工程师]+[AI]"
-last_updated: 2026-11-03
+last_updated: 2026-12-07
 status: active
 related_files: [CLAUDE.md, content/03_doc_system/OPERATIONS_GUIDE.md, content/04_web_design/data/DATA_MODEL.md]
 ---
@@ -143,6 +143,8 @@ related_files: [CLAUDE.md, content/03_doc_system/OPERATIONS_GUIDE.md, content/04
 **为什么不是"直接删除就行"？** 因为删除是破坏性操作，不可逆性要求删除前先确认三件事：是否可归档恢复（铁律 1）、是否有引用指向（铁律 2）、是否破坏结构完整性（铁律 3）。"直接删除"仅在"文件无引用、无结构价值、无需归档"时成立——而判断这三点恰恰就是三条铁律本身。直接删除不检查，等于把"它真的没有价值"当作不证自明的前提。
 
 **生效条件**：适用于一切文件删除/合并操作；与下文「仓库卫生」的关系：删除铁律是"删除动作"的前置检查，仓库卫生是"清理任务"的完整闭环（含防再生与记录）。
+
+**归档落点**：设计档案 / 已完成计划 / 关于页 → 顶层 `archive/`（见 `archive/README.md`）；历史日志 → `.ctx/logs/archive/`，正文不改写。
 
 ## 架构迁移四步流程（原 insights §5.1）
 
