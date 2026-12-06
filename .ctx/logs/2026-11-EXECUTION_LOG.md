@@ -10,6 +10,15 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 707（2026-12-06）· 根目录便携版 `启动.exe`、数据同级隔离、保留期与升级回滚
+
+- **为什么**：支书长期痛点是「每次都要 AI 启动服务」，要求测试 / 真实部署都能在文件夹里双击；同时追问 exe 垃圾、测试与真实数据隔离、缓存 / 删除内容 / 旧版本会不会撑满 C 盘。形态定为本地 Web 应用，exe 只起服务 ＋ 开浏览器，不做 Electron / 应用商店包。
+- **做法**：Node SEA（24）＋ `postject` 生成 `启动.exe`（88.1MB），兼作脚本运行时（服务端自调用 `.mjs` 透传）；`app/current.txt` ＋ `app/versions/<v>` 只留最近 2 版，依赖共用 `app/node_modules`；数据固定 `data/prod|review`；保留期（日志 14 天 / 备份 7 份 / review 7 天归档重置 / 每月 VACUUM）由 `config/launcher.json` 管；升级先备份、切指针、健康检查、失败回滚指针与库并删除失败版本目录；同版本包拒绝原地覆盖。
+- **拿不准 / 修掉的坑**：① 配置文件被 PowerShell 写出 BOM 时 `JSON.parse` 失败会静默退回 3000，误判「服务已在运行」——启动器读取统一剥 BOM；② 升级健康检查原先用 `spawnSync` 启动常驻服务会永久阻塞——改异步 `spawn`；③ 生产只认个人口令（`D-882`），只设 `LOGIN_PASSWORD` 时首启账号登不进去——首启把口令写成基线账号的个人口令散列（`BASELINE_PASSWORD`）；④ 维护脚本没收到 `config`，自定义保留期不生效——调用同传 config；⑤ 批处理 CRLF 二次转义成 `\r\r\n`——写入前先归一。
+- **读数**：`node deploy/build-portable.mjs` 自检通过（isSea / Node 24.16.0 / abi 137）；`node deploy/smoke-portable.mjs` **7/7**（review 起 / 停 / 重置；prod 起 / 库 / secret / 首启登录 200）；升级 v1→v2 成功切版本；缺目录与坏版本两类失败均回滚成功；`portable-layout-guard` 5/5；`test:daily` **270 全绿**（126.9s）；`doc-consistency + doc-lifecycle + contract-doc` 80/80。
+- **边界**：只监听 `127.0.0.1`；不写注册表、不装系统服务、不需管理员；不做托盘 / 开机自启 / 自动联网更新；业务软删除不自动物理删。余项 `REVIEW_QUEUE B-707-1…8` 按触发做。
+- **未提交规模**：新增 `deploy/{portable/launcher.cjs,build-portable,maintain,update-portable,smoke-portable}`、`server/test/portable-layout-guard.test.mjs`；改 `server/{seed-baseline.js,server.js,test-tier-registry.mjs}`、`content/04_web_design/deploy/DEPLOYMENT_GUIDE.md`、`README.md`、`deploy/README.md`、`.ctx/{ACTIVE_CONTEXT,ENGINEERING_ASSESSMENT,REVIEW_QUEUE,TIMESTAMPS,logs}`。
+
 ## 批次 706（2026-12-06）· 视觉评审缓存根因、今日页过期口径、筛选条填满与全局布局基线
 
 - **为什么**：支书在前端视觉评审中报 6 类不一致（页签打不开 / 点击区小 / 9 月活动常驻今天 / 筛选条留白 / 下位角色条奇怪 / 指标按钮被缩小）。取证发现首因不是新缺陷：`?v=20261120a` 资源被发成一年 `immutable`，704 改 JS/CSS 后浏览器仍用旧模块；新旧模块混用导致页签报“数据无法载入”，旧胶囊与旧收窄样式复现。

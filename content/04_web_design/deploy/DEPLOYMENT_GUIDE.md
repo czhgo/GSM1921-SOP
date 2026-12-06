@@ -3,7 +3,7 @@ title: "部署与对外对接"
 type: design
 role: "[工程师]+[AI]"
 created: 2026-08-19
-last_updated: "2026-11-28"
+last_updated: "2026-12-06"
 status: active
 related_files: [docs/src/data/data-adapter.js, docs/src/data/adapters/api-adapter.js, docs/src/services/core/runtime.js, docs/src/config/deploy.js, docs/src/core/boot/bootstrap.js, docs/src/components/shell/sidebar.js, docs/src/components/shell/header.js, docs/login.html, docs/src/services/core/auth.js, server/server.js, server/app.js, server/db.js, server/routes/auth.js, server/routes/resources.js, server/routes/uploads.js]
 ---
@@ -76,6 +76,57 @@ related_files: [docs/src/data/data-adapter.js, docs/src/data/adapters/api-adapte
 **生产多支部口径**：一实例一支部；多支部需先完成服务端读过滤或显式设置 `ALLOW_MULTI_BRANCH=1`。默认不设该开关。
 
 `deploy/doctor.mjs` 会按档位核 `APP_ENV` / `LOGIN_PASSWORD`，并只读 SQLite 打印支部数；`deploy/smoke.mjs` 打印预期档位并照旧检查 `health` 与登录。环境模板见 `deploy/env.production.example`。
+
+### 2.4 便携版：根目录双击 `启动.exe`（本地 Web 应用）
+
+**定位**：最终产品形态是**网页应用**，不是应用商店安装包。`启动.exe` 只做三件事：起本地 Node 服务、打开默认浏览器、把停止 / 重置 / 升级做成命令行开关；页面与接口仍在 `docs/` 与 `server/`，不塞进 exe。exe 同时兼作脚本运行时（服务端迁移脚本会以自身进程执行 `.mjs`，启动器负责透传）。
+
+**目录布局**（全部相对 `启动.exe` 所在目录，可整体拷到任意盘 / U 盘）：
+
+| 路径 | 内容 | 是否随升级改变 |
+|---|---|---|
+| `启动.exe` | SEA 启动器（自带 Node 运行时） | 仅换启动器时替换 |
+| `app/current.txt` | 当前版本号（单一指针） | 升级时切指针 |
+| `app/versions/<版本>/` | `docs` + `server`（不含测试 / 依赖 / 数据） | 升级新增，保留最近 2 版 |
+| `app/node_modules/` | 生产依赖（各版本共用，父目录解析） | 依赖升级时替换 |
+| `data/prod/` | 真实库 `data.db`、`uploads`、`logs`、`backups`、`cache`、`secret.env` | **升级不动** |
+| `data/review/` | 测试库 `data.review.db` 与同结构目录 | **升级不动** |
+| `config/launcher.json` | 端口、保留期、容量告警阈值 | 升级不动 |
+| `tools/` | `maintain.mjs`（清理）/ `update-portable.mjs`（升级） | 随包更新 |
+
+**数据隔离**：生产档只写 `data/prod`，测试档只写 `data/review`；测试入口是 `启动测试版.cmd`（`--review`，缺省 3100 端口）。两档不共用库、不共用附件目录。旧库迁移必须显式 `启动.exe --migrate-legacy`，默认只提示不搬。
+
+**垃圾与容量控制**（默认值写在 `config/launcher.json`，每次启动执行一次维护）：
+
+| 项 | 默认 | 行为 |
+|---|---|---|
+| 启动日志 | 14 天 / 单库 20MB | 超期或超量先删最旧；日志只记启动 / 维护 / 错误 |
+| 数据库备份 | 7 份 | 超出删最旧；升级前另存 `pre-update-<时间>` |
+| 旧版本 | 2 个 | 升级后删更早的 `app/versions/*`，不动 `data/` |
+| review 数据 | 7 天 | 到期归档到 `data/review/backups/review-reset-<时间>` 后重建空库 |
+| 数据库空间 | 每月一次 | `VACUUM` ＋ WAL checkpoint；退出时 checkpoint(TRUNCATE) |
+| 容量告警 | 数据 500MB / 附件 2GB | 超阈值只告警，不自动删业务数据 |
+
+**业务数据不做自动物理删除**：软删除 / 归档由业务规则保留；便携版的清理只针对日志、备份、缓存、旧版本与测试库。
+
+**首启登录**：生产档首次启动生成随机口令，写入 `data/prod/secret.env` 与 `data/prod/首启登录.txt`（学号 `9000000001` 起，角色账号 `9000000002`–`9000000007`）。生产档按 `D-882` 只认个人口令，因此首启会把这枚口令写成各基线账号的个人口令散列；正式使用前逐个改成真实学号与个人口令。
+
+**升级**：`启动.exe --update <更新包.zip>`。顺序为「停服务检查 → 备份库 → 解包到新版本目录 → 切 `current.txt` → 起服务健康检查 → 失败回滚指针与库」。旧版本保留 2 个，稳定后可手动删除更早目录。
+
+**常用命令**：
+
+| 命令 | 作用 |
+|---|---|
+| 双击 `启动.exe` | 生产档起服务并打开浏览器（缺省 `http://127.0.0.1:3000`） |
+| 双击 `启动测试版.cmd` | 测试档（`data/review`，3100） |
+| 双击 `停止服务.cmd` 或 `启动.exe --stop` | 停服务（先 SIGTERM，超时再强制结束） |
+| `启动.exe --reset-review` | 归档并重置测试数据（服务运行中拒绝执行） |
+| `启动.exe --update <zip>` | 升级并健康检查 / 自动回滚 |
+| `启动.exe --version` | 打印启动器 / 应用版本、端口、根目录、运行档 |
+
+**边界与不做的事**：只监听 `127.0.0.1`（不对外开端口）；不写注册表、不装服务、不需要管理员权限；不做托盘与开机自启（需要时用系统「启动」文件夹放快捷方式）；不做自动联网更新（更新包离线分发）；代码签名与浏览器自身缓存清理不在本版范围。
+
+**构建与冒烟**（开发机执行）：`node deploy/build-portable.mjs` 生成 `dist/portable/<版本>/` 与 zip；`node deploy/smoke-portable.mjs` 真机跑 review 起停 / 重置 / prod 首启登录。静态守卫见 `server/test/portable-layout-guard.test.mjs`。
 
 ---
 

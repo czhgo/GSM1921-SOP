@@ -226,7 +226,7 @@ related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-sy
 | `CASE-DATA` | 001 | 002 | `design-system/CASES.md` 文末分区 |
 | `CASE-AI` | 013 | 014 | `content/05_ai_coding/CASES.md` |
 | `H` | 100 | 110 | 甲部十位一桶；桶内子号续写（H20 现行止于 H20.6，下一子号 H20.7） |
-| `D` | 958 | 959 | 本批落 `D-958` 后顺延；跨月不断号 |
+| `D` | 959 | 960 | 本批落 `D-959` 后顺延；跨月不断号 |
 | `B` | 批次内序号 | 随批次 | `H50.1`：闭环即删行，号不复用 |
 | `L` | 随上线项 | 随上线项 | 定义只在 `EA §四`；其他文件只引用 |
 

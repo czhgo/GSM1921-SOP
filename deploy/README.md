@@ -2,7 +2,7 @@
 title: "部署与运维脚本索引（deploy/）"
 type: index
 role: "[工程师]+[运维执行人]"
-last_updated: 2026-11-09
+last_updated: 2026-12-06
 status: active
 ---
 
@@ -49,6 +49,11 @@ status: active
 | [nginx.sample.conf](nginx.sample.conf) | 反向代理样例：含上传体积与 `/src/config/deploy.js` 单独放行的两条硬要求 | 需要域名 / HTTPS 反代时复制改名 | 413 或「关于」页部署形态判错，先查这两条硬要求 | 指针 → `DEPLOYMENT_GUIDE` 附录 A.2 第 10 / 11 条 |
 | [env.production.example](env.production.example) | 生产环境变量模板：APP_ENV / 口令 / 库与附件路径 / 播种开关 | 手写 systemd 或计划任务时对照 | 变量没生效先确认由进程管理器注入（`server/` 不读 `.env`） | 指针 → `README-server.md §5.3` |
 | [verify-linux.sh](verify-linux.sh) | 容器可验证项一键验证：shell 语法 → doctor → 起服务 → smoke --login → preflight --strict → package（含包内断言） | CI（`.github/workflows/daily.yml` 的 `deploy-verify` job）与本地 Linux 复核 | 哪一步 `✖` 就停在哪一步；临时库/临时 uploads/临时包都在 `mktemp -d` 里，退出即清理 | 本文件「容器可验证 / 仅真机可验证」节 |
+| [build-portable.mjs](build-portable.mjs) | 构建根目录便携版：`docs`+`server` 进 `app/versions/<版本>`、SEA 生成 `启动.exe`、依赖共用、出 zip | 发便携版时（`node deploy/build-portable.mjs`） | 构建日志的 SEA 自检行；`dist/portable/` 下目录可直接双击验证 | 指针 → `DEPLOYMENT_GUIDE §2.4` |
+| [smoke-portable.mjs](smoke-portable.mjs) | 便携版真机冒烟：review 起停 / 重置，prod 起服务 / 首启登录 / 停止 | 每次构建便携版后（`node deploy/smoke-portable.mjs`） | 每条 `✖` 的名称与读数；日志在 `data/<mode>/logs` | 指针 → 脚本头注 |
+| [maintain.mjs](maintain.mjs) | 便携版维护：日志 / 备份 / 旧版本按保留期清理，review 到期归档重置，每月 VACUUM 与容量告警 | 启动器每次启动自动调用；也可手动 `node deploy/maintain.mjs` | 维护只在失败时告警且不阻断启动；看 `data/<mode>/logs` | 指针 → `DEPLOYMENT_GUIDE §2.4` 保留期表 |
+| [update-portable.mjs](update-portable.mjs) | 便携版升级：停服检查 → 备份库 → 解包新版本 → 切 `current.txt` → 健康检查 → 失败回滚 | `启动.exe --update <zip>` 调用 | 回滚日志 `已回滚 current` / `已恢复更新前数据库备份` | 指针 → `DEPLOYMENT_GUIDE §2.4` 升级节 |
+| [portable/launcher.cjs](portable/launcher.cjs) | 便携版启动器源码（SEA 主程序）：起服务 / 开浏览器 / 停止 / 重置 / 升级 / 脚本透传 | 改启动行为时；由 `build-portable.mjs` 编译进 `启动.exe` | `启动.exe --version` 先核对根目录 / 端口 / 档位，再看 `data/<mode>/logs` | 指针 → 文件头注与 `DEPLOYMENT_GUIDE §2.4` |
 
 > ⚠ `install.sh` / `update.sh` / `install.ps1` 的头注均声明「未在真机执行过」——**首次务必在测试机逐条核对输出**，再用于正式实例。
 > 批次 607 起：`install.sh` / `update.sh` 的 `*_NO_SERVICE=1` 演练档在 CI `install-linux` job 真跑（装 → 起服 200 → 换版本 → 再 200）；`install.ps1 -SkipTask` 在 Windows 本机真跑。systemd / useradd / cron / 反代仍属「仅真机」。

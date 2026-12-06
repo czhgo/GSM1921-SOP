@@ -31,6 +31,7 @@
 import { randomBytes } from 'node:crypto';
 import { DEFAULT_BRANCH_ID } from '../docs/src/core/domain/constants.js';
 import { isProductionEnv } from './env.js';
+import { hashPassword } from './security/password.mjs';
 const BASELINE_BRANCH = {
   id: DEFAULT_BRANCH_ID,
   name: '光华管理学院本科生党支部',
@@ -116,6 +117,16 @@ const insertRow = (db, table, row) =>
   db.prepare(`INSERT OR IGNORE INTO ${table} (id, data) VALUES (?, ?)`).run(row.id, JSON.stringify(row));
 
 /**
+ * 便携版首启：把启动器生成的口令写成个人口令散列（`D-882`：生产只认个人密码）。
+ * 仅当环境变量 `BASELINE_PASSWORD` 存在时生效；普通部署不设该变量，行为不变。
+ */
+function withBaselinePassword(row) {
+  const password = process.env.BASELINE_PASSWORD;
+  if (!password) return row;
+  return { ...row, passwordHash: hashPassword(password) };
+}
+
+/**
  * 补最小组织基线（幂等）。
  * @param {import('better-sqlite3').Database} db
  * @returns {{branch:boolean, partyStaff:boolean}} 本次**实际补了**哪几项（都为 false ⇒ 本来就有，未动）
@@ -133,7 +144,7 @@ export function seedBaseline(db) {
   const hasPartyStaff = db.prepare('SELECT data FROM users').all()
     .some((r) => { try { return JSON.parse(r.data).role === 'party-staff'; } catch { return false; } });
   if (!hasPartyStaff) {
-    insertRow(db, 'users', partyStaffRow());
+    insertRow(db, 'users', withBaselinePassword(partyStaffRow()));
     done.partyStaff = true;
   }
 
@@ -151,7 +162,7 @@ export function seedBaseline(db) {
     for (const spec of BASELINE_ROLE_ACCOUNTS) {
       if (existing.has(spec.role)) continue;
       const row = roleAccountRow(spec);
-      insertRow(db, 'users', row);
+      insertRow(db, 'users', withBaselinePassword(row));
       created.push(row);
     }
     if (created.length) {

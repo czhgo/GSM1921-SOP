@@ -79,6 +79,7 @@ npm start                                                  # ③ 启动服务
 - **三步走**：clone（或直接用 `node deploy/package.mjs` 打好的发布包）→ 替换数据与配置（入口见下文「换组织」的替换入口总表）→ 部署到自己的机器（**一键 `deploy/install.sh` / `install.ps1`**；装完跑 `node deploy/doctor.mjs` 自检并告诉你还差什么）。详见 [server/README.md](server/README.md) 与包内自动生成的 `DEPLOY.md`。
 - **空库起步**：首启空库会自动建立组织基线——**党委账号 1 名 ＋ 支部骨架，不带任何成员名单**；真实使用建议 `?reset=init` 或 `DISABLE_SEED=1 npm start`，再用**页面**录入名册 / 导入自我描述 / 写组织信息，**不要手改任何数据文件**。
 - **上公网**（域名 / HTTPS / nginx 反代）见 [部署指南](content/04_web_design/deploy/DEPLOYMENT_GUIDE.md) 与 [deploy/](deploy/) 一键安装包；打包、安装、更新、体检脚本各自何时用、失败看哪，见 [deploy/README.md](deploy/README.md)。
+- **本地便携版（不需要命令行）**：`node deploy/build-portable.mjs` 生成 `dist/portable/<版本>/`，把整个目录拷到任意位置，双击 `启动.exe` 即起本地服务并打开浏览器；测试用 `启动测试版.cmd`（数据在 `data/review`，不碰真实数据）。数据、日志、备份、旧版本都在同一目录且各有保留期，升级只换 `app/`；做法与边界见[部署指南 §2.4](content/04_web_design/deploy/DEPLOYMENT_GUIDE.md)。
 
 ---
 

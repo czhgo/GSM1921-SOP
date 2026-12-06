@@ -2,7 +2,7 @@
 title: "支书评议队列"
 type: audit_report
 role: "[工程师]+[AI]"
-last_updated: "2026-12-05"
+last_updated: "2026-12-06"
 status: active
 layer: reference
 related_files: [CLAUDE.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/logs/]
@@ -75,6 +75,14 @@ related_files: [CLAUDE.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/logs/]
 | B-541-6 | `L-17` SQLite JSON 宽表、无跨表外键、无业务字段索引 | 任一表行数接近万行，或真机出现慢查询读数（E1 类）时启动 `MIGRATIONS v2` 与索引评估；平时只登记 | `.ctx/ENGINEERING_ASSESSMENT.md §一 阻断级风险 5`；`server/README.md §部署前必知限制 #2` |
 | B-541-7 | `L-18` 单一源组件出口仍有零星散件（徽章 / 选择器等） | 下次改动到该组件域时同批收敛（一改具改）；未动到的散件不提前合并 | `.ctx/ENGINEERING_ASSESSMENT.md §3.3 复核保留` |
 | B-703-9 | 大面积浅底（`bg-amber-50` / `bg-blue-50` 块容器）是否改中性底 | 支书 2026-12-06：浅底若设计得当是好的，警惕大面积铺色；本批不改，待「大面积色块清单 ＋ 截图」后再裁（徽章 / 按钮保留） | 同上 §三；`D-957` |
+| B-707-1 | 便携版 `启动.exe` 代码签名与 SmartScreen 提示 | 首次对外分发（拷给非开发人员）前；触发时补证书与签名步骤，否则 Windows 会提示未知发布者 | `D-959`；`DEPLOYMENT_GUIDE §2.4` |
+| B-707-2 | 便携版自动更新与更新包校验 | 支书要求「网页 / 客户端一键检查更新」时；须同时加更新包哈希 / 签名校验与失败提示，当前只做离线 `--update <zip>` | `D-959`；`deploy/update-portable.mjs` |
+| B-707-3 | 托盘 / 开机自启 / 关窗后继续运行 | 支书要求「关掉浏览器也不停服务」时；当前关闭窗口即停服务，开机自启按文档用系统「启动」文件夹 | `D-959`；`deploy/portable/launcher.cjs` |
+| B-707-4 | 便携版每日定时备份与异地副本 | 真实生产数据开始录入后；当前只在升级 / 重置前备份，需补 Windows 计划任务与备份目录副本策略 | `D-959`；`deploy/maintain.mjs` |
+| B-707-5 | 浏览器自身缓存与 C 盘占用说明 | 用户反馈 C 盘紧张时；应用只清自己的 `data/<mode>/cache`，浏览器缓存需在浏览器内清理，文档给入口即可 | `D-959`；`DEPLOYMENT_GUIDE §2.4` |
+| B-707-6 | 构建机 `.browsers`（约 568MB）与旧 `dist/` 清理 | 下一次构建机磁盘清理日；测试浏览器与历史发布包不属于产品包，不影响用户端 | `deploy/build-portable.mjs` 排除规则 |
+| B-707-7 | 业务软删除 / 归档记录的物理清理 | 支书确定业务保留期后；当前产品明确不自动物理删业务数据，只清日志 / 备份 / 缓存 / 旧版本 / 测试库 | `D-959`；`DEPLOYMENT_GUIDE §2.4` |
+| B-707-8 | 旧库迁移到 `data/prod` 前的演示数据核验 | 首次把既有 `server/data.db` 迁入便携版时（`--migrate-legacy`）；先核库内是否有演示种子，有则按空库起步 | `deploy/portable/launcher.cjs::copyLegacy` |
 
 > **2026-11-22 `D-912` 复核**：`B-541-2/4/6/7` 触发条件均未到，保持登记、不提前开工。`B-541-10` **作废**：复查 `server/package.json` 全部为 `node scripts/*.mjs` 调用，无 PowerShell / Windows 专有语法；表达式索引已并入 `B-541-6`。
 >

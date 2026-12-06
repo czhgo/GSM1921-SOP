@@ -112,7 +112,7 @@ export const DAILY_TEST_BUDGET = 267; // 批次 650：security-hardening +4（�
  *  2026-11-21 批次 587：新增 `status-palette-text-guard` / `badge-single-source-guard` / `button-height-guard`，实然 124 文件；按 124 登记（差 0）。
  *  2026-11-21 批次 589：新增 `todo-derive-instrument-guard`（派生兜底仪表 / 7 类对账全绿），实然 127 文件；按 127 登记（差 0）。
  *  2026-11-21 批次 591–595：新增 `form-field-guard` / `open-items-guard` / `bom-and-eol-guard` / `evidence-hygiene-guard`，实然 129 文件；按 129 登记（差 0）。 */
-export const GUARDS_FILE_BUDGET = 80;
+export const GUARDS_FILE_BUDGET = 81; // 批次 707：新增 portable-layout-guard（便携版目录 / 保留期 / 升级回滚静态守卫），实然 81。
 
 /** guards 静态 `test(` / `it(` 调用点预算
  *  2026-11-08 波次 A：实测 788 断言，按 791 登记（断言留 3 条余量）。
@@ -148,8 +148,10 @@ export const GUARDS_FILE_BUDGET = 80;
  *    ⇒ 实测 **906**；按 906 登记（余量 0）。
  *  2026-11-24 批次 612：`id-uniqueness` 增 1 条反例（DOM id 白名单不得吞掉实体 id），实测 **907**；按 907 登记（余量 0）。
  *  2026-11-26 批次 642：按 `countTestCases`（静态 `test()` 调用点）实测校准为 **915**；预算口径与 T4 判据同源。
- *  2026-12-06 批次 706：`style-ratchet-guard` 增 `D4b`（文字动作命中区 32/44），+1 → **916**。 */
-export const GUARDS_TEST_BUDGET = 916;
+ *  2026-12-06 批次 706：`style-ratchet-guard` 增 `D4b`（文字动作命中区 32/44），+1 → **916**。
+ *  2026-12-06 批次 707：新增 `portable-layout-guard` 5 条（数据隔离 / 保留期 / 升级回滚 / 构建黑名单 / 反例自证），
+ *    静态实然 **917**；按 917 登记（余量 0）。 */
+export const GUARDS_TEST_BUDGET = 917;
 
 const group = (tier, reason, list) => list.map((file) => ({ file, tier, reason }));
 
@@ -314,6 +316,8 @@ export const TEST_TIERS = [
     // 2026-11-21 批次 593：文件头 BOM 唯一性 ＋ frontmatter 锚点
     'bom-and-eol-guard.test.mjs',
     // 2026-11-21 批次 595：证据库准入（只存被引用的读数，禁截图 / 压缩包）
+    // 2026-12-06 批次 707：便携版目录 / 数据隔离 / 保留期 / 升级回滚（根目录启动.exe）
+    'portable-layout-guard.test.mjs',
   ]),
 
   // ── precommit · 非核心域回归（提交前 / 发布前覆盖；进 daily 会拖长日常）─────

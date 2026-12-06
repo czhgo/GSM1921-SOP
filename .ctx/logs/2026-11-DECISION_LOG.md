@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-958`，共 132 条**；下一条自 **`D-959`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-959`，共 133 条**；下一条自 **`D-960`**。
 
 ## 本月目录（2026-11）
 
@@ -152,6 +152,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 工作台信息盘点先行；主卡统一「待办 / 动态」；主从双栏仅六台概况；演示档日历按演示今天派生 | `D-956` | 2026-12-06 | 已落（批次 704） |
 | Q6 改为禁止任意 12/13px 字号（必须落命名档）；浅底保留待专项 | `D-957` | 2026-12-06 | 已落（批次 704 续） |
 | 视觉评审先修缓存根因（review no-store）；今日页过期口径、筛选条填满、文字动作命中区、SD-607 全局布局基线 | `D-958` | 2026-12-06 | 已落（批次 706） |
+| 便携版：根目录 `启动.exe`（SEA）＋ 版本目录 / `current`；数据 `data/prod|review` 隔离；保留期与升级回滚 | `D-959` | 2026-12-06 | 已落（批次 707） |
 
 ## D-955 2026-12-05 — 工作概况分角色：六台独立版式、支书纳入下位待办、支书先行落地
 
@@ -1233,7 +1234,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-958`**（共 **132** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-959`**（共 **133** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 
@@ -1399,4 +1400,20 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **未选**：直接 bump `?v=`（会污染发布戳）；把筛选条改单行（支书接受两排，只要填满）；手工置顶 / 隐藏（需后端字段，另批）；把指标卡改回按内容收窄（`D-898` 已作废）。
 > **读数**：`module-load E4`（10 页签）＋ `E9`；`today-summary` 9/9；`filter-row` 18/18；`style-ratchet + test-tier` 110/110；`work-overview-layers` 11/11；1103 视口 4 卡 245px。
 > **落点**：`server/app.js`；`docs/src/{styles.css,services/governance/today-summary.js,entries/tabs/today/today-tab.js,components/governance/views/work-overview-secretary.js}`；`server/test/{module-load,today-summary,filter-row,style-ratchet-guard,work-overview-layers}.test.mjs`；`content/04_web_design/design-system/{DS_03,DS_04,DS_06}.md`；`content/05_ai_coding/{CONTEXT_MANAGEMENT,UI_REVIEW_CHECKLIST,TEST_AND_VERIFICATION}.md`；`CLAUDE.md`；`NUMBERING_REGISTRY.md`；`.ctx/{ACTIVE_CONTEXT,TIMESTAMPS,logs}`。
+
+## D-959 2026-12-06 — 便携版形态：根目录 `启动.exe` ＋ 版本目录 ＋ 数据同级隔离 ＋ 有上限的垃圾保留期（批次 707）
+
+> **评议 → 裁定 → 落点**：支书指出长期痛点是「每次都要 AI 帮忙启动服务」，要求测试 / 真实部署都能在本地文件夹直接双击；同时追问 exe 是否产生垃圾、测试与真实数据如何隔离、缓存 / 删除内容 / 旧版本会不会把 C 盘撑满。支书明确「最终产品形态是网页应用，不是应用商店 App」，具体形态由 AI 定夺。
+> - **形态**：本地 Web 应用。`启动.exe` 只做「起 Node 服务 ＋ 开默认浏览器 ＋ 停止 / 重置 / 升级开关」，页面与接口仍在 `docs` / `server`，不做 Electron、不塞进 exe。
+> - **运行时**：Node 官方 SEA（Node 24）＋ `postject` 注入；exe 兼作脚本运行时，服务端迁移脚本调用自身 `.mjs` 时由启动器透传。
+> - **目录**：`app/current.txt` ＋ `app/versions/<版本>`（保留最近 2 版）＋ 共用 `app/node_modules`；数据固定 `data/prod` 与 `data/review`，升级不动 `data/`。
+> - **隔离**：生产 3000、测试 3100；测试入口 `启动测试版.cmd`；两档不共库、不共附件；旧库迁移必须显式 `--migrate-legacy`。
+> - **垃圾控制**：日志 14 天 / 20MB、备份 7 份、旧版本 2 个、review 7 天归档重置、每月 VACUUM、退出 WAL checkpoint；业务软删除与归档**不自动物理删**；容量阈值只告警（数据 500MB / 附件 2GB）。
+> - **首启登录**：生产档生成随机口令写 `secret.env` 与 `首启登录.txt`；按 `D-882` 生产只认个人密码，因此首启把口令写成基线账号（党委 1 ＋ 角色 6）的个人口令散列，正式使用前逐个改真实学号与口令。
+> - **升级**：停服检查 → 备份库 → 解包新版本 → 切 `current.txt` → 健康检查 → 失败回滚指针与库、删除失败版本目录；同版本包拒绝原地覆盖；健康检查必须异步 `spawn`（常驻服务用 `spawnSync` 会永久阻塞）。
+> - **安全边界**：只监听 `127.0.0.1`；不写注册表、不装系统服务、不需管理员；不做托盘 / 开机自启 / 自动联网更新（离线 `--update <zip>`）。
+> - **Harness**：`config/launcher.json` 读取容忍 UTF-8 BOM（否则静默退回默认端口并误判「服务已在运行」）；新增静态守卫 `portable-layout-guard`（数据隔离 / 保留期 / 升级回滚 / 构建黑名单 / 反例自证）。
+> **未选**：Electron / 应用商店安装包（支书明确产品是网页应用）；把应用整体塞进单个 exe（无法增量升级、每次全量重打包）；数据写系统用户目录（支书要求与 exe 同级，便于整体拷走）；自动删除业务数据（有误删风险）；生产继续允许共享口令（与 `D-882` 冲突）。
+> **读数**：构建 `启动.exe` **88.1MB**，`--version` 自检通过（isSea / Node 24.16.0 / abi 137）；`smoke-portable` **7/7**（review 起停、review 重置、prod 起服务 / 库 / secret / 首启登录 200）；升级 v1→v2 成功切成新版本；缺版本目录与坏版本两类失败均自动回滚指针与库；`portable-layout-guard` 5/5；`test:daily` **270 全绿**（126.9s）。
+> **落点**：`deploy/portable/launcher.cjs`；`deploy/{build-portable,maintain,update-portable,smoke-portable}.mjs`；`server/seed-baseline.js`（`BASELINE_PASSWORD` 写个人口令散列）；`server/server.js`（绑 `127.0.0.1`、退出 WAL checkpoint）；`server/test/{portable-layout-guard.test.mjs,test-tier-registry.mjs}`；`content/04_web_design/deploy/DEPLOYMENT_GUIDE.md §2.4`；`README.md`；`deploy/README.md`；`.ctx/{ACTIVE_CONTEXT,REVIEW_QUEUE,TIMESTAMPS,logs}`。
 

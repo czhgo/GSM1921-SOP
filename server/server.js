@@ -31,7 +31,7 @@ console.log(formatRunModeLine({ production: isProductionEnv(), demoSeedEnabled: 
 enforceSingleBranch(db);
 db.close();
 const app = createApp({ dbPath: DB_PATH });
-const httpServer = app.listen(PORT, () => console.log(`[server] 光华党支部管理引擎后端已启动: http://localhost:${PORT}`));
+const httpServer = app.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`[server] 光华党支部管理引擎后端已启动: http://${process.env.HOST || '127.0.0.1'}:${PORT}`));
 // 定时任务（部署文档 §六.4）：每日 03:00 批量上报 + 每 10 分钟会议提醒扫描
 startScheduler(app.locals.db);
 
@@ -114,6 +114,7 @@ for (const sig of ['SIGTERM', 'SIGINT']) {
     }, 5000);
     timer.unref();
     httpServer.close(() => {
+      try { app.locals.db.pragma('wal_checkpoint(TRUNCATE)'); } catch (_) { /* WAL 已清：忽略 */ }
       try { app.locals.db.close(); } catch (_) { /* 库已关：忽略 */ }
       console.log('[server] 已关闭 HTTP 监听与数据库，退出。');
       process.exit(0);
