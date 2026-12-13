@@ -46,7 +46,7 @@ status: active
 | [verify-templates.mjs](verify-templates.mjs) | 部署模板**契约机检**（批次 647）：systemd unit 内联段 / nginx 反代两条硬要求 / 备份 cron / logrotate / 备份定时器的必填项 | 改 `install.sh`、`nginx.sample.conf`、`backup-cron.example`、`logrotate.sample.conf` 之后，以及每次 CI（已并入 `verify-linux.sh` 第 ⑦ 步） | 每条 `·` 指名缺哪一项；退出码 1 即不满足 | 指针 → 脚本头注「只做静态契约，不等于 `systemd-analyze verify` / `nginx -t`」 |
 | [logrotate.sample.conf](logrotate.sample.conf) | 日志轮转模板（批次 647）：`server/backups/backup.log` 与 nginx 访问 / 错误日志 | 备份日志只增不减时；装到 `/etc/logrotate.d/gsm1921` | 改完跑 `node deploy/verify-templates.mjs` | 指针 → 文件头注「journald 自管进程日志」 |
 | [doctor.mjs](doctor.mjs) | 只读自检：逐项印「已就绪 / 缺什么 / 下一步」，不改任何文件 | 安装前预检、排障、交接前体检 | 每项的 `👉 下一步`（通常是一条可复制命令或一个网址） | 指针 → 脚本头注；判据随 `DEPLOYMENT_GUIDE` 更新 |
-| [nginx.sample.conf](nginx.sample.conf) | 反向代理样例：含上传体积与 `/src/config/deploy.js` 单独放行的两条硬要求 | 需要域名 / HTTPS 反代时复制改名 | 413 或「关于」页部署形态判错，先查这两条硬要求 | 指针 → `DEPLOYMENT_GUIDE` 附录 A.2 第 10 / 11 条 |
+| [nginx.sample.conf](nginx.sample.conf) | 反向代理样例：含上传体积与 `/src/core/config/deploy.js` 单独放行的两条硬要求 | 需要域名 / HTTPS 反代时复制改名 | 413 或「关于」页部署形态判错，先查这两条硬要求 | 指针 → `DEPLOYMENT_GUIDE` 附录 A.2 第 10 / 11 条 |
 | [env.production.example](env.production.example) | 生产环境变量模板：APP_ENV / 口令 / 库与附件路径 / 播种开关 | 手写 systemd 或计划任务时对照 | 变量没生效先确认由进程管理器注入（`server/` 不读 `.env`） | 指针 → `README-server.md §5.3` |
 | [verify-linux.sh](verify-linux.sh) | 容器可验证项一键验证：shell 语法 → doctor → 起服务 → smoke --login → preflight --strict → package（含包内断言） | CI（`.github/workflows/daily.yml` 的 `deploy-verify` job）与本地 Linux 复核 | 哪一步 `✖` 就停在哪一步；临时库/临时 uploads/临时包都在 `mktemp -d` 里，退出即清理 | 本文件「容器可验证 / 仅真机可验证」节 |
 | [build-portable.mjs](build-portable.mjs) | 构建根目录便携版：`docs`+`server` 进 `app/versions/<版本>`、SEA 生成 `启动.exe`、依赖共用、出 zip | 发便携版时（`node deploy/build-portable.mjs`） | 构建日志的 SEA 自检行；`dist/portable/` 下目录可直接双击验证 | 指针 → `DEPLOYMENT_GUIDE §2.4` |
@@ -71,7 +71,7 @@ status: active
 | package | `node deploy/package.mjs` ＋ 断言包内无 `data.db` / `uploads` / `test` | 目标机 `npm ci --omit=dev` 后的可启动性 |
 | install.sh | `INSTALL_NO_SERVICE=1` 演练档：预检 → 目录 → `npm ci` → 环境文件（CI `install-linux` job） | `useradd` 建系统账号、`rsync` 落 `/opt`、systemd 单元 `enable --now`、`/etc/cron.d` 每日备份 |
 | update.sh | `UPDATE_NO_SERVICE=1` 演练档：备份 → 替换 `docs/`+`server/` → 依赖（CI `install-linux` job 二次核对 200） | 停服 → 起服的整链切换（含回滚与 `systemctl`） |
-| nginx / 证书 | — | 反代两条硬要求（10m 体积上限、`/src/config/deploy.js` 单独放行）与 HTTPS |
+| nginx / 证书 | — | 反代两条硬要求（10m 体积上限、`/src/core/config/deploy.js` 单独放行）与 HTTPS |
 
 - **本轮（波次 D）部署项评分上限 77**：以上「容器可验证」列全绿也只能证到 77。
 - **要到 80 必须在测试机上完成「仅真机」列**：`install.sh` 全链一次、`update.sh` 一次换版本演练、反代 + HTTPS 各一次；读数与证据存 `.ctx/evidence/`。

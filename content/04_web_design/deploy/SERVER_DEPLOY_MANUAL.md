@@ -3,7 +3,7 @@ title: "服务器部署操作手册（支书版）"
 type: design
 role: "[支书]+[运维执行人]"
 created: 2026-10-07
-last_updated: 2026-10-07
+last_updated: 2026-12-13
 status: active
 related_files: [deploy/package.mjs, deploy/install.sh, deploy/doctor.mjs, deploy/smoke.mjs, content/04_web_design/deploy/DEPLOYMENT_GUIDE.md]
 ---

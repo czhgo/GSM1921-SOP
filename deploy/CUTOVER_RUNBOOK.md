@@ -257,6 +257,6 @@ node scripts/data/rebuild-demo.mjs --mode baseline --out <新库>
 | 1 | 安装全链 | `sudo bash deploy/install.sh` | ①–⑦ 无 `✖`；`systemctl is-active gsm1921` = `active`；`curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/login.html` = `200` | 日期 / 机器 / 退出码 |
 | 2 | 服务账号与目录 | `id gsm1921` · `ls -ld /opt/gsm1921 /opt/gsm1921/server/uploads` | 账号存在；两个目录 owner = `gsm1921`；uploads 可写（`sudo -u gsm1921 touch /opt/gsm1921/server/uploads/.probe` 成功） | owner 读数 |
 | 3 | 更新切换 | `sudo bash deploy/update.sh <新包目录>` | 备份目录生成；`systemctl is-active gsm1921` = `active`；`/login.html` = `200`；`journalctl -u gsm1921 -n 20` 无 `⛔` | 备份路径 / 退出码 |
-| 4 | 反代 | 按 `deploy/nginx.sample.conf` 起 nginx；`curl -k -s -o /dev/null -w '%{http_code}' https://<域名>/login.html` | `200`；`/src/config/deploy.js` 未被静态吞掉（「关于」页部署形态判定正确） | 域名 / 状态码 |
+| 4 | 反代 | 按 `deploy/nginx.sample.conf` 起 nginx；`curl -k -s -o /dev/null -w '%{http_code}' https://<域名>/login.html` | `200`；`/src/core/config/deploy.js` 未被静态吞掉（「关于」页部署形态判定正确） | 域名 / 状态码 |
 
 **失败处置**：任一条 `✖` 先看 `journalctl -u gsm1921 -n 50`；不要用 `ALLOW_DEMO_DATA=1` 或放宽写门绕过。

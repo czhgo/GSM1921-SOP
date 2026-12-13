@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-962`，共 136 条**；下一条自 **`D-963`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-963`，共 137 条**；下一条自 **`D-964`**。
 
 ## 本月目录（2026-11）
 
@@ -156,6 +156,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 目录简并：`archive/` 收非日志归档；`.ctx/logs/archive` 不搬；历史日志合并碎片 / 拍平 specs | `D-960` | 2026-12-07 | 已落（批次 708） |
 | 文件治理阶段 1：README 角色与命名、成员指南移 docs、CHANGELOG 复位、migrations 并入 data | `D-961` | 2026-12-13 | 已落（批次 709） |
 | 文件治理阶段 2：`server/scripts` 按用途分 test / ops / data / audit 四组 | `D-962` | 2026-12-13 | 已落（批次 710） |
+| 文件治理阶段 2：`docs/src/config` 并入 `core/config`，deploy.js 随迁 | `D-963` | 2026-12-13 | 已落（批次 711） |
 
 ## D-955 2026-12-05 — 工作概况分角色：六台独立版式、支书纳入下位待办、支书先行落地
 
@@ -1237,7 +1238,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-962`**（共 **136** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-963`**（共 **137** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 
@@ -1453,5 +1454,16 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **未选**：保留顶层薄包装（双击可用但文件数继续增长）；把 `audit/` 实现件再拆子目录（`checks-*.mjs` 与入口同层更易读）。
 > **读数**：顶层平铺 **42 → 0**；`node --check` **54/54**；定向守卫 9 文件全绿；`test:changed --since HEAD` **全绿 212.7s**；`test:daily` **270 全绿**（107.5s）；`test:guards` **112 断言全绿**（269.9s）。
 > **落点**：`server/scripts/{README.md,test/,ops/,data/,audit/}`；`server/package.json`；`server/db.js`；`server/test/{test-tier-guard,backup-restore,data-lifecycle-guard,doc-consistency,doc-lifecycle-guard,test-isolation-guard,workbench-audit-coverage,personal-password}.test.mjs`；`deploy/**`；`README-server.md`；`server/README.md`；`content/**`；`.ctx/**`。
+
+## D-963 2026-12-13 — 阶段 2 后半：docs/src/config 并入 core，deploy.js 随迁（批次 711）
+
+> **评议 → 裁定 → 落点**：阶段 2 前半（`D-962`）把脚本分四组后，前端只剩一个单文件目录 `docs/src/config/`（仅 `deploy.js`）。本批把它并入 `core/config/`，目录数与 `core` 子域一致（base / domain / boot / session / config）。
+> - **路径**：`git mv docs/src/config/deploy.js docs/src/core/config/deploy.js`；5 处相对 import（data-adapter ×2、help / login entry、services/core/auth）改 `../core/config/` 或 `../../core/config/`；2 个页面 `modulepreload` 与 `server/app.js` 动态注入路由同步改 `/src/core/config/deploy.js`；nginx 精确匹配、deploy 脚本与文档路径一次改完。
+> - **守卫**：`version-stamp::S9` 原本依赖外部 `APP_ENV=production` 才有 no-cache 语义，改为测试内临时置 `APP_ENV=production` 并在 `finally` 还原（不改产品行为、不删断言）。
+> - **顺手修**：`evolution` 两份文档 5 条归档链接仍指向自身 `archive/`（批次 708 已迁到仓库根 `archive/design/`），同批改准并补 `link-integrity` 复跑。
+> **未选**：保留 `docs/src/config` 单文件目录（目录数不降）；把 deploy.js 移到 `core/base`（它读环境、不是零依赖叶子）。
+> **读数**：`src/config` 目录 1 → 0；28 文件路径同步；`version-stamp` 21/21、`link-integrity` 5/5、文档守卫 90/90；`test:changed --since HEAD` 全绿 239.9s；`test:daily` 270 全绿（139.2s）；`test:guards` 112 断言全绿（295.2s）。
+> **落点**：`docs/src/core/config/deploy.js`；`docs/src/{data,entries/pages,services/core}`；`docs/{help,login}.html`；`server/app.js`；`server/.env.example`；`server/README.md`；`server/test/{version-stamp,publicity-static-guard,security-hardening,seed-baseline}.test.mjs`；`deploy/{nginx.sample.conf,package.mjs,verify-templates.mjs,install.sh,CUTOVER_RUNBOOK.md,README.md}`；`README-server.md`；`README.md`；`CONTRIBUTING.md`；`docs/README.md`；`content/03_doc_system/{ARCHITECTURE,DOC_MAP}.md`；`content/04_web_design/{deploy/**,evolution/**,design-system/**,contracts/**}`；`content/05_ai_coding/**`；`.ctx/{ACTIVE_CONTEXT,ENGINEERING_ASSESSMENT,TIMESTAMPS,logs}`。
+
 
 

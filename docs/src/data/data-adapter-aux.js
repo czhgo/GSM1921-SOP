@@ -4,7 +4,7 @@
 
 import { BRANCH_COMMISSION_ROLES, PARTY_STAFF_ROLE, DASHBOARD_LIMITS } from '../core/domain/constants.js?v=20261120a';
 import { isTaskforceActiveStatus } from '../core/domain/domain.js?v=20261120a';
-import { DEMO_READONLY } from '../config/deploy.js?v=20261120a';
+import { DEMO_READONLY } from '../core/config/deploy.js?v=20261120a';
 import { getAdapter, getDataSource, getRecordRowVersions } from './data-adapter-state.js?v=20261120a';
 
 /**
@@ -133,7 +133,7 @@ export async function loadWorkgroupAux(mockDB) {
 }
 
 // ── 演示形态只读（2026-09-28 支书裁定）：单一判据 + 提示文案单一源 ──────────────
-// 口径：`config/deploy.js::DEMO_READONLY`（唯一逃逸门＝环境变量 `DEMO_READONLY=0`）**且**数据源是 mock。
+// 口径：`core/config/deploy.js::DEMO_READONLY`（唯一逃逸门＝环境变量 `DEMO_READONLY=0`）**且**数据源是 mock。
 /** 只读演示的提示文案（单一源；成功提示侧与各写口复用同一句） */
 export const DEMO_READONLY_MESSAGE = '当前为浏览模式：数据不会保存到本机，请登录后使用服务器数据。';
 

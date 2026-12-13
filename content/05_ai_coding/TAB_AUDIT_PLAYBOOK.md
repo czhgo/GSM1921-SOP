@@ -2,7 +2,7 @@
 title: "页签审计手册——46 页签五维检查怎么跑、怎么判、怎么加"
 type: guide
 role: "[工程师]+[AI]"
-last_updated: "2026-11-26"
+last_updated: 2026-12-13
 status: active
 related_files: [../04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md, REVIEW_QUESTION_SET.md, ../../server/scripts/audit/catalog.mjs, ../../server/scripts/audit/endpoint-map.mjs, ../../.ctx/evidence/2026-11-02/tab-audit/summary-final.md]
 ---

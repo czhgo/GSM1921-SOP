@@ -9,6 +9,7 @@
 - 页面外壳与启动装配：`core/boot/`、`components/shell/`。
 - 工作台 tab：`entries/tabs/<role>/`（disc / leader / org / party-committee / prop / secretary / visitor）。
 - 领域单一源：`core/domain/constants.js`（角色、活动类别 tone、状态枚举）。
+- 部署配置：`core/config/deploy.js`（`DEPLOY_MODE` / `SEED_FALLBACK` / `DEMO_READONLY`；Node 托管时由 `server/app.js` 动态注入覆盖）。
 - 服务层：`services/{activity,branch,core,governance,member}/`。
 - 样式：`styles.css` 只消费 token；组件样式落在 `components/ui/*`。
 - 数据：运行时门面 `data/data-adapter.js` / `data/adapters/api-adapter.js`；演示种子 `data/mock/*`。

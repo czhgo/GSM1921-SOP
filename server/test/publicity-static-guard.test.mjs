@@ -131,7 +131,7 @@ test('G3 种子待办无过去截止（SEED_TODOS 的日期型 deadline 不早�
 // ════════════════════════════════════════════════════════════════
 //  G4 静态托管形态自动判定（deploy.js）
 // ════════════════════════════════════════════════════════════════
-const DEPLOY_CONFIG = 'docs/src/config/deploy.js';
+const DEPLOY_CONFIG = 'docs/src/core/config/deploy.js';
 
 test('G4 静态托管形态自动判定（deploy.js 不再写死 server，两形态常量都在）', () => {
   const src = read(DEPLOY_CONFIG);

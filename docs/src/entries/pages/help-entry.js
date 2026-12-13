@@ -7,7 +7,7 @@ import { HELP_TOC_CHAPTERS } from '../../components/sections/help-navigation.js?
 import { BranchService } from '../../services/core/runtime.js?v=20261120a';
 import { getBranchOrg } from '../../services/branch/branch.js?v=20261120a';
 import { DEFAULT_BRANCH_ID } from '../../core/domain/constants.js?v=20261120a';
-import { DEPLOY_MODE } from '../../config/deploy.js?v=20261120a';
+import { DEPLOY_MODE } from '../../core/config/deploy.js?v=20261120a';
 import { smoothScroll } from '../../core/base/utils.js?v=20261120a';
 
 // 静态壳模式（2026-08-12）：help 为纯静态文档，不加载 auth/notice 数据链（约 50 模块），

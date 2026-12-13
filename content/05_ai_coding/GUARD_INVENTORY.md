@@ -2,7 +2,7 @@
 title: "守卫清点与合并台账（72 → 77 → 68 件）"
 type: guide
 role: "[工程师]+[AI]"
-last_updated: "2026-12-05"
+last_updated: 2026-12-13
 status: active
 ---
 

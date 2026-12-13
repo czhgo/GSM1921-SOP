@@ -102,14 +102,14 @@ test('B3 幂等 + 不覆盖：连跑两次不变；已有支部 / 已有党委�
 //  B5–B7 正式数据轨道（spec restore-capsule-and-harden-data-truth · Task 7）
 // ════════════════════════════════════════════════════════════════
 
-/** 读 `/src/config/deploy.js` 注入值（bool） */
+/** 读 `/src/core/config/deploy.js` 注入值（bool） */
 async function injectedSeedFallback() {
   const app = createApp({ dbPath: ':memory:' });
   const server = app.listen(0);
   await new Promise((resolve) => server.once('listening', resolve));
   try {
     const base = `http://127.0.0.1:${server.address().port}`;
-    const text = await (await fetch(`${base}/src/config/deploy.js`)).text();
+    const text = await (await fetch(`${base}/src/core/config/deploy.js`)).text();
     const match = /export const SEED_FALLBACK = (true|false);/.exec(text);
     assert.ok(match, `注入串应含 SEED_FALLBACK：${text.slice(0, 120)}`);
     return match[1] === 'true';

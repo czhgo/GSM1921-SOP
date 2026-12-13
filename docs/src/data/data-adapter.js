@@ -6,7 +6,7 @@
 
 import { trackWrite } from '../core/session/pending-writes.js?v=20261120a';
 import { resolveDocumentUrl } from '../core/base/page-url.js?v=20261120a';
-import { DEPLOY_MODE } from '../config/deploy.js?v=20261120a';
+import { DEPLOY_MODE } from '../core/config/deploy.js?v=20261120a';
 import { NICHE_COLLECTION_NAMES } from './adapters/cache-registry.js?v=20261120a';
 import {
   setDataSource, getDataSource, registerApiAdapter, getAdapter, getMockAdapter,

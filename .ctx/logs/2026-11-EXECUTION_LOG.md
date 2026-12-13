@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 711（2026-12-13）· 文件治理阶段 2 后半：config 并入 core
+
+- **为什么**：`docs/src/config/` 只剩一个 `deploy.js`，单文件目录不值得独立存在；并入 `core/config/` 后 `core` 子域与 ARCHITECTURE 树一致。
+- **做法**：`git mv` 到 `docs/src/core/config/deploy.js`；5 处相对 import、2 个页面 `modulepreload`、`server/app.js` 注入路由、nginx 精确匹配、deploy 脚本与文档路径一次改完。
+- **拿不准 / 边界**：`version-stamp::S9` 的 no-cache 断言只生产形态成立，测试原先依赖外部 `APP_ENV`；本批在测试内临时置 `APP_ENV=production` 并在 `finally` 还原，不改产品行为、不删断言。顺手修 `evolution` 5 条指向自身 `archive/` 的旧链接（批次 708 已迁仓库根 `archive/design/`）。
+- **读数**：`src/config` 目录 1 → 0；28 文件路径同步；`version-stamp` 21/21、`link-integrity` 5/5、文档守卫 90/90；`test:changed --since HEAD` 全绿 239.9s；`test:daily` 270 全绿（139.2s）；`test:guards` 112 断言全绿（295.2s）。
+- **落点**：`docs/src/core/config/deploy.js`；`docs/src/{data,entries/pages,services/core}`；`docs/{help,login}.html`；`server/{app.js,.env.example,README.md}`；`server/test/{version-stamp,publicity-static-guard,security-hardening,seed-baseline}.test.mjs`；`deploy/**`；`README{,-server}.md`；`CONTRIBUTING.md`；`docs/README.md`；`content/**`；`.ctx/**`。
+
 ## 批次 710（2026-12-13）· 文件与上下文治理阶段 2 前半：scripts 四组
 
 - **为什么**：`server/scripts` 42 个入口平铺，找「备份 / 测试 / 审计」要先认文件名；阶段 1 已把文档入口理顺，本批把代码工具目录按用途分组。

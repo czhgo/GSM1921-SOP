@@ -315,7 +315,7 @@ insights 单文件膨胀后（10+ 章 / 1000+ 行），按**知识类型**拆分
 | `content/05_ai_coding/` | AI 协作方法论五个分篇与 ai-coding 判例 | 有 | **有** | `README.md`（索引）＋五个分篇；判例 `CASES.md` | 否 |
 | `content/insights/` | 面向人的经验沉淀与学习入口 | 有 | 无 | 不承担规范；规范回 03 / 04 / 05 | 否 |
 | `docs/` | 前端实现（页面、组件、服务、样式、数据适配）＋ 成员指南 `MEMBERS_GUIDE.md` | 有 | 无 | `content/04_web_design/**` ＋ `content/03_doc_system/ARCHITECTURE.md §十一` | 是（源码） |
-| `docs/src/` | 前端代码：core / data（门面 ＋ adapters / seed / mock） / services / components（governance 分 wizard / pickers / panels / views） / capabilities / entries / workflow / config | 无 | 无 | 设计规范在 04，代码为子本 | 是 |
+| `docs/src/` | 前端代码：core（base / domain / boot / session / config） / data（门面 ＋ adapters / seed / mock） / services / components（governance 分 wizard / pickers / panels / views） / capabilities / entries / workflow | 无 | 无 | 设计规范在 04，代码为子本 | 是 |
 | `docs/workspace/` | 八个角色工作台壳页面（七台 ＋ 支部只读视图） | 无 | 无 | `docs/src/entries/workspace/**` | 是 |
 | `deploy/` | 部署、安装、体检与打包脚本 | 有 | 无 | `content/04_web_design/deploy/DEPLOYMENT_GUIDE.md` | 是（脚本与模板） |
 | `server/` | 服务端 API、种子、迁移与运行脚本 | 有 | 无 | `README-server.md` / `server/README.md` | 是（服务端源码与种子） |

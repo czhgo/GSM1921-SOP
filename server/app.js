@@ -56,7 +56,7 @@ export function createApp({ dbPath = ':memory:' } = {}) {
 
   // 部署形态注入：server 模式下前端 deploy.js 应标记为 'server' ＋空域种子回退开关 SEED_FALLBACK（§六·构建时注入）；
   // 生产形态未显式给值时注入 false（Task 7.1）；显式 `0` ⇒ false、非生产未给值 ⇒ true（既有行为不变）。
-  app.get('/src/config/deploy.js', (req, res) => {
+  app.get('/src/core/config/deploy.js', (req, res) => {
     res.setHeader('Cache-Control', 'no-store'); const seedFallback = process.env.SEED_FALLBACK === undefined ? !isProductionEnv() : process.env.SEED_FALLBACK !== '0'; res.type('application/javascript').send(`export const DEPLOY_MODE = "server";\nexport const SEED_FALLBACK = ${seedFallback ? 'true' : 'false'};\nexport const DEMO_READONLY = ${process.env.DEMO_READONLY === '0' ? 'false' : 'true'};\n`);
   });
 

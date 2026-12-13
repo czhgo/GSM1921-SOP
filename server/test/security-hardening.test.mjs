@@ -478,7 +478,7 @@ test('650-4 生产形态禁演示回退：NODE_ENV=production ⇒ 注入的 depl
   const prev = process.env.NODE_ENV;
   process.env.NODE_ENV = 'production';
   try {
-    const r = await fetch(`${base}/src/config/deploy.js`);
+    const r = await fetch(`${base}/src/core/config/deploy.js`);
     assert.equal(r.status, 200);
     const text = await r.text();
     assert.match(text, /SEED_FALLBACK = false/, '生产形态不得注入演示种子回退（须 false）');

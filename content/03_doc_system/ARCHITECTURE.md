@@ -2,7 +2,7 @@
 title: "架构与单一事实源"
 type: architecture
 role: "[工程师]+[AI]"
-last_updated: "2026-12-03"
+last_updated: "2026-12-13"
 version: "7.5"
 status: active
 related_files: [CLAUDE.md, content/03_doc_system/DOC_MAP.md, content/02_institution/SYSTEM_ROLE_PERMISSION.md, content/04_web_design/]
@@ -152,11 +152,10 @@ Layer 7: 审计参考层（审计与参考）
 │       ├── entries/                   [工程师]+[AI] 页面入口（基础页 entry + ws-* 工作台入口 + tabs/ 角色 Tab，非全量）
 │       ├── components/                [工程师]+[AI] 共享组件（ui/shell/sections/feedback/record/governance〔wizard/pickers/panels/views〕/dashboard）
 │       ├── capabilities/              [工程师]+[AI] 能力声明（2026-09-29 批次 267 由 modules/capabilities/ 上提为顶层，非全量）
-│       ├── core/                      [工程师]+[AI] 内核（2026-09-29 批次 267 分四子域：base/domain/boot/session，非全量）
+│       ├── core/                      [工程师]+[AI] 内核（2026-09-29 批次 267 分四子域：base/domain/boot/session；`config/` 部署配置 deploy.js，2026-12-13 批次 711 并入；非全量）
 │       ├── data/                      [工程师]+[AI] 数据形态层（门面 `data-adapter.js` ＋ `adapters/` 运行时适配 ＋ `seed/` 种子与迁移 ＋ `mock/` 演示数据）
 │       ├── services/                  [工程师]+[AI] 服务层（含 todo/auth/notice/decision-tree 等，非全量）
 │       ├── workflow/                  [工程师]+[AI] 工作流引擎（definitions/engine/renderer/sop 等，非全量）
-│       ├── config/                    [工程师]+[AI] 部署配置（deploy.js）
 │       └── styles.css                 [工程师]+[AI] 全局样式（各子目录全量清单以 docs/src/ 实际文件为准）
 │
 ├── .markdownlint.json                 [工具] 代码风格规范

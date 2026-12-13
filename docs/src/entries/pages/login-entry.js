@@ -6,7 +6,7 @@ import { AuthStore } from '../../services/core/auth.js?v=20261120a';
 import { getAccentColors, solidAccentStyle, dotDarkVars, isBranchPendingUser } from '../../core/domain/constants.js?v=20261120a';
 import { escHtml } from '../../core/base/utils.js?v=20261120a';
 // Task 2.1（2026-10-26）：服务端优先登录——静态托管 / 显式开发模式才走本地账号层。
-import { DEPLOY_MODE } from '../../config/deploy.js?v=20261120a';
+import { DEPLOY_MODE } from '../../core/config/deploy.js?v=20261120a';
 
 import { emptyStateHtml } from '../../components/ui/empty-state.js?v=20261120a';
 import { installLinkNormalizer } from '../../core/base/link-normalize.js?v=20261120a';

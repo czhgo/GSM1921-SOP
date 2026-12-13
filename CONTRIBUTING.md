@@ -32,7 +32,7 @@ npm start            # http://localhost:3000
 npm test             # 全量测试（node --test 并发 1；自动带 DISABLE_PASSWORD_CHECK=1 测试逃逸门）
 ```
 
-- 前端静态调试：直接打开 `docs/index.html` 等入口（mock 模式，`DEPLOY_MODE` 自动为 `'static'`）；API 模式（Node 托管，`npm start`）由 `server/app.js` 注入覆盖为 `'server'`，**无需手改** `docs/src/config/deploy.js`。
+- 前端静态调试：直接打开 `docs/index.html` 等入口（mock 模式，`DEPLOY_MODE` 自动为 `'static'`）；API 模式（Node 托管，`npm start`）由 `server/app.js` 注入覆盖为 `'server'`，**无需手改** `docs/src/core/config/deploy.js`。
 - 沙箱/受限环境跑浏览器测试：把 Playwright 临时目录指向项目内可写目录后再 `npm test`：
   `$env:TMP="<仓库>\server\.tmp\pw"; $env:TEMP=$env:TMP`
 - 环境变量模板见 `server/.env.example`。
@@ -85,14 +85,13 @@ node docs/scripts/release.mjs --apply    # 落版（要求 git 工作树干净�
 
 ```text
 docs/src/
-  core/        内核：base/（零依赖）· domain/（单一源）· boot/（装配）· session/（跨页状态）
+  core/        内核：base/（零依赖）· domain/（单一源）· boot/（装配）· session/（跨页状态）· config/（部署配置 deploy.js）
   data/        数据形态层：data-adapter（门面）· api-adapter · mock-adapter · mock/（演示数据）
   services/    业务服务：core / member / activity / governance / branch
   components/  视图组件：ui / shell / sections / feedback / record / governance / dashboard
   capabilities/ 能力声明（每台一张 tab 清单，tab 清单唯一声明处）
   entries/     页面入口：pages / workspace / tabs
   workflow/    工作流引擎与 block 契约
-  config/      部署配置（deploy.js）
 content/       制度 / 文档 / 设计 / AI 方法（权威源在 content）
 server/        可选后端与测试套件（server/test）
 .ctx/          执行日志、决策日志、证据、快照与评议

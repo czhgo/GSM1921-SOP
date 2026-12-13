@@ -10,7 +10,7 @@
 //     本地直接以 `docs/` 为根）：浏览器加载本模块 ⇒ `window` 存在 ⇒ 判为 `'static'`。
 //     **无需人工改回**（原「GitHub Pages 演示部署时改回 'static'」的口径已作废）。
 //   · Node 托管（`npm start`）下本文件**不会被浏览器加载**——`server/app.js` 对
-//     `/src/config/deploy.js` 有**动态注入**，注入串恒为 `DEPLOY_MODE = "server"` 并覆盖本文件。
+//     `/src/core/config/deploy.js` 有**动态注入**，注入串恒为 `DEPLOY_MODE = "server"` 并覆盖本文件。
 //     测试进程等直接 import 本模块时（Node，无 `window`）亦自动判为 `'server'`。
 //   判据用 `window` 而非 `process`：仓库无打包器、纯原生 ESM，浏览器宿主必无 `window` 之外的歧义，
 //   也避免 `process` 垫片在浏览器侧误判。
@@ -29,7 +29,7 @@ export const DEPLOY_MODE = RUNNING_IN_BROWSER ? 'static' : 'server';
 //   **默认值保持 `true`**（不改变既有行为与既有测试基线）；生产部署按部署文档设 `false`。
 // ⚠ **两种托管形态的可见性（2026-09-23 批次 163 接线；Node 侧注入于本轮补齐）**：
 //   · **静态托管 / 直接以 `docs/` 为根**：本文件即真实模块，开关按上面语义生效。
-//   · **Node 托管**：本文件**不会**被浏览器加载——`server/app.js` 对 `/src/config/deploy.js` 有**动态注入**。
+//   · **Node 托管**：本文件**不会**被浏览器加载——`server/app.js` 对 `/src/core/config/deploy.js` 有**动态注入**。
 //     该注入串现**已一并带上本常量**：由环境变量 `SEED_FALLBACK` 决定（`SEED_FALLBACK=0` ⇒ 注入 `false`；
 //     缺省 / 其它值 ⇒ `true`），见 `server/app.js:55-57` 与 `server/.env.example`。⇒ Node 形态下改
 //     `SEED_FALLBACK=0` 即可真正关断（此前「Node 托管下改不动」的口径已作废）。
@@ -52,7 +52,7 @@ export const SEED_FALLBACK = true;
 //  唯一逃逸门：环境变量 `DEMO_READONLY=0`（照 `DISABLE_PASSWORD_CHECK=1` 先例——
 //    只在本地/测试形态用；`npm test` 各档脚本已默认注入）。生产部署不得依赖它。
 //    · 浏览器（无 `process`）→ 恒为 `true`（真实用户一律只读演示，登录后走 API 形态）。
-//    · Node 形态 → 由环境变量决定；`server/app.js` 对 `/src/config/deploy.js` 的动态注入
+//    · Node 形态 → 由环境变量决定；`server/app.js` 对 `/src/core/config/deploy.js` 的动态注入
 //      亦按同一判据（见该文件 deploy.js 注入段）。
 // ════════════════════════════════════════════════════════════════
 export const DEMO_READONLY =

@@ -161,7 +161,7 @@ cat <<EOF
       —— **零成员名单**（支书 2026-09-29 令）。名单请走「IAAA 登录 + 支部确认」（规划中）或党委台
        「支部管理 → 导入成员名册」。党委账号**学号**可用环境变量 `BASELINE_PARTY_STAFF_ID` 指定。
  3. **接反代**：按 deploy/nginx.sample.conf 起 nginx（⚠ 其中
-    `location = /src/config/deploy.js` 必须**单独放行到 Node**，否则「关于」门面与部署形态判定会错）
+    `location = /src/core/config/deploy.js` 必须**单独放行到 Node**，否则「关于」门面与部署形态判定会错）
 
  更新（以后每次换版本）：bash deploy/update.sh <新包解包目录>
  排错：journalctl -u ${SVC_NAME} -f

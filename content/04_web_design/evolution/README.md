@@ -12,7 +12,7 @@ status: active
 
 ## 作用
 
-本目录回答**「系统往哪里演进、哪些设计已落地成档案」**：活跃愿景留在本层，已落地的论证与设计稿归档到 `archive/`。
+本目录回答**「系统往哪里演进、哪些设计已落地成档案」**：活跃愿景留在本层，已落地的论证与设计稿归档到仓库根 `archive/design/`。
 
 ## 不负责什么
 
@@ -32,13 +32,13 @@ status: active
 | [OBJECT_MODEL_AND_COMMITTEE_FLOW.md](OBJECT_MODEL_AND_COMMITTEE_FLOW.md) | 对象模型与支委会议事流：三层挂靠判据、党小组组长权限矩阵、上会回执状态机、URL 无后缀方案（`D-866` 已裁、未实现） | **是**——上述四项设计的方向权威；实现完成后回写 `DATA_MODEL` / `SYSTEM_ROLE_PERMISSION`，本文降为论证档案 |
 | `README.md` | 本目录索引（活跃愿景、archive 索引、旧路径重定向） | 指针 → 上述文件与各权威源 |
 
-### 归档（`archive/`）
+### 归档（仓库根 `archive/design/`）
 
 | 文件 | 一句话作用 | 状态与权威 |
 |---|---|---|
-| [archive/BRANCH_WORK_MAP.md](archive/BRANCH_WORK_MAP.md) | L4 支部工作地图设计稿：平铺模块清单与按人双视图 | **landed 2026-09-04**——已落地档案；权威 = 代码 `work-map-tab.js` / `workforce-panel.js` ＋ [DS_03_COMPONENTS.md](../design-system/DS_03_COMPONENTS.md) |
-| [archive/ROLE_PERMISSION_DESIGN.md](archive/ROLE_PERMISSION_DESIGN.md) | 权限功能合一收敛设计：角色权限从四处声明收敛到单一事实源 | **landed 2026-09-03**——已落地档案；权威 = [SYSTEM_ROLE_PERMISSION.md](../../02_institution/SYSTEM_ROLE_PERMISSION.md) §9a0/§9b/§9c ＋ 代码 `ROLE_KEYS` |
-| [archive/DESIGN_METHODOLOGY.md](archive/DESIGN_METHODOLOGY.md) | 设计理念与方法论承接：系统 / 工作台 / 前端实现方法论与判例、打卡化底线 | **论证档案**——只承载「为什么 / 反例 / 生效条件」；规范权威 = [DESIGN_SYSTEM.md](../design-system/DESIGN_SYSTEM.md) / [DATA_MODEL.md](../data/DATA_MODEL.md) / [SOP_WEBSITE_GUIDE.md](../module/SOP_WEBSITE_GUIDE.md) |
+| [archive/BRANCH_WORK_MAP.md](../../../archive/design/BRANCH_WORK_MAP.md) | L4 支部工作地图设计稿：平铺模块清单与按人双视图 | **landed 2026-09-04**——已落地档案；权威 = 代码 `work-map-tab.js` / `workforce-panel.js` ＋ [DS_03_COMPONENTS.md](../design-system/DS_03_COMPONENTS.md) |
+| [archive/ROLE_PERMISSION_DESIGN.md](../../../archive/design/ROLE_PERMISSION_DESIGN.md) | 权限功能合一收敛设计：角色权限从四处声明收敛到单一事实源 | **landed 2026-09-03**——已落地档案；权威 = [SYSTEM_ROLE_PERMISSION.md](../../02_institution/SYSTEM_ROLE_PERMISSION.md) §9a0/§9b/§9c ＋ 代码 `ROLE_KEYS` |
+| [archive/DESIGN_METHODOLOGY.md](../../../archive/design/DESIGN_METHODOLOGY.md) | 设计理念与方法论承接：系统 / 工作台 / 前端实现方法论与判例、打卡化底线 | **论证档案**——只承载「为什么 / 反例 / 生效条件」；规范权威 = [DESIGN_SYSTEM.md](../design-system/DESIGN_SYSTEM.md) / [DATA_MODEL.md](../data/DATA_MODEL.md) / [SOP_WEBSITE_GUIDE.md](../module/SOP_WEBSITE_GUIDE.md) |
 
 ## 权威源与派生
 
@@ -49,7 +49,7 @@ status: active
 
 ## 知识流向
 
-设计讨论、实现尝试与评审意见 → 在本目录留下「为什么选 A / 为什么不选 B / 何时失效」→ 定稿后规范进 DESIGN_SYSTEM / DATA_MODEL / SOP_WEBSITE_GUIDE，需强制执行的进 `contracts/` → 已落地文档移入 `archive/` 并标 landed；工程方向判断移到 `.ctx/ENGINEERING_ASSESSMENT.md`。
+设计讨论、实现尝试与评审意见 → 在本目录留下「为什么选 A / 为什么不选 B / 何时失效」→ 定稿后规范进 DESIGN_SYSTEM / DATA_MODEL / SOP_WEBSITE_GUIDE，需强制执行的进 `contracts/` → 已落地文档移入 `archive/design/` 并标 landed；工程方向判断移到 `.ctx/ENGINEERING_ASSESSMENT.md`。
 
 ## 是否保留原始材料
 

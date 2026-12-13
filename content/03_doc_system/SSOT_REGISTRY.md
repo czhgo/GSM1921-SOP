@@ -2,7 +2,7 @@
 title: "SSOT 事实登记表（允许重复的唯一条件）"
 type: index
 role: "[工程师]+[AI]"
-last_updated: "2026-11-29"
+last_updated: 2026-12-13
 status: active
 related_files: [OPERATIONS_GUIDE.md, ARCHITECTURE.md, NUMBERING_REGISTRY.md, content/05_ai_coding/TEST_AND_VERIFICATION.md, server/test/doc-consistency.test.mjs]
 ---

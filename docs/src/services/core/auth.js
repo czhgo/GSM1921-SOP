@@ -971,7 +971,7 @@ import { trackWrite } from '../../core/session/pending-writes.js?v=20261120a';
 // IAAA 路径不经本函数（`startIaaaSession` 保持原样）。
 // ⚠ 置尾覆盖：本文件上文的行号是 README-server.md 的取证靶点，`login()` 原位改写会整体漂移；
 //   故与 `deputy-leader` / 审计同步同法——**集中置尾**重绑 `AuthStore.login`，语义不变、上方行号不动。
-import { DEPLOY_MODE } from '../../config/deploy.js?v=20261120a';
+import { DEPLOY_MODE } from '../../core/config/deploy.js?v=20261120a';
 
 const LOGIN_ENDPOINT = '/api/v1/auth/login';
 

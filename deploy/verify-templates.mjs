@@ -3,7 +3,7 @@
 //
 // 为什么：`install.sh` 的 systemd unit、`nginx.sample.conf`、`backup-cron.example`、`logrotate.sample.conf`
 //   是「抄到服务器上就生效」的模板。它们写错一个字（少 `Restart=`、少 `client_max_body_size`、
-//   nginx 漏放行 `/src/config/deploy.js`）在容器里不会报错，只在真机出事——且很难回查。
+//   nginx 漏放行 `/src/core/config/deploy.js`）在容器里不会报错，只在真机出事——且很难回查。
 //   本脚本把这些模板的**必填项**变成可机检断言：CI 与本机都能跑（不依赖 systemd / nginx / root）。
 //
 // 口径（与 `deploy/README.md`「能在一个非 root ubuntu 容器里真实跑通并给出读数的，必须进 CI 机检」一致）：
@@ -52,7 +52,7 @@ must('nginx', 'deploy/nginx.sample.conf', nginx, /client_max_body_size\s+(\d+)([
   const m = /client_max_body_size\s+(\d+)([mM])/.exec(nginx);
   if (m && Number(m[1]) < 10) problems.push(`【nginx】client_max_body_size 写 ${m[1]}m，低于上传上限 10m`);
 }
-must('nginx', 'deploy/nginx.sample.conf', nginx, /location\s*=\s*\/src\/config\/deploy\.js/, 'location = /src/config/deploy.js 单独放行到 Node（否则 DEPLOY_MODE 判错）');
+must('nginx', 'deploy/nginx.sample.conf', nginx, /location\s*=\s*\/src\/config\/deploy\.js/, 'location = /src/core/config/deploy.js 单独放行到 Node（否则 DEPLOY_MODE 判错）');
 must('nginx', 'deploy/nginx.sample.conf', nginx, /proxy_pass\s+http:\/\/127\.0\.0\.1:\d+/, 'proxy_pass 指向本机 Node');
 
 // ── ③ 备份 cron ──────────────────────────────────────────────────

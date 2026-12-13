@@ -414,6 +414,10 @@ function rawGet(port, pathname, headers = {}) {
 }
 
 test('S9 运行时缓存分流与压缩：带戳资源长缓存、HTML 回源、deploy.js no-store、gzip 生效', async () => {
+  // 缓存分流是**生产形态**语义（app.js 非生产按 no-store 回源）；本测试在本进程临时置 APP_ENV=production，
+  // 结束时还原，避免「测试依赖外部环境变量」的假红 / 假绿（2026-12-13 批次 711）。
+  const prevAppEnv = process.env.APP_ENV;
+  process.env.APP_ENV = 'production';
   const app = createApp({ dbPath: ':memory:' });
   const server = app.listen(0);
   const port = server.address().port;
@@ -438,11 +442,13 @@ test('S9 运行时缓存分流与压缩：带戳资源长缓存、HTML 回源、
     assert.match(String(plain.headers['cache-control'] || ''), /no-cache/,
       '不带戳的同一资源必须回源（两者取值不同，说明分流真的按 URL 判，而不是恒真）');
 
-    const dep = await rawGet(port, '/src/config/deploy.js');
-    assert.equal(dep.status, 200, '/src/config/deploy.js 应 200');
+    const dep = await rawGet(port, '/src/core/config/deploy.js');
+    assert.equal(dep.status, 200, '/src/core/config/deploy.js 应 200');
     assert.match(String(dep.headers['cache-control'] || ''), /no-store/,
       '部署形态注入文件必须 no-store（缓存会读到旧形态）');
   } finally {
+    if (prevAppEnv === undefined) delete process.env.APP_ENV;
+    else process.env.APP_ENV = prevAppEnv;
     server.closeAllConnections?.();
     await new Promise((r) => server.close(r));
   }

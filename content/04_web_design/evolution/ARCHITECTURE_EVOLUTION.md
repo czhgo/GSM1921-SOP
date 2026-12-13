@@ -11,7 +11,7 @@ related_files: [DATA_MODEL.md, SOP_WEBSITE_GUIDE.md, DEPLOYMENT_GUIDE.md, ../mod
 # 架构演进——组件化落地评估与轻量插件化设计
 
 > **本文负责**：系统架构的**演进方向与承载机制**——组件化落地的历史结论、M1~M8 落地账、L1~L5 层级愿景，以及 L3/L4 的架构锚点与 YAGNI 边界。
-> **本文不负责**：① **架构的现行描述**（分层 / 目录结构 / 单一事实源注册表）→ [ARCHITECTURE.md](../../03_doc_system/ARCHITECTURE.md)；② **工程化现状与下一步改造行动线** → [ENGINEERING_ASSESSMENT.md](../../../.ctx/ENGINEERING_ASSESSMENT.md)（本文件的评估正文已由它承接）；③ **L3 块封装的字段规格** → [WORKFLOW_BLOCK_CONTRACT.md](../contracts/WORKFLOW_BLOCK_CONTRACT.md)；④ **支部工作地图（L4 的设计稿）** → [BRANCH_WORK_MAP.md](archive/BRANCH_WORK_MAP.md)。
+> **本文不负责**：① **架构的现行描述**（分层 / 目录结构 / 单一事实源注册表）→ [ARCHITECTURE.md](../../03_doc_system/ARCHITECTURE.md)；② **工程化现状与下一步改造行动线** → [ENGINEERING_ASSESSMENT.md](../../../.ctx/ENGINEERING_ASSESSMENT.md)（本文件的评估正文已由它承接）；③ **L3 块封装的字段规格** → [WORKFLOW_BLOCK_CONTRACT.md](../contracts/WORKFLOW_BLOCK_CONTRACT.md)；④ **支部工作地图（L4 的设计稿）** → [BRANCH_WORK_MAP.md](../../../archive/design/BRANCH_WORK_MAP.md)。
 
 > **定位**：一次关于系统架构的探索——「高度组件化、高度可复用」的目标落地到什么程度？距离「一切皆插件」的灵活性还有多远？上线后的多轮迭代靠什么机制承载？本文档只表达探索与选择，不代表最终结论，更不代表方案完备。
 > **受众**：[工程师]+[AI]（架构维护者、开发者）+ 愿意给出架构反馈的外部评审者
@@ -66,7 +66,7 @@ related_files: [DATA_MODEL.md, SOP_WEBSITE_GUIDE.md, DEPLOYMENT_GUIDE.md, ../mod
 | L4 拖拽编排 | 画布拖拽块 → 连线定顺序/条件 → 导出为版本化工作流定义 JSON（可预览、可回退） | 远期愿景 |
 | L5 块市场/分享 | 编排好的工作流块可命名、可导出、可复用于其他支部（开源社区的场景库） | 远期愿景 |
 
-> **注（2026-09-03 后续落地）**：L3 契约与 L4 画布/地图设计已独立成文——[WORKFLOW_BLOCK_CONTRACT.md](../contracts/WORKFLOW_BLOCK_CONTRACT.md)（L3 块封装契约 v1.1 定稿）、[BRANCH_WORK_MAP.md](archive/BRANCH_WORK_MAP.md)（L4 支部工作地图设计稿 v2.1，支书放行编码）；本表与 §8.5 的草案状态以上述两文件为准。
+> **注（2026-09-03 后续落地）**：L3 契约与 L4 画布/地图设计已独立成文——[WORKFLOW_BLOCK_CONTRACT.md](../contracts/WORKFLOW_BLOCK_CONTRACT.md)（L3 块封装契约 v1.1 定稿）、[BRANCH_WORK_MAP.md](../../../archive/design/BRANCH_WORK_MAP.md)（L4 支部工作地图设计稿 v2.1，支书放行编码）；本表与 §8.5 的草案状态以上述两文件为准。
 
 ### 8.3 落地时的架构锚点（不新造核心）
 
@@ -128,7 +128,7 @@ related_files: [DATA_MODEL.md, SOP_WEBSITE_GUIDE.md, DEPLOYMENT_GUIDE.md, ../mod
 | # | 项 | 方案要点 | 验收判据 |
 |---|---|---|---|
 | 1 | 响应压缩 | `server/app.js` 挂 `compression`（gzip / brotli，按 `Accept-Encoding`）；`deploy/nginx.sample.conf` 同步开启 | 同一 JS 的传输体积下降；`/api/v1/snapshot` 已自带 gzip 请求体，确认不双压缩 |
-| 2 | 缓存分层 | HTML 保持 no-store；URL 带 `?v=` 的 JS / CSS / 字体改 `public, max-age=31536000, immutable`；`/src/config/deploy.js` 保持动态 | 二次访问静态资源零回源；新增守卫断言「只有带戳资源可长缓存」 |
+| 2 | 缓存分层 | HTML 保持 no-store；URL 带 `?v=` 的 JS / CSS / 字体改 `public, max-age=31536000, immutable`；`/src/core/config/deploy.js` 保持动态 | 二次访问静态资源零回源；新增守卫断言「只有带戳资源可长缓存」 |
 | 3 | `modulepreload` | 为 entry 的静态 import 与 `bootstrap` 的依赖生成 `<link rel=modulepreload>`，由 `bump-version.mjs` 同批维护 | 首屏瀑布减少 1–2 个 RTT；戳与资源一致、不重复下载 |
 | 4 | Tailwind 锁定 / 本地化 | 二选一：① 保留 CDN 但锁固定版本 URL；② Tailwind CLI 生成静态 CSS 并纳入 `?v=` | 外部依赖不再「随时可变」；选 ② 会引入构建步骤，须单独裁定 |
 
