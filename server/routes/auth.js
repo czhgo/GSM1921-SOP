@@ -105,7 +105,7 @@ export function createAuthRouter(db) {
 // ⚠ 置尾以保上文行号（`auth.js:12-14` / `:17` / `:92-97` 等是 README-server.md 的取证靶点）；import 声明被提升，置尾不影响语义。
 import { isProductionEnv } from '../env.js';
 // 迁移期旧 p* 登录别名（映射表仅迁移与兼容使用，业务代码不得引用）
-import { isLegacyPersonId, mapPersonId } from '../migrations/legacy-person-ids.js';
+import { isLegacyPersonId, mapPersonId } from '../data/migrations/legacy-person-ids.js';
 // 个人密码散列（波次 G）：校验与读口脱敏单一源，勿在此另写散列逻辑
 import { isPasswordHash, verifyPassword, stripPasswordHash } from '../security/password.mjs';
 

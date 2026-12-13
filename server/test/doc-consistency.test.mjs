@@ -180,15 +180,15 @@ test('S3 分组名只有一套轴：支部角色台四组、党委台统一治�
   assert.deepEqual(problems, [], problems.join('\n'));
   // 正向：新组名/新入口必须在面向用户的说明里出现（help 用组名，成员版用职责页清单）
   assert.match(read(HELP), /我的职责/, 'help.html 未出现新组名「我的职责」');
-  const members = read(join(ROOT, 'README-members.md'));
-  assert.match(members, /知情查看/, 'README-members.md 角色表未补「知情查看」');
-  assert.match(members, /我的处置/, 'README-members.md 角色表未补答复入口「我的处置」');
+  const members = read(join(ROOT, 'docs/MEMBERS_GUIDE.md'));
+  assert.match(members, /知情查看/, 'docs/MEMBERS_GUIDE.md 角色表未补「知情查看」');
+  assert.match(members, /我的处置/, 'docs/MEMBERS_GUIDE.md 角色表未补答复入口「我的处置」');
 });
 
 test('S4 旧界面名黑名单零命中（考勤总表 / 按人浏览 / 公邮）', () => {
   // 扫描范围＝现行说明文件（不含 .ctx 历史留痕）
   const ROOTS = [join(ROOT, 'docs'), join(ROOT, 'content')];
-  const ROOT_FILES = ['README.md', 'README-members.md', 'CLAUDE.md'];
+  const ROOT_FILES = ['README.md', 'docs/MEMBERS_GUIDE.md', 'CLAUDE.md'];
   const BAD = [
     { re: /考勤总表/, why: '旧界面名，现名「考勤明细」' },
     { re: /按人浏览/, why: '旧界面名，现名「思想汇报台账（按人 × 期次）」' },
@@ -488,7 +488,7 @@ const TIMESTAMPS_SKIP_WHITELIST = [
 /** **无 frontmatter 的 markdown 登记行**：不能靠扩展名混过（`.md` 与「代码 / 样式」不同），须逐条登记理由（上限 12） */
 const TIMESTAMPS_NO_FM_MD_OK = [
   'README.md',                                        // 仓库门面：纯 Markdown 入口，按全仓惯例不带 YAML 头
-  'README-members.md',                                // 成员版说明：同上
+  'docs/MEMBERS_GUIDE.md',                                // 成员版说明：同上
   'README-server.md',                                 // 后端对接说明：同上
   'server/README.md',                                 // 后端子目录说明：同上
   '.ctx/ACTIVE_RULINGS.md',                           // 审计台账（`.ctx` 底座）：按 `.ctx` 体例不带 YAML 头

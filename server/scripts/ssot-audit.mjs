@@ -33,7 +33,7 @@ function activeFiles() {
     }
   };
   walk(join(ROOT, 'content'));
-  for (const f of ['README.md', 'README-server.md', 'README-members.md', 'CLAUDE.md']) {
+  for (const f of ['README.md', 'README-server.md', 'docs/MEMBERS_GUIDE.md', 'CLAUDE.md']) {
     const p = join(ROOT, f);
     if (existsSync(p)) out.push(p);
   }

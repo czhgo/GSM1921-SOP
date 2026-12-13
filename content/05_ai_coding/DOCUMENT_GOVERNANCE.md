@@ -2,7 +2,7 @@
 title: "文档治理与一改具改"
 type: governance
 role: "[工程师]+[AI]"
-last_updated: "2026-11-19"
+last_updated: "2026-12-13"
 status: active
 related_files: [CLAUDE.md, content/03_doc_system/OPERATIONS_GUIDE.md, content/03_doc_system/ARCHITECTURE.md]
 ---
@@ -265,3 +265,27 @@ setActiveRole 参数从 `setActiveRole(role)` 变为 `setActiveRole(module, role
 **Boolean 条件**：`.ctx` 顶层新增文件未命中 `CLAUDE.md H26.3` 白名单，或规则正文出现在 `.ctx` 顶层 → `ctx-hygiene-guard` 判红。
 
 **生效条件**：新增 / 迁移 / 删除 `.ctx` 内容，或从 `.ctx` 提炼规则 / 判例 / 方法时。
+
+## 文件角色与命名（2026-12-13 批次 709 · `D-961`）
+
+**问题**：根目录同时存在产品 README、后端说明书、成员版说明与开发手册，职责重叠；`README-*` 变体没有准入规则，新增文档靠临时命名。
+
+**规则**：
+
+| 文件名 | 唯一职责 | 允许位置 |
+|---|---|---|
+| `README.md` | 目录入口：是什么 / 给谁 / 怎么用 / 去哪找 | 根、`docs/`、`server/`、`content/*` |
+| `AGENTS.md` | 进入该目录前读什么 / 改什么 / 禁什么 / 怎么验 | 仅既有 6 份（`.ctx` / `server` / `server/test` / `docs/src` / `content/04` / `content/05`） |
+| `CHANGELOG.md` | 对使用者 / 换壳部署者可见的变更 | 仅根目录；发版前维护 |
+| `CONTRIBUTING.md` | 开发 / 测试 / 发版 / 提 PR | 仅根目录 |
+| `CLAUDE.md` | AI Harness（甲 / 乙 / 丙） | 仅根目录 |
+| `README-server.md` | 后端契约版（字段 / 接口 / 限制；行号锚定） | 仅根目录；正文冻结，新版另立批次 |
+| `docs/MEMBERS_GUIDE.md` | 支部成员版使用指南 | `docs/` |
+
+**Boolean 条件**：
+
+- 新增根级 `README-*.md` 未在 `content/03_doc_system/DOC_MAP.md §〇.1` 登记 → `doc-lifecycle-guard` 判红。
+- `README-server.md` 插入 / 删除行而未同批更新行号引用与计数守卫 → `doc-consistency` 判红。
+- `CHANGELOG.md` 写入批次执行过程而非用户可见变更 → 退回 `.ctx/logs/`。
+
+**生效条件**：新增 / 改名 / 移动根级说明文件，或调整 README 职责时。

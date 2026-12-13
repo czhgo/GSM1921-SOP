@@ -2,7 +2,7 @@
 title: "2026年11月决策日志"
 type: decision_log
 role: "[工程师]+[AI]"
-last_updated: "2026-12-07"
+last_updated: "2026-12-13"
 status: active
 related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-DECISION_LOG.md, content/04_web_design/design-system/DS_01_COLOR_AND_THEME.md, content/04_web_design/design-system/DS_03_COMPONENTS.md, content/04_web_design/design-system/DS_04_INTERACTION_AND_RESPONSIVE.md]
 ---
@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-960`，共 134 条**；下一条自 **`D-961`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-961`，共 135 条**；下一条自 **`D-962`**。
 
 ## 本月目录（2026-11）
 
@@ -154,6 +154,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 视觉评审先修缓存根因（review no-store）；今日页过期口径、筛选条填满、文字动作命中区、SD-607 全局布局基线 | `D-958` | 2026-12-06 | 已落（批次 706） |
 | 便携版：根目录 `启动.exe`（SEA）＋ 版本目录 / `current`；数据 `data/prod|review` 隔离；保留期与升级回滚 | `D-959` | 2026-12-06 | 已落（批次 707） |
 | 目录简并：`archive/` 收非日志归档；`.ctx/logs/archive` 不搬；历史日志合并碎片 / 拍平 specs | `D-960` | 2026-12-07 | 已落（批次 708） |
+| 文件治理阶段 1：README 角色与命名、成员指南移 docs、CHANGELOG 复位、migrations 并入 data | `D-961` | 2026-12-13 | 已落（批次 709） |
 
 ## D-955 2026-12-05 — 工作概况分角色：六台独立版式、支书纳入下位待办、支书先行落地
 
@@ -1235,7 +1236,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-960`**（共 **134** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-961`**（共 **135** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 
@@ -1429,4 +1430,16 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **未选**：把 `.ctx/logs/archive` 搬到 `archive/logs`（324 处引用 / 历史不可改写）；合并 `content/insights` 或 `server/migrations`（引用多、收益低）；把 `server/scripts` 再分子目录（59 个脚本路径全改）；用 `git filter-repo` 改写历史。
 > **读数**：`.ctx/logs/archive` 170 → **64 文件**；`2026-10/specs` 41 目录 → **0 目录 / 41 文件**；根目录可见目录 12 → 8；`dist` 只留 zip（47.1MB）；`server/backups` 15 → 7；`test:daily` 270 全绿；`test:guards` 81 文件全绿（175.1s）。
 > **落点**：`archive/{README.md,plans/,design/}`；`.ctx/logs/archive/**`；`.ctx/{ACTIVE_CONTEXT,ENGINEERING_ASSESSMENT,REVIEW_QUEUE,TIMESTAMPS,logs}`；`CLAUDE.md H26`；`.ctx/{AGENTS.md,README.md}`；`content/03_doc_system/{DOC_MAP,OPERATIONS_GUIDE,NUMBERING_REGISTRY}.md`；`content/05_ai_coding/{FILE_OPERATION_RULES,REVIEW_QUESTION_SET,PARALLEL_SKILL_AUDIT}.md`；`server/test/{doc-lifecycle-guard,doc-consistency,component-ratchet-guard,ui-redundancy-guard}.test.mjs`；`.gitignore`。
+
+## D-961 2026-12-13 — 文件与上下文治理阶段 1：README 角色、成员指南改名、CHANGELOG 复位、migrations 并入 data（批次 709）
+
+> **评议 → 裁定 → 落点**：支书指出文件 / 文件夹过多，要求系统性治理；既有待办不动；上下文可合并、文件可合并或出新版；善用 CHANGELOG / README 等常见命名。经两轮 grill：先暂存工作树；全仓目录重排；README 系保守改名；代码目录先做 migrations 并入 data 与 server/scripts 分组；内容层 insights 不动，任何合并先看实质内容；分三阶段。
+> - **阶段 1（本批）**：根 README 收为产品入口（保留机器校验的 FUNC-MAP / 测试清单 / 单一源组件块）；`README-members.md` → `docs/MEMBERS_GUIDE.md`；`docs/README.md` 收为前端索引，开发细节并入 `CONTRIBUTING.md`；`CHANGELOG.md` 补 `[Unreleased]` 用户可见变更；`server/migrations` → `server/data/migrations`。
+> - **README-server 冻结**：55 处活跃引用、`README-server.md:587` 行号锚定、`doc-consistency` 多项计数守卫；阶段 1 只登记为“后端契约版”，新版放阶段 3。
+> - **命名规则**：`README.md` 目录入口；`AGENTS.md` 仅 6 份；`CHANGELOG` / `CONTRIBUTING` / `CLAUDE` 仅根；`README-server` 是唯一登记在册的根级变体；`README-*` 其他变体不再新增。
+> - **阶段 2（710）**：`server/scripts` 分 test / ops / data / audit；`docs/src/config` → `core` 待确认。
+> - **阶段 3（711）**：内容层“实质重复”审计；README-server 新版；evolution / module 仅在有重复时合并。
+> **未选**：直接重写 README-server（行号与计数连锁）；合并 content/insights（257 处引用，且它是跨类经验入口）；把 workspace 树一次全搬（数百文件、只能整批回滚）。
+> **读数**：根 README 338 → **208 行**；docs/README 104 → **48 行**；CONTRIBUTING 84 → **106 行**（吸收工程段）；`README-members.md` 0 残留；`server/migrations` 0 残留；`doc-lifecycle + doc-consistency + contract-doc + identity + catalog-sync` **101/101**；`test:daily` 270 全绿；`test:guards` 81 文件全绿（222.7s）。
+> **落点**：`README.md`；`README-server.md`（仅路径文本）；`docs/{README.md,MEMBERS_GUIDE.md}`；`CONTRIBUTING.md`；`CHANGELOG.md`；`server/{db.js,routes/auth.js,data/migrations/legacy-person-ids.js}`；`server/test/{identity-student-id-guard,doc-lifecycle-guard,doc-consistency,form-loop-registry}.test.mjs`；`server/test-tier-registry.mjs`；`content/03_doc_system/DOC_MAP.md`；`content/05_ai_coding/{DOCUMENT_GOVERNANCE,FILE_OPERATION_RULES}.md`；`content/04_web_design/data/DATA_MODEL.md`；`docs/src/data/seed/legacy-person-ids.js`；`.ctx/{ACTIVE_CONTEXT,ENGINEERING_ASSESSMENT,TIMESTAMPS,logs}`。
 

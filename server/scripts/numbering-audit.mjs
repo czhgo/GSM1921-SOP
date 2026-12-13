@@ -43,7 +43,7 @@ function walk(dir, out = []) {
 function activeFiles() {
   const files = [];
   for (const d of ['content', 'docs', 'server']) walk(join(ROOT, d), files);
-  for (const f of ['CLAUDE.md', 'README.md', 'README-members.md', 'README-server.md']) {
+  for (const f of ['CLAUDE.md', 'README.md', 'docs/MEMBERS_GUIDE.md', 'README-server.md']) {
     const p = join(ROOT, f);
     if (existsSync(p)) files.push(p);
   }

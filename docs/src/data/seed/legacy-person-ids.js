@@ -5,7 +5,7 @@
 //  ⚠ 只允许 `data-adapter.js` / `mock-adapter.js` 的迁移路径引用；
 //    业务代码（页面、组件、服务层）禁止引用本文件。
 //
-//  与 `server/migrations/legacy-person-ids.js` 同一张表（快照来源＝迁移前的
+//  与 `server/data/migrations/legacy-person-ids.js` 同一张表（快照来源＝迁移前的
 //  `data/mock/people.js` 的 `id → studentId`）。两侧各自保留一份，避免前端
 //  构建包引用服务端目录。
 // ════════════════════════════════════════════════════════════════

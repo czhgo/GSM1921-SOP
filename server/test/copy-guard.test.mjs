@@ -1521,6 +1521,9 @@ await (async () => {
   const EXTS = new Set(['.html', '.js', '.mjs', '.css', '.json', '.md', '.txt']);
   const SKIP_DIRS = new Set(['node_modules', 'vendor', '.git']);
   const MOCK_RE = /^docs\/src\/data\/mock\//;
+  // 2026-12-13 批次 709：docs 下的说明文档（README / MEMBERS_GUIDE）允许出现示例支部名，
+  //   本守卫只核“应用代码写死支部名”；文档不是运行时文案。
+  const DOC_GUIDE_RE = /^docs\/(README|MEMBERS_GUIDE)\.md$/;
   const BRANCH_LITERAL = '光华管理学院本科生党支部';
   const OLD_NAME_RE = /天蓝|海蓝|雾紫|亮蓝|十色/;
   const SCAN_FILES_FLOOR = 250;
@@ -1576,7 +1579,7 @@ await (async () => {
       '负例误伤：注释里的支部名不是可见文案');
 
     // ③ 实况
-    const scoped = FILES.filter((f) => !MOCK_RE.test(f));
+    const scoped = FILES.filter((f) => !MOCK_RE.test(f) && !DOC_GUIDE_RE.test(f));
     assert.ok(scoped.length >= SCAN_FILES_FLOOR,
       `只扫到 ${scoped.length} 份 docs 文本文件（下限 ${SCAN_FILES_FLOOR}）：判红面被改小`);
     const offenders = scoped.flatMap((rel) => scanBranch(READ.get(rel)).map((h) => `${rel}:${h.no} ${h.line.trim().slice(0, 100)}`));

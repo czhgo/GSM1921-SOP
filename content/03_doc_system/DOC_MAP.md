@@ -2,7 +2,7 @@
 title: "全局文档导航映射"
 type: governance
 role: "[工程师]+[AI]"
-last_updated: "2026-12-07"
+last_updated: "2026-12-13"
 version: "2.7"
 status: active
 related_files: [OPERATIONS_GUIDE.md, CLAUDE.md, ARCHITECTURE.md, .ctx/REVIEW_QUEUE.md, .ctx/ENGINEERING_ASSESSMENT.md, content/insights/README.md]
@@ -34,7 +34,13 @@ related_files: [OPERATIONS_GUIDE.md, CLAUDE.md, ARCHITECTURE.md, .ctx/REVIEW_QUE
 | `.ctx/SNAPSHOT.md` | **这个系统现在长什么样** | 新会话开局 / 换人接手 | on-demand |
 | `.ctx/TIMESTAMPS.md` | 各文件**何时动过** + 周期性任务到期没 | 批次收尾核对 / M2 任务 | on-demand |
 | `.ctx/logs/YYYY-MM-EXECUTION_LOG.md` | **当时到底做了什么**（不可变时间胶囊；**已闭环评议项与逐批沿革的唯一归处**） | 追溯成因、复核授权 | on-demand |
-| `README.md` / `README-members.md` | 系统是什么、怎么用（对外门面 / 使用者视角） | 首次接触 / 对外说明 | on-demand |
+| `README.md` / `docs/MEMBERS_GUIDE.md` | 系统是什么、怎么用（产品入口 / 成员使用视角） | 首次接触 / 对外说明 | on-demand |
+| `README-server.md` | **后端契约版**：字段 / 接口 / 限制（行号锚定，正文冻结；新版另立批次） | 对接后端 / 查字段与接口 | on-demand |
+| `docs/README.md` | **前端实现索引**：页面、目录、权威源与维护触发器 | 找前端代码 / 改页面 | on-demand |
+| `CONTRIBUTING.md` | **开发、测试、发版**的唯一入口（含原 docs/README 工程段） | 开始开发 / 提交前 | on-demand |
+| `CHANGELOG.md` | **用户可见变更**（Keep a Changelog；发版前维护） | 发版前 / 看变了什么 | on-demand |
+
+**文件命名规则**：`README.md` 只做目录入口；`AGENTS.md` 只允许既有 6 份；`CHANGELOG.md` / `CONTRIBUTING.md` / `CLAUDE.md` 只在根目录；`README-server.md` 是唯一登记在册的根级 README 变体（行号锚定）；其他 `README-*` 变体不再新增，确有版本化需求时先在本表登记。
 
 > ⚠ **本表 2026-09-17 才立，此前不存在**——所以四份 `.ctx` 文件的职能声明此前**无处可指**。本表的建立与那四份声明**同批**完成（否则就是**死指针**：声明写着「见 DOC_MAP 职能列」而那一列并不存在）。
 
@@ -308,14 +314,14 @@ insights 单文件膨胀后（10+ 章 / 1000+ 行），按**知识类型**拆分
 | `content/04_web_design/evolution/` | 架构演进、对象模型与议事流设计 | 有 | 无 | `ARCHITECTURE_EVOLUTION.md` / `OBJECT_MODEL_AND_COMMITTEE_FLOW.md` | 否 |
 | `content/05_ai_coding/` | AI 协作方法论五个分篇与 ai-coding 判例 | 有 | **有** | `README.md`（索引）＋五个分篇；判例 `CASES.md` | 否 |
 | `content/insights/` | 面向人的经验沉淀与学习入口 | 有 | 无 | 不承担规范；规范回 03 / 04 / 05 | 否 |
-| `docs/` | 前端实现（页面、组件、服务、样式、数据适配） | 有 | 无 | `content/04_web_design/**` ＋ `content/03_doc_system/ARCHITECTURE.md §十一` | 是（源码） |
+| `docs/` | 前端实现（页面、组件、服务、样式、数据适配）＋ 成员指南 `MEMBERS_GUIDE.md` | 有 | 无 | `content/04_web_design/**` ＋ `content/03_doc_system/ARCHITECTURE.md §十一` | 是（源码） |
 | `docs/src/` | 前端代码：core / data（门面 ＋ adapters / seed / mock） / services / components（governance 分 wizard / pickers / panels / views） / capabilities / entries / workflow / config | 无 | 无 | 设计规范在 04，代码为子本 | 是 |
 | `docs/workspace/` | 八个角色工作台壳页面（七台 ＋ 支部只读视图） | 无 | 无 | `docs/src/entries/workspace/**` | 是 |
 | `deploy/` | 部署、安装、体检与打包脚本 | 有 | 无 | `content/04_web_design/deploy/DEPLOYMENT_GUIDE.md` | 是（脚本与模板） |
 | `server/` | 服务端 API、种子、迁移与运行脚本 | 有 | 无 | `README-server.md` / `server/README.md` | 是（服务端源码与种子） |
 | `server/test/` | 测试与守卫（`.test.js` / `.test.mjs`） | 无（见 `server/README.md`） | 无 | `README-server.md`「测试」＋ `DATA_CONSISTENCY_CHECKLIST.md §0.2` | 是 |
 | `server/routes/` | 路由装配与权限门（含 `resources/`；纯装配，≤6k 行，判定在 `services/` / `security/`） | 无 | 无 | `SYSTEM_ROLE_PERMISSION.md` ＋ `README-server.md` | 是 |
-| `server/data/` | 数据原语与支部作用域（`store` / `branch-scope` / `snapshot-versions` / `workgroup-access` / `paths`） | 无 | 无 | `README-server.md` | 是 |
+| `server/data/` | 数据原语与支部作用域（`store` / `branch-scope` / `snapshot-versions` / `workgroup-access` / `paths` / `migrations/`） | 无 | 无 | `README-server.md` | 是 |
 | `server/security/` | 写门与安全判定（`gates/` / `auth-middleware` / `deputy-policy` / `write-policy-matrix`） | 无 | 无 | `README-server.md` ＋ `SYSTEM_ROLE_PERMISSION.md` | 是 |
 | `server/services/` | 业务服务（core / activity / governance / member / committee / branch） | 无 | 无 | `README-server.md` | 是 |
 | `.ctx/` | 审计底座：日志、证据、快照、评议、裁定 | 有 | **有** | `logs/*-DECISION_LOG.md`（裁定权威）/ `TIMESTAMPS.md` | 是（日志与证据原文） |

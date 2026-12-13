@@ -1,6 +1,6 @@
 # GSM1921-SOP · 支部成员版
 
-本文件为组织成员使用版，**以最初打磨所用的示例组织（光华管理学院本科生党支部）为例**——本系统已逐步通用化，成为可复用引擎，**任何组织换上自己的数据、制度、角色分工与配色即可使用**（整体替换入口见根 [README.md](README.md) 的「替换入口总表」）；开源项目说明与快速开始见根 [README.md](README.md)，后端服务说明见 [server/README.md](server/README.md)。
+本文件为组织成员使用版，**以最初打磨所用的示例组织（光华管理学院本科生党支部）为例**——本系统已逐步通用化，成为可复用引擎，**任何组织换上自己的数据、制度、角色分工与配色即可使用**（整体替换入口见根 [README.md](../README.md) 的「替换入口总表」）；开源项目说明与快速开始见根 [README.md](../README.md)，后端服务说明见 [server/README.md](../server/README.md)。
 
 > 组织操作系统（Org OS）——一套可复用的学生组织 / 党支部管理引擎（最初以光华管理学院本科生党支部的工作流为基础打磨，随系统迭代逐步通用化）。
 > "管理事，服务人"：把制度从"写在文档里没人看"变成"嵌入系统中必须遵守"，日常运行有章可循、换届经验不散。
@@ -13,9 +13,9 @@
 
 支部工作最怕的是：换届频繁、经验随人走；同一种工作不同人做法不同；上级检查找不到合规依据。这套系统把支部的制度、流程、留痕都做成**日常使用的工具**，让每个角色打开工作台就知道"今天该做什么、按什么标准做、做完留什么记录"。
 
-- **制度即代码** — 所有工作流源自制度母本（[content/02_institution/sop/](content/02_institution/sop/)），改一处制度，全系统同步
+- **制度即代码** — 所有工作流源自制度母本（[content/02_institution/sop/](../content/02_institution/sop/)），改一处制度，全系统同步
 - **角色即视图** — 同一份数据，不同角色看到自己该看的视角；谁能看到谁由赋权关系自动算出，看得见不等于能操作
-- **经验可传承** — 每次决策、执行、复盘都留痕（[.ctx/](.ctx/)），新支委不用从零摸索
+- **经验可传承** — 每次决策、执行、复盘都留痕（[.ctx/](../.ctx/)），新支委不用从零摸索
 
 系统由「静态前端 + 可选一体化后端」组成（2026-08 起账号登录、数据持久化，前后端全部持久化域对称，以对账清单为准）。**成员怎么进系统**：部署后由**党委/支书导入名册**（党委台「支部管理」），或**接入北大 IAAA 统一身份认证**后本人登录——IAAA 认到人则直接登录、查无此人则**自动建号**，随后**选择支部 → 由该支部确认**（链路见 [README-server.md](README-server.md) 文末「附」）。
 
@@ -27,7 +27,7 @@
 
 **路径一：公网演示（最快体验）**
 
-访问 [公网地址](https://czhgo.github.io/GSM1921-SOP/)，演示账号与说明见根 [README.md](README.md)。
+访问 [公网地址](https://czhgo.github.io/GSM1921-SOP/)，演示账号与说明见根 [README.md](../README.md)。
 
 **路径二：本地完整运行（账号登录 + 数据持久化）**
 
@@ -122,20 +122,20 @@ npm start
 
 | 角色 | 阅读顺序 |
 |------|---------|
-| **普通成员** | 本文件 → [党支书工作交接文档](content/01_strategy/SECRETARY_DIRECTIVES.md)（支部为什么这样运作）→ [常见工作场景快速指南](content/02_institution/sop/常见工作场景快速指南.md) → 系统工作台 |
-| **支委 / 党小组组长** | 本文件 → 交接文档 → [对应角色的工作流程指南](content/02_institution/sop/INDEX.md) → 系统工作台 → [ARCHITECTURE.md](content/03_doc_system/ARCHITECTURE.md)（如需了解架构） |
-| **系统维护者** | 本文件 → [ARCHITECTURE.md](content/03_doc_system/ARCHITECTURE.md) → [CLAUDE.md](CLAUDE.md)（项目治理）→ [server/README.md](server/README.md)（后端与测试）→ [DOC_MAP.md](content/03_doc_system/DOC_MAP.md) |
+| **普通成员** | 本文件 → [党支书工作交接文档](../content/01_strategy/SECRETARY_DIRECTIVES.md)（支部为什么这样运作）→ [常见工作场景快速指南](../content/02_institution/sop/常见工作场景快速指南.md) → 系统工作台 |
+| **支委 / 党小组组长** | 本文件 → 交接文档 → [对应角色的工作流程指南](../content/02_institution/sop/INDEX.md) → 系统工作台 → [ARCHITECTURE.md](../content/03_doc_system/ARCHITECTURE.md)（如需了解架构） |
+| **系统维护者** | 本文件 → [ARCHITECTURE.md](../content/03_doc_system/ARCHITECTURE.md) → [CLAUDE.md](../CLAUDE.md)（项目治理）→ [server/README.md](../server/README.md)（后端与测试）→ [DOC_MAP.md](../content/03_doc_system/DOC_MAP.md) |
 
 带着具体问题而来时：
 
 | 你想了解... | 看这份文档 |
 |------------|----------|
 | 系统怎么用（操作级手册，含各工作台导览/各工作域手册） | 系统内【帮助】页（help.html） |
-| 架构是什么 | [ARCHITECTURE.md](content/03_doc_system/ARCHITECTURE.md) |
-| 制度在哪 | [content/02_institution/sop/INDEX.md](content/02_institution/sop/INDEX.md) |
-| 理论/为什么 | [SECRETARY_DIRECTIVES.md](content/01_strategy/SECRETARY_DIRECTIVES.md) + [DEVELOPMENT_PATH.md](content/01_strategy/DEVELOPMENT_PATH.md) + [content/insights/](content/insights/) |
-| 术语不明 | [OPERATIONS_GUIDE.md §19](content/03_doc_system/OPERATIONS_GUIDE.md)（《运行与协作规范》全仓库术语权威源） |
-| 系统怎么验证 | `cd server && npm test`，测试说明见 [server/README.md](server/README.md) |
+| 架构是什么 | [ARCHITECTURE.md](../content/03_doc_system/ARCHITECTURE.md) |
+| 制度在哪 | [content/02_institution/sop/INDEX.md](../content/02_institution/sop/INDEX.md) |
+| 理论/为什么 | [SECRETARY_DIRECTIVES.md](../content/01_strategy/SECRETARY_DIRECTIVES.md) + [DEVELOPMENT_PATH.md](../content/01_strategy/DEVELOPMENT_PATH.md) + [content/insights/](../content/insights/) |
+| 术语不明 | [OPERATIONS_GUIDE.md §19](../content/03_doc_system/OPERATIONS_GUIDE.md)（《运行与协作规范》全仓库术语权威源） |
+| 系统怎么验证 | `cd server && npm test`，测试说明见 [server/README.md](../server/README.md) |
 
 ---
 
@@ -143,7 +143,7 @@ npm start
 
 **报告问题**：在 GitHub Issues 创建 Issue（标题建议 `[SOP]/[UI]/[Doc] 简要描述`）；流程改进建议走系统【意见反馈】，由支部负责人确认后执行。
 
-**查找已有答案**：支部长期运行沉淀了大量记录——执行日志（`.ctx/logs/`）记每次工作做了什么；决策日志（`DECISION_LOG.md`）记"为什么选 A 不选 B"；[content/insights/](content/insights/) 是历届支委萃取的经验。不了解"为什么不是那样"，就无法真正理解"为什么是这样"。
+**查找已有答案**：支部长期运行沉淀了大量记录——执行日志（`.ctx/logs/`）记每次工作做了什么；决策日志（`DECISION_LOG.md`）记"为什么选 A 不选 B"；[content/insights/](../content/insights/) 是历届支委萃取的经验。不了解"为什么不是那样"，就无法真正理解"为什么是这样"。
 
 ---
 
@@ -157,7 +157,7 @@ npm start
 - **扁平化与条块二元**：组织者与深度参与者只是分工不同；从职能视角三委员按条分工、从单元视角组长按块划分，支书是协调节点
 - **确认闭环**：每件事都要有回执、有状态回读，任务不悬空（支书倡导的 closed-loop 表达）
 
-完整阐述见 [党支书工作交接文档](content/01_strategy/SECRETARY_DIRECTIVES.md)（支书路线级论断全集）与 [DEVELOPMENT_PATH.md](content/01_strategy/DEVELOPMENT_PATH.md)。
+完整阐述见 [党支书工作交接文档](../content/01_strategy/SECRETARY_DIRECTIVES.md)（支书路线级论断全集）与 [DEVELOPMENT_PATH.md](../content/01_strategy/DEVELOPMENT_PATH.md)。
 
 ---
 
@@ -171,9 +171,9 @@ npm start
 | **后端（可选）** | `server/`（Express + better-sqlite3 单进程） | 同源托管静态页 + `/api/v1` REST（账号登录、数据持久化） |
 | **母本层** | `content/02_institution/sop/` | 所有代码逻辑的制度来源 |
 
-数据变更遵循铁律：`content/02_institution/sop/ → docs/src/services/ → docs/src/entries/ → docs/`，UI 层禁止直改数据源。分层职责与仓库结构的完整阐述见 [ARCHITECTURE.md](content/03_doc_system/ARCHITECTURE.md)，后端形态与接口见 [server/README.md](server/README.md)。
+数据变更遵循铁律：`content/02_institution/sop/ → docs/src/services/ → docs/src/entries/ → docs/`，UI 层禁止直改数据源。分层职责与仓库结构的完整阐述见 [ARCHITECTURE.md](../content/03_doc_system/ARCHITECTURE.md)，后端形态与接口见 [server/README.md](../server/README.md)。
 
-**部署方式**：公网演示（GitHub Pages 静态托管 `docs/`）；本地完整运行（`cd server && npm start` → `http://127.0.0.1:3000/login.html`）；对接部署（`docs/` 与 `server/` 同 Web 根、反代转发 `/api/v1/`，见 [DEPLOYMENT_GUIDE.md](content/04_web_design/deploy/DEPLOYMENT_GUIDE.md)）。
+**部署方式**：公网演示（GitHub Pages 静态托管 `docs/`）；本地完整运行（`cd server && npm start` → `http://127.0.0.1:3000/login.html`）；对接部署（`docs/` 与 `server/` 同 Web 根、反代转发 `/api/v1/`，见 [DEPLOYMENT_GUIDE.md](../content/04_web_design/deploy/DEPLOYMENT_GUIDE.md)）。
 
 ---
 
@@ -191,7 +191,7 @@ npm start
 
 ## 九、复用与二次开发（给其他组织）
 
-本系统按"可复用"设计：**换组织数据即换组织**，不必改动系统骨架（根 [README.md](README.md) 的「替换入口总表」是完整索引）。支部内部视角的逐项替换：
+本系统按"可复用"设计：**换组织数据即换组织**，不必改动系统骨架（根 [README.md](../README.md) 的「替换入口总表」是完整索引）。支部内部视角的逐项替换：
 
 1. **数据**：人员/活动/通知/专班/考勤/档案集中在 `docs/src/data/mock/`，整体替换即换组织（`accounts.js` 换登录账号）
 2. **角色与权限**：角色清单单一事实源 `docs/src/core/domain/constants.js`，系统自动派生侧边栏/配色/能力门
@@ -199,11 +199,11 @@ npm start
 4. **支部配置**：侧边栏右下角 设置 → 支部治理（支书 / 副支书，副书同权）或 wizard.html 内分步向导可视化完成（模块启停、分工、术语指引、验证重置）
 5. **正式起步**：试用后用 `?reset=init` 一键初始化（清业务数据、留组织骨架），或转 API 形态持久化
 
-架构演进记录见 [ARCHITECTURE_EVOLUTION.md](content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md)。
+架构演进记录见 [ARCHITECTURE_EVOLUTION.md](../content/04_web_design/evolution/ARCHITECTURE_EVOLUTION.md)。
 
 ---
 
-> **系统功能地图**见根 [README.md](README.md#功能地图)（三章：能力地图（通用/特有标注）· 12 条关键业务链路表 · 完整四章指针；由 `function-catalog.js` + `mermaid-sources.js` 生成，勿手改）。
+> **系统功能地图**见根 [README.md](../README.md#功能地图)（三章：能力地图（通用/特有标注）· 12 条关键业务链路表 · 完整四章指针；由 `function-catalog.js` + `mermaid-sources.js` 生成，勿手改）。
 
 ## License
 

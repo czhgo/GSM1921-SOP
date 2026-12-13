@@ -1484,7 +1484,7 @@ export function migratePersonIdsToStudentNumbers(db) {
 }
 
 // 迁移专用映射（置尾：import 声明被提升，避免上文 README-server.md 取证行号漂移）
-import { isLegacyPersonId, mapPersonId } from './migrations/legacy-person-ids.js';
+import { isLegacyPersonId, mapPersonId } from './data/migrations/legacy-person-ids.js';
 
 // ════════════════════════════════════════════════════════════════
 //  拆表闸门证据（2026-10-23 · spec refine-ui-system-and-close-r10 Task 10）

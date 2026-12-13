@@ -2,7 +2,7 @@
 title: "文件时间戳注册表"
 type: audit_report
 role: "[工程师]+[AI]"
-last_updated: "2026-12-07"
+last_updated: "2026-12-13"
 status: active
 dynamic_role:
   maintenance: "[工程师]+[AI]"
@@ -12,7 +12,7 @@ dynamic_role:
 # File Timestamp Registry
 
 > 全项目文件最后更新时间注册表
-> last_updated: "2026-12-07" | 类型: [工程师]+[AI] | 维护方式: 每次文件修改后同步更新
+> last_updated: "2026-12-13" | 类型: [工程师]+[AI] | 维护方式: 每次文件修改后同步更新
 >
 > **迁出去向说明（2026-09-17 立）**：本文件原有两条 ⚠ 登记（自身时间戳两处不一的更正经过 / 表刷新已漏做一次），其**更正与登记经过**已于 2026-09-17 **逐字迁出**至 `.ctx/logs/archive/2026-09-EXECUTION_LOG.md` 的「**附：稳定文档迁出的逐批沿革（2026-09-17 批次 58）**」节。**为什么迁**：本表职能＝「哪些文件在什么时候被谁动过、周期性任务何时到期」（见头下职能声明），「本次怎么改的」是沿革。**现在要查**：① 沿革去上述日志附节；② **补刷已做（2026-09-17 批次 59）**——自身时间戳三值统一为 2026-09-17、表行按「文件最后实质改动日」补刷、僵尸行已修准或标记；**未消残留**（工作树「已改未提交」而在库无改动日记载者）逐行清单见 `.ctx/logs/archive/2026-09-EXECUTION_LOG.md` 批次 59「二」节；③ 逐版沿革见同日志「附：SNAPSHOT 版本沿革」节。
 
@@ -37,9 +37,9 @@ dynamic_role:
 
 | 文件路径 | last_updated | 移入归档日 | 角色 | 备注 |
 | --------- | ------------- | -------- | ------ | ------ |
-| README.md | 2026-12-06 | — | [用户]+[AI] | 产品 README（707 增便携版）。 |
-| README-members.md | 2026-10-16 | — | [用户]+[AI] | 支部成员版说明；匿名反馈为登录后的支部内闭环，处置权不含揭名权（`D-824`）。 |
-| README-server.md | 2026-12-02 | — | [用户]+[AI] | 后端对接说明书；括注符号（`D-922`）＋ 测试读数指针（批次 642）＋ 数据/安全路径改到 `server/data` / `security/gates`（批次 687–688） |
+| README.md | 2026-12-13 | — | [用户]+[AI] | 产品 README（707 增便携版）。 |
+| docs/MEMBERS_GUIDE.md | 2026-12-13 | — | [用户]+[AI] | 支部成员版说明；匿名反馈为登录后的支部内闭环，处置权不含揭名权（`D-824`）。 |
+| README-server.md | 2026-12-13 | — | [用户]+[AI] | 后端对接说明书；括注符号（`D-922`）＋ 测试读数指针（批次 642）＋ 数据/安全路径改到 `server/data` / `security/gates`（批次 687–688） |
 | CLAUDE.md | 2026-12-06 | — | [工程师]+[AI] | 宪法＋路由：`H10.4` 判例转规范须给判据（`D-930`）· `H25` 机检只定位（`D-941`）· `H20.3-7` 人工核三列呈现（`D-942`）；`H20.5` / `H40.4` / `H30` 见 `D-923`；丙部 P-10/P-11 已归档（D-946/D-952），P-12 待裁 |
 | CHECKLIST.md | — | — | — | 🗑️ 已删除（迁移至 content/05_ai_coding/DATA_CONSISTENCY_CHECKLIST.md） |
 | LICENSE | 2026-05-18 | — | [用户] |  |
@@ -59,10 +59,10 @@ dynamic_role:
 
 | 文件路径 | last_updated | 移入归档日 | 角色 | 备注 |
 | --------- | ------------- | -------- | ------ | ------ |
-| .ctx/TIMESTAMPS.md | 2026-12-07 | — | [工程师]+[AI] | 文件时间戳注册表；备注列只写**现状 / 边界 / 指针**（`R-89`）；纯代码行（`.js` / `.mjs`）不再逐条登记，改动日以 git 为准（批次 597）。 |
+| .ctx/TIMESTAMPS.md | 2026-12-13 | — | [工程师]+[AI] | 文件时间戳注册表；备注列只写**现状 / 边界 / 指针**（`R-89`）；纯代码行（`.js` / `.mjs`）不再逐条登记，改动日以 git 为准（批次 597）。 |
 | .ctx/SNAPSHOT.md | 2026-12-03 | — | [AI] | 系统现状基线（reference）：只答「系统现在长什么样」；schema v19 / 业务 50 表。 |
 | .ctx/ACTIVE_RULINGS.md | 2026-11-29 | — | [工程师]+[AI] | 现行有效裁定**索引**（reference）：只答「到哪找某条现行口径」；跨域摘要 + 18 领域索引，规则正文在 `content/01–05`。 |
-| .ctx/ENGINEERING_ASSESSMENT.md | 2026-12-07 | — | [工程师]+[AI] | 工程化评估与改造行动线（reference）：六维证据 / 残项 / 改进项与 §四 外部门台账；判例覆盖与测试读数以 `test-tier-registry.mjs` 与证据台账为准；六维 78/80/76/73/73/70（`D-918`＋`D-945`＋`D-947`~`D-949`） |
+| .ctx/ENGINEERING_ASSESSMENT.md | 2026-12-13 | — | [工程师]+[AI] | 工程化评估与改造行动线（reference）：六维证据 / 残项 / 改进项与 §四 外部门台账；判例覆盖与测试读数以 `test-tier-registry.mjs` 与证据台账为准；六维 78/80/76/73/73/70（`D-918`＋`D-945`＋`D-947`~`D-949`） |
 | .ctx/REVIEW_QUEUE.md | 2026-12-07 | — | [工程师]+[AI] | 评议队列（707 增 `B-707-1…8`；708 增 `B-708-1…4`）。 |
 | .ctx/logs/archive/2026-10/AUDIT_ROUND1_WORKBENCH_STRUCTURE.md | 2026-10-19 | — | [工程师]+[AI] | Round 1 工作台结构审计报告（53 条 triage + 三路审查 + 共识/分歧/裁定 + 证据门）；修复 spec 落盘后可归档或删除。 |
 | .ctx/logs/archive/2026-10/AUDIT_ROUND2_MINIMUM_THREE_COSTS.md | 2026-10-19 | — | [工程师]+[AI] | 见日志批次 597 |
@@ -72,8 +72,8 @@ dynamic_role:
 | .ctx/logs/archive/2026-10/snapshots/INDEX.md | 2026-07-11 | — | [工程师]+[AI] | 快照历史索引 |
 | .ctx/logs/archive/2026-10/snapshots/SNAPSHOT_v3_20260502.md | 2026-08-05 | — | [工程师]+[AI] | v3 快照 |
 | .ctx/logs/EXECUTION_LOG_INDEX.md | 2026-12-07 | — | [工程师]+[AI] | 日志索引：月份目录 ＋ 批次 529–568；569+ 见当月执行日志各节标题。 |
-| .ctx/logs/2026-11-EXECUTION_LOG.md | 2026-12-07 | — | [工程师]+[AI] | 11 月执行日志（当月活跃，批次 707 在最上）。 |
-| .ctx/logs/DECISION_LOG.md | 2026-12-07 | — | [工程师]+[AI] | 决策日志月度索引；概要只留条数与主题词（沿革见各月文件）。 |
+| .ctx/logs/2026-11-EXECUTION_LOG.md | 2026-12-13 | — | [工程师]+[AI] | 11 月执行日志（当月活跃，批次 709 在最上）。 |
+| .ctx/logs/DECISION_LOG.md | 2026-12-13 | — | [工程师]+[AI] | 决策日志月度索引；概要只留条数与主题词（沿革见各月文件）。 |
 | .ctx/logs/archive/2026-02-EXECUTION_LOG.md | 2026-02-28 | 2026-07-31 | [工程师]+[AI] | 已归档 |
 | .ctx/logs/archive/2026-03-EXECUTION_LOG.md | 2026-03-02 | 2026-07-31 | [工程师]+[AI] | 已归档 |
 | .ctx/logs/archive/2026-04-EXECUTION_LOG.md | 2026-04-01 | 2026-07-31 | [工程师]+[AI] | 已归档 |
@@ -89,7 +89,7 @@ dynamic_role:
 | .ctx/logs/archive/2026-09-EXECUTION_LOG.md | 2026-10-06 | 2026-10-06 | [工程师]+[AI] | 见日志批次 597 |
 | .ctx/logs/2026-10-EXECUTION_LOG.md | 2026-10-27 | — | [工程师]+[AI] | 见日志批次 597 |
 | .ctx/logs/2026-10-DECISION_LOG.md | 2026-10-22 | — | [工程师]+[AI] | 见日志批次 597 |
-| .ctx/logs/2026-11-DECISION_LOG.md | 2026-12-07 | — | [工程师]+[AI] | 11 月决策日志（当月活跃 · 决议权威源）；当前 `D-827`…`D-960`。 |
+| .ctx/logs/2026-11-DECISION_LOG.md | 2026-12-13 | — | [工程师]+[AI] | 11 月决策日志（当月活跃 · 决议权威源）；当前 `D-827`…`D-961`。 |
 | .ctx/logs/archive/2026-10-AUDITS_MISC.md | 2026-10-31 | — | [工程师]+[AI] | 2026-10 其余审计合集（批次 708 由 17 份合并）。 |
 | .ctx/logs/archive/2026-09-DECISION_LOG.md | 2026-10-02 | 2026-10-06 | [工程师]+[AI] | 见日志批次 597 |
 | .ctx/logs/archive/2026-05-early-EXECUTION_LOG.md 等 5 个碎片 | 2026-09-09 | — | [工程师]+[AI] | 🗑️ 已删除（批次 708 并入当月主日志）。 |
@@ -113,7 +113,7 @@ dynamic_role:
 | content/02_institution/FLAT_ORGANIZATION_DESIGN.md | 2026-09-22 | — | [工程师]+[AI] | 🗑️ **已删除**（**2026-09-26 批次 201**：正文**整体并入** `content/02_institution/COMMISSIONE |
 | content/02_institution/ROLE_CLASSIFICATION.md | 2026-09-05 | — | [工程师]+[AI] | 🗑️ **已删除**（**2026-09-26 批次 202**：**自 `02_institution` 迁入 `03_doc_system`**——正文* |
 | content/02_institution/QR_ATTENDANCE_POLICY_DRAFT.md | 2026-11-15 | — | [工程师]+[AI] | 见日志批次 597 |
-| content/02_institution/SYSTEM_ROLE_PERMISSION.md | 2026-11-20 | — | [工程师]+[AI] | 见日志批次 597 |
+| content/02_institution/SYSTEM_ROLE_PERMISSION.md | 2026-12-13 | — | [工程师]+[AI] | 见日志批次 597 |
 | content/02_institution/README.md | 2026-10-24 | — | [用户]+[AI] | **（2026-09-26 批次 202：03《运行与协作规范》合并后引用 / 枚举改准〔「二、角色分类」表改「迁出登记」行 ＋ `ROLE_CLASSIFIC |
 | content/02_institution/sop/INDEX.md | 2026-10-25 | — | [用户]+[AI] | SOP 导航（术语段只留 `TERMINOLOGY.md` 指针；常用场景行用途栏用「组织生活会以三会形式召开」写法）。沿革见 `.ctx/logs/`。 |
 | content/02_institution/sop/README.md | 2026-11-04 | — | [工程师]+[AI] | SOP 目录索引（维护触发器指向 `H30.1`）。 |
@@ -128,14 +128,14 @@ dynamic_role:
 
 | 文件路径 | last_updated | 移入归档日 | 角色 | 备注 |
 | --------- | ------------- | -------- | ------ | ------ |
-| content/03_doc_system/OPERATIONS_GUIDE.md | 2026-12-07 | — | [工程师]+[AI] | 运行与协作规范 |
+| content/03_doc_system/OPERATIONS_GUIDE.md | 2026-12-13 | — | [工程师]+[AI] | 运行与协作规范 |
 | content/03_doc_system/PROCESS_GUIDE.md | 2026-09-13 | — | [工程师]+[AI] | 🗑️ **已删除**：正文**整体并入** `content/03_doc_system/OPERATIONS_GUIDE.md`《运行与协作规范》的 **§ |
 | content/03_doc_system/USAGE_POLICY.md | 2026-09-15 | — | [工程师]+[AI] | 🗑️ 已删除（正文并入 `OPERATIONS_GUIDE.md`《运行与协作规范》**§19–§23**）。沿革见 `.ctx/logs/`。 |
 | content/03_doc_system/INFORMATION_COMPUTATION.md | 2026-11-08 | — | [工程师]+[AI] | 信息计算与呈现口径：通知可见性 / 铃铛 / 待办派生 / 概况 / 考勤五项；未统一项与待裁定分列。 |
 | content/03_doc_system/ARCHITECTURE.md | 2026-12-03 | — | [工程师]+[AI] | 核心架构与单一事实源（2026-09-25 三份合一）；结构树与白名单对齐；批次 693 补 `server/data` / `security` 三行。 |
 | content/03_doc_system/STRUCTURE_TARGET.md | 2026-12-02 | — | [工程师]+[AI] | 结构目标 ADR（`D-942`）：设计原则 / 目标树 / 迁移批次与验收；批次 693 E8 与 routes 5,990 改准。 |
-| content/03_doc_system/DOC_MAP.md | 2026-12-07 | — | [工程师]+[AI] | 全局文档导航：五类载体索引 ＋ 目录作用表；批次 693 目录表补 `server/data` / `security`。 |
-| content/03_doc_system/NUMBERING_REGISTRY.md | 2026-12-07 | — | [工程师]+[AI] | 编号注册表（全仓唯一分配器）：SD 71 条清单 ＋ 分配流水；机检 `numbering-audit`；D 下一号 957（批次 704 落 D-956）；SD 下一号 607。 |
+| content/03_doc_system/DOC_MAP.md | 2026-12-13 | — | [工程师]+[AI] | 全局文档导航：五类载体索引 ＋ 目录作用表；批次 693 目录表补 `server/data` / `security`。 |
+| content/03_doc_system/NUMBERING_REGISTRY.md | 2026-12-13 | — | [工程师]+[AI] | 编号注册表（全仓唯一分配器）：SD 71 条清单 ＋ 分配流水；机检 `numbering-audit`；D 下一号 962（批次 709 落 D-961）；SD 下一号 607。 |
 | content/03_doc_system/SSOT_REGISTRY.md | 2026-11-29 | — | [工程师]+[AI] | SSOT 事实登记表：允许重复＝「有对账 ∧ 已登记」；5 条在册 ＋ 5 条不登记理由；机检 `ssot-audit`（S23）；批次 644 改准 §三 第 5 条措辞。 |
 | content/03_doc_system/TERMINOLOGY.md | 2026-11-24 | — | [工程师]+[AI] | 术语表（全仓唯一术语定义源）：20 条 × 9 字段；`OPERATIONS_GUIDE §19` 与 `sop/INDEX.md` 只留指针。 |
 | content/03_doc_system/SSOT_INDEX.md | 2026-09-15 | — | [工程师]+[AI] | 🗑️ **已删除**（**2026-09-25 批次 179（`P.16` 第三批）**：正文**整体并入** `content/03_doc_system/ |
@@ -169,7 +169,7 @@ dynamic_role:
 | content/04_web_design/module/PUBLIC_ENTRANCE.md | 2026-11-26 | — | [工程师]+[AI] | 门厅设计已裁定（公开门厅的规范编号 2026-11-10 批次 541 回填为 SD-604）。 |
 | content/04_web_design/deploy/WECHAT_INTEGRATION.md | 2026-09-05 | — | [工程师]+[AI] | 🗑️ **已删除**：正文**整体并入** `content/04_web_design/deploy/DEPLOYMENT_GUIDE.md` 的 **§五 |
 | content/05_ai_coding/DATA_CONSISTENCY_CHECKLIST.md | 2026-12-02 | — | [用户]+[AI] | 见日志批次 597；批次 687 store 路径改到 `server/data/store.js` |
-| content/04_web_design/data/DATA_MODEL.md | 2026-12-07 | — | [工程师]+[AI] | 数据模型与数据流；批次 616 追加附四（双适配器差异与收敛方案，待批）。 |
+| content/04_web_design/data/DATA_MODEL.md | 2026-12-13 | — | [工程师]+[AI] | 数据模型与数据流；批次 616 追加附四（双适配器差异与收敛方案，待批）。 |
 | content/04_web_design/data/DATA_CONTRACT.md | 2026-11-18 | — | [工程师]+[AI] | 见日志批次 597 |
 | content/04_web_design/data/DATA_SEED_CONTRACT.md | 2026-11-28 | — | [工程师]+[AI] | 数据种子契约（四类口径 / 逐表必填 / v12 强约束）；守卫 `server/test/seed-contract-guard.test.mjs`。 |
 | content/04_web_design/data/DATA_FLOW.md | 2026-09-23 | — | [工程师]+[AI] | 🗑️ 已删除（正文并入 `DATA_MODEL.md`《数据模型与数据流》）。沿革见 `.ctx/logs/`。 |
@@ -199,8 +199,8 @@ dynamic_role:
 | content/05_ai_coding/PARALLEL_SKILL_AUDIT.md | 2026-12-07 | — | [工程师]+[AI] | 多代理独立审查操作手册（H21 详版）：问题集 Q-01…Q-22 → 分 lens → 汇总 → 裁定；§11 IA 审查；§14 SKILL 路由（批次 610 按当前能力重写）。 |
 | content/05_ai_coding/CASES.md | 2026-11-28 | — | [工程师]+[AI] | AI 协作判例库（13 条；守卫行按批次复核更正，最新见 `D-942`） |
 | content/05_ai_coding/CONTEXT_MANAGEMENT.md | 2026-12-06 | — | [工程师]+[AI] | 上下文三层与防失忆；批次 694 增「批次合并与同类项清单（`D-947`）」节。 |
-| content/05_ai_coding/DOCUMENT_GOVERNANCE.md | 2026-11-19 | — | [工程师]+[AI] | **（2026-09-26 批次 205 补行**：本表原无其行，本批补行；日期＝frontmatter `last_updated` 实读值（与表行同值 ⇒  |
-| content/05_ai_coding/FILE_OPERATION_RULES.md | 2026-12-07 | — | [工程师]+[AI] | （**批次 205 补行**：本表原无其行，本批补行；日期＝其 frontmatter `last_updated` 实读值，与表行同值 ⇒ `S13` 绿。* |
+| content/05_ai_coding/DOCUMENT_GOVERNANCE.md | 2026-12-13 | — | [工程师]+[AI] | **（2026-09-26 批次 205 补行**：本表原无其行，本批补行；日期＝frontmatter `last_updated` 实读值（与表行同值 ⇒  |
+| content/05_ai_coding/FILE_OPERATION_RULES.md | 2026-12-13 | — | [工程师]+[AI] | （**批次 205 补行**：本表原无其行，本批补行；日期＝其 frontmatter `last_updated` 实读值，与表行同值 ⇒ `S13` 绿。* |
 | content/05_ai_coding/REVIEW_AND_EXPRESSION.md | 2026-11-22 | — | [工程师]+[AI] | （**批次 205 补行**：本表原无其行，本批补行；日期＝其 frontmatter `last_updated` 实读值，与表行同值 ⇒ `S13` 绿。* |
 | content/05_ai_coding/TEST_AND_VERIFICATION.md | 2026-12-07 | — | [工程师]+[AI] | 测试三层（daily/precommit/weekly）；2026-11-03 增两条判例；2026-11-19 增 sample-diff 四条判例；批次 642 增「判例什么时候不该转机检」 |
 | content/05_ai_coding/TAB_AUDIT_PLAYBOOK.md | 2026-11-26 | — | [工程师]+[AI] | 页签审计手册（2026-11-02 建）：五维检查表、P0–P2、例外口径、怎么跑、怎么加检查与页签、报告字段；判据回链 DS_06 §五与 `audit/se |
@@ -232,7 +232,7 @@ dynamic_role:
 | content/05_ai_coding/GUARD_INVENTORY.md | 2026-12-05 | — | [工程师]+[AI] | 守卫台账；历史总表停 66 件（已滞后），现行件数以 `test-tier-registry.mjs` 为准（去陈旧数字） |
 | content/03_doc_system/CASES_INDEX.md | 2026-12-06 | — | [工程师]+[AI] | 判例总索引（design 47 / data 1 / institution 5 / ai-coding 13，合计 66）；计数与域归属以本表为查询入口。 |
 | .ctx/README.md | 2026-12-07 | — | [工程师]+[AI] | 三层分职与准入（provenance 按日分目录）；批次 642 补 evidence 分目录口径 |
-| .ctx/ACTIVE_CONTEXT.md | 2026-12-07 | — | [AI] | active 投影（≤300 行 / 30KB）：系统现状、现行裁定摘要、风险与下一步、文件地图、保鲜规则；latest_decision `D-959`；结构目标指针在 §1（`server/routes` ≤6k 已达成 5,990）；六维 78/80/76/73/73/70。 |
+| .ctx/ACTIVE_CONTEXT.md | 2026-12-13 | — | [AI] | active 投影（≤300 行 / 30KB）：系统现状、现行裁定摘要、风险与下一步、文件地图、保鲜规则；latest_decision `D-961`；结构目标指针在 §1（`server/routes` ≤6k 已达成 5,990）；六维 78/80/76/73/73/70。 |
 | server/README.md | 2026-11-29 | — | [工程师]+[AI] | 服务端说明；批次 642 四层测试读数按 registry 静态口径改准（32/263、81/915）；批次 656 语义端点实现指针改到 S3 切片模块 |
 | server/package.json | 2026-11-23 | — | [工程师]+[AI] | 2026-11-23 批次 606/607/609 增 `test:multi-branch` / `verify:smtp` / `acceptance` / `probe:scale` |
 | server/package-lock.json | 2026-08-30 | — | [工具] |  |

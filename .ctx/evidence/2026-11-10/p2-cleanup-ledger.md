@@ -2,7 +2,7 @@
 title: "P2 清账台账（批次 541 分拣：A / B / C / D / E）"
 type: evidence
 role: "[工程师]+[AI]"
-last_updated: 2026-11-10
+last_updated: 2026-12-13
 status: active
 layer: evidence
 related_files: [.ctx/REVIEW_QUEUE.md, .ctx/ENGINEERING_ASSESSMENT.md, CLAUDE.md]
@@ -58,7 +58,7 @@ related_files: [.ctx/REVIEW_QUEUE.md, .ctx/ENGINEERING_ASSESSMENT.md, CLAUDE.md]
 | B-6 | `L-17` 宽表与索引 | JSON 宽表、无跨表外键、无业务字段索引 | 任一表接近万行或真机出现慢查询读数时启动 `MIGRATIONS v2` 评估 |
 | B-7 | `L-18` 组件出口散件 | 徽章 / 选择器等出口仍有零星直连 | 下次改动到该组件域时同批收敛 |
 | B-8 | `H-5` / `E-1-①` 评测分口径 | `DOC_MAP.md:124` 与 EA 不一致，属支书批改层 | 支书定「标快照 vs 按现况改准」后两处同批改 |
-| B-9 | `H-16` 悬空章节名指针 | `OPERATIONS_GUIDE.md` 指向根 README 不存在的章节 | 支书核可改指 `README-members.md §八` |
+| B-9 | `H-16` 悬空章节名指针 | `OPERATIONS_GUIDE.md` 指向根 README 不存在的章节 | 支书核可改指 `docs/MEMBERS_GUIDE.md §八` |
 | B-10 | `H-20` 部署形态余项 | `server/package.json` Windows 专有语法；表达式索引无落点 | ② 到「跨平台发布」批；③ 与服务端读过滤同批（见 B-3） |
 | B-11 | `H-12` / `H-18` 观察项 | 全量档 ① 项待查；目录搬迁三类盲区无机检 | 真机复跑稳定红 ⇒ 升 P1；否则保持观察 |
 

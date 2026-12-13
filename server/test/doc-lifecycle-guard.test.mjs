@@ -54,7 +54,7 @@ await (async () => {
     'CLAUDE.md',
     'README.md',
     'README-server.md',
-    'README-members.md',
+    'docs/MEMBERS_GUIDE.md',
     'CONTRIBUTING.md',
     'content/03_doc_system/OPERATIONS_GUIDE.md',
     'content/03_doc_system/DOC_MAP.md',
@@ -874,7 +874,7 @@ await (async () => {
     //   不是「文档指代码」，不纳入本条。
     const docs = [
       join(ROOT, 'README.md'),
-      join(ROOT, 'README-members.md'),
+      join(ROOT, 'docs/MEMBERS_GUIDE.md'),
       README_SERVER,
       ...walkMd(join(ROOT, 'content'))
         .filter((abs) => !relative(ROOT, abs).replace(/\\/g, '/').startsWith('content/05_ai_coding/')),
@@ -1985,5 +1985,31 @@ await (async () => {
     assert.deepEqual(['2026-05-early-EXECUTION_LOG.md', '2026-09-EXECUTION_LOG.md'].filter((n) => /-(early|mid)-/.test(n)),
       ['2026-05-early-EXECUTION_LOG.md'], 'A2 反例失效');
     assert.deepEqual(staleIn(['a', 'b'], (x) => x === 'a'), ['a'], 'A3 反例失效');
+  });
+
+  // 2026-12-13 批次 709 · D-961：根级文件角色与 README 命名
+  const ROOT_MD_ALLOWED = new Set(['README.md', 'README-server.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'CLAUDE.md']);
+
+  test('A5 根目录只允许登记在册的 Markdown 入口', () => {
+    const md = readdirSync(ROOT).filter((n) => n.endsWith('.md'));
+    const extra = md.filter((n) => !ROOT_MD_ALLOWED.has(n));
+    assert.deepEqual(extra, [], `根目录出现未登记 Markdown：${extra.join(' / ')}`);
+  });
+
+  test('A6 成员指南已移到 docs/MEMBERS_GUIDE.md，旧根文件不得回潮', () => {
+    assert.ok(existsSync(join(ROOT, 'docs', 'MEMBERS_GUIDE.md')), '缺 docs/MEMBERS_GUIDE.md');
+    assert.ok(!existsSync(join(ROOT, 'README-members.md')), 'README-members.md 回潮：应使用 docs/MEMBERS_GUIDE.md');
+  });
+
+  test('A7 migrations 已并入 server/data/migrations', () => {
+    assert.ok(!existsSync(join(ROOT, 'server', 'migrations')), 'server/migrations 应已删除');
+    assert.ok(existsSync(join(ROOT, 'server', 'data', 'migrations', 'legacy-person-ids.js')),
+      '缺 server/data/migrations/legacy-person-ids.js');
+  });
+
+  test('A8 反例自证：未登记根 Markdown / 旧成员指南 / 旧 migrations 必须判红', () => {
+    assert.deepEqual(['README.md', 'README-x.md'].filter((n) => !ROOT_MD_ALLOWED.has(n)), ['README-x.md'], 'A5 反例失效');
+    assert.equal(['README-members.md'].filter((n) => n === 'README-members.md').length, 1, 'A6 反例失效');
+    assert.equal(['server/migrations'].filter((p) => p === 'server/migrations').length, 1, 'A7 反例失效');
   });
 })();

@@ -2,13 +2,21 @@
 title: "2026年11月执行日志"
 type: execution_log
 role: "[工程师]+[AI]"
-last_updated: "2026-12-07"
+last_updated: "2026-12-13"
 status: active
 ---
 
 # 2026年11月执行日志
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
+
+## 批次 709（2026-12-13）· 文件与上下文治理阶段 1
+
+- **为什么**：支书指出文件 / 文件夹过多，要求系统性治理；既有待办不动；上下文可合并、文件可合并或出新版；README / CHANGELOG 承担最新且恰当的信息。
+- **做法**：根 README 收为产品入口（保留机器校验的 FUNC-MAP / 测试清单 / 单一源组件块）；`README-members.md` → `docs/MEMBERS_GUIDE.md`；`docs/README.md` 收为前端索引、开发段并入 `CONTRIBUTING.md`；`CHANGELOG.md` 补 `[Unreleased]`；`server/migrations` → `server/data/migrations`；`DOC_MAP` / `DOCUMENT_GOVERNANCE` / `FILE_OPERATION_RULES` 写命名规则；`doc-lifecycle-guard` 增 A5–A8。
+- **拿不准 / 边界**：`README-server.md` 正文冻结（55 处引用、`:587` 行号锚定、多项计数守卫），新版放阶段 3；根 README 的 FUNC-MAP 与测试 / 单一源组件清单是机器校验靶点，保留不删；工作树先 `git stash`（`stash@{0}: pre-709-worktree`），未自动 drop，恢复可能冲突，由支书决定。
+- **读数**：根 README 338 → **208 行**；docs/README 104 → **48 行**；CONTRIBUTING 84 → **106 行**；`README-members.md` 0 残留；`server/migrations` 0 残留；定向守卫 **101/101**；`test:daily` **270 全绿**（102.4s）；`test:guards` **81 文件全绿**（222.7s）。
+- **落点**：`README.md`；`README-server.md`（仅路径文本）；`docs/{README.md,MEMBERS_GUIDE.md}`；`CONTRIBUTING.md`；`CHANGELOG.md`；`server/{db.js,routes/auth.js,data/migrations/legacy-person-ids.js}`；`server/test/{identity-student-id-guard,doc-lifecycle-guard,doc-consistency,form-loop-registry}.test.mjs`；`server/test-tier-registry.mjs`；`content/03_doc_system/DOC_MAP.md`；`content/05_ai_coding/{DOCUMENT_GOVERNANCE,FILE_OPERATION_RULES}.md`；`content/04_web_design/data/DATA_MODEL.md`；`docs/src/data/seed/legacy-person-ids.js`；`.ctx/{ACTIVE_CONTEXT,ENGINEERING_ASSESSMENT,TIMESTAMPS,logs}`。
 
 ## 批次 708（2026-12-07）· 目录简并与归档压缩
 

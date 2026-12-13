@@ -2,7 +2,7 @@
 title: "文件操作纪律"
 type: governance
 role: "[工程师]+[AI]"
-last_updated: 2026-12-07
+last_updated: 2026-12-13
 status: active
 related_files: [CLAUDE.md, content/03_doc_system/OPERATIONS_GUIDE.md, content/04_web_design/data/DATA_MODEL.md]
 ---
@@ -145,6 +145,8 @@ related_files: [CLAUDE.md, content/03_doc_system/OPERATIONS_GUIDE.md, content/04
 **生效条件**：适用于一切文件删除/合并操作；与下文「仓库卫生」的关系：删除铁律是"删除动作"的前置检查，仓库卫生是"清理任务"的完整闭环（含防再生与记录）。
 
 **归档落点**：设计档案 / 已完成计划 / 关于页 → 顶层 `archive/`（见 `archive/README.md`）；历史日志 → `.ctx/logs/archive/`，正文不改写。
+
+**行号锚定文档**：`README-server.md` 被代码注释与守卫按 `文件:行号` 引用；**不得插入 / 删除行**。确需改正文时，同批更新行号引用与 `doc-consistency` 的计数断言，并单独记 `D-xxx`。
 
 ## 架构迁移四步流程（原 insights §5.1）
 

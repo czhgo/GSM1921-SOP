@@ -73,7 +73,63 @@ node docs/scripts/release.mjs --apply    # 落版（要求 git 工作树干净�
 - **版本号纪律**：`CHANGELOG.md` 与 `server/package.json` 两处必须一致（守卫 `S7` 判红）；tag 名 = `v` + 版本号（如 `v0.2.0`）。
 - **CHANGELOG 的起点**：首次语义化发版 `0.1.0`。此前的逐批沿革在 `.ctx/logs/**`，**不在 CHANGELOG 补记**（无 tag 可回溯 ⇒ 补记即编造）。
 
-## 七、贡献前 Checklist
+## 七、前端工程与运行档（原 docs/README 工程段）
+
+<a id="dev-path"></a>
+
+### 技术形态
+
+原生 **ESM 模块**、**无打包器 / 无构建步骤**（浏览器直接加载 `docs/src/*.js`）；前端静态（`docs/`）＋ 后端可选（`server/`，Express + better-sqlite3 单进程，同源托管页面与 `/api/v1` REST）。
+
+### 目录
+
+```text
+docs/src/
+  core/        内核：base/（零依赖）· domain/（单一源）· boot/（装配）· session/（跨页状态）
+  data/        数据形态层：data-adapter（门面）· api-adapter · mock-adapter · mock/（演示数据）
+  services/    业务服务：core / member / activity / governance / branch
+  components/  视图组件：ui / shell / sections / feedback / record / governance / dashboard
+  capabilities/ 能力声明（每台一张 tab 清单，tab 清单唯一声明处）
+  entries/     页面入口：pages / workspace / tabs
+  workflow/    工作流引擎与 block 契约
+  config/      部署配置（deploy.js）
+content/       制度 / 文档 / 设计 / AI 方法（权威源在 content）
+server/        可选后端与测试套件（server/test）
+.ctx/          执行日志、决策日志、证据、快照与评议
+```
+
+### 测试四层
+
+单一源＝`server/test-tier-registry.mjs`：
+
+- `test:daily`：结果门禁，每次改完必跑（服务 / 登录 / 权限 / 数据契约 / 核心业务结果）。
+- `test:guards`：静态守卫，改样式 / 文档时跑。
+- `test:precommit`：提交前 / 发布前（daily ＋ guards ＋ 域回归 ＋ Playwright e2e）。
+- `test:weekly`：慢速视觉 / 审计普查；precommit 与 full 仍覆盖。
+
+```powershell
+cd server
+npm run test:smoke                    # 编辑循环（≤30s）
+npm run test:changed -- --since HEAD  # 按改动面选测试
+npm run test:daily                    # 批次收尾
+npm run test:guards                   # 改样式 / 文档
+```
+
+### `?v=` 版本串与发版
+
+- 日常提交不 bump `?v=`；发布前统一跑 `cd server; npm run release:stamp`。
+- 发版三步见 §六；`CHANGELOG.md` 只写用户可见变更，发版前维护。
+
+### 运行档（两档互斥）
+
+- **review（缺省）**：`cd server; npm run start:review`，独立库 `server/data.review.db`，用于视觉检验。
+- **production**：`APP_ENV=production` 且必须设 `LOGIN_PASSWORD`；默认不播种，一实例一支部。
+
+### 部署定位
+
+当前定位为本地 / 内网试用；数据形态分演示档（浏览器本地 ＋ `?reset=demo/preview/init`）与 API 形态（服务器 SQLite 权威，`?reset=` 不执行）。上公网见 [部署指南](content/04_web_design/deploy/DEPLOYMENT_GUIDE.md)。
+
+## 八、贡献前 Checklist
 
 - [ ] 无自造分类/术语（对照 T1/T2 权威）
 - [ ] 无新增重复实现（重复先扎口）

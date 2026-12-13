@@ -50,7 +50,7 @@ test('G1 mock 种子 / server 种子 / 反馈 JSON 不得出现 p* 人员 id', (
 
 test('G2 业务代码不得引用 LEGACY_PERSON_ID_MAP（仅迁移文件）', () => {
   const allowed = new Set([
-    'server/migrations/legacy-person-ids.js',
+    'server/data/migrations/legacy-person-ids.js',
     'docs/src/data/seed/legacy-person-ids.js',
   ]);
   const files = [

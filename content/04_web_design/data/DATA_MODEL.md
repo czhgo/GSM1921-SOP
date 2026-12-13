@@ -3,7 +3,7 @@ title: "数据模型与数据流"
 type: design
 role: "[工程师]+[AI]"
 version: "1.1"
-last_updated: "2026-12-07"
+last_updated: "2026-12-13"
 status: active
 related_files: [content/02_institution/SYSTEM_ROLE_PERMISSION.md, content/02_institution/COMMISSIONER_DUTY_FRAMEWORK.md, content/02_institution/sop/纪检委员工作流程指南.md, content/03_doc_system/ARCHITECTURE.md]
 ---
@@ -1128,7 +1128,7 @@ pending ──用户开始处理──→ in_progress ──完成──→ comp
 | residenceHistory | array | 在册状态变更留痕（from/to/updatedBy/updatedAt/note） |
 | selfProfile | object | **成员「自我描述」**（2026-10-05 `D-788` / `V-10b`：支书提供问卷字段清单 ⇒ 落点＝扩本实体）。**字段模型单一源＝`docs/src/core/domain/self-profile.js`**（15 字段 · 四类形态：`text` / `bool` / `multi` / `list`）；详见下表 |
 
-> **人员主键口径（2026-10-20 起，BREAKING）**：`id` 即**学号/工号**，与 `studentId` 同值；学生用学号，教工/党委组织员用工号。`p*` 不再作为人员 id 出现在界面或数据里。服务端 schema **v7 `person-id-student-number`** 在启动时一次性把 `users.id`、`sessions.person_id`、`attachments.uploaded_by` 与全部 JSON 表里的人员引用（组织者/记录人/指派对象/工作组成员/表决名单等）改为学号：单事务、先改 `users.id` 再改引用，无法映射即抛错并在清单里列出、整体回滚；重跑幂等（已全为学号时 `mapped=0`）。旧 id 映射只保留在 `server/migrations/legacy-person-ids.js` 与前端 `docs/src/data/seed/legacy-person-ids.js`（deprecated，仅适配器迁移路径可引用）：旧 `p*` 只作**登录别名**，登录后会话一律存学号；旧链接 `person.html?id=p13` 按映射改写为学号并 `replaceState`，不 404。
+> **人员主键口径（2026-10-20 起，BREAKING）**：`id` 即**学号/工号**，与 `studentId` 同值；学生用学号，教工/党委组织员用工号。`p*` 不再作为人员 id 出现在界面或数据里。服务端 schema **v7 `person-id-student-number`** 在启动时一次性把 `users.id`、`sessions.person_id`、`attachments.uploaded_by` 与全部 JSON 表里的人员引用（组织者/记录人/指派对象/工作组成员/表决名单等）改为学号：单事务、先改 `users.id` 再改引用，无法映射即抛错并在清单里列出、整体回滚；重跑幂等（已全为学号时 `mapped=0`）。旧 id 映射只保留在 `server/data/migrations/legacy-person-ids.js` 与前端 `docs/src/data/seed/legacy-person-ids.js`（deprecated，仅适配器迁移路径可引用）：旧 `p*` 只作**登录别名**，登录后会话一律存学号；旧链接 `person.html?id=p13` 按映射改写为学号并 `replaceState`，不 404。
 
 **`selfProfile` 子表（字段模型单一源＝`docs/src/core/domain/self-profile.js::SELF_PROFILE_FIELDS`）：**
 
