@@ -4,7 +4,7 @@ type: contract
 status: active
 version: 1.0.0
 owner: 支书（契约裁决）；[工程师]+[AI]（维护）
-last_updated: 2026-12-13
+last_updated: "2026-12-14"
 acceptance: server/test/agenda-classify.test.mjs 全绿（六类来源 × 四反例 × 服务端与客户端逐项一致 × 双支部过滤）
 ---
 

@@ -2,7 +2,7 @@
 title: "多代理独立审查操作手册"
 type: methodology
 role: "[工程师]+[AI]"
-last_updated: 2026-12-13
+last_updated: "2026-12-14"
 status: active
 related_files: [CLAUDE.md, .ctx/logs/archive/2026-10/specs/generalize-parallel-skill-audit.md#spec, .ctx/logs/archive/2026-10/specs/refine-ui-three-lenses.md#spec, .trae/specs/_TEMPLATE/tasks.md]
 ---

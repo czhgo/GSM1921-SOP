@@ -2,7 +2,7 @@
 title: "审计口径唯一表——四口径裁定与档位分工"
 type: guide
 role: "[工程师]+[AI]"
-last_updated: 2026-12-13
+last_updated: "2026-12-14"
 status: active
 related_files: [TAB_AUDIT_PLAYBOOK.md, ../04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md, ../04_web_design/design-system/DS_03_COMPONENTS.md, ../../server/scripts/audit/checks-front.mjs, ../../server/scripts/audit/checks-data.mjs, ../../server/scripts/audit/checks-economy.mjs, ../../server/scripts/audit/dom-probe.mjs, ../../.ctx/ENGINEERING_ASSESSMENT.md]
 ---

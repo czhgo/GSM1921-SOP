@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 712（2026-12-13）· 文件治理阶段 3：内容实质重复审计
+
+- **为什么**：阶段 1 / 2 把「文件与目录」理顺后，只剩「同一事实是否在几份文档里各写一遍」这一层；按计划先审计、不先搬目录。
+- **做法**：13 组候选做 50 字窗重合度实测（README-server ↔ 5 份母本；module 四份 ↔ PRODUCT_IA / 契约；evolution 两份 ↔ ARCHITECTURE / PARTY_COMMITTEE_DESIGN），合并连续命中为 ≥80 字块并回填两侧行号。
+- **拿不准 / 边界**：README-server 有 7 个 80–338 字的重合块（授权表 / 字段表 / 命令示例），占其正文 <1.5%；但它是行号锚定文档（55 处引用 + `:587`），删块会整体平移行号，收益不足，故维持冻结。
+- **读数**：README-server ↔ SYSTEM_ROLE_PERMISSION 0.5% / DATA_MODEL 0.9% / DEPLOYMENT_GUIDE 0.1% / server/README 0.7%；module 四组与 evolution 两份均 0–0.3%、≥80 字块 0；无文件移动、无段落删除；文档守卫 87/87 复跑绿。
+- **落点**：`.ctx/logs/{2026-11-DECISION_LOG,2026-11-EXECUTION_LOG}.md`；`.ctx/{ACTIVE_CONTEXT,ENGINEERING_ASSESSMENT,TIMESTAMPS}`；`content/03_doc_system/NUMBERING_REGISTRY.md`；`archive/plans/`（708 与 709–712 计划归档）。
+
 ## 批次 711（2026-12-13）· 文件治理阶段 2 后半：config 并入 core
 
 - **为什么**：`docs/src/config/` 只剩一个 `deploy.js`，单文件目录不值得独立存在；并入 `core/config/` 后 `core` 子域与 ARCHITECTURE 树一致。

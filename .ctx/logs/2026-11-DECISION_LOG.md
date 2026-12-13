@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-963`，共 137 条**；下一条自 **`D-964`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-964`，共 138 条**；下一条自 **`D-965`**。
 
 ## 本月目录（2026-11）
 
@@ -157,6 +157,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 文件治理阶段 1：README 角色与命名、成员指南移 docs、CHANGELOG 复位、migrations 并入 data | `D-961` | 2026-12-13 | 已落（批次 709） |
 | 文件治理阶段 2：`server/scripts` 按用途分 test / ops / data / audit 四组 | `D-962` | 2026-12-13 | 已落（批次 710） |
 | 文件治理阶段 2：`docs/src/config` 并入 `core/config`，deploy.js 随迁 | `D-963` | 2026-12-13 | 已落（批次 711） |
+| 文件治理阶段 3：内容层实质重复审计，无文档需要合并；README-server 维持冻结 | `D-964` | 2026-12-13 | 已落（批次 712） |
 
 ## D-955 2026-12-05 — 工作概况分角色：六台独立版式、支书纳入下位待办、支书先行落地
 
@@ -1238,7 +1239,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-963`**（共 **137** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-964`**（共 **138** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 
@@ -1464,6 +1465,18 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **未选**：保留 `docs/src/config` 单文件目录（目录数不降）；把 deploy.js 移到 `core/base`（它读环境、不是零依赖叶子）。
 > **读数**：`src/config` 目录 1 → 0；28 文件路径同步；`version-stamp` 21/21、`link-integrity` 5/5、文档守卫 90/90；`test:changed --since HEAD` 全绿 239.9s；`test:daily` 270 全绿（139.2s）；`test:guards` 112 断言全绿（295.2s）。
 > **落点**：`docs/src/core/config/deploy.js`；`docs/src/{data,entries/pages,services/core}`；`docs/{help,login}.html`；`server/app.js`；`server/.env.example`；`server/README.md`；`server/test/{version-stamp,publicity-static-guard,security-hardening,seed-baseline}.test.mjs`；`deploy/{nginx.sample.conf,package.mjs,verify-templates.mjs,install.sh,CUTOVER_RUNBOOK.md,README.md}`；`README-server.md`；`README.md`；`CONTRIBUTING.md`；`docs/README.md`；`content/03_doc_system/{ARCHITECTURE,DOC_MAP}.md`；`content/04_web_design/{deploy/**,evolution/**,design-system/**,contracts/**}`；`content/05_ai_coding/**`；`.ctx/{ACTIVE_CONTEXT,ENGINEERING_ASSESSMENT,TIMESTAMPS,logs}`。
+
+## D-964 2026-12-13 — 阶段 3：内容层实质重复审计，无文档需要合并（批次 712）
+
+> **评议 → 裁定 → 落点**：按计划「先审计、不先搬目录」，对 13 组候选做 50 字窗重合度实测（脚本一次性运行，读数记在本条）。
+> - **README-server ↔ 母本**：SYSTEM_ROLE_PERMISSION 命中 **0.5%**（2 块，174 / 93 字，均为授权表与任命规则）；DATA_MODEL **0.9%**（5 块，125 / 118 / 93 / 84 / 84 字，均为字段表与档案规则）；DEPLOYMENT_GUIDE **0.1%**（1 块 87 字，nginx 放行注）；server/README **0.7%**（1 块 338 字，命令行示例）。合计仍不到 1.5%，且都是「表格 / 命令片段」在同一事实上的两种呈现。
+> - **module 四份 ↔ PRODUCT_IA / WORKFLOW_BLOCK_CONTRACT**：**0%**（≥80 字块 0）。
+> - **evolution 两份 ↔ ARCHITECTURE / PARTY_COMMITTEE_DESIGN**：**0–0.3%**（≥80 字块 0）。
+> - **裁定**：① 不合并 `module/` 与 `evolution/`（无实质重复，合并只会制造受众混淆）；② `README-server.md` **维持冻结**，不重写为索引——删那 7 个小块要整体平移行号，牵动 55 处引用、`:587` 锚点与多项计数守卫，收益（约 1.5% 文本）远小于风险；③ 唯一可留的重复是「授权表 / 字段表」两处，已在 README-server 注明母本，后续若出「后端契约版 v2」须专项处理（判据：行号引用与计数守卫同批全绿）。
+> **未选**：直接重写 README-server（行号与计数连锁，收益不足）；合并 module 四份为一份（0% 重复）；把 evolution 并入 ARCHITECTURE（0.3% 重复，且 evolution 记录「为什么 / 何时失效」的论证，受众不同）。
+> **读数**：13 组候选；≥80 字重合块 8 个（全部在 README-server ↔ 母本）；其余 10 组 0 块；无文件移动、无段落删除。
+> **落点**：`.ctx/logs/{2026-11-DECISION_LOG,2026-11-EXECUTION_LOG}.md`；`.ctx/{ACTIVE_CONTEXT,ENGINEERING_ASSESSMENT,TIMESTAMPS}`；`content/03_doc_system/NUMBERING_REGISTRY.md`。
+
 
 
 
