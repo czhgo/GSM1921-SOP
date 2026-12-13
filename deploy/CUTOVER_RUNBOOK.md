@@ -12,8 +12,8 @@ status: active
 > **临时副本库**上完整演练一遍，确认 `preflight-cutover` 通过、行数与 sha256 一致、六角色可登录后，
 > 才允许在生产实例执行。
 >
-> 关联：`server/scripts/export-all.mjs`、`server/scripts/import-all.mjs`、`server/scripts/preflight-cutover.mjs`、
-> `server/scripts/backup.mjs`、`server/scripts/restore.mjs`、`server/db.js`（迁移安全）。
+> 关联：`server/scripts/data/export-all.mjs`、`server/scripts/data/import-all.mjs`、`server/scripts/audit/preflight-cutover.mjs`、
+> `server/scripts/ops/backup.mjs`、`server/scripts/ops/restore.mjs`、`server/db.js`（迁移安全）。
 
 ---
 
@@ -41,19 +41,19 @@ status: active
 ```powershell
 cd server
 # ① 造一份演示副本（不覆盖 data.db；--out 指向 .tmp）
-node scripts/rebuild-demo.mjs --mode demo --out .tmp/cutover-src.db --force
+node scripts/data/rebuild-demo.mjs --mode demo --out .tmp/cutover-src.db --force
 
 # ② 导出（演示库默认拒导，演练库显式 --allow-demo）
-node scripts/export-all.mjs --db .tmp/cutover-src.db --out .tmp/cutover-export --allow-demo
+node scripts/data/export-all.mjs --db .tmp/cutover-src.db --out .tmp/cutover-export --allow-demo
 
 # ③ 空库 dry-run（必须显式 branch-map）
-node scripts/import-all.mjs --from .tmp/cutover-export --db .tmp/cutover-dst.db --branch-map br-b1=br-b1 --dry-run
+node scripts/data/import-all.mjs --from .tmp/cutover-export --db .tmp/cutover-dst.db --branch-map br-b1=br-b1 --dry-run
 
 # ④ 空库 apply（单事务）
-node scripts/import-all.mjs --from .tmp/cutover-export --db .tmp/cutover-dst.db --branch-map br-b1=br-b1 --apply
+node scripts/data/import-all.mjs --from .tmp/cutover-export --db .tmp/cutover-dst.db --branch-map br-b1=br-b1 --apply
 
 # ⑤ 换轨体检
-node scripts/preflight-cutover.mjs --db .tmp/cutover-dst.db
+node scripts/audit/preflight-cutover.mjs --db .tmp/cutover-dst.db
 
 # ⑥ 清理演练产物
 Remove-Item -Recurse -Force .tmp
@@ -69,7 +69,7 @@ Remove-Item -Recurse -Force .tmp
 
 ```powershell
 cd server
-node scripts/export-all.mjs --db <源库> --out <导出目录>
+node scripts/data/export-all.mjs --db <源库> --out <导出目录>
 ```
 
 - `--db` / `--out` 必填；`--out` 非空默认拒绝（`--force` 才覆盖同名 JSON）。
@@ -86,7 +86,7 @@ node scripts/export-all.mjs --db <源库> --out <导出目录>
 
 ```powershell
 cd server
-node scripts/import-all.mjs --from <导出目录> --db <目标库> --branch-map old=new --dry-run
+node scripts/data/import-all.mjs --from <导出目录> --db <目标库> --branch-map old=new --dry-run
 ```
 
 校验顺序（任一不过即退 1，不写库）：
@@ -106,7 +106,7 @@ node scripts/import-all.mjs --from <导出目录> --db <目标库> --branch-map 
 
 ```powershell
 cd server
-node scripts/import-all.mjs --from <导出目录> --db <目标库> --branch-map old=new --apply
+node scripts/data/import-all.mjs --from <导出目录> --db <目标库> --branch-map old=new --apply
 ```
 
 - 全部写入在**一个 SQLite 事务**内；任一行失败或导入后校验不一致 ⇒ **整体回滚**，目标库保持导入前状态。
@@ -120,7 +120,7 @@ node scripts/import-all.mjs --from <导出目录> --db <目标库> --branch-map 
 
 ```powershell
 cd server
-node scripts/preflight-cutover.mjs --db <目标库> [--uploads <附件目录>] [--strict]
+node scripts/audit/preflight-cutover.mjs --db <目标库> [--uploads <附件目录>] [--strict]
 ```
 
 - 阻断项（exit 1）：schema 版本不符、缺表、空库（users/branches 为 0）、无党委账号、
@@ -138,7 +138,7 @@ node scripts/preflight-cutover.mjs --db <目标库> [--uploads <附件目录>] [
 ```powershell
 cd server
 # 记录 → 文件：preflight 已自动检查（缺失即阻断）
-node scripts/preflight-cutover.mjs --db <目标库> --uploads <附件目录> --strict
+node scripts/audit/preflight-cutover.mjs --db <目标库> --uploads <附件目录> --strict
 
 # 换轨时必须连同附件目录一起搬运；搬运后复查
 # Windows
@@ -156,7 +156,7 @@ rsync -a <源附件目录>/ <目标附件目录>/
 
 `server/db.js::applyMigrations` 在启动时执行：
 
-1. **迁移前自动备份**：目标库已有业务数据且有待应用迁移 ⇒ 同步调用 `scripts/backup.mjs`，
+1. **迁移前自动备份**：目标库已有业务数据且有待应用迁移 ⇒ 同步调用 `scripts/ops/backup.mjs`，
    备份到 `server/backups/pre-migration-<时间戳>/`；备份失败即**中止迁移**。
    `:memory:` / 临时库（`os.tmpdir()` 或路径含 `.tmp`）跳过；演练可用 `DB_AUTO_BACKUP=0` 显式关闭（仅限演练）。
 2. **拒绝降级**：`PRAGMA user_version > SCHEMA_VERSION` ⇒ 抛错拒绝启动
@@ -168,8 +168,8 @@ rsync -a <源附件目录>/ <目标附件目录>/
 
 ```powershell
 cd server
-node scripts/restore.mjs --from backups/pre-migration-<时间戳> --dry-run
-node scripts/restore.mjs --from backups/pre-migration-<时间戳>
+node scripts/ops/restore.mjs --from backups/pre-migration-<时间戳> --dry-run
+node scripts/ops/restore.mjs --from backups/pre-migration-<时间戳>
 ```
 
 恢复前必须停服；恢复后删除目标库旁的 `data.db-wal` / `data.db-shm`。
@@ -204,8 +204,8 @@ copy(localStorage.getItem('workflowos_branch_db_v1'))   // 整库读缓存（含
 
 > 裁定 `D-882`：**生产与换轨路径只走个人密码**。共享口令 `LOGIN_PASSWORD` 仅供本地演示；生产形态下未设个人密码的账号**直接拒绝登录**（`server/routes/auth.js::loginPasswordForUser`）。
 
-1. **换轨前逐账号设置个人密码**：`cd server; node scripts/set-password.mjs <personId>`（生产形态执行）。
-2. **体检**：`node scripts/preflight-cutover.mjs --db <目标库> --strict`。⑧ 项会列出未设个人密码的账号数；`--strict` 下警告即阻断，必须为 **0** 才能换轨。
+1. **换轨前逐账号设置个人密码**：`cd server; node scripts/ops/set-password.mjs <personId>`（生产形态执行）。
+2. **体检**：`node scripts/audit/preflight-cutover.mjs --db <目标库> --strict`。⑧ 项会列出未设个人密码的账号数；`--strict` 下警告即阻断，必须为 **0** 才能换轨。
 3. **确认共享口令人为不可用**：生产环境仍设 `LOGIN_PASSWORD` 作为启动门槛（`server.js` 缺它拒绝启动），但它**不再是可登录口令**；不要把它写进任何交接文档作为成员登录方式。
 4. **回滚边界**：回滚到旧版本代码时，共享口令回退会重新生效——回滚窗口内必须同步轮换 `LOGIN_PASSWORD`，并记录在换轨记录里。
 
@@ -217,20 +217,20 @@ copy(localStorage.getItem('workflowos_branch_db_v1'))   // 整库读缓存（含
 cd server
 
 # 备份 / 恢复（库 + 附件）
-node scripts/backup.mjs --out backups/<时间戳>
-node scripts/restore.mjs --from backups/<时间戳> --dry-run
-node scripts/restore.mjs --from backups/<时间戳>
+node scripts/ops/backup.mjs --out backups/<时间戳>
+node scripts/ops/restore.mjs --from backups/<时间戳> --dry-run
+node scripts/ops/restore.mjs --from backups/<时间戳>
 
 # 全量导出 / 导入
-node scripts/export-all.mjs --db <源库> --out <导出目录>
-node scripts/import-all.mjs --from <导出目录> --db <目标库> --branch-map old=new --dry-run
-node scripts/import-all.mjs --from <导出目录> --db <目标库> --branch-map old=new --apply
+node scripts/data/export-all.mjs --db <源库> --out <导出目录>
+node scripts/data/import-all.mjs --from <导出目录> --db <目标库> --branch-map old=new --dry-run
+node scripts/data/import-all.mjs --from <导出目录> --db <目标库> --branch-map old=new --apply
 
 # 换轨体检
-node scripts/preflight-cutover.mjs --db <目标库> --strict
+node scripts/audit/preflight-cutover.mjs --db <目标库> --strict
 
 # 重建基线库（生产空库起步）
-node scripts/rebuild-demo.mjs --mode baseline --out <新库>
+node scripts/data/rebuild-demo.mjs --mode baseline --out <新库>
 ```
 
 ---

@@ -300,7 +300,7 @@ UI-2 通知点击响应修复时，首次基于"函数名直观判断"将 click 
 
 **规则**：
 
-1. **守卫只依赖两类输入**：① **台账**——`.ctx/TIMESTAMPS.md`、`.ctx/SNAPSHOT.md`、`.ctx/REVIEW_QUEUE.md`、`.ctx/ACTIVE_RULINGS.md` 等常驻文件；② **archive 中带生成脚本的产物**——能用脚本重跑，如 `server/scripts/ia-inventory.mjs` 生成的 `IA_INVENTORY.md`。
+1. **守卫只依赖两类输入**：① **台账**——`.ctx/TIMESTAMPS.md`、`.ctx/SNAPSHOT.md`、`.ctx/REVIEW_QUEUE.md`、`.ctx/ACTIVE_RULINGS.md` 等常驻文件；② **archive 中带生成脚本的产物**——能用脚本重跑，如 `server/scripts/audit/ia-inventory.mjs` 生成的 `IA_INVENTORY.md`。
 2. **审计原文不是守卫契约**：需要断言的结论先沉淀到原则 / 方法文档（`CLAUDE.md`、`OPERATIONS_GUIDE.md`、`DESIGN_SYSTEM.md`、`DATA_MODEL.md` 或本篇 / `PARALLEL_SKILL_AUDIT.md`），守卫读那份文档，不读一次性报告。
 3. **迁移与改路径同批**：审计产物从 `.ctx` 顶层迁入 `archive/YYYY-MM/` 时，新增或迁移守卫**必须在同一批**改路径；迁移后全仓 Grep 旧路径应为 0 命中，并跑相关守卫。
 4. **跨月归档仍按一改具改**：守卫路径含月份目录；跨月归档后按 H30.1 同步改签，不得留下只在旧月份存在的隐式依赖。
@@ -407,7 +407,7 @@ UI-2 通知点击响应修复时，首次基于"函数名直观判断"将 click 
 
 **做法**：
 - 标题统一 `[HARNESS]` 前缀（`server/test/harness-markers.mjs`），`description` 写同标记；收尾清理与残留校验都认这个标记。
-- 一次性脚本经 `node scripts/harness-run.mjs -- <cmd>` 执行：包装器记录启动前后的活动 / 通知 / 专班 id 基线，结束后只删「本次新增 ∩ 标记 ∩ 时间窗」的活动及派生行，再做残留校验。
+- 一次性脚本经 `node scripts/test/harness-run.mjs -- <cmd>` 执行：包装器记录启动前后的活动 / 通知 / 专班 id 基线，结束后只删「本次新增 ∩ 标记 ∩ 时间窗」的活动及派生行，再做残留校验。
 - `cleanup.mjs` 增 `--verify`（有残留退出码 1）；批次收尾与 `test:precommit` 把它当门禁。
 - 清理只删「可证明是测试创建」的行；演示种子（51 人 / `act-\d+` / `tf-\d{3}`）硬隔离。
 

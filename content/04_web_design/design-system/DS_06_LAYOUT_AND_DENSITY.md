@@ -139,7 +139,7 @@ related_files: [DS_01_COLOR_AND_THEME.md, DS_02_TYPE_AND_SIZE.md, DS_03_COMPONEN
 
 ## 五、审计映射表
 
-> 本表把页签审计（`server/scripts/audit-tabs.mjs`）的检查项回链到规范编号与既有守卫。规范条文在 §二 与相关编；工具怎么跑见 `content/05_ai_coding/TAB_AUDIT_PLAYBOOK.md`。
+> 本表把页签审计（`server/scripts/audit/audit-tabs.mjs`）的检查项回链到规范编号与既有守卫。规范条文在 §二 与相关编；工具怎么跑见 `content/05_ai_coding/TAB_AUDIT_PLAYBOOK.md`。
 
 | 检查项 | 判据要点 | SD 编号 | 守卫 / 脚本 |
 |---|---|---|---|

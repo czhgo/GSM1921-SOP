@@ -1041,7 +1041,7 @@ WebView 套壳（短期）→ Taro 跨端（中期），与网页共用后端；
 
 ### A.2 真实部署 checklist（2026-09-02 部署件登记；2026-09-23 按「六项 P0」重核）
 
-> 供 B 路径（Node 自托管正式使用）与 C 路径（计算中心对接）落地时逐项执行。代码基座已就绪（`server/env.js` 的运行形态判定 / `server.js` 的 DISABLE_SEED 与生产默认不播种 / `scripts/backup.mjs`）。
+> 供 B 路径（Node 自托管正式使用）与 C 路径（计算中心对接）落地时逐项执行。代码基座已就绪（`server/env.js` 的运行形态判定 / `server.js` 的 DISABLE_SEED 与生产默认不播种 / `scripts/ops/backup.mjs`）。
 
 **新建库启动（首次，防演示种子混入真实账本）**
 
@@ -1053,7 +1053,7 @@ WebView 套壳（短期）→ Taro 跨端（中期），与网页共用后端；
 
 **日常运维**
 
-6. **备份 = 跑脚本，不要手拷库文件**：`cd server; .\scripts\backup.ps1`（或 `node scripts/backup.mjs --out <目录>`）——数据库走 SQLite **在线备份**（`db.backup()`，**含 WAL 内容的一致性快照，不需停服**）+ `uploads/` 整目录 + 备份当场校验。⚠ **只拷 `data.db` 会丢最近写入**（WAL 未并回）**且会丢附件物理文件**（库里只有元数据）。用法与定时备份建议见 `server/README.md`「备份与恢复」。
+6. **备份 = 跑脚本，不要手拷库文件**：`cd server; .\scripts\ops\backup.ps1`（或 `node scripts/ops/backup.mjs --out <目录>`）——数据库走 SQLite **在线备份**（`db.backup()`，**含 WAL 内容的一致性快照，不需停服**）+ `uploads/` 整目录 + 备份当场校验。⚠ **只拷 `data.db` 会丢最近写入**（WAL 未并回）**且会丢附件物理文件**（库里只有元数据）。用法与定时备份建议见 `server/README.md`「备份与恢复」。
 7. 恢复 = **停服务** → 用备份的 `data.db` 覆盖库文件（并删除同目录 `data.db-wal` / `data.db-shm`）→ 用备份的 `uploads/` 覆盖附件目录 → 启动（users 表非空不会重新 seed）。
 8. 更新 = 覆盖 `docs/` 与 `server/` 代码（保留 `data.db` 不动）→ `npm start`。
 9. 上传目录 = 附件物理文件所在处（缺省 `server/uploads/`，可由 `UPLOAD_DIR` 改；服务首次启动会自动建目录）：**该目录须可写**（不可写则所有上传失败），且**须与 `data.db` 一并纳入备份**——附件文件只在磁盘上，丢库可重建、丢文件不可恢复。
@@ -1066,7 +1066,7 @@ WebView 套壳（短期）→ Taro 跨端（中期），与网页共用后端；
 
 **回滚代码（默认不动 DB）**
 
-1. **先备份再动手**：`cd server; .\scripts\backup.ps1`（或 `node scripts/backup.mjs --out <目录>`）——留一份「回滚前的现状」，见 A.2 第 6 条 / `server/README.md`「备份与恢复」。
+1. **先备份再动手**：`cd server; .\scripts\ops\backup.ps1`（或 `node scripts/ops/backup.mjs --out <目录>`）——留一份「回滚前的现状」，见 A.2 第 6 条 / `server/README.md`「备份与恢复」。
 2. **停服**（`systemctl stop gsm1921` / `pm2 stop gsm1921`，或结束 `npm start` 进程）。
 3. **退代码**：`git fetch --tags` → `git checkout <上一个可用 tag / commit> -- docs/ server/`（或整树 `git checkout <旧版本>`）。`docs/` 与 `server/` 的 `?v=` 戳随代码提交、回退后自动回到旧戳——**不要再跑 `bump-version.mjs`**，否则版本链又前进。
 4. **启动**：`cd server; npm start`；看日志 `[db] schema vN（本次应用 M 项）` 与 `[server] 自检 · users 计数=…`。
@@ -1075,7 +1075,7 @@ WebView 套壳（短期）→ Taro 跨端（中期），与网页共用后端；
 **回滚后 DB 要不要一起回？——判据**
 
 - **默认：不回**。迁移机制**只向前应用、不回退 `user_version`**（`server/db.js::applyMigrations`：只跑 `version > user_version` 的项）。旧代码启动时没有更新的迁移可跑 ⇒ **一行 DDL 不跑、数据一行不动**；本仓 `MIGRATIONS` 现为 **v1–v12**（当前 `SCHEMA_VERSION = 12`；v1 为冻结基线），v2 起含结构变更与数据回填 ⇒ **代码回滚与 DB 无关**（只能回代码，不能降库）。
-- **迁移安全（2026-11-02 批次 527）**：① **迁移前自动备份**——目标库已有业务数据且有待应用迁移时，`initDb` 会先同步调用 `scripts/backup.mjs` 备份到 `server/backups/pre-migration-<时间戳>/`，失败即中止迁移（`:memory:` / 临时库跳过）；② **版本拒绝降级**——库内 `user_version > SCHEMA_VERSION` 时启动直接抛错「库比代码新，禁止降级」，不提供降级脚本；③ **失败回滚**——单事务整体回滚并打印 runbook 指针；④ **附件校验**——恢复/换轨后跑 `node scripts/preflight-cutover.mjs --db <库> --uploads <附件目录> --strict`，核对 `attachments` 记录与 `UPLOAD_DIR` 物理文件（缺文件即阻断，孤儿文件告警）。换轨/迁移完整步骤见 [deploy/CUTOVER_RUNBOOK.md](../../../deploy/CUTOVER_RUNBOOK.md)。
+- **迁移安全（2026-11-02 批次 527）**：① **迁移前自动备份**——目标库已有业务数据且有待应用迁移时，`initDb` 会先同步调用 `scripts/ops/backup.mjs` 备份到 `server/backups/pre-migration-<时间戳>/`，失败即中止迁移（`:memory:` / 临时库跳过）；② **版本拒绝降级**——库内 `user_version > SCHEMA_VERSION` 时启动直接抛错「库比代码新，禁止降级」，不提供降级脚本；③ **失败回滚**——单事务整体回滚并打印 runbook 指针；④ **附件校验**——恢复/换轨后跑 `node scripts/audit/preflight-cutover.mjs --db <库> --uploads <附件目录> --strict`，核对 `attachments` 记录与 `UPLOAD_DIR` 物理文件（缺文件即阻断，孤儿文件告警）。换轨/迁移完整步骤见 [deploy/CUTOVER_RUNBOOK.md](../../../deploy/CUTOVER_RUNBOOK.md)。
 - **必须回 DB 的唯一情形**：本次升级做了**破坏性结构变更或数据改写**，旧代码读不了新库（本仓当前无此情形）。此时按 **A.2 第 7 条恢复**：停服 → 用**升级前**的备份 `data.db` 覆盖库文件、并删除同目录 `data.db-wal` / `data.db-shm` → 用备份的 `uploads/` 覆盖附件目录 → 启动。
 - ⚠ **回 DB 会丢掉**「升级 → 回滚」之间产生的真实写入 ⇒ **只在确认「新版本写坏了数据」时做**，且**先把现状库另存一份**再覆盖；遇 SQLite **WAL** 陷阱一律用脚本备份（只拷 `data.db` 会丢最近写入，见 A.2 第 6 条）。
 
@@ -1146,9 +1146,9 @@ pm2 logs gsm1921              # 日志
 |---|---|---|
 | Linux（推荐） | `deploy/systemd/gsm-backup.service` ＋ `gsm-backup.timer` | 拷到 `/etc/systemd/system/` → `systemctl daemon-reload && systemctl enable --now gsm-backup.timer`；`Systemd*` 单元里改 `User` 与 `/opt/gsm1921` 两处 |
 | Linux（无 systemd） | `deploy/backup-cron.example` | 拷到 `/etc/cron.d/gsm1921-backup`（`chmod 644`），改账号 / 目录 / 时间三处 |
-| Windows | `server\scripts\backup-daily.ps1` | 任务计划程序每日 03:30 调用（示例命令见该脚本头注释）；保留最近 N 份（`-Keep`，缺省 14），失败写 `server\.backup-errors.log` |
+| Windows | `server\scripts\ops\backup-daily.ps1` | 任务计划程序每日 03:30 调用（示例命令见该脚本头注释）；保留最近 N 份（`-Keep`，缺省 14），失败写 `server\.backup-errors.log` |
 
-三者都最终调用 `scripts/backup.mjs`：SQLite **在线备份**（含 WAL 的一致性快照，不需停服）＋ `uploads/` 整目录 ＋ 备份当场自检。
+三者都最终调用 `scripts/ops/backup.mjs`：SQLite **在线备份**（含 WAL 的一致性快照，不需停服）＋ `uploads/` 整目录 ＋ 备份当场自检。
 
 **如何看备份状态（三个读口，按「先看结论、再找证据」的顺序）**
 
@@ -1170,11 +1170,11 @@ pm2 logs gsm1921              # 日志
 
 ```bash
 cd server
-node scripts/restore-drill.mjs          # 在线备份 → 恢复到临时目录 → listen(0) 启动 → integrity ＋ 逐表行数核对
-node scripts/restore-drill.mjs --keep   # 保留临时目录排障
+node scripts/ops/restore-drill.mjs          # 在线备份 → 恢复到临时目录 → listen(0) 启动 → integrity ＋ 逐表行数核对
+node scripts/ops/restore-drill.mjs --keep   # 保留临时目录排障
 ```
 
-演练**只读运行库**（备份源由 `backup.mjs` 现做，不直接拷 `data.db`），任一步失败**退出码 1**。上线前 / 换轨前后 / 迁移后各跑一次，读数记入 `.ctx/evidence/<日期>/restore-drill.md`。真正的「覆盖现有库」仍按 A.2 第 7 条（`scripts/restore.mjs`，须停服）。
+演练**只读运行库**（备份源由 `backup.mjs` 现做，不直接拷 `data.db`），任一步失败**退出码 1**。上线前 / 换轨前后 / 迁移后各跑一次，读数记入 `.ctx/evidence/<日期>/restore-drill.md`。真正的「覆盖现有库」仍按 A.2 第 7 条（`scripts/ops/restore.mjs`，须停服）。
 
 ### A.2.5 发布前审计与例外复核
 
@@ -1182,13 +1182,13 @@ node scripts/restore-drill.mjs --keep   # 保留临时目录排障
 
 ```powershell
 cd server
-node scripts/audit-tabs.mjs --all
+node scripts/audit/audit-tabs.mjs --all
 ```
 
 需要留档时加输出口（**落 `.ctx/evidence/<日期>/`**；临时重跑可写到仓库外临时目录，`findings.json` 与截图不提交进仓库）：
 
 ```powershell
-node scripts/audit-tabs.mjs --all `
+node scripts/audit/audit-tabs.mjs --all `
   --json ../.ctx/evidence/2026-11-18/tab-audit-after/findings.json `
   --md   ../.ctx/evidence/2026-11-18/tab-audit-after/summary.md
 ```

@@ -21,7 +21,7 @@ import { tmpdir } from 'node:os';
 import Database from 'better-sqlite3';
 import { createApp } from '../app.js';
 import { seedBaseline } from '../seed-baseline.js';
-import { planTestResidue, applyTestResidue } from '../scripts/cleanup.mjs';
+import { planTestResidue, applyTestResidue } from '../scripts/ops/cleanup.mjs';
 import { HARNESS_TITLE_PREFIX, isHarnessTitle } from './harness-markers.mjs';
 import {
   FIXTURE_CLASSES, fixtureClassOf, filesByFixtureClass,
@@ -184,10 +184,10 @@ test('I5 测试残留清理：诊断 / [HARNESS] 活动及派生行精确删除�
     assert.equal(db.prepare("SELECT COUNT(*) c FROM activities WHERE id = 'act-1699999999'").get().c, 1, '真实活动不得被误删');
     assert.equal(planTestResidue(db).total, 0, '清理后残留计划必须归零（--verify 的依据）');
 
-    const cleanupSrc = readFileSync(join(TEST_DIR, '..', 'scripts', 'cleanup.mjs'), 'utf8');
+    const cleanupSrc = readFileSync(join(TEST_DIR, '..', 'scripts', 'ops', 'cleanup.mjs'), 'utf8');
     assert.match(cleanupSrc, /--verify/, 'cleanup 必须提供 --verify 门禁开关');
     assert.match(cleanupSrc, /HARNESS_TITLE_PREFIX/, 'cleanup 必须识别 harness 标记');
-    const wrapperSrc = readFileSync(join(TEST_DIR, '..', 'scripts', 'harness-run.mjs'), 'utf8');
+    const wrapperSrc = readFileSync(join(TEST_DIR, '..', 'scripts', 'test', 'harness-run.mjs'), 'utf8');
     assert.match(wrapperSrc, /harness-markers\.mjs/, 'harness-run 必须复用统一标记模块');
     assert.match(wrapperSrc, /applyTestResidue/, 'harness-run 必须在结束后调用清理');
   } finally {

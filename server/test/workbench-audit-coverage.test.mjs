@@ -23,7 +23,7 @@ const ROOT = join(import.meta.dirname, '..', '..');
 
 // 页签审计工具的 URL 规则：必须跟随站内页面单一源 `docs/src/core/base/page-url.js`（D-866 URL B）。
 const HARNESS_SRC = readFileSync(join(ROOT, 'server', 'scripts', 'audit', 'harness.mjs'), 'utf8');
-const AUDIT_TABS_SRC = readFileSync(join(ROOT, 'server', 'scripts', 'audit-tabs.mjs'), 'utf8');
+const AUDIT_TABS_SRC = readFileSync(join(ROOT, 'server', 'scripts', 'audit', 'audit-tabs.mjs'), 'utf8');
 
 /** 缺陷扫描（纯函数，供正例与反例共用） */
 function findDefects(catalog, endpoints) {

@@ -24,9 +24,9 @@
 # 定向（纯 node，秒级）
 cd server; node --test test/doc-lifecycle-guard.test.mjs test/doc-consistency.test.mjs
 # 台账 / 编号 / SSOT 三类专项审计（改编号或事实复述时必跑）
-node server/scripts/numbering-audit.mjs --check
-node server/scripts/ssot-audit.mjs --check
-node server/scripts/case-guard-coverage.mjs
+node server/scripts/audit/numbering-audit.mjs --check
+node server/scripts/audit/ssot-audit.mjs --check
+node server/scripts/audit/case-guard-coverage.mjs
 # 已知：ctx-hygiene ① 当前为绿（顶层 10 项 = 白名单 10 项）；其余项应绿
 # 全量日常（实测 ≈115–130s）
 cd server; npm run test:daily

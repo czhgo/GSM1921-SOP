@@ -24,7 +24,7 @@ function runCheck(id, fn) {
 
 /**
  * 最近一次备份时间（ISO）：现扫备份目录取最新修改项；目录不存在 / 为空 ⇒ null。
- * 备份脚本（`scripts/backup.mjs`）是独立进程，运行中的服务只能从磁盘读这个事实。
+ * 备份脚本（`scripts/ops/backup.mjs`）是独立进程，运行中的服务只能从磁盘读这个事实。
  */
 export function latestBackupAt(backupDir = DEFAULT_BACKUP_DIR) {
   try {

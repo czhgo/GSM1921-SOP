@@ -67,7 +67,7 @@ status: active
 | shell 语法 | `bash -n deploy/*.sh` | — |
 | doctor | `node deploy/doctor.mjs`（review 档，临时库／临时 uploads） | 真实 `/etc/gsm1921.env` 下的 doctor |
 | 起服务 ＋ smoke | `node server/server.js`（production 档、随机端口）＋ `node deploy/smoke.mjs --login` | 反代后的真实域名 / HTTPS 下 smoke |
-| preflight-cutover | `node server/scripts/preflight-cutover.mjs --strict`（临时生产库） | 真实候选库上的换轨体检 |
+| preflight-cutover | `node server/scripts/audit/preflight-cutover.mjs --strict`（临时生产库） | 真实候选库上的换轨体检 |
 | package | `node deploy/package.mjs` ＋ 断言包内无 `data.db` / `uploads` / `test` | 目标机 `npm ci --omit=dev` 后的可启动性 |
 | install.sh | `INSTALL_NO_SERVICE=1` 演练档：预检 → 目录 → `npm ci` → 环境文件（CI `install-linux` job） | `useradd` 建系统账号、`rsync` 落 `/opt`、systemd 单元 `enable --now`、`/etc/cron.d` 每日备份 |
 | update.sh | `UPDATE_NO_SERVICE=1` 演练档：备份 → 替换 `docs/`+`server/` → 依赖（CI `install-linux` job 二次核对 200） | 停服 → 起服的整链切换（含回滚与 `systemctl`） |

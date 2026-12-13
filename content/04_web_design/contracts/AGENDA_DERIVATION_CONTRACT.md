@@ -109,4 +109,4 @@ acceptance: server/test/agenda-classify.test.mjs 全绿（六类来源 × 四反
 1. `cd server; $env:DISABLE_PASSWORD_CHECK=1; node --test test/agenda-classify.test.mjs`
    —— 覆盖：六类来源判据与类型、四反例、服务端返回与客户端 `classifyAgendaItem` 逐项一致（`item` / `type` / `step` / `needDecision` / `expected` / `status` / `dedupeKey`）、双支部互不串池、非支委 403。
 2. 归口支委会的领域取值必须与母本派生集合相等（`ISSUE_DOMAINS` 中「建议归口」含支委会者）。
-3. `node scripts/audit-tabs.mjs --tab secretary.committee-meeting` 无 P0 / P1。
+3. `node scripts/audit/audit-tabs.mjs --tab secretary.committee-meeting` 无 P0 / P1。

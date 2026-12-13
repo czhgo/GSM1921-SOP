@@ -505,7 +505,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **结论**：顶栏是一个控件族、两档值——桌面 36、移动 44。成员六个：`.hamburger-btn`、`.header-action-btn`（登录 / 我的档案 / 台主 CTA / 一键汇报）、`.btn-icon.header-icon-btn`（通知铃铛）。命中区一律 ≥44×44：汉堡与铃铛由 `::after` 提供，动作钮移动档由上下内边距提供。改任一成员，必须同批枚举全族并两档同对齐。
 - **边界**：不属控件梯的只有三类——`.role-label`（指示件，不可点）、`.party-emblem-wrapper`（图片）、`#branch-view-exit.btn-text`（金底状态条内联文字，高度随条）。工作台页签 `.tab-btn`、列表行、弹窗按钮仍按各自档位，不并入本梯。**特例准入**：新增顶栏控件默认进梯；要出梯必须支书裁定并在本「边界」登记，不得由 AI 自行解释。
 - **对应规范编号**：SD-513（壳层两档，正文见 `DS_03_COMPONENTS.md §12.7`）。
-- **守卫**：`component-ratchet-guard`（`COMPONENT_STATE_EXEMPT` 白名单 ＋ T3 命中区探测）＋ `scripts/touch-target-audit.mjs`（390×844 命中区 <44 计数）。
+- **守卫**：`component-ratchet-guard`（`COMPONENT_STATE_EXEMPT` 白名单 ＋ T3 命中区探测）＋ `scripts/audit/touch-target-audit.mjs`（390×844 命中区 <44 计数）。
 - **证据指针**：`docs/src/styles.css`（`.hamburger-btn` / `.header-action-btn` / `.btn-icon.header-icon-btn` / `.sidebar-footer-action` / `@media (max-width:640px)` 顶栏收紧段）；`server/test/component-ratchet-guard.test.mjs`；`content/04_web_design/design-system/DS_03_COMPONENTS.md §12.7`；批次 561 `a015ef08c` 与本批 `D-913`。
 
 ---
@@ -545,7 +545,7 @@ related_files: [DESIGN_SYSTEM.md, content/03_doc_system/CASES_INDEX.md, content/
 - **结论**：只对宽度 ≤480 的「手机档」把登录流程主操作与输入框抬到 44；桌面按钮 36 / 输入 40 的既有档位不变。范围只含统一身份认证、账号密码登录、支部确认刷新与两个输入框，不改颜色 / 圆角 / 边框 / 间距。
 - **边界**：① 组长台页签不动——`SD-113` 已是视觉 44、命中 44×44，且明文「两档一致，不做只改移动端分叉」；② 移动端三任务（通知回执 / 表决 / 看考勤）已由 2026-11-15 T9 在 ≤640 抬到 44，不重复改；③ 跳过链接（键盘聚焦才显示）、开发模式勾选框（仅开发档）、「返回主页」文字链不纳入本档；④ 桌面与 481–640 的登录控件维持 36 / 40。
 - **对应规范编号**：SD-606（正文见 `DS_03_COMPONENTS.md §12.7`）。
-- **守卫**：`component-ratchet-guard`（T3 命中区探测）＋ `scripts/touch-target-audit.mjs`（390×844 命中区 <44 计数）；本次实测读数见 `.ctx/evidence/2026-12-05/p12-mobile-touch.md`。
+- **守卫**：`component-ratchet-guard`（T3 命中区探测）＋ `scripts/audit/touch-target-audit.mjs`（390×844 命中区 <44 计数）；本次实测读数见 `.ctx/evidence/2026-12-05/p12-mobile-touch.md`。
 - **证据指针**：`docs/src/styles.css`（文件末 `@media (max-width: 480px)` 登录页段）；`docs/login.html`；`docs/src/components/shell/tab-bar.js`（页签 44 与 `::after`）；`D-953`。
 
 ---

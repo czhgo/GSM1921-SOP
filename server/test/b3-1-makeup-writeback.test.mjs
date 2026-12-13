@@ -81,7 +81,7 @@ test('B3-1（API 级）补课完成 → 服务端考勤回写 made_up ＋ overdu
   assert.ok(existsSync(RUNTIME_DB), `缺少运行库 ${RUNTIME_DB}：本用例需要已播种的演示库作**只读备份源**（不写它）`);
   const tempDir = mkdtempSync(join(tmpdir(), 'gsm-b31-'));
   const dbPath = join(tempDir, 'data.db');
-  // SQLite 在线备份 API：含 WAL 内容的一致性副本（等价 server/scripts/backup.mjs 的取数方式）
+  // SQLite 在线备份 API：含 WAL 内容的一致性副本（等价 server/scripts/ops/backup.mjs 的取数方式）
   const source = new Database(RUNTIME_DB, { readonly: true });
   try { await source.backup(dbPath); } finally { source.close(); }
   const app = createApp({ dbPath });

@@ -1,14 +1,14 @@
 // server/test/backup-restore.test.mjs — 备份 → 恢复**演练**（2026-09-25）
 //
-// 病灶：`server/scripts/backup.mjs`（P0-5）与 `backup.ps1` 入口早已有，但**从未演练过「恢复」**——
+// 病灶：`server/scripts/ops/backup.mjs`（P0-5）与 `backup.ps1` 入口早已有，但**从未演练过「恢复」**——
 //   「备份能跑通」不等于「坏了能回来」。本件把恢复当**可复现的验收**做的：
-//   在临时库造数据 → **真跑 `scripts/backup.mjs` 真实入口（child process）** → 断言备份副本**内容**一致
+//   在临时库造数据 → **真跑 `scripts/ops/backup.mjs` 真实入口（child process）** → 断言备份副本**内容**一致
 //   （≥ 行数 + 逐值 + 嵌套字段；**不是**只断言「文件存在」那种假绿）→ 破坏原库 → 恢复到**新路径** →
 //   `PRAGMA integrity_check` 断言 `ok` + 逐值核对 + 附件还原。
 //
 // ⚠ **备份最容易骗人的地方**＝WAL 未 checkpoint 的数据：库是 WAL 模式，最近提交可能只在 `data.db-wal` 里
 //   未并回主库 ⇒ 「只拷主文件」会丢尾部。本件**实测**两件事并如实断言：
-//     ① `scripts/backup.mjs` 走 SQLite 在线备份 API（`db.backup()`）⇒ 副本**含** WAL 内容（行数齐全）；
+//     ① `scripts/ops/backup.mjs` 走 SQLite 在线备份 API（`db.backup()`）⇒ 副本**含** WAL 内容（行数齐全）；
 //     ② 反证：只 `copy data.db`（不走备份 API）**丢** WAL 尾部（行数偏少）——这正是不能用 `copy` 的原因。
 //
 // 运行：`node --test server/test/backup-restore.test.mjs`（纯 node，无浏览器 / 无服务依赖）
@@ -23,8 +23,8 @@ import Database from 'better-sqlite3';
 import { initDb } from '../db.js';
 
 const SERVER = path.resolve(import.meta.dirname, '..');
-const BACKUP_SCRIPT = path.join(SERVER, 'scripts', 'backup.mjs');
-const RESTORE_SCRIPT = path.join(SERVER, 'scripts', 'restore.mjs');
+const BACKUP_SCRIPT = path.join(SERVER, 'scripts', 'ops', 'backup.mjs');
+const RESTORE_SCRIPT = path.join(SERVER, 'scripts', 'ops', 'restore.mjs');
 
 const SEED = [
   { id: 'bk-1', role: 'secretary', name: '备份甲' },
@@ -52,7 +52,7 @@ after(() => {
   fs.rmSync(root, { recursive: true, force: true });
 });
 
-test('B1 备份→恢复演练：真跑 scripts/backup.mjs ⇒ 破坏原库 ⇒ 恢复到新路径 ⇒ 完整性 + 行/字段逐值一致', () => {
+test('B1 备份→恢复演练：真跑 scripts/ops/backup.mjs ⇒ 破坏原库 ⇒ 恢复到新路径 ⇒ 完整性 + 行/字段逐值一致', () => {
   // ── 前提：库在 WAL 模式，且确有未 checkpoint 的数据（否则本演练证明不了「备份拿到 WAL 内容」）──
   assert.equal(String(db.pragma('journal_mode', { simple: true })).toLowerCase(), 'wal', '前提：库应为 WAL 模式');
   const walSize = fs.existsSync(dbPath + '-wal') ? fs.statSync(dbPath + '-wal').size : 0;
@@ -64,7 +64,7 @@ test('B1 备份→恢复演练：真跑 scripts/backup.mjs ⇒ 破坏原库 ⇒ 
   const res = spawnSync(process.execPath,
     [BACKUP_SCRIPT, '--db', dbPath, '--out', outDir, '--uploads', uploadsDir],
     { encoding: 'utf8' });
-  console.log('[B1] scripts/backup.mjs 输出：\n' + (res.stdout || '').trim());
+  console.log('[B1] scripts/ops/backup.mjs 输出：\n' + (res.stdout || '').trim());
   assert.equal(res.status, 0, `备份脚本应退出码 0（stderr：${(res.stderr || '').trim()}）`);
 
   const bakDb = path.join(outDir, 'data.db');
@@ -142,7 +142,7 @@ test('B1 备份→恢复演练：真跑 scripts/backup.mjs ⇒ 破坏原库 ⇒ 
 });
 
 // ════════════════════════════════════════════════════════════════
-//  B2（Task 7.3）：真跑 `scripts/restore.mjs`（备份 → dry-run → 正式恢复）
+//  B2（Task 7.3）：真跑 `scripts/ops/restore.mjs`（备份 → dry-run → 正式恢复）
 //  验的是「恢复脚本本身」：integrity 校验 → 替换库 + uploads → 清 wal/shm → 旧件留档。
 //  用 `--force` 跳过停服探测（测试环境不保证 :3000 空闲；停服拒绝由脚本自身逻辑保证）。
 // ════════════════════════════════════════════════════════════════

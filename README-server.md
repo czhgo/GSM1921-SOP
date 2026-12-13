@@ -1166,9 +1166,9 @@ npm start                   # 启动服务，默认端口 3000（PORT 可覆盖�
 | 附件元数据 | 同上，`attachments` 表 | 关系表（文件名/路径/大小/上传人/时间） | `server/db.js` |
 | 附件物理文件 | `server/uploads/`（可用 `UPLOAD_DIR` 改） | 磁盘文件，文件名＝`<uuid>.<ext>`；**首次启动自动创建目录** | `server/routes/uploads.js` |
 | 前端静态文件 | `docs/` | 由 Express 静态托管并**按 URL 分流缓存**：HTML 与无戳资源 `no-cache, must-revalidate`；带 `?v=` 的 JS / CSS / 字体 `public, max-age=31536000, immutable`；响应经 `compression`（>1KB 才压缩） | `server/app.js`、`server/app.js` |
-| 备份 | `server/backups/<时间戳>/` | **用脚本备，不要手拷库文件**：`scripts/backup.mjs`（Windows 可调 `scripts/backup.ps1`）→ 数据库走 SQLite **在线备份**（better-sqlite3 `db.backup()`，**含 WAL 内容的一致性快照，不需停服**）+ 附件目录整体复制 + 备份当场校验（`integrity_check`）；**只拷 `data.db` 会丢最近写入**（WAL 未并回）**且会丢附件物理文件**（表里只存元数据） | `server/scripts/backup.mjs`、`server/README.md`「备份与恢复」一节；WAL 见 `server/db.js`；附件目录见 §5.4 上一行 |
+| 备份 | `server/backups/<时间戳>/` | **用脚本备，不要手拷库文件**：`scripts/ops/backup.mjs`（Windows 可调 `scripts/ops/backup.ps1`）→ 数据库走 SQLite **在线备份**（better-sqlite3 `db.backup()`，**含 WAL 内容的一致性快照，不需停服**）+ 附件目录整体复制 + 备份当场校验（`integrity_check`）；**只拷 `data.db` 会丢最近写入**（WAL 未并回）**且会丢附件物理文件**（表里只存元数据） | `server/scripts/ops/backup.mjs`、`server/README.md`「备份与恢复」一节；WAL 见 `server/db.js`；附件目录见 §5.4 上一行 |
 | 重置 | —— | **API 形态下 `?reset=` 三档不生效**；服务端重置＝删除 `server/data.db` 后重启自动重种，或 `DISABLE_SEED=1` 空库起步 | `server/README.md:19` |
-| 库结构版本 | 库内 `PRAGMA user_version` | **有版本化迁移**：`server/db.js` 末尾「最小可用迁移机制」段以 `user_version` 记 schema 版本，启动（`initDb`）时把未应用的迁移**按序、在一个事务内**执行、**失败即抛**（不静默）；`v1` 为**冻结的基线迁移**，之后结构变更走 `v2+`；v3 新增工作组与应到名单快照表；v4 将周报历史迁入通用周期归档表，旧专班/活动工作组兼容迁入；v7 `person-id-student-number` 把人员主键由 `p*` 迁移为学号/工号（先改 `users.id` 再改全部引用，单事务、无法映射即回滚、重跑幂等）；v8 `activity-host-group-scope` 把支部级会议重分类为 `branch`、为可判定旧行补承办范围、其余跨组无责任组行标 `legacyHostGroup`（不猜测归属，组织台补选）；v9 `seed-meta` 建 `seed_meta` 并存 `seed_version`，启动时只修复既有 seed 行（不增不删）；v10 `activity-scope-two-tier` 把组织落点收敛为 `party-group` / `branch` 两档（旧 `cross-group` 归一为 `party-group`，缺承办组标 `legacyHostGroup`，并按需补 `recruitmentScope='cross-group'` 与组织委员协调人）；v11 `todo-branch-pushdown-shadow` 给 `todos` 加 `branch_id` 并回填、给五张热表加 generated VIRTUAL 列与复合索引（SQLite 不允许给已有数据的表加 STORED）、建影子子表 `agenda_items` / `taskforce_contributions`（**影子表非权威源，读写仍走 JSON**；切表判据见 `DATA_MODEL.md` §2.3.2 与 `server/scripts/schema-split-readiness.mjs`）；验收见 `server/test/db-migration.test.mjs` / `server/test/db-integrity-guard.test.mjs` / `server/test/backup-restore.test.mjs` / `server/test/schema-split-shadow.test.mjs` | `server/db.js`（`MIGRATIONS`）、`server/db.js`（`SCHEMA_VERSION`）、`server/db.js`（启动接入点） |
+| 库结构版本 | 库内 `PRAGMA user_version` | **有版本化迁移**：`server/db.js` 末尾「最小可用迁移机制」段以 `user_version` 记 schema 版本，启动（`initDb`）时把未应用的迁移**按序、在一个事务内**执行、**失败即抛**（不静默）；`v1` 为**冻结的基线迁移**，之后结构变更走 `v2+`；v3 新增工作组与应到名单快照表；v4 将周报历史迁入通用周期归档表，旧专班/活动工作组兼容迁入；v7 `person-id-student-number` 把人员主键由 `p*` 迁移为学号/工号（先改 `users.id` 再改全部引用，单事务、无法映射即回滚、重跑幂等）；v8 `activity-host-group-scope` 把支部级会议重分类为 `branch`、为可判定旧行补承办范围、其余跨组无责任组行标 `legacyHostGroup`（不猜测归属，组织台补选）；v9 `seed-meta` 建 `seed_meta` 并存 `seed_version`，启动时只修复既有 seed 行（不增不删）；v10 `activity-scope-two-tier` 把组织落点收敛为 `party-group` / `branch` 两档（旧 `cross-group` 归一为 `party-group`，缺承办组标 `legacyHostGroup`，并按需补 `recruitmentScope='cross-group'` 与组织委员协调人）；v11 `todo-branch-pushdown-shadow` 给 `todos` 加 `branch_id` 并回填、给五张热表加 generated VIRTUAL 列与复合索引（SQLite 不允许给已有数据的表加 STORED）、建影子子表 `agenda_items` / `taskforce_contributions`（**影子表非权威源，读写仍走 JSON**；切表判据见 `DATA_MODEL.md` §2.3.2 与 `server/scripts/audit/schema-split-readiness.mjs`）；验收见 `server/test/db-migration.test.mjs` / `server/test/db-integrity-guard.test.mjs` / `server/test/backup-restore.test.mjs` / `server/test/schema-split-shadow.test.mjs` | `server/db.js`（`MIGRATIONS`）、`server/db.js`（`SCHEMA_VERSION`）、`server/db.js`（启动接入点） |
 
 ### 5.5 服务器侧注意事项 / 限制（**请逐条核对**）
 
@@ -1221,7 +1221,7 @@ npm start                   # 启动服务，默认端口 3000（PORT 可覆盖�
    ```bash
    node --input-type=module -e "import Database from 'better-sqlite3'; import { PEOPLE } from '../docs/src/data/mock/people.js'; const db=new Database(process.env.DB_PATH||'./data.db',{readonly:true}); const demo=new Set(PEOPLE.map(p=>p.id)); const hit=db.prepare('SELECT id FROM users').all().map(r=>r.id).filter(id=>demo.has(id)); console.log('库内演示账号数='+hit.length, hit.join(','));"
    ```
-3. **清理**：**推荐空库起步**——停服 → 移走 `data.db`（及 `data.db-wal` / `data.db-shm`）→ 以 `APP_ENV=production`（或 `DISABLE_SEED=1`）启动，空库不播种、从系统内录真实人员。若本库已有真实数据：**先 `.\scripts\backup.ps1` 备份**，停服后按需删演示账号（`sessions` / 业务表可能有引用，删前确认这些也属演示数据）。
+3. **清理**：**推荐空库起步**——停服 → 移走 `data.db`（及 `data.db-wal` / `data.db-shm`）→ 以 `APP_ENV=production`（或 `DISABLE_SEED=1`）启动，空库不播种、从系统内录真实人员。若本库已有真实数据：**先 `.\scripts\ops\backup.ps1` 备份**，停服后按需删演示账号（`sessions` / 业务表可能有引用，删前确认这些也属演示数据）。
 4. **换口令**：设 `LOGIN_PASSWORD=<强口令>`（生产形态不设 ⇒ 启动即拒），确认未设 `DISABLE_PASSWORD_CHECK`（详见 §5.3 / §5.6）。
 
 ### 5.7 正式数据轨道：四开关矩阵、切换与回滚
@@ -1242,19 +1242,19 @@ npm start                   # 启动服务，默认端口 3000（PORT 可覆盖�
 
 #### 5.7.2 正式切换步骤（推荐路径）
 
-1. **备份**：`cd server && node scripts/backup.mjs --out backups/<时间戳>`（库 + 附件；脚本自检 `integrity_check`）。换轨演练、全量导出/导入、迁移前自动备份与回滚步骤见 [`deploy/CUTOVER_RUNBOOK.md`](deploy/CUTOVER_RUNBOOK.md)。
+1. **备份**：`cd server && node scripts/ops/backup.mjs --out backups/<时间戳>`（库 + 附件；脚本自检 `integrity_check`）。换轨演练、全量导出/导入、迁移前自动备份与回滚步骤见 [`deploy/CUTOVER_RUNBOOK.md`](deploy/CUTOVER_RUNBOOK.md)。
 2. **停服**：让 `npm start` / systemd 进程退出（恢复与替换库文件前必须停）。
 3. **空库/基线库起步**（不要在演示库上直接改）：
-   - `node scripts/rebuild-demo.mjs --mode baseline --out D:\data\data.db.new`（产物只含「1 个支部 + 1 名党委账号」，零成员名单）；
+   - `node scripts/data/rebuild-demo.mjs --mode baseline --out D:\data\data.db.new`（产物只含「1 个支部 + 1 名党委账号」，零成员名单）；
    - 直接把 `DB_PATH` 指向该新库启动；若要替换现库，停服后把 `data.db.new` 复制为 `D:\data\data.db`，并删除同目录 `data.db-wal` / `data.db-shm`。
 4. **导入正式数据**（二选一）：
    - 党委台「支部管理 → 导入成员名册」：前端只调一次 `PUT /api/v1/branches/:id/roster`，**单事务**替换；失败整体回滚，旧名册不变。
-   - 命令行：`node scripts/import-branch.mjs --branch br-b1 --file data.json`（**缺省 dry-run**；确认后加 `--apply`）。
+   - 命令行：`node scripts/data/import-branch.mjs --branch br-b1 --file data.json`（**缺省 dry-run**；确认后加 `--apply`）。
      - 支持 `users / activities / attendances` 三类；`activities` 会与在线写口同源建工作组。
      - **未支持的表**：branches / tasks / inspections / taskforces / notices / todos / assignments / signups / 各类复盘 / 归档 / 文件 / 图片 / issues / 成员变更 / 表态 / 党小组 / 成员流动 / 宣传任务 / 周期归档 / 外发 / 交接 / 确认 等（请走界面或语义端点）。
 5. **登录验证**：导入后的真实成员直接用 `LOGIN_PASSWORD` 登录（服务端只查 `users`，**不依赖浏览器本机账号层**）；建议先跑 `node deploy/smoke.mjs --login <学号> <口令>`。
 6. **生产启动**：`APP_ENV=production LOGIN_PASSWORD=<强口令> SEED_FALLBACK=0 node server.js`（缺 `LOGIN_PASSWORD` 或库内含演示种子 ⇒ 启动即拒）。
-7. **只读演练（上线前建议）**：`READ_ONLY=1 APP_ENV=production LOGIN_PASSWORD=<强口令> node server.js`，另开终端 `node scripts/readonly-smoke.mjs --login <学号> <口令>`；六台读口 200、所有写口 403 即通过。
+7. **只读演练（上线前建议）**：`READ_ONLY=1 APP_ENV=production LOGIN_PASSWORD=<强口令> node server.js`，另开终端 `node scripts/ops/readonly-smoke.mjs --login <学号> <口令>`；六台读口 200、所有写口 403 即通过。
 
 #### 5.7.3 只读模式覆盖的写口
 
@@ -1267,7 +1267,7 @@ npm start                   # 启动服务，默认端口 3000（PORT 可覆盖�
 
 #### 5.7.4 回滚
 
-- **恢复脚本**：`node scripts/restore.mjs --from <备份目录> [--db <目标库>] [--uploads <目标附件>] [--dry-run] [--force]`
+- **恢复脚本**：`node scripts/ops/restore.mjs --from <备份目录> [--db <目标库>] [--uploads <目标附件>] [--dry-run] [--force]`
   - 先要求停服（探 `/api/v1/health`；`--force` 可跳过）；
   - 校验备份 `PRAGMA integrity_check`（有 `backup.json` 再核对 sha256）；
   - 旧库/旧附件先改名为 `*.pre-restore-<时间戳>`，再替换并删除 `data.db-wal` / `data.db-shm`；

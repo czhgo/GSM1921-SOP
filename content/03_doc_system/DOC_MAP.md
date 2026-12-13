@@ -132,7 +132,7 @@ related_files: [OPERATIONS_GUIDE.md, CLAUDE.md, ARCHITECTURE.md, .ctx/REVIEW_QUE
 | `content/04_web_design/design-system/DS_03_COMPONENTS.md` | [工程师]+[AI] | 第三编 组件（§四 组件规范：按钮 / 卡片 / 输入 / 导航 / 数据展示 / 间距 / 浮窗 / 筛选；§4.29–§4.30；§十二 组件层执行口径 SD-101…SD-605（六段），SD-509…SD-511 见 DS_06） | `docs/src/styles.css`、`docs/src/components/*` |
 | `content/04_web_design/design-system/DS_04_INTERACTION_AND_RESPONSIVE.md` | [工程师]+[AI] | 第四编 交互与响应式（§五 交互反馈：动效 / 反馈模式 / 焦点总则 §5.8；§六 响应式：断点 / 布局适配 / 窄屏） | `docs/src/styles.css`、`docs/src/components/*` |
 | `content/04_web_design/design-system/DS_05_MAP_AND_REFERENCE.md` | [工程师]+[AI] | 第五编 地图与速查（§八 设计资产 / §九 快速参考 / §十 点击落点映射含 §10.7 承载面唯一性 / §十一 边界与引用） | `docs/src/core/session/cross-page-state.js`（buildURL 统一出口） |
-| `content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md` | [工程师]+[AI] | 第六编 布局与密度（§一 设计原则 / §二 SD-509 页签密度 · SD-510 筛选条两行 · SD-511 建议输入无系统图标 / §三 判定流程 / §四 边界 / §五 审计映射） | `server/test/style-baseline.mjs::TAB_BLOCK_BASELINE`、`filter-row::S14–S15`、`field-shell-guard::R4–R5`、`server/scripts/audit-tabs.mjs` |
+| `content/04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md` | [工程师]+[AI] | 第六编 布局与密度（§一 设计原则 / §二 SD-509 页签密度 · SD-510 筛选条两行 · SD-511 建议输入无系统图标 / §三 判定流程 / §四 边界 / §五 审计映射） | `server/test/style-baseline.mjs::TAB_BLOCK_BASELINE`、`filter-row::S14–S15`、`field-shell-guard::R4–R5`、`server/scripts/audit/audit-tabs.mjs` |
 | `content/04_web_design/module/AGENDA_AND_REFERENCE_DESIGN.md` | [工程师]+[AI] | 会议议程与资料查询联动设计（会前草案关联/会后少重复录入/单一数据源） | —（草案·待实施 2026-08-31） |
 | `content/04_web_design/module/MODULE_UI_DESIGN.md`（已落地 2026-09-03） | [工程师]+[AI] | 模块界面设计（合并原 PAFFAIRS_UI/CALENDAR：「党建」Tab 分组+日历功能，已落地、设计论证档案） | docs/src/components/record/calendar.js |
 | `archive/design/ROLE_PERMISSION_DESIGN.md`（已落地 2026-09-03） | [工程师]+[AI] | 权限功能合一收敛设计（角色权限四处分散声明 → 单一事实源 ROLE_KEYS + 派生；S1~S10 已验收达成、设计论证档案） | 权威源 SYSTEM_ROLE_PERMISSION.md §9a0/§9b/§9c + 代码 ROLE_KEYS |
@@ -170,7 +170,7 @@ related_files: [OPERATIONS_GUIDE.md, CLAUDE.md, ARCHITECTURE.md, .ctx/REVIEW_QUE
 | `content/05_ai_coding/PARALLEL_SKILL_AUDIT.md` | [工程师]+[AI] | 多代理独立审查操作手册（H21 详版：提示词模板 / 输出 schema / 汇总模板 / 决策记录 / 反模式 / 四轮路线图；§11 批判性 IA 审查；§12 全局性审查五问与触发清单 / 判例登记；**§13 三阶段 UI 专项与三道门禁**；read_strategy: on-demand） | CLAUDE.md H21、`DESIGN_SYSTEM.md` §4.27/§4.28/§10.7 |
 | `content/05_ai_coding/DATA_CONSISTENCY_CHECKLIST.md` | [工程师]+[AI] | 数据同源一致性校验手册（工程质检流程，按数据类别逐步检查；机器检查+人工检查分工；2026-09-04 自 04 evolution 迁入，AI 方法论归 05） | DATA_MODEL.md、ARCHITECTURE.md |
 | `content/05_ai_coding/GUARD_INVENTORY.md` | [工程师]+[AI] | 守卫清单与断言台账（按域分组；新增 / 合并 / 归并候选的唯一登记处） | `server/test/**`、`server/package.json` |
-| `content/05_ai_coding/TAB_AUDIT_PLAYBOOK.md` | [工程师]+[AI] | 页签审计手册（五维检查表 / P0–P2 / 例外口径 / 怎么跑 / 怎么加检查与页签 / 报告字段） | `server/scripts/audit-tabs.mjs`、`server/scripts/audit/*`、DS_06 §五 |
+| `content/05_ai_coding/TAB_AUDIT_PLAYBOOK.md` | [工程师]+[AI] | 页签审计手册（五维检查表 / P0–P2 / 例外口径 / 怎么跑 / 怎么加检查与页签 / 报告字段） | `server/scripts/audit/audit-tabs.mjs`、`server/scripts/audit/*`、DS_06 §五 |
 | `content/05_ai_coding/UI_REVIEW_CHECKLIST.md` | [工程师]+[AI] | 温层 UI 审查清单（按 8 组任务组织；每条带判据 + DS 节 / SD 编号 + 何时读；read_strategy: on-demand） | CLAUDE.md H40.2、DS_03 / DS_06 |
 | `content/05_ai_coding/REVIEW_QUESTION_SET.md` | [工程师]+[AI] | 审查问题集（Q-01…Q-22 布尔判据与审查方法，每轮开工逐条回答） | `QUESTION_HIT_MATRIX.md` |
 | `content/05_ai_coding/QUESTION_HIT_MATRIX.md` | [工程师]+[AI] | 问题集命中矩阵（spec × 问题的命中记录，派生不承担规范） | `REVIEW_QUESTION_SET.md` |
@@ -319,6 +319,7 @@ insights 单文件膨胀后（10+ 章 / 1000+ 行），按**知识类型**拆分
 | `docs/workspace/` | 八个角色工作台壳页面（七台 ＋ 支部只读视图） | 无 | 无 | `docs/src/entries/workspace/**` | 是 |
 | `deploy/` | 部署、安装、体检与打包脚本 | 有 | 无 | `content/04_web_design/deploy/DEPLOYMENT_GUIDE.md` | 是（脚本与模板） |
 | `server/` | 服务端 API、种子、迁移与运行脚本 | 有 | 无 | `README-server.md` / `server/README.md` | 是（服务端源码与种子） |
+| `server/scripts/` | 运行脚本，按用途分 `test/`（四层 runner 与探针）/ `ops/`（启动、备份、恢复、账号、邮件）/ `data/`（导入导出与重建）/ `audit/`（页签、换轨、死码、编号、SSOT 等审计）；顶层只留 `README.md` 索引 | 有（`server/scripts/README.md`） | 无 | 各脚本头注释 ＋ `README-server.md` | 是 |
 | `server/test/` | 测试与守卫（`.test.js` / `.test.mjs`） | 无（见 `server/README.md`） | 无 | `README-server.md`「测试」＋ `DATA_CONSISTENCY_CHECKLIST.md §0.2` | 是 |
 | `server/routes/` | 路由装配与权限门（含 `resources/`；纯装配，≤6k 行，判定在 `services/` / `security/`） | 无 | 无 | `SYSTEM_ROLE_PERMISSION.md` ＋ `README-server.md` | 是 |
 | `server/data/` | 数据原语与支部作用域（`store` / `branch-scope` / `snapshot-versions` / `workgroup-access` / `paths` / `migrations/`） | 无 | 无 | `README-server.md` | 是 |

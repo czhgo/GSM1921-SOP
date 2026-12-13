@@ -24,9 +24,9 @@ Type=oneshot
 User=gsm1921
 WorkingDirectory=/opt/gsm1921/server
 EnvironmentFile=-/etc/gsm1921/server.env
-ExecStart=/usr/bin/env node scripts/backup.mjs --out /opt/gsm1921/server/backups
+ExecStart=/usr/bin/env node scripts/ops/backup.mjs --out /opt/gsm1921/server/backups
 # ExecStart 成功后才执行：清超期备份（保留最近 14 份）与附件孤儿；备份失败时不会进这一步
-ExecStartPost=/usr/bin/env node scripts/cleanup.mjs --keep 14 --apply
+ExecStartPost=/usr/bin/env node scripts/ops/cleanup.mjs --keep 14 --apply
 Nice=10
 IOSchedulingClass=best-effort
 IOSchedulingPriority=7

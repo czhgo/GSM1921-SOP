@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 710（2026-12-13）· 文件与上下文治理阶段 2 前半：scripts 四组
+
+- **为什么**：`server/scripts` 42 个入口平铺，找「备份 / 测试 / 审计」要先认文件名；阶段 1 已把文档入口理顺，本批把代码工具目录按用途分组。
+- **做法**：`git mv` 到 `test/`（12）/ `ops/`（12）/ `data/`（5）/ `audit/`（13，与既有审计实现件同层）；每个入口的相对路径整体下移一层（`SERVER_DIR` / `ROOT` / `import` / `new URL`），跨组引用 `harness-run → ../ops/cleanup.mjs`，`audit-tabs` 去掉 `./audit/` 前缀；全仓文本引用（package.json、测试路径拼装、deploy、README-server 同行文本、content、.ctx）一次改完；新增 `server/scripts/README.md`；守卫 A9/A10。
+- **拿不准 / 边界**：`README-server.md` 只改同行路径文本，不增删行（行号锚定）；`.ctx/logs` 与 `archive/` 的历史路径不改写；`data-lifecycle-guard`、`backup-restore` 等以 `join(...)` 拼路径的测试不在文本替换面内，逐处手工改。
+- **读数**：顶层平铺 42 → 0；`node --check` 54/54；定向守卫 9 文件全绿；`test:changed --since HEAD` 全绿 212.7s；`test:daily` 270 全绿（107.5s）；`test:guards` 112 断言全绿（269.9s）。
+- **落点**：`server/scripts/**`；`server/package.json`；`server/db.js`；`server/test/{test-tier-guard,backup-restore,data-lifecycle-guard,doc-consistency,doc-lifecycle-guard,test-isolation-guard,workbench-audit-coverage}.test.mjs`；`server/test-tier-registry.mjs`；`deploy/**`；`README-server.md`；`server/README.md`；`content/**`；`.ctx/**`。
+
 ## 批次 709（2026-12-13）· 文件与上下文治理阶段 1
 
 - **为什么**：支书指出文件 / 文件夹过多，要求系统性治理；既有待办不动；上下文可合并、文件可合并或出新版；README / CHANGELOG 承担最新且恰当的信息。

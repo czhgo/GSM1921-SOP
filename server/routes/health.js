@@ -9,7 +9,7 @@
 //  口径：
 //   · 只读、无写门（GET），不返回任何密钥 / 路径 / 人名；
 //   · 深检查任一项失败 ⇒ `ok:false` ＋ HTTP 503，供 systemd / 监控直接判可用性；
-//   · 备份目录口径与 `server/scripts/backup.mjs` 默认输出一致（`server/backups/<时间戳>`），
+//   · 备份目录口径与 `server/scripts/ops/backup.mjs` 默认输出一致（`server/backups/<时间戳>`），
 //     可用 `backupDir` 选项覆盖（测试 / 演练用临时目录）。
 //
 //  T3（2026-11-15）在本文件追加两个只读件，**不改既有 `/deep` 响应字段形状**：

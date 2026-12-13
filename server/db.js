@@ -1144,7 +1144,7 @@ export function validateMigrations(list) {
  * 每项跑完写回 `user_version` → 打印已应用版本。**失败向上抛（不吞）**，事务整体回滚。
  * 迁移安全（2026-11-02 批次 527 · Wave 3）：
  *   ① `user_version > 目标版本` ⇒ **拒绝启动**（库比代码新，禁止降级）；不提供降级脚本，只走备份回滚；
- *   ② 有待应用迁移且目标库已有业务数据 ⇒ 先同步调用 `scripts/backup.mjs`（失败即中止，不进入迁移）；
+ *   ② 有待应用迁移且目标库已有业务数据 ⇒ 先同步调用 `scripts/ops/backup.mjs`（失败即中止，不进入迁移）；
  *      `:memory:` / 临时库（`os.tmpdir()` 或路径含 `.tmp`）跳过自动备份；
  *   ③ 迁移失败 ⇒ 单事务整体回滚，并打印 `deploy/CUTOVER_RUNBOOK.md` 指针后向上抛（不静默）。
  * @param {Object} db better-sqlite3 实例
@@ -1185,7 +1185,7 @@ export function applyMigrations(db, list = MIGRATIONS, { dbPath = null } = {}) {
 // ════════════════════════════════════════════════════════════════
 //  v11 影子子表（2026-10-23 批次 504）：**非权威源**，只做双写与比对
 // ════════════════════════════════════════════════════════════════
-// 切表判据见 `server/scripts/schema-split-readiness.mjs` 与 `content/04_web_design/data/DATA_MODEL.md §2.3.2`：
+// 切表判据见 `server/scripts/audit/schema-split-readiness.mjs` 与 `content/04_web_design/data/DATA_MODEL.md §2.3.2`：
 //   只有「规模/409/子项查询」任一 + 影子连续 7 天 mismatch=0 + 保留期已裁，才可把权威源切到子表。
 //   本函数只重建影子表，不改 JSON 主表、不改任何读路径。
 /**
@@ -1494,7 +1494,7 @@ import { isLegacyPersonId, mapPersonId } from './data/migrations/legacy-person-i
 //   · shadow_history：每日一条 `compareShadowTables` 结果（agenda / contributions 分别记 mismatch 与行数）。
 // 两张表**首次写入时懒建**（`CREATE TABLE IF NOT EXISTS`），不进 `initDb`：
 //   新建库的表集合因此不变（db-integrity-guard 的冻结表基线不动），也不参与任何读路径。
-// ⚠ 证据仅供 `server/scripts/schema-split-readiness.mjs` 判定；JSON 主表仍是唯一权威源，本段不改读写路径。
+// ⚠ 证据仅供 `server/scripts/audit/schema-split-readiness.mjs` 判定；JSON 主表仍是唯一权威源，本段不改读写路径。
 // ⚠ 所有写入 try/catch + `console.warn`：埋点失败不得改变 409 语义，也不得让快照写入失败。
 
 /** 409 埋点表（懒建；只增不改，无业务读取入口） */
@@ -1718,7 +1718,7 @@ function autoBackupBeforeMigrations(db, dbPath) {
   const absDb = path.resolve(String(dbPath));
   const stamp = new Date().toISOString().replace(/[:.]/g, '-').replace('T', '_').slice(0, 19);
   const outDir = path.resolve(SERVER_DIR, 'backups', `pre-migration-${stamp}`);
-  const script = path.resolve(SERVER_DIR, 'scripts', 'backup.mjs');
+  const script = path.resolve(SERVER_DIR, 'scripts', 'ops', 'backup.mjs');
   console.log(`[db] 迁移前自动备份 → ${outDir}`);
   const result = spawnSync(process.execPath, [script, '--db', absDb, '--out', outDir], { encoding: 'utf8' });
   if (result.error) {

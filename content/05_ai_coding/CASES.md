@@ -88,7 +88,7 @@ related_files: [README.md, content/03_doc_system/CASES_INDEX.md, content/03_doc_
 - **守卫**：`notice-audience-failclosed`（F1–F6）＋ `notice-audience::N1/N6/N7` ＋ `system-notice-project-auth-authorize::B10/E3/E5/E6`。
 - **对应规范编号**：`CLAUDE.md H32`（服务端算业务事实）＋ `DATA_MODEL.md §2.9`（受众必填）＋ `INFORMATION_COMPUTATION.md §1.2–§1.4`。
 - **边界**：公告（`kind='announcement'`）无受众仍按支部广播兼容；匿名可读只开 `publishScope='public'` 且未过期这一条窄口，已裁定，见 `D-858` / `PUBLIC_ENTRANCE.md`。
-- **证据指针**：`docs/src/services/governance/notice.js`（`list()` / `canReadNotice`）· `server/system-notice-kinds.js`（`audiencePolicy`）· `server/routes/system-notices.js`（`normalizeSystemNotice`）· `server/scripts/migrate-notice-audience.mjs` · `.ctx/evidence/2026-11-07/notice-audience-gap.md`。
+- **证据指针**：`docs/src/services/governance/notice.js`（`list()` / `canReadNotice`）· `server/system-notice-kinds.js`（`audiencePolicy`）· `server/routes/system-notices.js`（`normalizeSystemNotice`）· `server/scripts/data/migrate-notice-audience.mjs` · `.ctx/evidence/2026-11-07/notice-audience-gap.md`。
 
 ## CASE-AI-008 CLAUDE 层标记漂移：温层被搬空仍宣称三层
 
@@ -147,7 +147,7 @@ related_files: [README.md, content/03_doc_system/CASES_INDEX.md, content/03_doc_
 - **守卫**：`doc-consistency::S23`（登记 ≡ 实测 ＋ 唯一源 / 守卫存在性 ＋ 三反例自证）＋ `doc-consistency::S14【注册页签数】/【写口矩阵条数】`（逐处对账）。
 - **对应规范编号**：`OPERATIONS_GUIDE §1.5`（SSOT 复述准则）· `§9.6 / §9.7`（编号规则只在母本写一次）。
 - **边界**：本条只管「给人读的文档事实值」；代码注释里的临时读数、测试断言期望值、`logs/` 与 `archive/` 不登记。与 `CASE-AI-010` 的分工：010 判「同一当前值写了不同数」，本条判「同一事实写了多处、却没有对账」——010 是结果，本条是机制。
-- **证据指针**：`D-939` · `content/03_doc_system/SSOT_REGISTRY.md §四`（45 → 46 五处整改）· `server/scripts/ssot-audit.mjs`。
+- **证据指针**：`D-939` · `content/03_doc_system/SSOT_REGISTRY.md §四`（45 → 46 五处整改）· `server/scripts/audit/ssot-audit.mjs`。
 
 ## CASE-AI-013 交付把人工核事项写成文件路径，让支书自己去翻
 

@@ -12,7 +12,7 @@ related_files: [OPERATIONS_GUIDE.md, ARCHITECTURE.md, NUMBERING_REGISTRY.md, con
 > **本文件回答什么**：同一个事实值**为什么可以在多个文件出现**、出现在哪些文件、由谁对账。任一处出现不在本表登记范围内，`doc-consistency::S23` 判红。
 > **不回答什么**：原则与判定（→ [OPERATIONS_GUIDE.md §1.5](OPERATIONS_GUIDE.md)）；哪个文件是谁的母本（→ [ARCHITECTURE.md §十](ARCHITECTURE.md#十单一事实源注册表与权威源治理)）；编号（→ [NUMBERING_REGISTRY.md](NUMBERING_REGISTRY.md)）。
 > **谁什么时候读**：`[工程师]+[AI]`。**要在一份文档里写下某个数字 / 枚举 / 阈值之前**，先查本表：已在册⇒照写（有对账）；不在册⇒要么改指针，要么补对账并加一行。
-> **机检**：`node server/scripts/ssot-audit.mjs --check`（并入 `doc-consistency::S23`）。
+> **机检**：`node server/scripts/audit/ssot-audit.mjs --check`（并入 `doc-consistency::S23`）。
 
 ---
 

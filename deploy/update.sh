@@ -34,7 +34,7 @@ say "① 新包：$NEW_PKG"
 
 say "② 备份（先备份再动，A.2 第 6 条）"
 BK="$APP_DIR/server/backups/pre-update-$(date +%Y%m%d-%H%M%S)"
-( cd "$APP_DIR/server" && node scripts/backup.mjs --out "$BK" ) || die "备份失败 ⇒ **中止本次更新**（不要继续）"
+( cd "$APP_DIR/server" && node scripts/ops/backup.mjs --out "$BK" ) || die "备份失败 ⇒ **中止本次更新**（不要继续）"
 ls -1 "$BK" | head -5
 echo "  备份就位：$BK"
 

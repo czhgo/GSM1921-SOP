@@ -248,8 +248,8 @@ cd server && npm run test:daily      # 结果门禁：改完代码必跑
 cd server && npm run test:guards     # 静态守卫：改样式 / 文档时跑
 cd server && npm run test:precommit  # 提交前 / 发布前（含真机 e2e）
 cd server && npm run test:full       # 全量（发布前 / 夜间分片）
-node server/scripts/numbering-audit.mjs --check   # 编号唯一性与清单
-node server/scripts/ssot-audit.mjs --check        # 事实复述登记 ≡ 实测
+node server/scripts/audit/numbering-audit.mjs --check   # 编号唯一性与清单
+node server/scripts/audit/ssot-audit.mjs --check        # 事实复述登记 ≡ 实测
 ```
 
 ---

@@ -15,7 +15,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { initDb, recordSnapshotConflict, getConflictCounts, recordShadowSnapshot, getShadowHistory, rebuildShadowTables } from '../db.js';
-import { evaluateReadiness } from '../scripts/schema-split-readiness.mjs';
+import { evaluateReadiness } from '../scripts/audit/schema-split-readiness.mjs';
 import { createApp } from '../app.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');

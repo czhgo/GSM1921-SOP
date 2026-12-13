@@ -54,11 +54,11 @@ status: active
 
 ### H20.3 收尾（每批必做）
 
-1. **commit 主记录**：默认**一批一条** commit；确需拆分时最多两条（跨批或独立回滚点），第二条必须以 `批次 N 续：…` / `批次 N 更正：…` 开头，**不得出现两条都以 `批次 N｜` 开头**。message 按模板 `批次 N｜为什么｜改动面｜验证读数｜D/任务号`，body 写 `指令：<书记这次要什么的一句话>`、关键验证命令与回滚方式；**「验证读数」段必须覆盖本批全部合并子项**（`H20.6`），不得只写最后一个子项；改动事实以 `git show <hash>` 为准（`H26.1`）。**禁止为回填 hash 追加第二个 commit**；收尾跑 `node server/scripts/check-batch-commits.mjs`（`--limit 1` 为收尾门禁；`--limit >1` 只作历史体检、告警不追罚；不接入 daily）。
+1. **commit 主记录**：默认**一批一条** commit；确需拆分时最多两条（跨批或独立回滚点），第二条必须以 `批次 N 续：…` / `批次 N 更正：…` 开头，**不得出现两条都以 `批次 N｜` 开头**。message 按模板 `批次 N｜为什么｜改动面｜验证读数｜D/任务号`，body 写 `指令：<书记这次要什么的一句话>`、关键验证命令与回滚方式；**「验证读数」段必须覆盖本批全部合并子项**（`H20.6`），不得只写最后一个子项；改动事实以 `git show <hash>` 为准（`H26.1`）。**禁止为回填 hash 追加第二个 commit**；收尾跑 `node server/scripts/audit/check-batch-commits.mjs`（`--limit 1` 为收尾门禁；`--limit >1` 只作历史体检、告警不追罚；不接入 daily）。
 2. **执行日志**：只写「为什么 / 拿不准 / 边界 / 读数」，不复述逐文件 diff / 改动清单，**不写 commit hash**；改动事实用 `git log --grep "批次 N｜"` 检索。
 3. **决策日志**：追加新 `D-xxx`（如有裁定）。
 4. **刷新投影**：`.ctx/ACTIVE_CONTEXT.md`（状态 / 风险 / 下一步 / `latest_decision`）；`.ctx/SNAPSHOT.md` 仅结构变化时更新；`.ctx/TIMESTAMPS.md` 登记改过的文件。
-5. **当场验证**：定向测试；发布前跑 `npm run test:daily` 与 `node scripts/audit-tabs.mjs --all`（P0/P1=0）。
+5. **当场验证**：定向测试；发布前跑 `npm run test:daily` 与 `node scripts/audit/audit-tabs.mjs --all`（P0/P1=0）。
 6. **输出 `next_prompt`（六要素，缺一即未完成）**：
    1. **未完成项**及 ID（乙部无则写「乙部当前无未完成项」）；
    2. **恢复上下文**要点（下轮先读哪两个文件、当前判断与风险）；
@@ -89,7 +89,7 @@ status: active
 - **PR 正文五段**：批次范围 / 验证读数（daily、full）/ 换轨与审计读数 / 未闭环项 / 回滚方式。
 - **合并后回 main 直做**；下一个发布点再从 main 开新 release 分支，不长期续用同一条分支。
 - **推送默认禁（2026-11-25 `D-935`）**：**不得主动 push**；只有支书书面指示后才推送，且允许连续积累多条 commit 后一次推送（push 与批次解耦）。禁止 force push main。
-- **批次号与相邻（2026-11-24 `D-923`）**：批次号在 git 时间线上**单调不减**；`续` / `更正` 必须**紧邻**同批次上一条；一个批次最多 2 条，第三条开新批次。机检 `node server/scripts/check-batch-commits.mjs --limit 1`（含单调 / 相邻检查；历史乱序条目只登记、不改写）。
+- **批次号与相邻（2026-11-24 `D-923`）**：批次号在 git 时间线上**单调不减**；`续` / `更正` 必须**紧邻**同批次上一条；一个批次最多 2 条，第三条开新批次。机检 `node server/scripts/audit/check-batch-commits.mjs --limit 1`（含单调 / 相邻检查；历史乱序条目只登记、不改写）。
 
 ### H20.6 批次粒度与合并（2026-12-02 `D-947` 改准）
 
@@ -143,7 +143,7 @@ status: active
 - **`test:full` 是跨层全量 runner**（`run-suite.mjs` 跑全目录），不是第四层；时限口径＝**分片后单片 ≤1200s**，夜间档（`nightly.yml` 按 `SWEEP_SHARD=1..4` 四片并行）分片执行，单次全量用时不再作放行依据。
 - **分层只决定「哪一层跑」，不决定「跑不跑」**：precommit / full 覆盖全部文件；不得以「不在 daily」为理由删测试、删断言或改 `skip`。
 - **验证顺序**：编辑循环＝`test:smoke` ＋ `test:changed --since <ref>` 选中项；改样式 / 文档补 `test:guards`；收尾跑 `test:daily`；**收到 push 指示后**才跑 `test:precommit`；发布前 `test:full`。
-- **测试数据收尾（批次 703）**：写业务数据的测试 / harness 必须在 `finally` 清本次创建的行；标题用 `[HARNESS]` 前缀（`server/test/harness-markers.mjs`），一次性脚本经 `node scripts/harness-run.mjs -- <cmd>`；批次收尾与 precommit 跑 `node scripts/cleanup.mjs --db data.review.db --test-residue --verify`，残留即红。
+- **测试数据收尾（批次 703）**：写业务数据的测试 / harness 必须在 `finally` 清本次创建的行；标题用 `[HARNESS]` 前缀（`server/test/harness-markers.mjs`），一次性脚本经 `node scripts/test/harness-run.mjs -- <cmd>`；批次收尾与 precommit 跑 `node scripts/ops/cleanup.mjs --db data.review.db --test-residue --verify`，残留即红。
 - **验证预算与按需调用（2026-12-02 `D-947`）**：
   1. **编辑循环**＝`npm run test:smoke`（≤30s）＋ `npm run test:changed -- --since <ref>` 选中项；**不跑** daily / guards 全量，同一文件连续编辑不重复跑全量。
   2. **批次收尾**＝`test:daily` ＋ `test:changed`（选中 guards 子集）；**全量 guards 只在 precommit / 推送前**，不再每批跑 248s 全量。
@@ -314,7 +314,7 @@ status: active
 3. 规则写入 `content/05_ai_coding/TEST_AND_VERIFICATION.md` 或 `CLAUDE.md` 对应 H 节；
 4. 与既有规则冲突时先问支书，不静默覆盖；
 5. 下一轮按 Top-5 稀疏检索应用，并报告命中。
-6. **评分即资产**（2026-11-20 支书裁定）：每次评分 / 评价必须同时产出「评价对象、证据 `file:line`、结论、**可执行改进项**、复评触发条件」；当前值进 `ENGINEERING_ASSESSMENT §一/§二/§5.2`，过程读数进 `.ctx/evidence/`，可复用判例进 `TEST_AND_VERIFICATION.md`。**开工前先按 Top-5 稀疏检索已有评价资产**，命中写进 `next_prompt`，不得重复探查同一结论；**无新证据不得重评**，分数变化必须附新读数。**commit body 必须写「资产命中：<EA §x / D-xxx>」**，由 `server/scripts/check-batch-commits.mjs` 机检（批次 589）。
+6. **评分即资产**（2026-11-20 支书裁定）：每次评分 / 评价必须同时产出「评价对象、证据 `file:line`、结论、**可执行改进项**、复评触发条件」；当前值进 `ENGINEERING_ASSESSMENT §一/§二/§5.2`，过程读数进 `.ctx/evidence/`，可复用判例进 `TEST_AND_VERIFICATION.md`。**开工前先按 Top-5 稀疏检索已有评价资产**，命中写进 `next_prompt`，不得重复探查同一结论；**无新证据不得重评**，分数变化必须附新读数。**commit body 必须写「资产命中：<EA §x / D-xxx>」**，由 `server/scripts/audit/check-batch-commits.mjs` 机检（批次 589）。
 
 # 冷层：按需参考
 

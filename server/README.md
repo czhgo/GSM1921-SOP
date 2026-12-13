@@ -31,7 +31,7 @@ npm run clean:tmp      # 清理测试残留目录 .tmp（脚本非正常中止�
 | SQLite 数据库 | `server/data.db` | 单文件库（**WAL 模式**，同目录还会有 `data.db-wal` / `data.db-shm`）；未启动时不存在，首次 `npm start` 自动创建并导入种子（生产形态不播种，见上）。**备份不要直接拷这个文件**——见下方「备份与恢复」 |
 | 附件目录 | `server/uploads/`（可用 `UPLOAD_DIR` 改） | 支委层上传的附件（jpg/jpeg/png/pdf/doc/docx/xlsx/mp4，单文件 ≤10MB），首次启动自动创建；**下载需登录，并按上传人所属支部隔离**（党委跨支部可见） |
 | 前端静态文件 | `docs/`（仓库根目录） | 由 Express 静态托管，与后端同源部署 |
-| 备份产物 | `server/backups/<时间戳>/`（可用 `--out` 改） | 由 `scripts/backup.mjs` 生成：`data.db`（一致性快照）+ `uploads/`（附件整体） |
+| 备份产物 | `server/backups/<时间戳>/`（可用 `--out` 改） | 由 `scripts/ops/backup.mjs` 生成：`data.db`（一致性快照）+ `uploads/`（附件整体） |
 
 ### 备份与恢复（2026-09-23 P0-5）
 
@@ -39,16 +39,16 @@ npm run clean:tmp      # 清理测试残留目录 .tmp（脚本非正常中止�
 
 ```powershell
 # Windows（推荐）：在 server\ 目录下
-.\scripts\backup.ps1                                    # → server\backups\<时间戳>\
-.\scripts\backup.ps1 -Out D:\bak\20260923 -Db D:\x\data.db -Uploads D:\x\uploads
-.\scripts\backup.ps1 -NoUploads                         # 只备库（确认附件已另行归档时才用）
+.\scripts\ops\backup.ps1                                    # → server\backups\<时间戳>\
+.\scripts\ops\backup.ps1 -Out D:\bak\20260923 -Db D:\x\data.db -Uploads D:\x\uploads
+.\scripts\ops\backup.ps1 -NoUploads                         # 只备库（确认附件已另行归档时才用）
 ```
 
 ```bash
 # 跨平台 / 直接调 node（脚本本体，服务器上也可用）
 cd server
-node scripts/backup.mjs                                 # 用 DB_PATH / UPLOAD_DIR 缺省值
-node scripts/backup.mjs --out /srv/bak/20260923
+node scripts/ops/backup.mjs                                 # 用 DB_PATH / UPLOAD_DIR 缺省值
+node scripts/ops/backup.mjs --out /srv/bak/20260923
 ```
 
 - **安全手段**：数据库用 SQLite **在线备份 API**（better-sqlite3 `db.backup()`）⇒ 由 SQLite 自己保证「含 WAL 内容的一致性快照」，**不需要停服**；备份后当场校验（副本 `PRAGMA integrity_check` + `users` 行数），不通过即报错退出（退出码 1）。
@@ -58,11 +58,11 @@ node scripts/backup.mjs --out /srv/bak/20260923
   2. 用备份的 `data.db` 覆盖 `DB_PATH` 指向的库文件，并**删除同目录的 `data.db-wal` / `data.db-shm`**（残留旧 WAL 会与新库不一致）；
   3. 用备份的 `uploads/` 覆盖 `UPLOAD_DIR` 目录（保留原目录权限）；
   4. 启动服务，看启动日志的 `[server] 自检 · users 计数=…` 确认数据已回来。
-- 定时备份建议：用系统计划任务（Windows 任务计划程序 / cron）每日调用 `scripts/backup.ps1`（或 `node scripts/backup.mjs`），并把 `server/backups/` 之外的副本另存到别的磁盘或对象存储。
-- **每日自动巡跑（T4，2026-11-15）**：现成入口三份，按环境选一份——Windows `scripts/backup-daily.ps1`（每日备份 + 保留最近 N 份 + 失败写 `server/.backup-errors.log`）、Linux `deploy/systemd/gsm-backup.service` ＋ `gsm-backup.timer`、无 systemd 时 `deploy/backup-cron.example`。装法见 `content/04_web_design/deploy/DEPLOYMENT_GUIDE.md` §A.2.4。
+- 定时备份建议：用系统计划任务（Windows 任务计划程序 / cron）每日调用 `scripts/ops/backup.ps1`（或 `node scripts/ops/backup.mjs`），并把 `server/backups/` 之外的副本另存到别的磁盘或对象存储。
+- **每日自动巡跑（T4，2026-11-15）**：现成入口三份，按环境选一份——Windows `scripts/ops/backup-daily.ps1`（每日备份 + 保留最近 N 份 + 失败写 `server/.backup-errors.log`）、Linux `deploy/systemd/gsm-backup.service` ＋ `gsm-backup.timer`、无 systemd 时 `deploy/backup-cron.example`。装法见 `content/04_web_design/deploy/DEPLOYMENT_GUIDE.md` §A.2.4。
 - **备份状态读口**：每次 `backup.mjs` 运行后覆盖写 `server/.backup-status.json`（`lastRunAt / ok / error / path`）。**先看 `ok` 与 `lastRunAt`（超 24 小时＝巡跑没跑起来），再看 `path` 下的 `backup.json` 与 `data.db` 是否成对存在。** 该文件是健康页与告警的唯一读口。
-- **恢复演练（T4）**：`node scripts/restore-drill.mjs` —— 在线备份 → 恢复到临时目录 → `listen(0)` 启动 → `PRAGMA integrity_check` ＋ 逐表行数与清单核对，全程不动运行库，失败退出码 1。演练读数记入 `.ctx/evidence/<日期>/restore-drill.md`。
-- **恢复演练（2026-09-25，已可复现）**：`server/test/backup-restore.test.mjs` 在临时库造数据 → **真跑** `scripts/backup.mjs` 真实入口（child process）→ 破坏原库 → 恢复到**新路径** → 断言 `PRAGMA integrity_check=ok` + 行 / 字段逐值一致 + 附件还原。**实测**（本机）：未 checkpoint 的 `data.db-wal` = **696312 B** 时，`db.backup()` 副本 `users` **3 行齐全**（含 WAL 内容）；而**只拷主文件**的副本里 `users` 表**根本不存在**（0 行）——这正是「不能 `copy data.db`」的实证。
+- **恢复演练（T4）**：`node scripts/ops/restore-drill.mjs` —— 在线备份 → 恢复到临时目录 → `listen(0)` 启动 → `PRAGMA integrity_check` ＋ 逐表行数与清单核对，全程不动运行库，失败退出码 1。演练读数记入 `.ctx/evidence/<日期>/restore-drill.md`。
+- **恢复演练（2026-09-25，已可复现）**：`server/test/backup-restore.test.mjs` 在临时库造数据 → **真跑** `scripts/ops/backup.mjs` 真实入口（child process）→ 破坏原库 → 恢复到**新路径** → 断言 `PRAGMA integrity_check=ok` + 行 / 字段逐值一致 + 附件还原。**实测**（本机）：未 checkpoint 的 `data.db-wal` = **696312 B** 时，`db.backup()` 副本 `users` **3 行齐全**（含 WAL 内容）；而**只拷主文件**的副本里 `users` 表**根本不存在**（0 行）——这正是「不能 `copy data.db`」的实证。
 
 ### 库结构版本与迁移（2026-09-25）
 
@@ -87,12 +87,12 @@ node scripts/backup.mjs --out /srv/bak/20260923
 - **分片跑（默认）**：`npm test` —— 经 `run-suite.mjs` 分片：**非 e2e 文件每片全跑 ＋ e2e 按片切分**（单源 `sweep-shard.mjs`：片 1＝secretary · 片 2＝org/prop · 片 3＝disc/leader · 片 4＝visitor/party-committee）。默认**片 1**，`$env:SWEEP_SHARD=<1|2|3|4>` 选片；**单片墙钟 ≤10 分钟**。**四片并集 ≡ 全量**（由 `server/test/suite-shard.test.mjs` 钉死：`G1` 双向核「片池并集 ≡ 磁盘全部 e2e」）。⚠ **单次默认不覆盖全部 e2e** ⇒ **改到某台 / 某线必须选覆盖它的片**。
 - **全量跑**：`npm run test:full`（＝`SWEEP_SHARD=all`，含 weekly 慢速普查；**不再等价 `test:precommit`**——后者按四层依次跑 daily → guards → precommit 域回归 ＋ e2e，不含 weekly）——脚本注入 `DISABLE_PASSWORD_CHECK=1` 后执行 `node --test --test-concurrency=1`，自动发现 `server/test/` 下全部 `*.test.{js,mjs}`。纯 node 部分沙箱环境即可运行；浏览器类/E2E（Playwright）需在常规终端运行（依赖见下文 Playwright 条）。**发布前 / 大批改动跑。** ⚠ **降频（2026-10-05 支书令；同日改准为 5–6）**：「跑全量 probe 一定要减少频率，否则效率太低」⇒ **全量不必每批跑，按 5–6 个 commit 累积一次**；其间每批只跑「**覆盖本批改动面的分片**（`$env:SWEEP_SHARD=<k>; npm test`）＋ `npm run test:guards`」。
 - **子集回归**：`npm run test:core`（核心流程：议程/表决、成员变更、多端写入、模块加载、帮助 E2E 等）与 `npm run test:fast`（基础单元 + 目录/链接审计等快速项）按子集加速回归，文件清单见 `server/package.json` 的 scripts。
-- **四层测试（2026-11-08 批次 537 支书裁定「结果优先、守卫按需」）**——分层单一源＝`server/test-tier-registry.mjs`，runner 统一走 `scripts/tier-runner.mjs`（跨平台，环境变量在 runner 内注入，不再用 `set X=1&&`）：
+- **四层测试（2026-11-08 批次 537 支书裁定「结果优先、守卫按需」）**——分层单一源＝`server/test-tier-registry.mjs`，runner 统一走 `scripts/test/tier-runner.mjs`（跨平台，环境变量在 runner 内注入，不再用 `set X=1&&`）：
   - **日常（改代码时）：`npm run test:daily`** —— 只跑**结果门禁**：服务启动 / 登录与会话 / 权限与写门 / 数据契约与迁移 / 核心业务结果（党委内容、公开门厅、名册、考勤、待办派生）/ 构建可运行。当前 **32 文件 / 267 断言**（2026-11-08 波次 A 由 43 文件收口，依据 `D-859`「结果优先、守卫按需」＋ 波次 A 瘦身计划：静态守卫迁 guards、非核心结果回归迁 precommit；断言数按 `server/test-tier-registry.mjs::DAILY_TEST_BUDGET` 现值为准）。分层只决定「哪一层跑」：precommit / full 仍覆盖全部文件，**没有任何测试或断言被删除**。
   - **静态守卫（按需）：`npm run test:guards`** —— 样式 / 字号 / 间距 / 颜色 / 动效 / 结构 / 文案 / 文档 / 行号 / 页签密度，共 **81 文件 / 915 断言**（2026-11-26 批次 642 按 `countTestCases` 实测；预算常量 `GUARDS_TEST_BUDGET` 同源）。改样式或文档时跑；`npm run test:changed` 按 `git diff --name-only` 自动选（改 `docs/` → UI 守卫；改 `content/` → 文档守卫；改 `server/` → daily）。
   - **提交前 / 发布前：`npm run test:precommit`** —— 依次跑 daily → guards → precommit 层（非核心域回归 ＋ Playwright e2e）；**环境缺 Playwright 时明确报错退出 2，不跳层、不假绿**。
   - **发布前全量：`npm run test:full`** —— `run-suite.mjs` 全目录（含 weekly 慢速普查 `click-cost` / `copy-screen-guard`）。**时限口径＝分片后单片 ≤1200s**；夜间档（`.github/workflows/nightly.yml`）按 `SWEEP_SHARD=1..4` 四片并行执行（`sweep-shard.mjs::parseShard` 只认单值与 `all`，不接受组合），单次全量约 23 分钟不再作放行依据。
-  - **发布前页签审计**：`node scripts/audit-tabs.mjs --all`（判据 P0/P1 = 0；`exception` 需发布前同批复核，命令 / 三类归档 / 证据落点见 [DEPLOYMENT_GUIDE §A.2.5](../content/04_web_design/deploy/DEPLOYMENT_GUIDE.md)）。
+  - **发布前页签审计**：`node scripts/audit/audit-tabs.mjs --all`（判据 P0/P1 = 0；`exception` 需发布前同批复核，命令 / 三类归档 / 证据落点见 [DEPLOYMENT_GUIDE §A.2.5](../content/04_web_design/deploy/DEPLOYMENT_GUIDE.md)）。
   - ⚠ **日常档不含「形态断言」那几项**：`getRuntimeMode()` 形态断言落在 **P 类真机文件**（`form-loop-sweep` / `page-sweep` / `multi-user-write`），改到**真机交互 / 数据源形态 / 登录会话**时，直接跑 `test:precommit` 或用下面的**降频开关**定向跑真机。
   - **提交前收尾**：默认跑覆盖本批改动面的那一片 —— `$env:SWEEP_SHARD=<k>; npm test`（≤10 分钟）；`click-cost` / `mock-integrity` 要连 3000（**先 `npm start`，跑完停服**）；`b3-1-makeup-writeback` 已改为**自托管临时库副本**（`listen(0)`，不碰运行库、不需要外部服务）。⚠ **2026-10-05 支书令**：**全量档按 5–6 个 commit 累积一次**（见 `D-795`）。
 - **真机普查降频开关（2026-09-23 提速批·刀②，支书已放行「按 tab 降频」）**——只跑关心的 tab，不改任何判据、不缩任何台账基线：
@@ -107,7 +107,7 @@ node scripts/backup.mjs --out /srv/bak/20260923
 - **测试数据分层与清理（2026-10-26 Task 6）**：
   - **自动化测试一律保留**：`server/test/**` 现有 293 个测试文件（2026-11-08 实读：255 个纯 node ＋ 38 个浏览器 e2e；以目录为准）是判据面，**不得以清理为名删除 / skip / 放宽断言**。分层（daily / guards / precommit / weekly）只决定「哪一层跑」。
   - **fixtureClass 四类**（单一源 `server/test-tier-registry.mjs`）：`memory`（`:memory:` / 纯函数）/ `tmp`（临时库或临时目录 + `listen(0)`）/ `external-read`（连外部 `:3000` 只读审计）/ `external-write`（连外部写；必须临时库或 `finally` 清理证据）。守卫 `server/test/test-isolation-guard.test.mjs` 机械核对，并做「临时库登录不写运行库 sessions / uploads」的可运行检查。
-  - **运行库残留清理**（默认 **dry-run**，只报告不删）：`node scripts/cleanup.mjs --test-residue` 列出将删表与行数；确认后 `npm run test:clean`（＝`--test-residue --apply`）清 `act-b31-*` / `att-b31-*` / `mk-b31-*` / `act-ce46b61e` / `todo_seed_7` / 测试通知 `ntc-*` / 2026-10-21 `【进度汇报】` 测试议题及其派生行。安全条件＝**ID 前缀 ＋ 标题/日期双条件**；真实业务行不动。`sessions` 默认不删，确需清理用 `--sessions-before <日期>`。
+  - **运行库残留清理**（默认 **dry-run**，只报告不删）：`node scripts/ops/cleanup.mjs --test-residue` 列出将删表与行数；确认后 `npm run test:clean`（＝`--test-residue --apply`）清 `act-b31-*` / `att-b31-*` / `mk-b31-*` / `act-ce46b61e` / `todo_seed_7` / 测试通知 `ntc-*` / 2026-10-21 `【进度汇报】` 测试议题及其派生行。安全条件＝**ID 前缀 ＋ 标题/日期双条件**；真实业务行不动。`sessions` 默认不删，确需清理用 `--sessions-before <日期>`。
   - **全量测试前后**：`npm run test:full:safe` = 先备份（`backups/pre-test-<时间戳>/`）→ 跑全量 → 清测试残留；失败时打印用备份恢复库与附件的命令。
   - **浏览器临时夹具**：e2e 用例应自托管临时库并**关闭浏览器 context**（`ctx.close()`）；需要重置演示态的页面用 `?reset`（`?reset=demo|init|preview`），不要手写 localStorage / 直接改运行库。
 - **P1-1 判据 A–D 验收（2026-09-24 批次 164）**：`test/multi-tab-sync.test.mjs` —— **自包含**（测试内 `createApp({ dbPath: ':memory:' })` + 随机端口 + Playwright 真机，**不需要 3000 端口的常驻服务**，与 `page-sweep` 同款自起自停）。五条用例＝**判据 A**（跨标签：`visibilitychange` 骨架与低频定时器两条触发面各验一次，B 标签不重载即看到 A 的记录）· **判据 B**（跨设备：全新 context 重进即可见 ＋ `GET /api/v1/snapshot/versions` 上该集合版本**严格 +1**）· **判据 C-①**（防抖窗口内探测**整次跳过**、本机改动不被吞、随后仍正常落库）· **判据 C-②**（本机未 persist 的脏集合不重拉、其它集合照常刷新）· **判据 D**（停服后探测静默：无 `#data-source-error` 浮层、无 `pageerror`、页面仍可用）。
@@ -156,7 +156,7 @@ node scripts/backup.mjs --out /srv/bak/20260923
   > · `test/copy-anchor-guard-e2e.test.mjs`（**真机**）—— **口径定点锚点真机可达 / 可检索**（`A1–A3`）。
   > · `test/mock-api-parity.test.mjs`（纯 node，需 `DISABLE_PASSWORD_CHECK=1`）—— **mock 与 api 两形态读数一致 ＋ 服务端真按同源播种**（`S0` / `P1–P3`；承重臂＝服务端 HTTP 原始行，防 `SEED_FALLBACK` 假绿）。
   > · `test/db-migration.test.mjs`（纯 node）—— **版本化迁移验收**（`M1–M6`：新建库 / 幂等 / 既有库兼容 / 失败回滚 / 失败不吞 / 非空转）。
-  > · `test/backup-restore.test.mjs`（纯 node）—— **备份 → 破坏 → 恢复演练**（`B1`：真 spawn `scripts/backup.mjs`；反证「只 `copy data.db` 丢 WAL 尾」）。
+  > · `test/backup-restore.test.mjs`（纯 node）—— **备份 → 破坏 → 恢复演练**（`B1`：真 spawn `scripts/ops/backup.mjs`；反证「只 `copy data.db` 丢 WAL 尾」）。
   > · `test/db-integrity-guard.test.mjs`（纯 node）—— **完整性 / 版本自检 ＋ 「新增结构须写 migration」纪律**（`G1–G6`：`ALTER TABLE` 只许出现在 migration 段内）。
   > · `test/navigation-guard.test.mjs`（源件 localstorage-key，L1–L3）（纯 node）—— **浏览器存储键必须登记**（`L1–L3`：键 ⊆ 三档白名单，`DATA_CONSISTENCY_CHECKLIST.md §0.3` 是其镜像）。
   > · `test/date-canon-guard.test.mjs`（纯 node）—— **日期口径统一到本地**（`R-26`③）：`D1` 应用面（`docs/src` ＋ `server`）不得用「`new Date()` ＋ `toISOString()` 切前 10 位」取「今天」（那是 **UTC** ⇒ Asia/Shanghai 00:00–08:00 把「今天」判成昨天）· `D2` 非空转（本地口径单一源在位：前端零依赖叶子 `docs/src/core/base/date.js::todayLocal` ＋ 服务端 `services/reporting.js::today`/`fmtLocal`；且 `core/domain/constants.js` 仍只引这一个零依赖叶子）。⚠ 边界：`docs/scripts/**` / `deploy/**` 属**发版工具链**，**不在射程**。**已入 `test:daily` 显式清单**。
@@ -244,7 +244,7 @@ node --input-type=module -e "import Database from 'better-sqlite3'; import { PEO
 **③ 清理（二选一）**
 
 - **推荐 · 空库起步**（A.2 第 1 / 5 条）：停服 → 移走 `data.db` 及其 `data.db-wal` / `data.db-shm`（附件按需归档）→ 以 **`APP_ENV=production`**（或 `DISABLE_SEED=1`）启动 ⇒ 空库不播种，从系统内录入真实人员。
-- **原库删演示账号**（仅当本库已有真实数据、不愿重建）：**先备份**（`.\scripts\backup.ps1`），停服后执行——⚠ 演示账号可能牵连 `sessions` 与业务表（活动/考勤/考察/待办…）的引用，删前请确认这些业务数据同属演示数据；**更稳妥仍是空库起步**：
+- **原库删演示账号**（仅当本库已有真实数据、不愿重建）：**先备份**（`.\scripts\ops\backup.ps1`），停服后执行——⚠ 演示账号可能牵连 `sessions` 与业务表（活动/考勤/考察/待办…）的引用，删前请确认这些业务数据同属演示数据；**更稳妥仍是空库起步**：
 
 ```bash
 node --input-type=module -e "import Database from 'better-sqlite3'; import { PEOPLE } from '../docs/src/data/mock/people.js'; const db=new Database(process.env.DB_PATH||'./data.db'); const demo=new Set(PEOPLE.map(p=>p.id)); const stmt=db.prepare('DELETE FROM users WHERE id = ?'); let n=0; for (const id of demo) n += stmt.run(id).changes; console.log('已删除演示账号 =', n);"

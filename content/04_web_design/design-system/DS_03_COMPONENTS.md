@@ -1352,9 +1352,9 @@ icon('bell', { className: 'w-4 h-4' })
 - 间距只取 4/8/12/16/24；标题→次级→描述 8；页头说明→内容 8–12。
 - 按钮宽度由内容 + 水平 10/8/8；不得用 `min-height` 撑高脱离文字行高。
 
-**SD-513 壳层两档（2026-11-22 批次 603 · `D-913`）**：顶栏六个可交互控件（`.hamburger-btn`、`.header-action-btn` 家族、`.btn-icon.header-icon-btn`）共用一条梯——桌面 36（动作钮 8+8+18+2；图标与汉堡 36×36），移动档（≤640）全部 44；命中区一律 ≥44×44（汉堡与铃铛由 `::after`，动作钮移动档由上下内边距）。侧栏页脚 `.sidebar-footer-action` 桌面 22.4px（4+4+14.4，12px×1.2）、移动档 44px/13px。判据：桌面与移动档各自可复现上表高度；顶栏任一可点元素命中区 ≥44×44。判例：`CASE-DESIGN-044`。守卫：`component-ratchet-guard`（`COMPONENT_STATE_EXEMPT` 白名单 ＋ T3 命中区探测）＋ `scripts/touch-target-audit.mjs`。
+**SD-513 壳层两档（2026-11-22 批次 603 · `D-913`）**：顶栏六个可交互控件（`.hamburger-btn`、`.header-action-btn` 家族、`.btn-icon.header-icon-btn`）共用一条梯——桌面 36（动作钮 8+8+18+2；图标与汉堡 36×36），移动档（≤640）全部 44；命中区一律 ≥44×44（汉堡与铃铛由 `::after`，动作钮移动档由上下内边距）。侧栏页脚 `.sidebar-footer-action` 桌面 22.4px（4+4+14.4，12px×1.2）、移动档 44px/13px。判据：桌面与移动档各自可复现上表高度；顶栏任一可点元素命中区 ≥44×44。判例：`CASE-DESIGN-044`。守卫：`component-ratchet-guard`（`COMPONENT_STATE_EXEMPT` 白名单 ＋ T3 命中区探测）＋ `scripts/audit/touch-target-audit.mjs`。
 
-**SD-606 登录页手机档（2026-12-05 批次 699 · `D-953`）**：宽度 ≤480 时，登录页四个可点目标命中高 ≥44——`#iaaa-login`、`#login-form button[type="submit"]`、`#branch-refresh` 与 `#login-form .input-flat`；桌面与 481–640 仍按按钮 36 / 输入 40 档，不改颜色 / 圆角 / 边框 / 间距。组长台页签不并入本档：`SD-113` 已定视觉 44 ＋ `.tab-btn::after` 命中 44×44，且「两档一致，不做只改移动端分叉」。移动端三任务仍按 ≤640 的 44 档（2026-11-15 T9）。判例：`CASE-DESIGN-047`。守卫：`component-ratchet-guard`（T3）＋ `scripts/touch-target-audit.mjs`。
+**SD-606 登录页手机档（2026-12-05 批次 699 · `D-953`）**：宽度 ≤480 时，登录页四个可点目标命中高 ≥44——`#iaaa-login`、`#login-form button[type="submit"]`、`#branch-refresh` 与 `#login-form .input-flat`；桌面与 481–640 仍按按钮 36 / 输入 40 档，不改颜色 / 圆角 / 边框 / 间距。组长台页签不并入本档：`SD-113` 已定视觉 44 ＋ `.tab-btn::after` 命中 44×44，且「两档一致，不做只改移动端分叉」。移动端三任务仍按 ≤640 的 44 档（2026-11-15 T9）。判例：`CASE-DESIGN-047`。守卫：`component-ratchet-guard`（T3）＋ `scripts/audit/touch-target-audit.mjs`。
 
 ### 12.8 交互三态（批次 506 立 · 507 补按压三源）
 
@@ -1556,7 +1556,7 @@ icon('bell', { className: 'w-4 h-4' })
 | SD-605 | 支委会议程来源与类型（`agenda-classify.js` 及其消费面） | 来源 → 类型（决策 / 讨论 / 同步）→ 待议池由一份纯函数算，客户端与服务端同源 import；「六类 ＋ 另纳入两类」增删须同批改契约；客户端页面不得本地自判分类，只经 `adapter.agendaCandidates` 取数 | `agenda-classify`（来源表 / 四反例 / 两端逐字段一致 / 双支部过滤） | CASE-DESIGN-037（正文见 [AGENDA_DERIVATION_CONTRACT.md](../contracts/AGENDA_DERIVATION_CONTRACT.md) §一–§三） |
 | SD-315 | 表格载体（`data-table.js` 及其调用点） | 同列同语义 ≥3 行一律走 `renderDataTable`；列宽只三档（内容 auto / 固定 `colgroup` / 最小 `min-width`），全表只允许一列截断且该列是 `1fr` 余量列；数据行高 40px，展开详情用 `colspan` 插行；手写 `<table>` 存量按棘轮只减不增 | `table-contract-guard::T1–T7` | CASE-DESIGN-038（正文见 [TABLE_COMPONENT_CONTRACT.md](../contracts/TABLE_COMPONENT_CONTRACT.md) §一–§四） |
 
-> **批次 513 口径（SD-603）**：本条只判四层边界，不重复各权威源——缓存键四类清单＝`docs/src/data/adapters/cache-registry.js`；种子逐表口径＝[DATA_SEED_CONTRACT.md](../data/DATA_SEED_CONTRACT.md)；演示窗口单一源＝`docs/src/data/mock/demo-window.js::DEMO_WINDOW`；测试分层＝`server/test-tier-registry.mjs` ＋ `server/scripts/cleanup.mjs --test-residue`；部署四开关（`APP_ENV` / `DISABLE_SEED` / `SEED_FALLBACK` / `ALLOW_DEMO_DATA`）与只读演练见 [DEPLOYMENT_GUIDE.md](../deploy/DEPLOYMENT_GUIDE.md)。
+> **批次 513 口径（SD-603）**：本条只判四层边界，不重复各权威源——缓存键四类清单＝`docs/src/data/adapters/cache-registry.js`；种子逐表口径＝[DATA_SEED_CONTRACT.md](../data/DATA_SEED_CONTRACT.md)；演示窗口单一源＝`docs/src/data/mock/demo-window.js::DEMO_WINDOW`；测试分层＝`server/test-tier-registry.mjs` ＋ `server/scripts/ops/cleanup.mjs --test-residue`；部署四开关（`APP_ENV` / `DISABLE_SEED` / `SEED_FALLBACK` / `ALLOW_DEMO_DATA`）与只读演练见 [DEPLOYMENT_GUIDE.md](../deploy/DEPLOYMENT_GUIDE.md)。
 
 > **批次 514 口径（旧号 49…52；新号见 §12.9）**：四条只补「改到存在 ≠ 可感知」这一层，不重写既有条文。
 > ① **SD-411** 取代 SD-404 / SD-409 / §12.10 的「静态下划线」，链接识别改为颜色 ＋ 箭头/图标/底色 hover；表格分隔线、卡边、选中态边线属 `border-*`，不判。

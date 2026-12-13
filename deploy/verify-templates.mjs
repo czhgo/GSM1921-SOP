@@ -58,7 +58,7 @@ must('nginx', 'deploy/nginx.sample.conf', nginx, /proxy_pass\s+http:\/\/127\.0\.
 // ── ③ 备份 cron ──────────────────────────────────────────────────
 const cron = read('deploy/backup-cron.example');
 must('backup-cron', 'deploy/backup-cron.example', cron, /^SHELL=\/bin\/sh$/m, 'SHELL=/bin/sh（cron 默认 sh 不含 bash 语法）');
-must('backup-cron', 'deploy/backup-cron.example', cron, /backup\.mjs/, '调用 server/scripts/backup.mjs');
+must('backup-cron', 'deploy/backup-cron.example', cron, /backup\.mjs/, '调用 server/scripts/ops/backup.mjs');
 must('backup-cron', 'deploy/backup-cron.example', cron, /\.log/, '输出重定向到日志文件（否则失败无痕）');
 
 // ── ④ logrotate（批次 647 新增）────────────────────────────────────

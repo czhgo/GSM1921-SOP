@@ -13,7 +13,7 @@
 //       真实写入由服务端生成 `act-<8 位 hex>`，长度 > 4 ⇒ 不命中；`act-ce46b61e` 之类测试残留也不命中。
 //
 //  边界（如实登记）：本闸门**不删除任何数据**；只决定「是否允许以当前库启动」。
-//    `--mode baseline` 重建库（`scripts/rebuild-demo.mjs`）与空库首启均不会被误伤：
+//    `--mode baseline` 重建库（`scripts/data/rebuild-demo.mjs`）与空库首启均不会被误伤：
 //    空库/基线库没有演示成员，也没有 `act-<数字>` 活动行。
 //
 //  可测性：判定函数（`demoGateDecision`）是纯函数；`enforceProductionDemoGate` 允许注入
@@ -118,7 +118,7 @@ export function demoGateDecision({
       warn: true,
       reason: 'allow-demo-data',
       message: `[server] ⚠ ALLOW_DEMO_DATA=1：库内含演示种子行（${detail}），已按显式开关放行启动。`
-        + '生产库不应长期保留演示数据——请先备份，再以空库/基线库起步（scripts/rebuild-demo.mjs --mode baseline）后导入真实数据。',
+        + '生产库不应长期保留演示数据——请先备份，再以空库/基线库起步（scripts/data/rebuild-demo.mjs --mode baseline）后导入真实数据。',
     };
   }
   return {
@@ -127,8 +127,8 @@ export function demoGateDecision({
     reason: 'demo-detected',
     message: `[server] ⛔ 启动被拒：生产形态检测到演示种子行（${detail}）。`
       + '继续以该库启动会把演示数据当成真实账本。处置二选一：'
-      + '① 停服 → 备份 → 改用空库/基线库起步（node scripts/rebuild-demo.mjs --mode baseline --out <新库>，'
-      + '再按 server/scripts/restore.mjs 替换）；'
+      + '① 停服 → 备份 → 改用空库/基线库起步（node scripts/data/rebuild-demo.mjs --mode baseline --out <新库>，'
+      + '再按 server/scripts/ops/restore.mjs 替换）；'
       + '② 若确认本次只是演练/临时环境，显式设 ALLOW_DEMO_DATA=1 再启动（日志会保留警告）。',
   };
 }

@@ -157,7 +157,7 @@ test('读口不返回散列：/auth/me 与 GET /users', async () => {
   assert.ok(!JSON.stringify(rows).includes('scrypt$'), 'GET /users 正文不得出现散列串');
 });
 
-test('设置脚本：node scripts/set-password.mjs <id> --password … 写入可校验的散列并留痕', () => {
+test('设置脚本：node scripts/ops/set-password.mjs <id> --password … 写入可校验的散列并留痕', () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'gsm-set-password-'));
   const dbPath = path.join(dir, 'test.db');
   const personId = 'T9000000001';
@@ -167,7 +167,7 @@ test('设置脚本：node scripts/set-password.mjs <id> --password … 写入可
       .run(personId, JSON.stringify({ id: personId, studentId: personId, name: '测试用户', role: 'participant', branchId: 'br-b1' }));
     seedDb.close();
 
-    execFileSync(process.execPath, ['scripts/set-password.mjs', personId, '--password', PERSONAL, '--db', dbPath], {
+    execFileSync(process.execPath, ['scripts/ops/set-password.mjs', personId, '--password', PERSONAL, '--db', dbPath], {
       cwd: SERVER_DIR, stdio: 'pipe',
     });
 

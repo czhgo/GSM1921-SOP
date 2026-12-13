@@ -1221,9 +1221,9 @@ test('S21 考察依托工作组：制度 / 数据模型 / 信息计算三处口�
 // ═════════════════════════════════════════════════════════════════════════════
 // S22 编号唯一性（批次 639 · D-938）：SD / CASE / H / D 的定义点、引用、范围、下一号
 //   判据与边界：content/03_doc_system/NUMBERING_REGISTRY.md §四 / §六
-//   实现：server/scripts/numbering-audit.mjs；反例在临时目录合成，不碰真实文档。
+//   实现：server/scripts/audit/numbering-audit.mjs；反例在临时目录合成，不碰真实文档。
 // ═════════════════════════════════════════════════════════════════════════════
-const AUDIT = join(ROOT, 'server', 'scripts', 'numbering-audit.mjs');
+const AUDIT = join(ROOT, 'server', 'scripts', 'audit', 'numbering-audit.mjs');
 
 function runAudit(root) {
   const r = spawnSync(process.execPath, [AUDIT, '--check', ...(root ? ['--root', root] : [])], { encoding: 'utf8' });
@@ -1302,9 +1302,9 @@ test('S22 编号唯一性：真实仓库六类判据全绿 ＋ 五类反例逐�
 // ═════════════════════════════════════════════════════════════════════════════
 // S23 SSOT 登记 ≡ 实测（批次 640 · D-939）
 //   判据：content/03_doc_system/SSOT_REGISTRY.md §二 / §三 / §五
-//   实现：server/scripts/ssot-audit.mjs；反例在临时目录合成，不碰真实文档。
+//   实现：server/scripts/audit/ssot-audit.mjs；反例在临时目录合成，不碰真实文档。
 // ═════════════════════════════════════════════════════════════════════════════
-const SSOT_AUDIT = join(ROOT, 'server', 'scripts', 'ssot-audit.mjs');
+const SSOT_AUDIT = join(ROOT, 'server', 'scripts', 'audit', 'ssot-audit.mjs');
 
 function runSsot(root) {
   const r = spawnSync(process.execPath, [SSOT_AUDIT, '--check', ...(root ? ['--root', root] : [])], { encoding: 'utf8' });

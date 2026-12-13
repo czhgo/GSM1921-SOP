@@ -109,8 +109,8 @@ ok "服务已就绪：$BASE（端口随机，不占 3000）"
 
 # 生产档只认个人密码（`D-882`）：首启后先给党委账号设个人密码，再用它跑 smoke。
 # 为什么不在启动前设：账号由首启的「最小组织基线」创建，启动前库里还没有这个人。
-( cd server && DB_PATH="$TMP_WIN/prod.db" node scripts/set-password.mjs "$PARTY_ID" --password "$PASS" >/dev/null ) \
-  || die "设置个人密码失败（scripts/set-password.mjs）"
+( cd server && DB_PATH="$TMP_WIN/prod.db" node scripts/ops/set-password.mjs "$PARTY_ID" --password "$PASS" >/dev/null ) \
+  || die "设置个人密码失败（scripts/ops/set-password.mjs）"
 ok "已设个人密码（党委账号 $PARTY_ID）"
 
 BASE="$BASE" APP_ENV=production node deploy/smoke.mjs --login "$PARTY_ID" "$PASS" || {
@@ -126,14 +126,14 @@ ok "服务已优雅停止"
 # 生产形态共享口令已禁用（`D-882`）：preflight --strict 会拦「未设个人密码」的账号。
 # 这里给首启建立的 6 个最小角色账号批量设个人密码（仅演练库，值同 $PASS）。
 for ROLE_ID in 9000000002 9000000003 9000000004 9000000005 9000000006 9000000007; do
-  ( cd server && DB_PATH="$TMP_WIN/prod.db" node scripts/set-password.mjs "$ROLE_ID" --password "$PASS" >/dev/null ) \
+  ( cd server && DB_PATH="$TMP_WIN/prod.db" node scripts/ops/set-password.mjs "$ROLE_ID" --password "$PASS" >/dev/null ) \
     || die "设置个人密码失败：$ROLE_ID"
 done
 ok "已为 6 个最小角色账号设个人密码（演练库）"
 
 # ── ⑤ preflight-cutover --strict ───────────────────────────────
 say "⑤ preflight-cutover --strict（同一个临时生产库）"
-node server/scripts/preflight-cutover.mjs \
+node server/scripts/audit/preflight-cutover.mjs \
   --db "$TMP_WIN/prod.db" --uploads "$TMP_WIN/uploads-prod" --strict \
   || die "preflight --strict 未通过"
 ok "preflight --strict 通过（阻断 0 · 警告 0）"

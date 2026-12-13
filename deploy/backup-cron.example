@@ -15,4 +15,4 @@
 SHELL=/bin/sh
 PATH=/usr/local/bin:/usr/bin:/bin
 
-30 3 * * * gsm1921 cd /opt/gsm1921/server && /usr/bin/env node scripts/backup.mjs --out /opt/gsm1921/server/backups >> /opt/gsm1921/server/backups/backup.log 2>&1 && /usr/bin/env node scripts/cleanup.mjs --keep 14 --apply >> /opt/gsm1921/server/backups/backup.log 2>&1
+30 3 * * * gsm1921 cd /opt/gsm1921/server && /usr/bin/env node scripts/ops/backup.mjs --out /opt/gsm1921/server/backups >> /opt/gsm1921/server/backups/backup.log 2>&1 && /usr/bin/env node scripts/ops/cleanup.mjs --keep 14 --apply >> /opt/gsm1921/server/backups/backup.log 2>&1

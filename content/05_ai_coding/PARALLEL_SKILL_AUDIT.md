@@ -491,7 +491,7 @@ related_files: [CLAUDE.md, .ctx/logs/archive/2026-10/specs/generalize-parallel-s
 | AP-IA-15 | IF 测试移出 daily THEN 必须移入 precommit/weekly 并登记覆盖来源；daily 只保留关键 probe，不得静默删测 | 批次 500：`test-tier-registry`＋`test-tier-guard`；daily 118s |
 | AP-IA-16 | IF 活动需要跨组深度参与 THEN `cross-group` 只是招募范围、不是第三组织落点；`organizingScope` 仍只有 `party-group` / `branch` 两档 | 批次 501：v10 迁移归一；`recruitmentScope` 承载跨组 |
 | CTX-01 | IF 审计结论已沉淀到原则 / 方法文档 THEN 原文必须在 `.ctx/logs/archive/YYYY-MM/`；不得继续留在 `.ctx` 顶层 | 2026-10 IA 三件套归档 |
-| CTX-02 | IF 产物可由脚本重跑 THEN 不得作为权威常驻 `.ctx` 顶层；守卫读 `archive` 路径或直接跑生成脚本 | `server/scripts/ia-inventory.mjs` → `IA_INVENTORY.md` |
+| CTX-02 | IF 产物可由脚本重跑 THEN 不得作为权威常驻 `.ctx` 顶层；守卫读 `archive` 路径或直接跑生成脚本 | `server/scripts/audit/ia-inventory.mjs` → `IA_INVENTORY.md` |
 | CTX-03 | IF 内容是可复用契约（逐角色落点 / 深链协议）THEN 进 `content/04_web_design/module/MODULE_UI_DESIGN.md` 一类设计文档，不进审计报告常驻 | `IA_LINK_TRUTH.md` 材料闭环表 → MODULE_UI_DESIGN §五 |
 | CTX-04 | IF `.ctx` 顶层新增文件 THEN 必须命中白名单（`logs/`、`evidence/`、`TIMESTAMPS.md`、`SNAPSHOT.md`、`REVIEW_QUEUE.md`、`ACTIVE_RULINGS.md`、`ENGINEERING_ASSESSMENT.md`）；否则先沉淀再归档 | `CLAUDE.md H26.3` |
 

@@ -4037,7 +4037,7 @@ await (async () => {
   //  touch-target-guard.test.mjs — 390 触控命中区 / 表单错误态 / 确认弹窗 Esc 守卫（P9 · 2026-10-31）
   //
   //  为什么在 daily 层：本文件不 import playwright（`test-tier-guard::T3` 要求 daily 纯 node）。
-  //  真机遍历由 `server/scripts/touch-target-audit.mjs`（Playwright）完成并写入
+  //  真机遍历由 `server/scripts/audit/touch-target-audit.mjs`（Playwright）完成并写入
   //  `.ctx/evidence/2026-10-31/touch-forms.json`；本守卫对该读数做**棘轮 + 结构 + 反例**断言：
   //    T1 判定器非空转：40×40 假元素必须判红；44×44 不判红。
   //    T2 六类控件的命中区扩展规则必须存在于 styles.css（视觉尺寸不变：只写伪元素 width/height）。
@@ -4125,7 +4125,7 @@ await (async () => {
   });
   
   test('T3 证据读数：视觉尺寸前后一致、命中区达标；不足 44 必须有相邻间距说明', () => {
-    assert.ok(EVIDENCE, `缺少真机证据文件：${EVIDENCE_FILE}（先跑 server/scripts/touch-target-audit.mjs）`);
+    assert.ok(EVIDENCE, `缺少真机证据文件：${EVIDENCE_FILE}（先跑 server/scripts/audit/touch-target-audit.mjs）`);
     assert.equal(EVIDENCE.viewport.width, 390, '证据必须是 390 宽视口');
     assert.equal(EVIDENCE.date, '2026-10-31', '证据日期应为 2026-10-31');
   
@@ -4763,8 +4763,8 @@ await (async () => {
   });
 
   test('D2 死代码清点脚本存在且可复跑（只报候选，删除须人工复核）', () => {
-    assert.ok(existsSync(join(ROOT, 'server/scripts/dead-code-audit.mjs')), '缺 dead-code-audit.mjs（死代码清点入口）');
-    const src = read('server/scripts/dead-code-audit.mjs');
+    assert.ok(existsSync(join(ROOT, 'server/scripts/audit/dead-code-audit.mjs')), '缺 dead-code-audit.mjs（死代码清点入口）');
+    const src = read('server/scripts/audit/dead-code-audit.mjs');
     assert.match(src, /--json/, '清点脚本须支持 --json 供台账引用');
     assert.match(src, /根本不能调用/, '脚本头注须区分两类「死」并说明处置差异');
   });
@@ -4837,7 +4837,7 @@ await (async () => {
     }
     const allText = [...texts.values()].join('\n');
     const unreachable = modules.filter((p) => !reach.has(p)).map((p) => relative(ROOT, p).replace(/\\/g, '/'));
-    // 第三面：全文文件名引用（动态拼串 / 测试引用）视为可达，与 `scripts/dead-code-audit.mjs` 同口径
+    // 第三面：全文文件名引用（动态拼串 / 测试引用）视为可达，与 `scripts/audit/dead-code-audit.mjs` 同口径
     const dead = unreachable.filter((relPath) => {
       const base = relPath.split('/').pop();
       const others = modules.filter((p) => relative(ROOT, p).replace(/\\/g, '/') !== relPath)

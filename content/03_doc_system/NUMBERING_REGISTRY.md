@@ -13,7 +13,7 @@ related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-sy
 > **不回答什么**：编号所指的规则条文本身（进 `content/04_web_design/design-system/DS_0*`）；判例正文（进 `CASES.md`）；决策沿革（进 `.ctx/logs/*-DECISION_LOG.md`）。
 > **谁什么时候读**：`[工程师]+[AI]`。**新增任何 SD / CASE / H / D 编号之前先读 §一 与对应段落的「下一号」**；评审时用 §三 核对「某编号到底定义在哪」。
 > **规则正文在** [OPERATIONS_GUIDE.md §9.6 / §9.7](OPERATIONS_GUIDE.md)：本表只做**清单 ＋ 分配流水 ＋ 机检投影**，不复述规则（`H30` 落点单一）。
-> **机检**：`node server/scripts/numbering-audit.mjs --check`（并入 `doc-consistency::S22`）。人读本表、机读 §三 / §六 / §七 的声明行，二者不一致即红。
+> **机检**：`node server/scripts/audit/numbering-audit.mjs --check`（并入 `doc-consistency::S22`）。人读本表、机读 §三 / §六 / §七 的声明行，二者不一致即红。
 
 ---
 
@@ -24,7 +24,7 @@ related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-sy
 | `SD-nnn` | 三位，六段（1xx 色彩 / 2xx 排版尺寸 / 3xx 组件 / 4xx 交互 / 5xx 布局 / 6xx 数据与公开边界） | §二 清单＋§三 实测位置；正文在 `DS_03` / `DS_06` / `contracts/*` / `module/*` | 本表 §二 | 活动；现行区间 `SD-101…SD-607` | `SD-608` |
 | `CASE-<域>-nnn` | 域内三位（DESIGN / INST / DATA / AI） | `content/04_web_design/design-system/CASES.md`、`content/02_institution/CASES.md`、`content/05_ai_coding/CASES.md`；目录 `CASES_INDEX.md` | 本表 §五 | 活动；每域独立计数 | DESIGN-047 / INST-006 / DATA-002 / AI-014 |
 | `H<nn>[.n]` | 能力桶（十位一桶，桶内可带子号） | `CLAUDE.md` 甲部 | 本表 §五 | 活动；**空号是桶间留白，不得复用** | H20.7（H 主号下一桶 H110） |
-| `D-nnn` | 三位，跨月不断号 | `.ctx/logs/YYYY-MM-DECISION_LOG.md`（`## D-nnn` 为条目标题） | 本表 §五 | 活动；只增不改 | `D-959` |
+| `D-nnn` | 三位，跨月不断号 | `.ctx/logs/YYYY-MM-DECISION_LOG.md`（`## D-nnn` 为条目标题） | 本表 §五 | 活动；只增不改 | `D-963` |
 | `B-<批次>-n` | 批次号-序号（同批内从 1 计） | `.ctx/REVIEW_QUEUE.md` | 台账自管 | 活动；**闭环即删行，号不复用** | 随批次 |
 | `L-nn` | 上线项，两位 | `.ctx/ENGINEERING_ASSESSMENT.md §四` | 台账自管 | 固定集合，只增不改 | 随上线项 |
 | `M-n` / `AP-IA-nn` / `SR-n` / `OP-n` | 节内编号 | 所属文档小节 | 所属文档 | 局部或已退役 | — |
@@ -119,7 +119,7 @@ related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-sy
 
 ## 三、定义位置实测（机器生成段）
 
-> 由 `node server/scripts/numbering-audit.mjs --write` 重写；**不要手改本段**。定义点判据见 §四 R4。
+> 由 `node server/scripts/audit/numbering-audit.mjs --write` 重写；**不要手改本段**。定义点判据见 §四 R4。
 
 <!-- BEGIN GENERATED: SD 定义位置 -->
 | 编号 | 定义点（文件 # 节） | 处数 |
@@ -226,7 +226,7 @@ related_files: [DOC_MAP.md, OPERATIONS_GUIDE.md, content/04_web_design/design-sy
 | `CASE-DATA` | 001 | 002 | `design-system/CASES.md` 文末分区 |
 | `CASE-AI` | 013 | 014 | `content/05_ai_coding/CASES.md` |
 | `H` | 100 | 110 | 甲部十位一桶；桶内子号续写（H20 现行止于 H20.6，下一子号 H20.7） |
-| `D` | 961 | 962 | 本批落 `D-961` 后顺延；跨月不断号 |
+| `D` | 962 | 963 | 本批落 `D-962` 后顺延；跨月不断号 |
 | `B` | 批次内序号 | 随批次 | `H50.1`：闭环即删行，号不复用 |
 | `L` | 随上线项 | 随上线项 | 定义只在 `EA §四`；其他文件只引用 |
 

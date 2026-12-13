@@ -151,7 +151,7 @@ function ensureProdSecret(d, mode) {
     fs.writeFileSync(path.join(d.data, '首启登录.txt'),
       `光华党支部管理引擎 · 首次登录\n\n学号：${staffId}\n口令：${password}\n入口：http://127.0.0.1:${d.port}/login.html\n\n`
       + `首启同时建立角色账号 9000000002–9000000007（支书 / 副支书 / 组织 / 宣传 / 纪检 / 组长），初始口令同上。\n`
-      + `正式使用前请逐个改成真实学号与个人口令（设置中心或 scripts/set-password.mjs）。\n`
+      + `正式使用前请逐个改成真实学号与个人口令（设置中心或 scripts/ops/set-password.mjs）。\n`
       + `生产口令保存在同目录 secret.env；修改后重启生效。\n`, 'utf8');
     env = { LOGIN_PASSWORD: password };
     log('已生成首启口令 → ' + path.join(d.data, '首启登录.txt'));

@@ -121,15 +121,15 @@ test('T4 daily / guards 文件数与断言预算不得高于登记值；daily �
 
 test('T5 四个 runner 与 registry 对齐，且不含 cmd 专有语法', () => {
   const scripts = PKG.scripts || {};
-  assert.equal(scripts['test:daily'], 'node scripts/run-daily.mjs', 'test:daily 必须走 registry 驱动的 run-daily.mjs');
-  assert.equal(scripts['test:guards'], 'node scripts/run-guards.mjs', 'test:guards 必须走 registry 驱动的 run-guards.mjs');
-  assert.equal(scripts['test:precommit'], 'node scripts/run-precommit.mjs', 'test:precommit 必须走 run-precommit.mjs');
-  assert.equal(scripts['test:changed'], 'node scripts/run-changed.mjs', 'test:changed 必须走按改动面的 run-changed.mjs');
+  assert.equal(scripts['test:daily'], 'node scripts/test/run-daily.mjs', 'test:daily 必须走 registry 驱动的 run-daily.mjs');
+  assert.equal(scripts['test:guards'], 'node scripts/test/run-guards.mjs', 'test:guards 必须走 registry 驱动的 run-guards.mjs');
+  assert.equal(scripts['test:precommit'], 'node scripts/test/run-precommit.mjs', 'test:precommit 必须走 run-precommit.mjs');
+  assert.equal(scripts['test:changed'], 'node scripts/test/run-changed.mjs', 'test:changed 必须走按改动面的 run-changed.mjs');
   assert.ok(dailyFiles.length > 0 && guardsFiles.length > 0 && precommitFiles.length > 0 && weeklyFiles.length > 0,
     '四层都不得为空（分层登记被写坏）');
 
   // runner 源码必须真的引用 registry（防「脚本存在但不读单一源」）
-  const sh = (f) => readFileSync(join(ROOT, 'server', 'scripts', f), 'utf8');
+  const sh = (f) => readFileSync(join(ROOT, 'server', 'scripts', 'test', f), 'utf8');
   assert.match(sh('run-daily.mjs'), /dailyFiles/, 'run-daily.mjs 未引用 registry 的 dailyFiles');
   assert.match(sh('run-guards.mjs'), /guardsFiles/, 'run-guards.mjs 未引用 registry 的 guardsFiles');
   const pre = sh('run-precommit.mjs');

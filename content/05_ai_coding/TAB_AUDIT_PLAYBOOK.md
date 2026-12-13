@@ -29,7 +29,7 @@ related_files: [../04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md, REVI
 
 | 层 | 文件 | 作用 |
 |---|---|---|
-| 编排 | `server/scripts/audit-tabs.mjs` | 解析参数、起服务、登录、逐页签跑检查、汇总落盘 |
+| 编排 | `server/scripts/audit/audit-tabs.mjs` | 解析参数、起服务、登录、逐页签跑检查、汇总落盘 |
 | 目录 | `server/scripts/audit/catalog.mjs` | 46 页签的唯一清单；页签与源码入口从 `docs/src/capabilities/*-workspace.js` 解析，块数从 `server/test/style-baseline.mjs::TAB_BLOCK_BASELINE` 读取 |
 | 映射 | `server/scripts/audit/endpoint-map.mjs` | 每个页签的读口、写口、权限门、计数对账规则、破坏性流程与理由 |
 | 判级 | `server/scripts/audit/severity.mjs` | 规则 → P0 / P1 / P2 的单一判定表 |
@@ -90,13 +90,13 @@ related_files: [../04_web_design/design-system/DS_06_LAYOUT_AND_DENSITY.md, REVI
 cd server
 
 # 1) 全量 46 页签，落 JSON + Markdown（截图同目录 shots/）
-node scripts/audit-tabs.mjs --all --md ../.ctx/evidence/2026-11-02/tab-audit/summary.md --json ../.ctx/evidence/2026-11-02/tab-audit/findings.json
+node scripts/audit/audit-tabs.mjs --all --md ../.ctx/evidence/2026-11-02/tab-audit/summary.md --json ../.ctx/evidence/2026-11-02/tab-audit/findings.json
 
 # 2) 单页签回归（修完一项后先跑这一条）
-node scripts/audit-tabs.mjs --tab secretary.group-progress
+node scripts/audit/audit-tabs.mjs --tab secretary.group-progress
 
 # 3) 复用已起服务，只跑前端维度（不写库）
-node scripts/audit-tabs.mjs --base http://localhost:3000 --tab org.taskforce --only F
+node scripts/audit/audit-tabs.mjs --base http://localhost:3000 --tab org.taskforce --only F
 ```
 
 - 参数：`--tab <role.tab>` 可重复，与 `--all` 互斥；`--only F,D,C,E,M` 过滤维度；`--headed` 显示浏览器；`--timeout <ms>` 覆盖单页超时；`--probe-writes` 额外跑 C1 运行期越权探针（默认只查权限矩阵，不逐口重探）。

@@ -141,7 +141,7 @@ WantedBy=default.target
 EOF
 systemctl --user daemon-reload && systemctl --user enable --now gsm1921
 # 每日备份（用户级 cron）：crontab -e 加一行（把 $HOME 换成实际路径）：
-# 30 3 * * * cd $HOME/gsm1921/server && node scripts/backup.mjs --out $HOME/gsm1921/server/backups
+# 30 3 * * * cd $HOME/gsm1921/server && node scripts/ops/backup.mjs --out $HOME/gsm1921/server/backups
 ```
 
 > B 路线注意：服务器若重启，用户级服务需 `loginctl enable-linger S162105205166`（找管理员一句话的事）才能自动拉起。

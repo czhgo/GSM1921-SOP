@@ -95,8 +95,8 @@ await (async () => {
   });
   
   test('④ 生成类产物必须有对应脚本', () => {
-    assert.ok(existsSync(join(ROOT, 'server', 'scripts', 'ia-inventory.mjs')), '缺 IA_INVENTORY 的生成脚本 ia-inventory.mjs');
-    const script = readFileSync(join(ROOT, 'server', 'scripts', 'ia-inventory.mjs'), 'utf8');
+    assert.ok(existsSync(join(ROOT, 'server', 'scripts', 'audit', 'ia-inventory.mjs')), '缺 IA_INVENTORY 的生成脚本 ia-inventory.mjs');
+    const script = readFileSync(join(ROOT, 'server', 'scripts', 'audit', 'ia-inventory.mjs'), 'utf8');
     assert.match(script, /\.ctx\/logs\/archive\/2026-10\/IA_INVENTORY\.md/, 'ia-inventory.mjs 输出路径须指向归档目录');
     assert.ok(statSync(join(ARCHIVE, 'IA_INVENTORY.md')).isFile(), 'IA_INVENTORY 归档产物不存在');
   });
@@ -2011,5 +2011,25 @@ await (async () => {
     assert.deepEqual(['README.md', 'README-x.md'].filter((n) => !ROOT_MD_ALLOWED.has(n)), ['README-x.md'], 'A5 反例失效');
     assert.equal(['README-members.md'].filter((n) => n === 'README-members.md').length, 1, 'A6 反例失效');
     assert.equal(['server/migrations'].filter((p) => p === 'server/migrations').length, 1, 'A7 反例失效');
+  });
+
+  // 2026-12-13 批次 710 · D-962：server/scripts 按用途分组
+  const SCRIPTS = join(ROOT, 'server', 'scripts');
+  const SCRIPTS_ALLOWED = new Set(['README.md', 'audit', 'data', 'ops', 'test']);
+  const FLAT_ENTRIES = ['run-daily.mjs', 'tier-runner.mjs', 'backup.mjs', 'import-all.mjs', 'audit-tabs.mjs'];
+
+  test('A9 server/scripts 顶层只允许 test / ops / data / audit 四组 ＋ README', () => {
+    const extra = readdirSync(SCRIPTS).filter((n) => !SCRIPTS_ALLOWED.has(n));
+    assert.deepEqual(extra, [], `server/scripts 顶层出现未分组项：${extra.join(' / ')}`);
+    assert.deepEqual(['README.md', 'backup.mjs'].filter((n) => !SCRIPTS_ALLOWED.has(n)), ['backup.mjs'], 'A9 反例失效');
+  });
+
+  test('A10 旧平铺入口不得回潮，四组入口必须存在', () => {
+    const back = FLAT_ENTRIES.filter((n) => existsSync(join(SCRIPTS, n)));
+    assert.deepEqual(back, [], `旧平铺脚本回潮：${back.join(' / ')}`);
+    for (const rel of ['test/run-daily.mjs', 'test/tier-runner.mjs', 'ops/backup.mjs', 'data/import-all.mjs', 'audit/audit-tabs.mjs']) {
+      assert.ok(existsSync(join(SCRIPTS, rel)), `缺分组脚本：server/scripts/${rel}`);
+    }
+    assert.deepEqual(['backup.mjs'].filter((n) => FLAT_ENTRIES.includes(n)), ['backup.mjs'], 'A10 反例失效');
   });
 })();

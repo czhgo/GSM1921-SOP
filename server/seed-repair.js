@@ -94,7 +94,7 @@ export function repairExistingSeedRows(db, { seedRowsByTable = {}, seedVersion =
  * 一致 ⇒ 完全不动（二次启动零写）；不一致 ⇒ 事务内修复既有 seed id 并写回版本。
  *
  * Task 7.2（正式数据轨道）：以下两种形态**不修复演示 seed id**，且 `seed_meta` **只读**（不写版本）：
- *   · `seed_meta.mode = 'baseline'` —— 组织基线库本就不含演示种子（`scripts/rebuild-demo.mjs --mode baseline`）；
+ *   · `seed_meta.mode = 'baseline'` —— 组织基线库本就不含演示种子（`scripts/data/rebuild-demo.mjs --mode baseline`）；
  *   · **生产形态**（`APP_ENV/NODE_ENV=production`）—— 生产库是真实账本，演示种子的「跟随版本修复」
  *     可能把用户改过的真实行按演示种子回写，故一律跳过。
  * 跳过时日志写明原因，便于值班人核对（不是静默忽略）。

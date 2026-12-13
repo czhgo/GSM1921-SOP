@@ -281,7 +281,7 @@ test('⑫ 清理安全：cleanup 默认 dry-run；--apply 只删孤儿附件 / �
     const time = new Date(Date.now() - (backupNames.length - index) * 1000);
     utimesSync(dir, time, time);
   });
-  const script = join(ROOT, 'server', 'scripts', 'cleanup.mjs');
+  const script = join(ROOT, 'server', 'scripts', 'ops', 'cleanup.mjs');
 
   const dry = spawnSync(process.execPath, [script, '--db', dbPath, '--uploads', uploads, '--backups', backups, '--keep', '1'], { encoding: 'utf8' });
   assert.equal(dry.status, 0, `dry-run 应成功：${dry.stderr}`);
@@ -307,7 +307,7 @@ test('⑫ 清理安全：cleanup 默认 dry-run；--apply 只删孤儿附件 / �
 
 test('⑬ 重建边界：生产拒绝 demo、目标已存在拒绝、baseline 只写指定输出并写 seed_meta', () => {
   const root = mkdtempSync(join(tmpdir(), 'gsm-rebuild-'));
-  const script = join(ROOT, 'server', 'scripts', 'rebuild-demo.mjs');
+  const script = join(ROOT, 'server', 'scripts', 'data', 'rebuild-demo.mjs');
   const demoOut = join(root, 'demo.db');
   const prod = spawnSync(process.execPath, [script, '--mode', 'demo', '--out', demoOut], {
     encoding: 'utf8', env: { ...process.env, APP_ENV: 'production' },
@@ -385,7 +385,7 @@ test('⑮ 测试残留清理：ID 前缀 ＋ 标题/日期 双条件命中，真
     .run('sess-new', '2400012349', '2026-10-25T00:00:00.000Z');
   db.close();
 
-  const script = join(ROOT, 'server', 'scripts', 'cleanup.mjs');
+  const script = join(ROOT, 'server', 'scripts', 'ops', 'cleanup.mjs');
   const dry = spawnSync(process.execPath, [script, '--db', dbPath, '--test-residue'], { encoding: 'utf8' });
   assert.equal(dry.status, 0, `dry-run 应成功：${dry.stderr}`);
   assert.match(dry.stdout, /DRY-RUN/, '默认必须是 dry-run');
@@ -447,7 +447,7 @@ test('⑯ cleanup 删除目标白名单不含任何业务表（业务数据永�
   const CLEANUP_TABLE_WHITELIST = ['attachments'];
 
   // 从 cleanup.mjs 源码取字面量 `DELETE FROM <表>`（`DELETE FROM ${table}` 属测试残留档，不被本正则取到）
-  const cleanupSource = readFileSync(join(ROOT, 'server', 'scripts', 'cleanup.mjs'), 'utf8');
+  const cleanupSource = readFileSync(join(ROOT, 'server', 'scripts', 'ops', 'cleanup.mjs'), 'utf8');
   const literalTargets = [...cleanupSource.matchAll(/DELETE\s+FROM\s+([a-z_][a-z0-9_]*)/gi)].map((m) => m[1]);
   assert.ok(literalTargets.length >= 1, '未从 cleanup.mjs 抽到任何 DELETE FROM 目标：抽取面被写坏，本条会恒真');
 

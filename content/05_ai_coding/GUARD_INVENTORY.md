@@ -50,7 +50,7 @@ status: active
 | `style-ratchet-guard.test.mjs` | 组件 / CSS（零引用类） | 4 | 7 | 是 | `hex-hardcode-guard`、`ui-redundancy-guard` |
 | `demo-window-guard.test.mjs` | 数据（演示窗口 / 月份与状态覆盖） | 5 | 17 | — | `seed-contract-guard`、`mock-api-parity-structure`、`date-canon-guard` |
 | `style-ratchet-guard.test.mjs` | 组件 / token（密度间距） | 7 | 1 | 是 | `spacing-scale-guard`、`ui-control-system-guard` |
-| `doc-consistency.test.mjs` | 文档（跨面口径 S1–S23；S22＝编号唯一性，S23＝SSOT 登记 ≡ 实测，各含反例） | 23 | 76 | 是 | `docs-governance-guard`、`ctx-hygiene-guard`、`test-tier-guard`、`server/scripts/numbering-audit.mjs`、`server/scripts/ssot-audit.mjs` |
+| `doc-consistency.test.mjs` | 文档（跨面口径 S1–S23；S22＝编号唯一性，S23＝SSOT 登记 ≡ 实测，各含反例） | 23 | 76 | 是 | `docs-governance-guard`、`ctx-hygiene-guard`、`test-tier-guard`、`server/scripts/audit/numbering-audit.mjs`、`server/scripts/audit/ssot-audit.mjs` |
 | `doc-lifecycle-guard.test.mjs` | 文档（frontmatter / 备注列 / 行号引用 / README / AGENTS / 批次索引 / 判例 / 术语 Harness / 指针回潮） | 26 | 38 | — | `doc-consistency`、`ctx-hygiene-guard`、`link-integrity` |
 | `feedback-integrity.test.mjs` | 页面 / 数据（写反馈可信） | 12 | 8 | — | `pending-writes`、`write-path-guard` |
 | `component-ratchet-guard.test.mjs` | 组件（字段外壳 ＋ 裸输入棘轮 R1–R3 ＋ 建议输入去原生 datalist R4–R5） | 11 | 5 | 是 | `ui-control-system-guard`、`hover-state-guard` |
@@ -94,7 +94,7 @@ status: active
 | `tab-alias-guard.test.mjs` | 页面 / 路由（页签别名） | 3 | 8 | — | `page-title-guard`、`tab-nav` |
 | `test-tier-guard.test.mjs` | 测试机制（分层 / 预算） | 8 | 6 | 是 | `doc-consistency::S16`、`suite-shard` |
 | `test-isolation-guard.test.mjs` | 测试机制（测试数据面四类 / 运行库零残留 / 测试残留精确清理与 `--verify`） | 5 | 8 | — | `test-tier-guard`、`cleanup --test-residue`、`seed-baseline` |
-| `component-ratchet-guard.test.mjs` | 组件 / 交互（390 触控命中区六类 / 相邻不重叠 / 表单错误 aria 成对 / 确认弹窗 Esc；真机读数由 `scripts/touch-target-audit.mjs` 产出） | 7 | 6 | 是 | `modal-guard`、`ui-control-system-guard`、`density-spacing-guard` |
+| `component-ratchet-guard.test.mjs` | 组件 / 交互（390 触控命中区六类 / 相邻不重叠 / 表单错误 aria 成对 / 确认弹窗 Esc；真机读数由 `scripts/audit/touch-target-audit.mjs` 产出） | 7 | 6 | 是 | `modal-guard`、`ui-control-system-guard`、`density-spacing-guard` |
 | `color-ratchet-guard.test.mjs` | token（7 主题色板 / 功能色层 / 僵尸 token） | 15 | 9 | 是 | `ui-contrast-guard`、`hex-hardcode-guard`、`ui-color-semantics` |
 | `color-ratchet-guard.test.mjs` | token（对比度） | 6 | 3 | 是 | `theme-palette-guard::T2`、`link-color-guard` |
 | `component-ratchet-guard.test.mjs` | 组件（控件单一源 / 视觉基础 / 按钮三档 / 焦点单一来源与七主题对比度 / 表头去灰 V9） | 32 | 22 | 是 | `ui-select-appearance-guard`、`field-shell-guard`、`density-spacing-guard` |
@@ -383,7 +383,7 @@ status: active
 | 项 | 本批变更 | 断言数（现行） | 近 3 批是否命中 |
 |---|---|---:|---|
 | `workbench-audit-coverage` | **W1** catalog 45 项，键集合 ≡ `TAB_BLOCK_BASELINE`（`assertCatalogIntegrity`）；**W2** 每个页签有真实源码入口；**W3** 至少 1 个读口、写口有 `gate`、`destructive` 有 `reason`；**W4** 缺页签 / 空 `source` / 写口无 `gate` 的反例必须判红；**W5** 旧 67 台账只作归档存在（不再断言其内容） | 4 | 是 |
-| `server/scripts/audit-tabs.mjs` ＋ `server/scripts/audit/*` | **审计资产（非 guard 文件）**：`catalog.mjs`（46 页签 ＋ 源码入口）、`endpoint-map.mjs`（读口 / 写口 / gate / count / destructive reason）、`checks-front`（F1–F8）、`checks-data`（D1–D4）、`checks-crud`（C1–C4）、`checks-economy`（E1–E2、M1–M3）、`severity.mjs`、`report.mjs`、`perf-baseline.mjs`；命令 `node scripts/audit-tabs.mjs --all|--tab <role.tab>|--base <url>` | — | 是 |
+| `server/scripts/audit/audit-tabs.mjs` ＋ `server/scripts/audit/*` | **审计资产（非 guard 文件）**：`catalog.mjs`（46 页签 ＋ 源码入口）、`endpoint-map.mjs`（读口 / 写口 / gate / count / destructive reason）、`checks-front`（F1–F8）、`checks-data`（D1–D4）、`checks-crud`（C1–C4）、`checks-economy`（E1–E2、M1–M3）、`severity.mjs`、`report.mjs`、`perf-baseline.mjs`；命令 `node scripts/audit/audit-tabs.mjs --all|--tab <role.tab>|--base <url>` | — | 是 |
 
 > **口径**：F1 以 `TAB_BLOCK_BASELINE` 登记为准，DOM measured 仅复核；C1 的 `requireAuth` 通用写口记 `exception`（系统性风险，回链 `ENGINEERING_ASSESSMENT` 阻断风险 2）；C2 在 `:memory:` 临时库做 create → 回读 → PATCH → 校验 → DELETE，破坏性流程不真删并记 `exception` ＋ `reason`；E1 只在 p95 或 bytes 超预算比例时报 P2。全量 46 页签的口径为 **P0 = 0 / P1 = 0 / P2 全部登记 / exception 全部有理由**（当前读数见 `.ctx/evidence/2026-11-18/tab-audit-after/summary.md`，不在本文件写死条数）。
 > **指针**：使用手册 `content/05_ai_coding/TAB_AUDIT_PLAYBOOK.md`；规范映射 `DS_06_LAYOUT_AND_DENSITY.md` §五。

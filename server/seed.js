@@ -67,7 +67,7 @@ export async function seedDatabase(db) {
   // 置于任何写库动作之前——拒绝时不得留下半播状态。
   if (isProductionEnv()) {
     throw new Error('[seed] 生产形态不得播种演示种子（含 SEED_TODOS）——请以空库/基线库起步'
-      + '（scripts/rebuild-demo.mjs --mode baseline）；仅演练环境需显式 ALLOW_DEMO_DATA=1 走 demo 重建，'
+      + '（scripts/data/rebuild-demo.mjs --mode baseline）；仅演练环境需显式 ALLOW_DEMO_DATA=1 走 demo 重建，'
       + '不得在正式库上调用 seedDatabase()。');
   }
   const [peopleMod, activitiesMod, noticesMod, taskforcesMod, seedMod, branchesMod, partyGroupsMod, workgroupSyncMod] = await Promise.all([

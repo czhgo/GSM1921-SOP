@@ -127,7 +127,7 @@ related_files: [CLAUDE.md, content/03_doc_system/DOC_MAP.md, content/03_doc_syst
 
 **边界**：本条只管「给人读的文档里的事实值（计数 / 枚举 / 阈值 / 分数）」；代码注释里的临时读数、测试断言内的期望值、日志与档案不在此列。文件权威（谁是谁的母本）仍由 `ARCHITECTURE.md §十` 注册，两条互补不重叠。
 
-**机检**：`doc-consistency::S23`（判定见 `server/scripts/ssot-audit.mjs`）；判例 `CASE-AI-012`（页签数长期 45 / 46 并存）。
+**机检**：`doc-consistency::S23`（判定见 `server/scripts/audit/ssot-audit.mjs`）；判例 `CASE-AI-012`（页签数长期 45 / 46 并存）。
 
 ## 2. 术语规范
 
@@ -494,7 +494,7 @@ Guides 文件不使用数字编号，使用**语义化文件名**（大写+下�
 
 ### 9.7 编号通用纪律（布尔判据）
 
-1. **只增不改**：已发布的编号不得改号、不得改语义；改口径只改条文，编号不动。**改语义**须 `D-xxx` 裁定 ＋ `node server/scripts/numbering-audit.mjs --rebaseline D-xxx`（重写语义指纹并追加流水）。
+1. **只增不改**：已发布的编号不得改号、不得改语义；改口径只改条文，编号不动。**改语义**须 `D-xxx` 裁定 ＋ `node server/scripts/audit/numbering-audit.mjs --rebaseline D-xxx`（重写语义指纹并追加流水）。
 2. **退役不复用**：作废号进注册表 §六 退役表；该号不得再出现任何定义点。
 3. **禁前导零**：`SD` / `D` / `CASE` 一律三位，`L` 两位；不得写两位数的 SD 号，也不得在三位号前补零。
 4. **新号由注册表分配**：先改注册表 §一「下一号」与 §七 流水，再写条文；不得「看哪个号空着就拿来用」。
@@ -625,7 +625,7 @@ Guides 文件不使用数字编号，使用**语义化文件名**（大写+下�
 
 - `AUDIT_IA_CRITICAL.md`（IA 六路审计；原则已进 `CLAUDE.md H21.3`，方法已进 `PARALLEL_SKILL_AUDIT.md §11`）
 - `IA_LINK_TRUTH.md`（逐角色链接真值；契约已进 `content/04_web_design/module/MODULE_UI_DESIGN.md §五`）
-- `IA_INVENTORY.md`（`server/scripts/ia-inventory.mjs` 生成产物，可重跑）
+- `IA_INVENTORY.md`（`server/scripts/audit/ia-inventory.mjs` 生成产物，可重跑）
 - `AUDIT_ROUND1_WORKBENCH_STRUCTURE.md`
 - `AUDIT_ROUND2_MINIMUM_THREE_COSTS.md`
 - `AUDIT_ROUND3_4_COMBINED.md`

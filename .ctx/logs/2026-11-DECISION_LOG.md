@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-961`，共 135 条**；下一条自 **`D-962`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-962`，共 136 条**；下一条自 **`D-963`**。
 
 ## 本月目录（2026-11）
 
@@ -155,6 +155,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 便携版：根目录 `启动.exe`（SEA）＋ 版本目录 / `current`；数据 `data/prod|review` 隔离；保留期与升级回滚 | `D-959` | 2026-12-06 | 已落（批次 707） |
 | 目录简并：`archive/` 收非日志归档；`.ctx/logs/archive` 不搬；历史日志合并碎片 / 拍平 specs | `D-960` | 2026-12-07 | 已落（批次 708） |
 | 文件治理阶段 1：README 角色与命名、成员指南移 docs、CHANGELOG 复位、migrations 并入 data | `D-961` | 2026-12-13 | 已落（批次 709） |
+| 文件治理阶段 2：`server/scripts` 按用途分 test / ops / data / audit 四组 | `D-962` | 2026-12-13 | 已落（批次 710） |
 
 ## D-955 2026-12-05 — 工作概况分角色：六台独立版式、支书纳入下位待办、支书先行落地
 
@@ -1236,7 +1237,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-961`**（共 **135** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-962`**（共 **136** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 
@@ -1442,4 +1443,15 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **未选**：直接重写 README-server（行号与计数连锁）；合并 content/insights（257 处引用，且它是跨类经验入口）；把 workspace 树一次全搬（数百文件、只能整批回滚）。
 > **读数**：根 README 338 → **208 行**；docs/README 104 → **48 行**；CONTRIBUTING 84 → **106 行**（吸收工程段）；`README-members.md` 0 残留；`server/migrations` 0 残留；`doc-lifecycle + doc-consistency + contract-doc + identity + catalog-sync` **101/101**；`test:daily` 270 全绿；`test:guards` 81 文件全绿（222.7s）。
 > **落点**：`README.md`；`README-server.md`（仅路径文本）；`docs/{README.md,MEMBERS_GUIDE.md}`；`CONTRIBUTING.md`；`CHANGELOG.md`；`server/{db.js,routes/auth.js,data/migrations/legacy-person-ids.js}`；`server/test/{identity-student-id-guard,doc-lifecycle-guard,doc-consistency,form-loop-registry}.test.mjs`；`server/test-tier-registry.mjs`；`content/03_doc_system/DOC_MAP.md`；`content/05_ai_coding/{DOCUMENT_GOVERNANCE,FILE_OPERATION_RULES}.md`；`content/04_web_design/data/DATA_MODEL.md`；`docs/src/data/seed/legacy-person-ids.js`；`.ctx/{ACTIVE_CONTEXT,ENGINEERING_ASSESSMENT,TIMESTAMPS,logs}`。
+
+## D-962 2026-12-13 — 阶段 2 前半：server/scripts 按用途分四组（批次 710）
+
+> **评议 → 裁定 → 落点**：阶段 1（`D-961`）完成后支书指示「继续执行阶段 2 和 3」。本批只做阶段 2 的第一半：把 `server/scripts` 42 个平铺入口按用途分组，不碰运行逻辑。
+> - **分组**：`test/` 12（四层 runner、改动面选跑、探针、验收台、harness 包装、`with-env`）· `ops/` 12（启停、备份恢复、清理、账号、邮件）· `data/` 5（导入导出、演示库重建、存量迁移）· `audit/` 13（页签 / 换轨 / 死码 / 编号 / SSOT / 文案机检，与既有审计实现件同层）。
+> - **引用面一次改完**：42 个入口 `git mv`；`server/package.json` 15 条脚本、`server/db.js` 迁移前备份 spawn、测试 12 处路径拼装、`deploy/**`（install / update / systemd / cron / launcher）、`README-server.md`（同行文本，不增删行）、`content/**` 与 `.ctx` 台账同步。
+> - **守卫**：`doc-lifecycle-guard` 增 A9（顶层四组白名单）/A10（旧平铺入口不得回潮），预算 **925→927**；`server/scripts/README.md` 做唯一索引；`DOC_MAP` 增 `server/scripts/` 行。
+> **未选**：保留顶层薄包装（双击可用但文件数继续增长）；把 `audit/` 实现件再拆子目录（`checks-*.mjs` 与入口同层更易读）。
+> **读数**：顶层平铺 **42 → 0**；`node --check` **54/54**；定向守卫 9 文件全绿；`test:changed --since HEAD` **全绿 212.7s**；`test:daily` **270 全绿**（107.5s）；`test:guards` **112 断言全绿**（269.9s）。
+> **落点**：`server/scripts/{README.md,test/,ops/,data/,audit/}`；`server/package.json`；`server/db.js`；`server/test/{test-tier-guard,backup-restore,data-lifecycle-guard,doc-consistency,doc-lifecycle-guard,test-isolation-guard,workbench-audit-coverage,personal-password}.test.mjs`；`deploy/**`；`README-server.md`；`server/README.md`；`content/**`；`.ctx/**`。
+
 
