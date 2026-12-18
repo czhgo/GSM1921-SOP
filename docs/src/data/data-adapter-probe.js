@@ -3,6 +3,7 @@
 // 边界：只读探测 + 按集合重拉；不改写链（persist / 快照）行为。跨标签频道由 state 模块持有，本文件只注册收信回调。
 
 import { getAdapter, getDataSource, notifyDataChanged, onDataChangedBroadcast } from './data-adapter-state.js?v=20261120a';
+import { canReadAuthAudit } from './data-adapter-aux.js?v=20261120a';
 import {
   getCachedMockDB, hasPendingWrite, collectDirty, getCollectionVersions, refreshCollections, serKey,
 } from './data-adapter-sync.js?v=20261120a';
@@ -99,6 +100,9 @@ export async function probeRemoteChanges() {
     const changed = names.length ? await refreshCollections(names, mockDB, { notify: false }) : [];
     // ③ 语义端点域：无版本号 ⇒ 直接重拉 + 内容比对
     for (const { group, key } of REMOTE_PROBE_AUX) {
+      // 2026-12-19 批次 715：授权审计与 init 同门（支委层 ∪ 党委）——非该角色不探测，
+      // 否则成员 / 组长页每 60s 探一次吃 403（真机普查记成未捕获脚本错误）。
+      if (group === 'authAudit' && !canReadAuthAudit()) continue;
       const g = adapter[group];
       if (!g || typeof g.list !== 'function') continue;
       try {

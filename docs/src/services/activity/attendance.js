@@ -4,6 +4,7 @@
 // ════════════════════════════════════════════════════════════════
 
 import { mockDB, AttendanceStatus, ATTENDANCE_STATUS_LABELS } from '../../core/domain/domain.js?v=20261120a';
+import { getAdapter } from '../../data/data-adapter.js?v=20261120a';
 import { POLICY_DEFAULTS, isAttendanceOverdue } from '../../core/domain/policy-defaults.js?v=20261120a';
 import { generateId } from '../../core/base/id.js?v=20261120a';
 import { PersonStore, getPersonById, getPersonName } from '../member/person.js?v=20261120a';

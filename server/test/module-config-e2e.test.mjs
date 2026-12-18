@@ -81,12 +81,15 @@ async function gotoWizardStep2(page) {
   await page.waitForSelector('[data-wz-chip="module"][data-id="calendar"]', { timeout: 10000 });
 }
 
-/** chip 是否置灰（停用态 = class opacity-45） */
+/** chip 状态（2026-12-19 批次 715：P-6 后模块开关为表格式 checkbox 行——标签在同行首列，停用＝未勾选） */
 function chipState(page, kind, id) {
   return page.evaluate(({ kind, id }) => {
     const b = document.querySelector(`[data-wz-chip="${kind}"][data-id="${id}"]`);
     if (!b) return null;
-    return { label: b.textContent.trim(), dimmed: b.classList.contains('opacity-45') };
+    const row = b.closest('tr');
+    const label = row?.querySelector('td')?.textContent.trim() || '';
+    const stateText = b.closest('label')?.querySelector('[data-wz-state]')?.textContent.trim() || '';
+    return { label, stateText, dimmed: b.checked === false };
   }, { kind, id });
 }
 
@@ -131,7 +134,8 @@ test('党委「支部配置」向导：停用业务模块 → 支书台消失（
     await save1;
     await party.waitForFunction(() => {
       const b = document.querySelector('[data-wz-chip="module"][data-id="calendar"]');
-      return b && b.classList.contains('opacity-45');
+      const s = b?.closest('label')?.querySelector('[data-wz-state]')?.textContent.trim();
+      return b && !b.checked && s === '停用';
     }, null, { timeout: 8000 });
 
     // ③ 支书(2300010001)登录支书台 →「活动管理」tab 消失、核心组「待办」仍固定（跨会话 = 服务端已持久化）
@@ -158,7 +162,7 @@ test('党委「支部配置」向导：停用业务模块 → 支书台消失（
     await resetResp;
     await party.waitForFunction(() => {
       const b = document.querySelector('[data-wz-chip="module"][data-id="calendar"]');
-      return b && !b.classList.contains('opacity-45');
+      return b && b.checked;
     }, null, { timeout: 8000 });
 
     const sec2 = await newPage();

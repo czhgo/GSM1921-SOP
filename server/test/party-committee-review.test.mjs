@@ -82,12 +82,12 @@ async function activateTab(page, tabLabel) {
 
 /** 支部侧发起一条上报（填表用 evaluate 直改 value，防 shell 重绘重置） */
 async function submitRequest(page, { type, title, content }) {
-  // 展开发起上报表单
-  await page.waitForFunction(() => Boolean(document.getElementById('rq-submit-toggle')), { timeout: 10000 });
-  await page.evaluate(() => document.getElementById('rq-submit-toggle')?.click());
+  // 展开发起上报表单（2026-12-19 批次 715：P-5 后按钮 id 为 #rq-submit-btn，展开态用 hidden 属性）
+  await page.waitForFunction(() => Boolean(document.getElementById('rq-submit-btn')), { timeout: 10000 });
+  await page.evaluate(() => document.getElementById('rq-submit-btn')?.click());
   await page.waitForFunction(() => {
     const w = document.getElementById('rq-form-wrap');
-    return w && !w.classList.contains('hidden') && w.querySelector('#rq-title');
+    return w && !w.hidden && w.querySelector('#rq-title');
   }, { timeout: 8000 });
   await page.evaluate(({ type, title, content }) => {
     const radio = document.querySelector(`input[name="rq-type"][value="${type}"]`);

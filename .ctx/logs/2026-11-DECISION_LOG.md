@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-966`，共 140 条**；下一条自 **`D-967`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-967`，共 141 条**；下一条自 **`D-968`**。
 
 ## 本月目录（2026-11）
 
@@ -160,6 +160,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 文件治理阶段 3：内容层实质重复审计，无文档需要合并；README-server 维持冻结 | `D-964` | 2026-12-13 | 已落（批次 712） |
 | 测试与门禁产物治理：runner 注入临时 UPLOAD_DIR，测试不写仓库上传目录 | `D-965` | 2026-12-18 | 已落（批次 713） |
 | 治理收尾：丢弃 pre-709 stash；B-708-1 / B-708-2 结案；active 投影刷新 | `D-966` | 2026-12-19 | 已落（批次 714） |
+| 推送门禁：precommit / full 红项修复（考勤冻结 getAdapter / 周报挂载 / 远端探测 403）＋ 陈旧断言改准；授权推送 | `D-967` | 2026-12-19 | 已落（批次 715） |
 
 ## D-955 2026-12-05 — 工作概况分角色：六台独立版式、支书纳入下位待办、支书先行落地
 
@@ -1241,7 +1242,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-966`**（共 **140** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-967`**（共 **141** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 
@@ -1496,6 +1497,18 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **未选**：`git stash apply` 挑拣（内容全部是被 708–712 取代的旧路径）；把 `B-708-2` 降级保留（裁定已出、无后续动作，按 `H50.1` 不留）。
 > **读数**：`git stash list` 空；`REVIEW_QUEUE` 18 → 16 条；文档守卫 87/87；numbering / ssot 绿。
 > **落点**：`.ctx/REVIEW_QUEUE.md`；`.ctx/{ACTIVE_CONTEXT,TIMESTAMPS}`；`.ctx/logs/{2026-11-DECISION_LOG,2026-11-EXECUTION_LOG}.md`；`.ctx/logs/DECISION_LOG.md`；`content/03_doc_system/NUMBERING_REGISTRY.md`。
+
+## D-967 2026-12-19 — 推送门禁（precommit / full）与红项修复；授权推送到 origin/main（批次 715）
+
+> **评议 → 裁定 → 落点**：支书 2026-12-19 书面授权按计划推进 715（推送与外部门）。推送前跑本机门禁：precommit 首轮红 12 条、逐条定位修复后全绿；full:safe 首轮 1 条 403 红，修复后定向复验。
+> - **真回归（2）**：`docs/src/services/activity/attendance.js` 用 `getAdapter()` 却未导入（批次 677 切出时遗漏）⇒ 组长 / 纪检考勤上传报「应到名单未能冻结」；`prop/archive-tab-render.js` 周报折叠挂载调用不存在的 `refreshArchivePage` ⇒ `#weekly-content` 永不挂载（改调 `weekly-tab.js::renderContent(ctx, host)`）。
+> - **真缺陷（1）**：`data-adapter-probe.js` 远端探测无角色门重拉 `authAudit` ⇒ 成员 / 组长页每次探测吃一次 403；改为与 init 同门 `canReadAuthAudit()`。
+> - **陈旧断言（4 组）**：`module-config-e2e`（P-6 表格化后的 checkbox 行）、`party-committee-review`（P-5 后 `#rq-submit-btn` 与 `hidden`）、`page-sweep::S0`（常量迁 `misc.js`）/`S22`（条线配置迁 `work-overview-config.js`）/`S19`（709 后根 README 不复制页签计数：有计数则对账、无计数须留 README-server 指针）。
+> - **环境**：`mock-integrity` 需 `:3000`（首轮服务离线；保持 review 服务在线后 2/2）。
+> **读数**：precommit 复跑全绿（daily 136.7s · guards 283.1s · precommit 层 3 片 2421.8s · 残留 0）；full:safe 1768.1s（非 e2e 绿 · e2e-A 绿 · e2e-B 仅 403 一条红，修后定向复验绿）；修复后 daily 99.1s、guards 205.5s、version-stamp/esm/import-path/frontend-foundations 37/37。
+> **未选**：把 403 当 flaky 忽略（成员每次探测都会 403）；不带 full 直接 push。
+> **落点**：`docs/src/services/activity/attendance.js`；`docs/src/entries/tabs/prop/archive-tab-render.js`；`docs/src/data/data-adapter-probe.js`；`server/test/{module-config-e2e,party-committee-review,page-sweep}.test.mjs`；`.ctx/{ACTIVE_CONTEXT,TIMESTAMPS,logs,ENGINEERING_ASSESSMENT}`；`content/03_doc_system/NUMBERING_REGISTRY.md`。
+
 
 
 

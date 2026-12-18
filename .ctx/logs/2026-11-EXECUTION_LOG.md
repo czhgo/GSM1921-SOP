@@ -10,6 +10,14 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 715（2026-12-19）· 推送门禁与红项修复（授权推送）
+
+- **为什么**：支书书面授权推进 715（推送与外部门）。推送前本机门禁 `test:precommit` 首轮 12 红、`test:full:safe` 首轮 1 红，须逐条定位修复后再推。
+- **做法**：修真回归 2 处（`attendance.js` 补 `getAdapter` 导入；`archive-tab-render.js` 改调 `weekly-tab.js::renderContent(ctx, host)`）；修真缺陷 1 处（`data-adapter-probe.js` 远端探测对 `authAudit` 加 `canReadAuthAudit()` 门）；改陈旧断言 4 组（`module-config-e2e`、`party-committee-review`、`page-sweep S0/S22/S19`）；门禁运行期保持 review 服务在线（`mock-integrity` / `click-cost` 需 `:3000`）。
+- **拿不准 / 边界**：403 红项未当 flaky——成员 / 组长页远端探测每 60s 会真吃一次 403；S19 根 README 由「计数对账」改为「有计数则对账、无计数须保留 README-server 指针」（709 后根 README 不再复制计数）。
+- **读数**：precommit 复跑全绿（daily 136.7s · guards 283.1s · precommit 层 2421.8s · 残留 0）；full:safe 1768.1s（e2e-B 仅 403 一条红，修后定向复验绿）；修复后 daily 99.1s、guards 205.5s、定向 37/37 + 2 条真机流程绿。
+- **落点**：`docs/src/services/activity/attendance.js`；`docs/src/entries/tabs/prop/archive-tab-render.js`；`docs/src/data/data-adapter-probe.js`；`server/test/{module-config-e2e,party-committee-review,page-sweep}.test.mjs`；`.ctx/**`；`content/03_doc_system/NUMBERING_REGISTRY.md`。
+
 ## 批次 714（2026-12-19）· 治理收尾
 
 - **为什么**：治理三阶段＋测试产物治理落地后，队列与工作树还留着已失效项：`stash@{0}: pre-709-worktree`（13 文件，内容是回到 708 前的旧档案路径）、`B-708-1`（scripts 分组，710 已做）、`B-708-2`（README-server 拆分，712 已裁维持冻结）。

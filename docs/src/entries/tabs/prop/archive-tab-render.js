@@ -155,11 +155,11 @@ export function _galleryRowHtml(a) {
 //   （本页只提供宿主容器 `#archive-weekly-host`，**不复制表单 / 不另写状态**）。
 //   2026-10-25 Task 3：展开态由 `<details open>` 承载（原 `_weeklyOpen` 模块变量已删）。
 
-/** 懒挂周报内容到宿主容器（`weekly-tab.js` 的 `refreshArchivePage(ctx, host)` 已支持传入宿主） */
+/** 懒挂周报内容到宿主容器（`weekly-tab.js::renderContent(ctx, host)` 已支持传入宿主） */
 export function _mountWeekly(host, ctx) {
   host.dataset.weeklyMounted = '1';
   import('./weekly-tab.js?v=20261120a').then(m => {
-    if (host.isConnected) m.refreshArchivePage(ctx, host);
+    if (host.isConnected) m.renderContent(ctx, host);
   });
 }
 

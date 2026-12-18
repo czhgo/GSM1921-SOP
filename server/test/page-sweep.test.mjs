@@ -270,9 +270,11 @@ const PENDING_SEEN = new Set();
 
 // S0：普查口径的单一源守卫——普查用的门槛值必须是引擎单一源的值（改门槛须同步本普查，防止口径未同步的情况）
 test('S0 普查门槛取值来自单一源（core/domain/constants.js::SEARCH_FILTER_MIN_ROWS）', () => {
-  const src = readFileSync(join(import.meta.dirname, '..', '..', 'docs', 'src', 'core', 'domain', 'constants.js'), 'utf8');
+  // 2026-12-19 批次 715：常量在 S4（批次 665）已切到同目录 `misc.js`，`constants.js` 以 `export *` 再导出；断言面改为两文件合查
+  const domainDir = join(import.meta.dirname, '..', '..', 'docs', 'src', 'core', 'domain');
+  const src = readFileSync(join(domainDir, 'constants.js'), 'utf8') + '\n' + readFileSync(join(domainDir, 'misc.js'), 'utf8');
   const m = /SEARCH_FILTER_MIN_ROWS\s*=\s*(\d+)/.exec(src);
-  assert.ok(m, 'core/domain/constants.js 须定义 SEARCH_FILTER_MIN_ROWS');
+  assert.ok(m, 'core/domain（constants.js 或其再导出 misc.js）须定义 SEARCH_FILTER_MIN_ROWS');
   assert.equal(Number(m[1]), MIN_ROWS, `普查门槛 ${MIN_ROWS} 与单一源 ${m[1]} 不一致（改门槛须同步本普查）`);
 });
 
@@ -636,8 +638,11 @@ test('S22 组织台概况缺口有真实落点，履职卡不再指向已摘除�
   const duty = readFileSync(join(import.meta.dirname, '..', '..', 'docs', 'src', 'components', 'governance', 'panels', 'workforce-duty-card.js'), 'utf8');
   assert.match(duty, /'develop-party-member': 'talent'/, '发展党员须直接映射人才库');
   const overview = readFileSync(join(import.meta.dirname, '..', '..', 'docs', 'src', 'components', 'governance', 'views', 'work-overview.js'), 'utf8');
+  // 2026-12-19 批次 715：条线配置（gapTab）在拆分后落 `work-overview-config.js`；断言面以该文件为准
+  const overviewCfg = readFileSync(join(import.meta.dirname, '..', '..', 'docs', 'src', 'components', 'governance', 'views', 'work-overview-config.js'), 'utf8');
+  assert.ok(/gapTab/.test(overview), 'work-overview.js 仍须消费 gapTab（结构化落点）');
   for (const tab of ['taskforce', 'calendar', 'member-flow']) {
-    assert.ok(overview.includes(`gapTab: '${tab}'`), `条线缺口缺少结构化落点：${tab}`);
+    assert.ok(overviewCfg.includes(`gapTab: '${tab}'`), `条线缺口缺少结构化落点：${tab}`);
   }
 });
 
@@ -676,11 +681,15 @@ test('S19 台账对账：README-server §3.2 各台页签数与真机实测一�
   assert.equal(declSum, Number(totalM[1]), `§3.2.x 各台计数之和 ${declSum} ≠ 标题「共 ${totalM[1]} 个」`);
   assert.equal(realSum, Number(totalM[1]), `真机七台合计 ${realSum} ≠ 标题「共 ${totalM[1]} 个」`);
   // 根 `README.md` 同一事实的第二处引用（「各工作台逐枚页签（共 N 个）见其 §3.2」）——同批对账
+  // 2026-12-19 批次 715：709 把根 README 收为产品入口，不再复制页签计数；改为「有计数则对账，无计数须有指针」
   const rootDoc = readFileSync(join(import.meta.dirname, '..', '..', 'README.md'), 'utf8');
   const rootM = /逐枚页签\*\*（共 (\d+) 个）/.exec(rootDoc);
-  assert.ok(rootM, 'README.md 未解析到「各工作台逐枚页签（共 N 个）」（解析失效或该句已改写法）');
-  assert.equal(Number(rootM[1]), Number(totalM[1]),
-    `根 README.md 写「共 ${rootM[1]} 个」· README-server §3.2 标题写「共 ${totalM[1]} 个」⇒ 两处同源须同改`);
+  if (rootM) {
+    assert.equal(Number(rootM[1]), Number(totalM[1]),
+      `根 README.md 写「共 ${rootM[1]} 个」· README-server §3.2 标题写「共 ${totalM[1]} 个」⇒ 两处同源须同改`);
+  } else {
+    assert.ok(/README-server\.md/.test(rootDoc), '根 README 不复制页签计数时须保留指向 README-server 的指针');
+  }
 });
 
 // S2（2026-09-15 批次 47-B 新增）：**普查环境自检**——真机 ≠ 真环境。
