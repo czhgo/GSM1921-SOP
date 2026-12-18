@@ -10,7 +10,9 @@
 //       I4 可运行检查：自托管临时库登录只写临时库，运行库 sessions / uploads 不增长。
 //       I5（2026-12-05 批次 703）测试残留清理与校验：诊断 / [HARNESS] 活动及其派生行可精确删除、
 //          演示种子不动；`--verify` 与 harness-run 包装器是收尾门禁的机检入口。
-//   判据不放宽：新增测试若把数据写进运行库，I2/I3/I4/I5 任一即红。
+//       I6（2026-12-18 批次 713 · D-965）测试源码不得把上传目录硬编码到仓库 `server/uploads`；
+//       I7 runner 接线：`tier-runner` / `run-suite` 必须给测试注入系统临时 `UPLOAD_DIR` 并退出清理。
+//   判据不放宽：新增测试若把数据写进运行库 / 仓库上传目录，I2/I3/I4/I6/I7 任一即红。
 // 运行：`node --test test/test-isolation-guard.test.mjs`（纯 node，不需要外部 :3000）
 // ════════════════════════════════════════════════════════════════
 import { test } from 'node:test';
@@ -194,4 +196,30 @@ test('I5 测试残留清理：诊断 / [HARNESS] 活动及派生行精确删除�
     try { db.close(); } catch { /* 已关闭 */ }
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+/** 「把上传目录指向仓库内」的写法（只判代码面，注释不算） */
+const REPO_UPLOAD_RE = /path\.resolve\(\s*__dirname\s*,\s*['"]\.\.\/uploads['"]\s*\)|join\(\s*ROOT\s*,\s*['"]server['"]\s*,\s*['"]uploads['"]\s*\)/;
+
+test('I6 测试源码不得把上传目录硬编码到仓库 server/uploads（导入 routes/uploads.js 或自设临时目录）', () => {
+  // 本守卫自身要只读快照 server/uploads（I4），不在被测面内
+  const files = diskFiles().filter((f) => f !== 'test-isolation-guard.test.mjs');
+  const offenders = files.filter((f) => REPO_UPLOAD_RE.test(codeOf(read(f))));
+  assert.deepEqual(offenders, [], `以下测试把上传目录指向仓库 server/uploads（应导入 routes/uploads.js 的 UPLOAD_DIR，由 runner 注入临时目录）：\n  ${offenders.join('\n  ')}`);
+  assert.equal(REPO_UPLOAD_RE.test("const UPLOAD_DIR = path.resolve(__dirname, '../uploads');"), true, 'I6 反例失效：旧写法未判红');
+  assert.equal(REPO_UPLOAD_RE.test("import { UPLOAD_DIR } from '../routes/uploads.js';"), false, 'I6 反例误伤：导入式写法被判红');
+});
+
+test('I7 runner 接线：tier-runner 与 run-suite 必须给测试注入临时 UPLOAD_DIR 并退出清理', () => {
+  const tier = readFileSync(join(TEST_DIR, '..', 'scripts', 'test', 'tier-runner.mjs'), 'utf8');
+  const suite = readFileSync(join(TEST_DIR, '..', 'run-suite.mjs'), 'utf8');
+  assert.match(tier, /UPLOAD_DIR:\s*process\.env\.UPLOAD_DIR\s*\?\?\s*TEST_UPLOAD_DIR/, 'tier-runner 未注入临时 UPLOAD_DIR');
+  assert.match(tier, /mkdtempSync\(join\(tmpdir\(\),\s*'gsm-test-uploads-'/, 'tier-runner 未创建临时上传目录');
+  assert.match(tier, /rmSync\(TEST_UPLOAD_DIR/, 'tier-runner 未在退出时清理临时上传目录');
+  assert.match(suite, /UPLOAD_DIR:\s*process\.env\.UPLOAD_DIR\s*\?\?\s*SUITE_UPLOAD_DIR/, 'run-suite 未注入临时 UPLOAD_DIR');
+  assert.match(suite, /mkdtempSync\(join\(tmpdir\(\),\s*'gsm-suite-uploads-'/, 'run-suite 未创建临时上传目录');
+  assert.match(suite, /rmSync\(SUITE_UPLOAD_DIR/, 'run-suite 未在退出时清理临时上传目录');
+  // 反例自证：不含注入的样本必须识别为缺失
+  const badTier = "export const testEnv = () => ({ ...process.env });";
+  assert.doesNotMatch(badTier, /UPLOAD_DIR:\s*process\.env\.UPLOAD_DIR\s*\?\?\s*TEST_UPLOAD_DIR/, 'I7 反例失效：无注入样本未被识别');
 });

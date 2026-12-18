@@ -2,13 +2,21 @@
 title: "2026年11月执行日志"
 type: execution_log
 role: "[工程师]+[AI]"
-last_updated: "2026-12-13"
+last_updated: "2026-12-18"
 status: active
 ---
 
 # 2026年11月执行日志
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
+
+## 批次 713（2026-12-18）· 测试与门禁产物治理
+
+- **为什么**：每次跑 `test:daily` / `test:changed` / `test:guards`，`server/uploads/` 都会生成再删除一批文件（`branch-scope-*.pdf` / `<uuid>.png`）；支书要求优先审查生成源并系统治理。
+- **做法**：`tier-runner` / `run-suite` 启动时 `mkdtempSync(join(tmpdir(), 'gsm-*-uploads-'))`，`testEnv()` / spawn env 注入 `UPLOAD_DIR`（显式设置优先），进程退出 `rmSync`；`server-base` 改导入 `routes/uploads.js::UPLOAD_DIR` 且清理入 `finally`；`db-migration` 补 `after` 清理；删 `server/uploads` 9 个旧 `.png`；`test-isolation-guard` 增 I6/I7（预算 927→929）；规则落 `TEST_AND_VERIFICATION` / `server/README` / `server/test/AGENTS` / `CLAUDE H25`。
+- **拿不准 / 边界**：未让 `paths.mjs` 在测试进程下默认改道（子进程各建临时目录反而泄漏）；直接手跑单文件 `node --test` 不经 runner 时仍可能写仓库上传目录（但已由 `finally` 清理），约定经四层 / 全量 runner 运行。运行中 review 服务的 `data.review.db-wal/-shm` 与 `test:full:safe` 的 `backups/pre-test-*` 不属测试产物。
+- **读数**：`test:daily` 前 / 后 `server/uploads` 清单均为空（0 增 0 删）；定向 6 文件 57/57；`test:daily` 270 全绿（142.5s）；`test:guards` 112 全绿（248.5s）；numbering-audit / ssot-audit 全绿。
+- **落点**：`server/scripts/test/tier-runner.mjs`；`server/run-suite.mjs`；`server/test/{server-base,db-migration,test-isolation-guard}.test.mjs`；`server/test-tier-registry.mjs`；`CLAUDE.md H25`；`server/README.md`；`server/test/AGENTS.md`；`content/05_ai_coding/TEST_AND_VERIFICATION.md`；`.ctx/{ACTIVE_CONTEXT,ENGINEERING_ASSESSMENT,TIMESTAMPS,logs}`；`content/03_doc_system/NUMBERING_REGISTRY.md`。
 
 ## 批次 712（2026-12-13）· 文件治理阶段 3：内容实质重复审计
 

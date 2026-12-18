@@ -18,13 +18,19 @@
 //    ⇒ 并行安全（判据面零变化，只是调度）。
 // ════════════════════════════════════════════════════════════════
 import { join } from 'node:path';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { spawn } from 'node:child_process';
-import { cpus } from 'node:os';
+import { cpus, tmpdir } from 'node:os';
 import {
   SHARD_COUNT, SHARD_PAGES, SHARD_E2E_FILES, ALWAYS_E2E, parseShard, discoverTestFiles,
 } from './test/sweep-shard.mjs';
 
 const TEST_DIR = join(import.meta.dirname, 'test');
+// 测试上传目录隔离（2026-12-18 批次 713 · D-965）：各通道子进程统一用系统临时目录，不写仓库 server/uploads；退出即清。
+const SUITE_UPLOAD_DIR = mkdtempSync(join(tmpdir(), 'gsm-suite-uploads-'));
+process.on('exit', () => {
+  try { rmSync(SUITE_UPLOAD_DIR, { recursive: true, force: true }); } catch { /* 退出清理失败不改判定 */ }
+});
 const { all: files, e2e: e2eFiles, nonE2e: nonE2eFiles } = discoverTestFiles(TEST_DIR);
 
 /** 非 e2e 通道并发度（纯内存用例；上限 8 防句柄放大，下限 4 保小机也有收益） */
@@ -77,7 +83,7 @@ function runChannel(tag, list, extraEnv, concurrency) {
     const child = spawn(
       process.execPath,
       ['--test', `--test-concurrency=${concurrency}`, ...list.map((f) => join(TEST_DIR, f))],
-      { stdio: ['inherit', 'pipe', 'pipe'], env: { ...process.env, PRECOMMIT: '1', ...extraEnv } },
+      { stdio: ['inherit', 'pipe', 'pipe'], env: { ...process.env, PRECOMMIT: '1', UPLOAD_DIR: process.env.UPLOAD_DIR ?? SUITE_UPLOAD_DIR, ...extraEnv } },
     );
     child.stdout.on('data', makePump(tag));
     child.stderr.on('data', makePump(tag));

@@ -13,10 +13,21 @@
 //    · `--timing`（诊断用）改为**逐文件串行 spawn** 并打印 `file · Xs`；普通模式的分片并发口径不变。
 // ════════════════════════════════════════════════════════════════
 import { spawn } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 /** 测试目录（registry 里只存文件名） */
 export const TEST_DIR = join(import.meta.dirname, '..', '..', 'test');
+
+/**
+ * 测试上传目录（2026-12-18 批次 713 · D-965）：所有经本 runner 的测试一律把 `UPLOAD_DIR`
+ * 指到系统临时目录，**不得写仓库内 `server/uploads`**；进程退出即清。
+ */
+const TEST_UPLOAD_DIR = mkdtempSync(join(tmpdir(), 'gsm-test-uploads-'));
+process.on('exit', () => {
+  try { rmSync(TEST_UPLOAD_DIR, { recursive: true, force: true }); } catch { /* 退出清理失败不改判定 */ }
+});
 
 /** 单片文件数上限（Windows 命令行长度安全值） */
 export const CHUNK_SIZE = 60;
@@ -32,6 +43,7 @@ export const testEnv = (extra = {}) => ({
   ...process.env,
   DISABLE_PASSWORD_CHECK: process.env.DISABLE_PASSWORD_CHECK ?? '1',
   DEMO_READONLY: process.env.DEMO_READONLY ?? '0',
+  UPLOAD_DIR: process.env.UPLOAD_DIR ?? TEST_UPLOAD_DIR,
   ...extra,
 });
 

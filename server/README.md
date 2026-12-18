@@ -107,6 +107,7 @@ node scripts/ops/backup.mjs --out /srv/bak/20260923
 - **测试数据分层与清理（2026-10-26 Task 6）**：
   - **自动化测试一律保留**：`server/test/**` 现有 293 个测试文件（2026-11-08 实读：255 个纯 node ＋ 38 个浏览器 e2e；以目录为准）是判据面，**不得以清理为名删除 / skip / 放宽断言**。分层（daily / guards / precommit / weekly）只决定「哪一层跑」。
   - **fixtureClass 四类**（单一源 `server/test-tier-registry.mjs`）：`memory`（`:memory:` / 纯函数）/ `tmp`（临时库或临时目录 + `listen(0)`）/ `external-read`（连外部 `:3000` 只读审计）/ `external-write`（连外部写；必须临时库或 `finally` 清理证据）。守卫 `server/test/test-isolation-guard.test.mjs` 机械核对，并做「临时库登录不写运行库 sessions / uploads」的可运行检查。
+  - **测试上传目录隔离（2026-12-18 批次 713 · `D-965`）**：`tier-runner`（四层）与 `run-suite`（全量）启动时创建系统临时目录并注入 `UPLOAD_DIR`，退出即清；测试不再写仓库内 `server/uploads`。上传类测试导入 `routes/uploads.js::UPLOAD_DIR`（不要在测试里硬编码 `../uploads`）；`mkdtempSync` 必须配 `after`/`finally` 清理。守卫：`test-isolation-guard::I6/I7`。
   - **运行库残留清理**（默认 **dry-run**，只报告不删）：`node scripts/ops/cleanup.mjs --test-residue` 列出将删表与行数；确认后 `npm run test:clean`（＝`--test-residue --apply`）清 `act-b31-*` / `att-b31-*` / `mk-b31-*` / `act-ce46b61e` / `todo_seed_7` / 测试通知 `ntc-*` / 2026-10-21 `【进度汇报】` 测试议题及其派生行。安全条件＝**ID 前缀 ＋ 标题/日期双条件**；真实业务行不动。`sessions` 默认不删，确需清理用 `--sessions-before <日期>`。
   - **全量测试前后**：`npm run test:full:safe` = 先备份（`backups/pre-test-<时间戳>/`）→ 跑全量 → 清测试残留；失败时打印用备份恢复库与附件的命令。
   - **浏览器临时夹具**：e2e 用例应自托管临时库并**关闭浏览器 context**（`ctx.close()`）；需要重置演示态的页面用 `?reset`（`?reset=demo|init|preview`），不要手写 localStorage / 直接改运行库。

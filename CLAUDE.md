@@ -143,7 +143,7 @@ status: active
 - **`test:full` 是跨层全量 runner**（`run-suite.mjs` 跑全目录），不是第四层；时限口径＝**分片后单片 ≤1200s**，夜间档（`nightly.yml` 按 `SWEEP_SHARD=1..4` 四片并行）分片执行，单次全量用时不再作放行依据。
 - **分层只决定「哪一层跑」，不决定「跑不跑」**：precommit / full 覆盖全部文件；不得以「不在 daily」为理由删测试、删断言或改 `skip`。
 - **验证顺序**：编辑循环＝`test:smoke` ＋ `test:changed --since <ref>` 选中项；改样式 / 文档补 `test:guards`；收尾跑 `test:daily`；**收到 push 指示后**才跑 `test:precommit`；发布前 `test:full`。
-- **测试数据收尾（批次 703）**：写业务数据的测试 / harness 必须在 `finally` 清本次创建的行；标题用 `[HARNESS]` 前缀（`server/test/harness-markers.mjs`），一次性脚本经 `node scripts/test/harness-run.mjs -- <cmd>`；批次收尾与 precommit 跑 `node scripts/ops/cleanup.mjs --db data.review.db --test-residue --verify`，残留即红。
+- **测试数据收尾（批次 703）**：写业务数据的测试 / harness 必须在 `finally` 清本次创建的行；标题用 `[HARNESS]` 前缀（`server/test/harness-markers.mjs`），一次性脚本经 `node scripts/test/harness-run.mjs -- <cmd>`；批次收尾与 precommit 跑 `node scripts/ops/cleanup.mjs --db data.review.db --test-residue --verify`，残留即红。**测试不得写仓库目录**：上传走 runner 注入的临时 `UPLOAD_DIR`，临时目录须 `finally`/`after` 清理（守卫 `test-isolation-guard::I6/I7`）。
 - **验证预算与按需调用（2026-12-02 `D-947`）**：
   1. **编辑循环**＝`npm run test:smoke`（≤30s）＋ `npm run test:changed -- --since <ref>` 选中项；**不跑** daily / guards 全量，同一文件连续编辑不重复跑全量。
   2. **批次收尾**＝`test:daily` ＋ `test:changed`（选中 guards 子集）；**全量 guards 只在 precommit / 推送前**，不再每批跑 248s 全量。

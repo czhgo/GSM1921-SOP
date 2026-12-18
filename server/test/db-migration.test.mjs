@@ -11,7 +11,7 @@
 //   M5 **失败不吞**：`up()` 抛 / 列表自检不过（重复版本号）⇒ `applyMigrations` **抛出**（不静默吞）。
 //   M6 **非空转**：迁移列表规模基线（防守卫恒真）。
 // 运行：`node --test server/test/db-migration.test.mjs`（纯 node，无浏览器 / 无服务依赖）
-import { test } from 'node:test';
+import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -28,10 +28,17 @@ function captureLogs(fn) {
   return logs;
 }
 
+const TEMP_DIRS = [];
 function tempDbPath(tag) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), `gsm-mig-${tag}-`));
+  TEMP_DIRS.push(dir);
   return path.join(dir, 'data.db');
 }
+
+// 批次 713 · D-965：mkdtemp 必须配清理，避免 %TEMP% 下临时库目录累积
+after(() => {
+  for (const d of TEMP_DIRS) fs.rmSync(d, { recursive: true, force: true });
+});
 
 function countRows(db) {
   const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map((r) => r.name);

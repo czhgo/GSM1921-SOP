@@ -2,7 +2,7 @@
 title: "2026年11月决策日志"
 type: decision_log
 role: "[工程师]+[AI]"
-last_updated: "2026-12-13"
+last_updated: "2026-12-18"
 status: active
 related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-DECISION_LOG.md, content/04_web_design/design-system/DS_01_COLOR_AND_THEME.md, content/04_web_design/design-system/DS_03_COMPONENTS.md, content/04_web_design/design-system/DS_04_INTERACTION_AND_RESPONSIVE.md]
 ---
@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-964`，共 138 条**；下一条自 **`D-965`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-965`，共 139 条**；下一条自 **`D-966`**。
 
 ## 本月目录（2026-11）
 
@@ -158,6 +158,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 文件治理阶段 2：`server/scripts` 按用途分 test / ops / data / audit 四组 | `D-962` | 2026-12-13 | 已落（批次 710） |
 | 文件治理阶段 2：`docs/src/config` 并入 `core/config`，deploy.js 随迁 | `D-963` | 2026-12-13 | 已落（批次 711） |
 | 文件治理阶段 3：内容层实质重复审计，无文档需要合并；README-server 维持冻结 | `D-964` | 2026-12-13 | 已落（批次 712） |
+| 测试与门禁产物治理：runner 注入临时 UPLOAD_DIR，测试不写仓库上传目录 | `D-965` | 2026-12-18 | 已落（批次 713） |
 
 ## D-955 2026-12-05 — 工作概况分角色：六台独立版式、支书纳入下位待办、支书先行落地
 
@@ -1239,7 +1240,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-964`**（共 **138** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-965`**（共 **139** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 
@@ -1476,6 +1477,17 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **未选**：直接重写 README-server（行号与计数连锁，收益不足）；合并 module 四份为一份（0% 重复）；把 evolution 并入 ARCHITECTURE（0.3% 重复，且 evolution 记录「为什么 / 何时失效」的论证，受众不同）。
 > **读数**：13 组候选；≥80 字重合块 8 个（全部在 README-server ↔ 母本）；其余 10 组 0 块；无文件移动、无段落删除。
 > **落点**：`.ctx/logs/{2026-11-DECISION_LOG,2026-11-EXECUTION_LOG}.md`；`.ctx/{ACTIVE_CONTEXT,ENGINEERING_ASSESSMENT,TIMESTAMPS}`；`content/03_doc_system/NUMBERING_REGISTRY.md`。
+
+## D-965 2026-12-18 — 测试与门禁产物治理：runner 统一注入临时 UPLOAD_DIR（批次 713）
+
+> **评议 → 裁定 → 落点**：支书指出每次 gate / 测试都「生成大量文件又删除」，要求优先审查、找出生成源并系统治理。
+> - **生成源（实测）**：`server/data/paths.mjs::UPLOAD_DIR` 缺省指向仓库 `server/uploads`；`tier-runner` 与 `run-suite` 均未注入 `UPLOAD_DIR` ⇒ `server-base`（硬编码 `../uploads`、`unlinkSync` 不在 finally）、`branch-resource-isolation`、`multi-branch-five-proof` 每次运行都在仓库写再删（`branch-scope-*.pdf` / `<uuid>.png`）；存量 9 个旧 `.png`；17 个 `mkdtempSync` 测试中 `db-migration` 唯一未清理。
+> - **做法**：两个 runner 启动时 `mkdtempSync(join(tmpdir(), 'gsm-*-uploads-'))`，`testEnv()` / spawn env 注入 `UPLOAD_DIR`（已显式设置时尊重调用方），进程退出 `rmSync`；`server-base` 改为导入 `routes/uploads.js::UPLOAD_DIR` 且清理入 `finally`；`db-migration` 补 `after` 清理；删除 `server/uploads` 9 个旧 `.png`。
+> - **守卫与规则**：`test-isolation-guard` 增 I6（不得硬编码仓库上传目录）/ I7（runner 注入与退出清理接线），预算 927→929；规则落 `TEST_AND_VERIFICATION`（判例）、`server/README.md`、`server/test/AGENTS.md`、`CLAUDE.md H25`。
+> **未选**：让 `paths.mjs` 在测试进程下默认改道（子进程各自临时目录且无人清理，反而泄漏）；逐测试手改（runner 一处注入覆盖四层 ＋ 全量）；改业务上传逻辑（`server/uploads` 仍是运行期真实目录）。
+> **读数**：`test:daily` 前后 `server/uploads` 清单均为空（0 增 0 删）；定向 6 文件 57/57；daily **270 全绿**（142.5s）；guards **112 全绿**（248.5s）；numbering / ssot 绿。
+> **落点**：`server/scripts/test/tier-runner.mjs`；`server/run-suite.mjs`；`server/test/{server-base,db-migration,test-isolation-guard}.test.mjs`；`server/test-tier-registry.mjs`；`CLAUDE.md H25`；`server/README.md`；`server/test/AGENTS.md`；`content/05_ai_coding/TEST_AND_VERIFICATION.md`；`.ctx/{ACTIVE_CONTEXT,ENGINEERING_ASSESSMENT,TIMESTAMPS,logs}`；`content/03_doc_system/NUMBERING_REGISTRY.md`。
+
 
 
 

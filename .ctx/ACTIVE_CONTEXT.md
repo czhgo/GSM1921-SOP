@@ -3,9 +3,9 @@ title: "Active Context — 当前判断入口"
 type: active_context
 role: "[AI]"
 layer: active
-last_updated: "2026-12-13"
-last_verified: "2026-12-13"
-latest_decision: "D-964"
+last_updated: "2026-12-18"
+last_verified: "2026-12-18"
+latest_decision: "D-965"
 budget: "≤300 行 / ≤30KB"
 source: [CLAUDE.md, .ctx/SNAPSHOT.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/ACTIVE_RULINGS.md, .ctx/logs/2026-11-DECISION_LOG.md]
 status: active
@@ -26,7 +26,7 @@ status: active
 - **权限**：写入口矩阵 **163 条**（156 enforced / 5 self-service / 2 public / **0 known-risk**）；守卫断言运行期写路由 ≡ 矩阵。source：`server/security/write-policy-matrix.mjs`。
 - **六维（`D-918` 重评＋`D-945` 校准＋`D-947`~`D-949` 续提分）**：业务 **78** / 安全 **80** / 体验 **76** / 测试 **73** / 架构 **73** / 部署 **70**；只作诊断，不单独阻断合并（`D-894`）。
 - **审计**：46 页签 **P0 0 / P1 0 / P2 0 / exception 34**（**2026-12-06 批次 704 全站复跑 `--all`**；输出在系统临时目录，历史落盘读数 source：`.ctx/evidence/2026-12-03/tab-audit/summary.md`）；**无 P0/P1/P2 缺陷**；余项＝真人签收（外部门）＋ **9 个超 4 块页签**（均登记理由，`TAB_BLOCK_BASELINE`）。D2 处置 46/46（**11 条规则 pass ＋ 35 条 `countSkip`**；2026-11-30 D 维全站复跑 150.6s，P0/P1/P2 0；source：`.ctx/evidence/2026-11-30/tab-audit/summary.md`）、C2 pass 37 / destructive 例外。
-- **测试（四层）**：daily **32 文件 / 267 断言**；guards **81 文件 / 927 断言**（预算上限；静态 `test()` 调用点口径，与 `test-tier-guard::T4` 同源）；`npm run probe:stage` 6 步断点探针。source：`server/test-tier-registry.mjs`。**guards 当前 0 红**（2026-12-13 批次 710 全量 269.9s）。**按需调用**：`test:smoke`（≤31s）＋ `test:changed --since`（域映射）＋ `test:coverage`（daily 套件 line **64.78%** / branch **69.11%** / funcs 44.40%，source：`.ctx/evidence/2026-12-03/coverage.txt`）。
+- **测试（四层）**：daily **32 文件 / 267 断言**；guards **81 文件 / 929 断言**（预算上限；静态 `test()` 调用点口径，与 `test-tier-guard::T4` 同源）；`npm run probe:stage` 6 步断点探针。source：`server/test-tier-registry.mjs`。**guards 当前 0 红**（2026-12-18 批次 713 全量 248.5s）。**按需调用**：`test:smoke`（≤31s）＋ `test:changed --since`（域映射）＋ `test:coverage`（daily 套件 line **64.78%** / branch **69.11%** / funcs 44.40%，source：`.ctx/evidence/2026-12-03/coverage.txt`）。
 - **换轨**：`preflight-cutover --strict` exit 0；契约 50 表；生产只走个人密码（`D-882`）。source：`deploy/CUTOVER_RUNBOOK.md`。
 - **分支 / CI**：当前在 `main`（已合并 `release/2026-11-launch` 88 条）；远端 main = `f3c94848b`；619–636 已推送（含脏乱繁专项七批 ＋ 五次收口）；CI run `45573630775`（daily / deploy-verify / install-linux 三 job success）@ `f3c94848b`；`P-7` 已按 `D-924` 恢复深链展开；**637 起不主动 push**（`D-935`）。
 - **结构**：S1a/S1b ✅（批次 645/646，`data/` 与 `governance` 分组）· S2 ✅（648，纯判定下沉）· 结构守卫 E6/E7（649，≤800 行 / 依赖方向只减不增）· S3 ✅（653–664，`semantic-routes` 1619→40、`resources/index.js` 2021→263、gates 归组）· **S4 ✅ 枚举 8/8**（665–672），批次 674–685 按数值目标续拆 20 个近阈值文件（E6 存量 30→**12**，docs/src 9 ＋ server 3，含冻结件 2 ⇒ **数值目标「≤12」达成**；逐文件读数与切分清单见 `content/03_doc_system/STRUCTURE_TARGET.md` §四 执行进度）。**routes ≤6k ✅**（批次 687–692：`server/routes` 11,525→**5,990**；store/branch-scope → `data/`，gates/deputy → `security/`，写口处理器与其余判定 → `services/`；E8 断言固化 5,990）。判据与目标树见同文件（`D-942`）；lens 证据：`.ctx/evidence/2026-11-26/structure-lens-a.md`、`.ctx/evidence/2026-11-26/structure-lens-b.md`、`.ctx/evidence/2026-11-26/structure-lens-c.md`。**scripts 四组**（710）：42 入口 → `test` 12 · `ops` 12 · `data` 5 · `audit` 13；`config`→`core`（711）。
@@ -79,7 +79,7 @@ status: active
 5. **UI 一致性（703 / 704 / 706）**：703 修违规 + 补守卫；704 待办/动态、双栏、A9、字号归一；706 修 review 缓存根因、今日页、筛选条、文字命中区、SD-607（`D-956`/`D-957`/`D-958`）。余 `B-703-9` 大面积浅底待专项。
 5. **已撤销**：`C-5`（`D-914`）——`text-xs` 是 DS_02 允许的「说明句」档，不设「全部上迁 13px」任务；新增由 `style-ratchet-guard::Q6` 的只减不增基线守住。
 6. **627–644 收口**：脏乱繁专项七批（`D-925`…`D-937`）、编号体系与 harness（`D-938` / `D-939`）、SSOT 复述准入（`D-939`）、判例 AI 核对与 guards 归零（`D-940`）、判例复核更正 ＋ 机检只定位 ＋ 预算校准 ＋ README 产品化（`D-941`）、结构三 lens 与目标树 ADR ＋ 人工核对话内呈现（`D-942`）、三条在册人工核 AI 核完并闭环（`D-943`，证据 `.ctx/evidence/2026-11-28/case-human-review-closure.md`）均已落；`REVIEW_QUEUE` 余 `B-639-1`（编号分配纪律，触发即核）。新增任何 SD / CASE / H / D 编号前先读 `NUMBERING_REGISTRY §一`「下一号」并同批写 §七 流水（`numbering-audit` 机检）。
-7. **707–712 收口**：便携版、目录治理、README 角色与命名、migrations 并入 data、`scripts` 分组、`config` 并入 core、内容重复审计（`D-959`–`D-964`）。余项 `B-707/708` 触发做。
+7. **707–713 收口**：便携版、目录治理、README 角色、migrations、`scripts` 分组、`config` 并入 core、内容重复审计、测试产物隔离（`D-959`–`D-965`）。余项 `B-707/708` 触发做。
 
 ## §4 文件地图（读什么 / 不读什么）
 

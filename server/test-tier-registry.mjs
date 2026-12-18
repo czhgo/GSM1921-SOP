@@ -156,8 +156,10 @@ export const GUARDS_FILE_BUDGET = 81; // 批次 707：新增 portable-layout-gua
  *  2026-12-13 批次 709：`doc-lifecycle-guard` 增根级命名 A5–A8 4 条（根 Markdown 白名单 / 成员指南改名 / migrations 迁移 / 反例），
  *    静态实然 **925**；按 925 登记（余量 0）。
  *  2026-12-13 批次 710：`doc-lifecycle-guard` 增脚本分组 A9–A10 2 条（顶层四组白名单 / 旧平铺入口不得回潮），
- *    静态实然 **927**；按 927 登记（余量 0）。 */
-export const GUARDS_TEST_BUDGET = 927;
+ *    静态实然 **927**；按 927 登记（余量 0）。
+ *  2026-12-18 批次 713：`test-isolation-guard` 增 I6（测试不得硬编码仓库上传目录）/ I7（runner 注入临时 UPLOAD_DIR 接线）2 条，
+ *    静态实然 **929**；按 929 登记（余量 0）。 */
+export const GUARDS_TEST_BUDGET = 929;
 
 const group = (tier, reason, list) => list.map((file) => ({ file, tier, reason }));
 

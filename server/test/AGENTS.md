@@ -41,6 +41,7 @@ cd server; npm run test:full
 - 新文件不登记 → `test-tier-guard` 红（四层并集 ≠ 磁盘）。
 - 手跑 api 形态文件不设 `DISABLE_PASSWORD_CHECK=1` → 401 报错，不是回归。
 - 新增断言不调预算 → `test-tier-guard` 红；预算上调必须在常量注释里写清理由。
+- 测试往仓库写文件 → `server/uploads` 被当上传目录（`test-isolation-guard::I6/I7` 红）；上传类测试导入 `../routes/uploads.js::UPLOAD_DIR`，runner 已注入临时目录；`mkdtempSync` 必配 `after`/`finally` 清理。
 
 ## 防逃逸三件套（示例）
 | 件 | 内容 |

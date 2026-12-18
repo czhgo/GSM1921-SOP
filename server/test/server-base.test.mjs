@@ -21,13 +21,10 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { createApp } from '../app.js';
 import { initDb, replaceCollection } from '../db.js';
 import { seedDatabase } from '../seed.js';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const UPLOAD_DIR = path.resolve(__dirname, '../uploads');
+import { UPLOAD_DIR } from '../routes/uploads.js'; // 批次 713 · D-965：上传目录按 env 解析（runner 注入临时目录），不再硬编码 ../uploads
 
 let server, base;
 
@@ -136,12 +133,16 @@ test('登录后上传附件返回元数据', async () => {
     headers: { Authorization: `Bearer ${login.token}` },
     body: form,
   });
-  assert.equal(res.status, 201);
-  const meta = await res.json();
-  assert.ok(meta.id);
-  assert.equal(meta.filename, 'test.png');
-  // 清理测试上传文件，避免污染 server/uploads/
-  fs.unlinkSync(path.join(UPLOAD_DIR, path.basename(meta.path)));
+  let meta = null;
+  try {
+    assert.equal(res.status, 201);
+    meta = await res.json();
+    assert.ok(meta.id);
+    assert.equal(meta.filename, 'test.png');
+  } finally {
+    // 清理测试上传文件（批次 713 · D-965）：runner 把 UPLOAD_DIR 指到临时目录；finally 保证断言失败也不留残
+    if (meta?.path) fs.rmSync(path.join(UPLOAD_DIR, path.basename(meta.path)), { force: true });
+  }
 });
 
 test('未登录上传返回 401', async () => {

@@ -2,7 +2,7 @@
 title: "测试验证纪律"
 type: governance
 role: "[工程师]+[AI]"
-last_updated: "2026-12-14"
+last_updated: "2026-12-18"
 status: active
 related_files: [CLAUDE.md, DATA_CONSISTENCY_CHECKLIST.md, content/03_doc_system/OPERATIONS_GUIDE.md, docs/scripts/bump-version.mjs]
 ---
@@ -429,3 +429,20 @@ UI-2 通知点击响应修复时，首次基于"函数名直观判断"将 click 
 
 **边界**：不改 `?v=`；发布时仍按 `release:stamp` 统一换戳。
 
+
+## 判例：测试产物不得写仓库目录（2026-12-18 批次 713 · `D-965`）
+
+**现象**：每次跑 `test:daily` / `test:changed` / `test:guards`，`server/uploads/` 都会被生成再删除一批文件（`branch-scope-*.pdf`、`<uuid>.png`）；历史运行还留下 9 个旧 `.png`。仓库目录被当成了测试工作区。
+
+**根因**：`server/data/paths.mjs::UPLOAD_DIR` 缺省解析到仓库内 `server/uploads`；`server/scripts/test/tier-runner.mjs::testEnv()` 与 `server/run-suite.mjs` 的子进程 env 都未注入 `UPLOAD_DIR`。于是 3 个测试（`server-base`、`branch-resource-isolation`、`multi-branch-five-proof`）默认写进仓库：`server-base` 硬编码 `../uploads` 且 `unlinkSync` 不在 finally；另 17 个用 `mkdtempSync` 的测试里 `db-migration` 未清理。
+
+**做法**：
+- runner 统一隔离：`tier-runner` / `run-suite` 启动时 `mkdtempSync(join(tmpdir(), 'gsm-*-uploads-'))`，`testEnv()` / spawn env 注入 `UPLOAD_DIR`（已显式设置时尊重调用方），进程 `exit` 时 `rmSync`。
+- 测试侧收敛：`server-base` 改为导入 `../routes/uploads.js::UPLOAD_DIR`，清理放 `finally`；`db-migration` 给 `mkdtemp` 目录补 `after` 清理。
+- 存量清理：删 `server/uploads` 下可判定的旧 `.png` 残留，不动任何其它文件。
+
+**判据**：`test-isolation-guard::I6`（测试源码不得把上传目录硬编码回仓库）＋ `I7`（两个 runner 的注入与退出清理接线）；`npm run test:daily` 前后 `server/uploads` 清单（名称 / 数量 / 大小）一致。
+
+**边界**：允许测试在系统临时目录创建 / 删除夹具（标准做法）；禁止向仓库目录写入。运行中 review 服务的 `data.review.db-wal/-shm`、`test:full:safe` 的 `backups/pre-test-*` 不属测试产物，不在本判例治理面。
+
+**生效条件**：任何经四层 runner 或全量 runner 的测试；新增上传类测试。
