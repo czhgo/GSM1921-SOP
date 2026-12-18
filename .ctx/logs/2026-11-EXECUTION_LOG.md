@@ -10,6 +10,13 @@ status: active
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
 
+## 批次 715 续（2026-12-19）· CI deploy-verify 红项修复
+
+- **为什么**：推送到 origin/main 后，daily workflow run `50371396515`：daily job 绿、install-linux 绿、deploy-verify 红（`deploy/verify-templates.mjs:55` 的 nginx 正则仍写旧路径 `/src/config/deploy.js`，711 只改了配置文本、没改正则）。
+- **做法**：正则改 `/src/core/config/deploy.js`；本机 `node deploy/verify-templates.mjs` 24/24 通过；同时修 `.ctx/ACTIVE_CONTEXT` 分支/CI 行与 EA §四 CI 读数。
+- **读数**：verify-templates 24/24；CI run `50371396515`（daily 绿 · install-linux 绿 · deploy-verify 红→已修）；修复后新 run 见 push 结果。
+- **落点**：`deploy/verify-templates.mjs`；`.ctx/{ACTIVE_CONTEXT,ENGINEERING_ASSESSMENT,TIMESTAMPS,logs}`。
+
 ## 批次 715（2026-12-19）· 推送门禁与红项修复（授权推送）
 
 - **为什么**：支书书面授权推进 715（推送与外部门）。推送前本机门禁 `test:precommit` 首轮 12 红、`test:full:safe` 首轮 1 红，须逐条定位修复后再推。

@@ -52,7 +52,7 @@ must('nginx', 'deploy/nginx.sample.conf', nginx, /client_max_body_size\s+(\d+)([
   const m = /client_max_body_size\s+(\d+)([mM])/.exec(nginx);
   if (m && Number(m[1]) < 10) problems.push(`【nginx】client_max_body_size 写 ${m[1]}m，低于上传上限 10m`);
 }
-must('nginx', 'deploy/nginx.sample.conf', nginx, /location\s*=\s*\/src\/config\/deploy\.js/, 'location = /src/core/config/deploy.js 单独放行到 Node（否则 DEPLOY_MODE 判错）');
+must('nginx', 'deploy/nginx.sample.conf', nginx, /location\s*=\s*\/src\/core\/config\/deploy\.js/, 'location = /src/core/config/deploy.js 单独放行到 Node（否则 DEPLOY_MODE 判错）');
 must('nginx', 'deploy/nginx.sample.conf', nginx, /proxy_pass\s+http:\/\/127\.0\.0\.1:\d+/, 'proxy_pass 指向本机 Node');
 
 // ── ③ 备份 cron ──────────────────────────────────────────────────
