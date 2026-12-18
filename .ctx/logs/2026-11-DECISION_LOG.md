@@ -2,7 +2,7 @@
 title: "2026年11月决策日志"
 type: decision_log
 role: "[工程师]+[AI]"
-last_updated: "2026-12-18"
+last_updated: "2026-12-19"
 status: active
 related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-DECISION_LOG.md, content/04_web_design/design-system/DS_01_COLOR_AND_THEME.md, content/04_web_design/design-system/DS_03_COMPONENTS.md, content/04_web_design/design-system/DS_04_INTERACTION_AND_RESPONSIVE.md]
 ---
@@ -12,7 +12,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > 本文件记录 2026 年 11 月所有非显而易见的决策。每条决策包含背景/选项/决定/理由/影响范围/一改具改检查。
 > **来源（2026-11-01 批次 524 换月）**：自 2026-10 文件续编，`D-827` 起记于本文件；每条只写「评议 → 裁定 → 落点文件」一句，过程见 `.ctx/logs/2026-10-EXECUTION_LOG.md` 与 `git`。
 
-> **条目编号起止**：本文件当前 **`D-827` … `D-965`，共 139 条**；下一条自 **`D-966`**。
+> **条目编号起止**：本文件当前 **`D-827` … `D-966`，共 140 条**；下一条自 **`D-967`**。
 
 ## 本月目录（2026-11）
 
@@ -159,6 +159,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 | 文件治理阶段 2：`docs/src/config` 并入 `core/config`，deploy.js 随迁 | `D-963` | 2026-12-13 | 已落（批次 711） |
 | 文件治理阶段 3：内容层实质重复审计，无文档需要合并；README-server 维持冻结 | `D-964` | 2026-12-13 | 已落（批次 712） |
 | 测试与门禁产物治理：runner 注入临时 UPLOAD_DIR，测试不写仓库上传目录 | `D-965` | 2026-12-18 | 已落（批次 713） |
+| 治理收尾：丢弃 pre-709 stash；B-708-1 / B-708-2 结案；active 投影刷新 | `D-966` | 2026-12-19 | 已落（批次 714） |
 
 ## D-955 2026-12-05 — 工作概况分角色：六台独立版式、支书纳入下位待办、支书先行落地
 
@@ -1240,7 +1241,7 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **读数**：`test:full` 修后复跑见执行日志批次 612；daily 264 / guards 907。
 > **落点**：`EA §一 / §2.x / §5.2`；`ACTIVE_CONTEXT §1`；`TIMESTAMPS`。
 
-> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-965`**（共 **139** 条）。
+> **本文件续编说明**：本文件按批追加、不改写既有条目；当前止于 `D-966`**（共 **140** 条）。
 
 ## D-931 2026-11-25 — 死代码第一类删除：入口可达性审计为准，7 个不可达模块清除（批次 635）
 
@@ -1487,6 +1488,15 @@ related_files: [CLAUDE.md, .ctx/logs/2026-11-DECISION_LOG.md, .ctx/logs/2026-10-
 > **未选**：让 `paths.mjs` 在测试进程下默认改道（子进程各自临时目录且无人清理，反而泄漏）；逐测试手改（runner 一处注入覆盖四层 ＋ 全量）；改业务上传逻辑（`server/uploads` 仍是运行期真实目录）。
 > **读数**：`test:daily` 前后 `server/uploads` 清单均为空（0 增 0 删）；定向 6 文件 57/57；daily **270 全绿**（142.5s）；guards **112 全绿**（248.5s）；numbering / ssot 绿。
 > **落点**：`server/scripts/test/tier-runner.mjs`；`server/run-suite.mjs`；`server/test/{server-base,db-migration,test-isolation-guard}.test.mjs`；`server/test-tier-registry.mjs`；`CLAUDE.md H25`；`server/README.md`；`server/test/AGENTS.md`；`content/05_ai_coding/TEST_AND_VERIFICATION.md`；`.ctx/{ACTIVE_CONTEXT,ENGINEERING_ASSESSMENT,TIMESTAMPS,logs}`；`content/03_doc_system/NUMBERING_REGISTRY.md`。
+
+## D-966 2026-12-19 — 治理收尾：丢弃 stash、B-708-1/2 结案、active 投影刷新（批次 714）
+
+> **评议 → 裁定 → 落点**：治理三阶段与测试产物治理落地后，队列与工作树还留有已失效项：`stash@{0}: pre-709-worktree`（13 文件，内容为回到 708 前的旧档案路径，apply 会让 `doc-lifecycle-guard::A2/A3` 变红）；`B-708-1`（`server/scripts` 分四组）已由批次 710 · `D-962` 完成；`B-708-2`（README-server 拆分）已由批次 712 · `D-964` 审计裁定维持冻结。
+> - **做法**：`git stash drop`（已获支书确认）；`REVIEW_QUEUE` 删 `B-708-1` / `B-708-2` 两行（闭环即删），保留 `B-708-3`（insights）/ `B-708-4`（evidence）待触发；同步 `ACTIVE_CONTEXT` 保鲜字段与 `TIMESTAMPS`。
+> **未选**：`git stash apply` 挑拣（内容全部是被 708–712 取代的旧路径）；把 `B-708-2` 降级保留（裁定已出、无后续动作，按 `H50.1` 不留）。
+> **读数**：`git stash list` 空；`REVIEW_QUEUE` 18 → 16 条；文档守卫 87/87；numbering / ssot 绿。
+> **落点**：`.ctx/REVIEW_QUEUE.md`；`.ctx/{ACTIVE_CONTEXT,TIMESTAMPS}`；`.ctx/logs/{2026-11-DECISION_LOG,2026-11-EXECUTION_LOG}.md`；`.ctx/logs/DECISION_LOG.md`；`content/03_doc_system/NUMBERING_REGISTRY.md`。
+
 
 
 

@@ -2,13 +2,21 @@
 title: "2026年11月执行日志"
 type: execution_log
 role: "[工程师]+[AI]"
-last_updated: "2026-12-18"
+last_updated: "2026-12-19"
 status: active
 ---
 
 # 2026年11月执行日志
 
 > **边界**（`CLAUDE.md H26.1` / `R-84`）：只留「为什么 / 拿不准 / 边界 / 读数」；过程流水归 `git`，本文件不复述 diff。
+
+## 批次 714（2026-12-19）· 治理收尾
+
+- **为什么**：治理三阶段＋测试产物治理落地后，队列与工作树还留着已失效项：`stash@{0}: pre-709-worktree`（13 文件，内容是回到 708 前的旧档案路径）、`B-708-1`（scripts 分组，710 已做）、`B-708-2`（README-server 拆分，712 已裁维持冻结）。
+- **做法**：`git stash drop`；`REVIEW_QUEUE` 删 `B-708-1` / `B-708-2`（保留 `B-708-3` / `B-708-4` 待触发）；同步 `ACTIVE_CONTEXT` 保鲜字段与 `TIMESTAMPS`。
+- **拿不准 / 边界**：`B-708-2` 已由 `D-964` 裁「维持冻结」，按 `H50.1` 闭环即删，不再降级保留（无后续动作）；stash 内容全部是被 708–712 取代的旧路径，不做挑拣。
+- **读数**：`git stash list` 空；`REVIEW_QUEUE` 18 → 16 条；文档守卫 87/87；numbering / ssot 绿。
+- **落点**：`.ctx/REVIEW_QUEUE.md`；`.ctx/{ACTIVE_CONTEXT,TIMESTAMPS}`；`.ctx/logs/{2026-11-DECISION_LOG,2026-11-EXECUTION_LOG,DECISION_LOG}.md`；`content/03_doc_system/NUMBERING_REGISTRY.md`。
 
 ## 批次 713（2026-12-18）· 测试与门禁产物治理
 

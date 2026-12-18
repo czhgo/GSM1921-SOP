@@ -3,9 +3,9 @@ title: "Active Context — 当前判断入口"
 type: active_context
 role: "[AI]"
 layer: active
-last_updated: "2026-12-18"
-last_verified: "2026-12-18"
-latest_decision: "D-965"
+last_updated: "2026-12-19"
+last_verified: "2026-12-19"
+latest_decision: "D-966"
 budget: "≤300 行 / ≤30KB"
 source: [CLAUDE.md, .ctx/SNAPSHOT.md, .ctx/ENGINEERING_ASSESSMENT.md, .ctx/ACTIVE_RULINGS.md, .ctx/logs/2026-11-DECISION_LOG.md]
 status: active
@@ -79,7 +79,7 @@ status: active
 5. **UI 一致性（703 / 704 / 706）**：703 修违规 + 补守卫；704 待办/动态、双栏、A9、字号归一；706 修 review 缓存根因、今日页、筛选条、文字命中区、SD-607（`D-956`/`D-957`/`D-958`）。余 `B-703-9` 大面积浅底待专项。
 5. **已撤销**：`C-5`（`D-914`）——`text-xs` 是 DS_02 允许的「说明句」档，不设「全部上迁 13px」任务；新增由 `style-ratchet-guard::Q6` 的只减不增基线守住。
 6. **627–644 收口**：脏乱繁专项七批（`D-925`…`D-937`）、编号体系与 harness（`D-938` / `D-939`）、SSOT 复述准入（`D-939`）、判例 AI 核对与 guards 归零（`D-940`）、判例复核更正 ＋ 机检只定位 ＋ 预算校准 ＋ README 产品化（`D-941`）、结构三 lens 与目标树 ADR ＋ 人工核对话内呈现（`D-942`）、三条在册人工核 AI 核完并闭环（`D-943`，证据 `.ctx/evidence/2026-11-28/case-human-review-closure.md`）均已落；`REVIEW_QUEUE` 余 `B-639-1`（编号分配纪律，触发即核）。新增任何 SD / CASE / H / D 编号前先读 `NUMBERING_REGISTRY §一`「下一号」并同批写 §七 流水（`numbering-audit` 机检）。
-7. **707–713 收口**：便携版、目录治理、README 角色、migrations、`scripts` 分组、`config` 并入 core、内容重复审计、测试产物隔离（`D-959`–`D-965`）。余项 `B-707/708` 触发做。
+7. **707–714 收口**：便携版、治理三阶段、测试产物隔离、治理收尾（stash 丢弃、B-708-1/2 结案）（`D-959`–`D-966`）。余项 `B-707` 与 `B-708-3·4` 触发做。
 
 ## §4 文件地图（读什么 / 不读什么）
 
